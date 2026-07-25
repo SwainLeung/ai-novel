@@ -103,6 +103,21 @@ python dashboard_server.py
 # 浏览器打开 http://127.0.0.1:8765
 ```
 
+## Agent Git 工作流
+
+后续 agent 对本项目做任何文件更改后，必须同步提交并推送到远端仓库：
+
+- 仓库地址：`https://github.com/SwainLeung/ai-novel`
+- 工作分支：`main`
+- 开始前先执行：`git status --short --branch`，确认当前工作区状态。
+- 如需接续远端最新版本，先执行：`git pull --ff-only origin main`。
+- 修改完成后更新相关文档；涉及功能、管线、正文批量处理或协作规则时，同步更新 `docs/changelog/global.md`。
+- 验证通过后执行：
+  - `git add <changed-files>`
+  - `git commit -m "<简明变更说明>"`
+  - `git push origin main`
+- 如果无法推送，必须在最终回复中说明失败原因、当前 commit hash、未推送的分支状态和下一步命令。
+
 ## 入口映射
 
 | 资源 | 路径 |

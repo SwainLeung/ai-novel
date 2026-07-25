@@ -137,3 +137,14 @@
 - `python build\scripts\quality_gate_v2.py --chapters 21-25`
 - `python build\scripts\export_pipeline.py txt --chapters 21-25 --output build\output\exports\txt_range_test`
 - `python build\scripts\workflow_pipeline.py --status 21`
+
+## 2026-07-25 — Agent Git 推送规范
+
+### 新增
+- `README.md` 新增“Agent Git 工作流”段落，明确后续 agent 对项目做任何文件更改后必须 `git commit` 并 `git push origin main`。
+- 固定远端仓库为 `https://github.com/SwainLeung/ai-novel`，工作分支为 `main`。
+
+### 约定
+- 修改前检查 `git status --short --branch`，必要时执行 `git pull --ff-only origin main`。
+- 涉及功能、管线、正文批量处理或协作规则的变更，需要同步更新 `docs/changelog/global.md`。
+- 若推送失败，最终回复必须说明失败原因、当前 commit hash、未推送状态和可继续执行的命令。
