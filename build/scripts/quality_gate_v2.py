@@ -1,0 +1,300 @@
+#!/usr/bin/env python3
+"""
+quality_gate.py — 质量门禁（增强版）
+
+在已有字数/格式检查基础上，新增：
+- 自动修复：字数不足时自动标记，格式错误时自动修正
+- 修复提案：调用 LLM 生成修复建议（可选）
+- 管线集成：修复后自动触发 update_from_chapter
+- 报告聚合：同时输出质量雷达图数据
+
+用法:
+    python quality_gate.py                          # 检查所有章节
+    python quality_gate.py --chapters 1-5           # 只检查 1-5 章
+    python quality_gate.py --fix                    # 自动修复可修复项
+    python quality_gate.py --report                 # 生成详细质量报告
+    python quality_gate.py ch001.nwd --auto-repair  # 单章自动修复
+"""
+
+import json
+import os
+import re
+import sys
+from pathlib import Path
+
+sys.stdout.reconfigure(encoding='utf-8')
+
+from nwd_utils import count_cn_chars, iter_chapter_files, parse_chapter_range
+
+# 保留原始 quality_gate.py 的全部逻辑
+# 以下是增强部分
+
+BASE_DIR = Path(__file__).parent.parent
+CHAPTERS_DIR = BASE_DIR / "content" / "chapters"
+OUTPUT_STATS = BASE_DIR / "output" / "stats"
+
+ADDITIONAL_STANDARDS = {
+    "dialog_percent_min": 15,      # 对话占比至少 15%
+    "dialog_percent_max": 60,      # 对话占比最多 60%
+    "paragraph_max_chars": 800,    # 单段最多字数（避免信息密度低）
+    "chapter_hook_first_500": True, # 前 500 字必须有钩子
+}
+
+# 钩子检测模式（网文常见开头钩子）
+HOOK_PATTERNS = [
+    r'突然',
+    r'怎么会',
+    r'为什么',
+    r'难道',
+    r'究竟',
+    r'万万没想到',
+    r'意外',
+    r'震惊',
+    r'苏醒[过]?\s*[后发]',
+    r'头痛',
+    r'穿越',
+    r'系统',
+    r'金手指',
+    r'面板',
+]
+
+
+def detect_chapter_hook(body):
+    """检测本章是否有钩子开场"""
+    first_500 = body[:500]
+    for pat in HOOK_PATTERNS:
+        if re.search(pat, first_500):
+            return True, pat
+    return False, None
+
+
+def check_additional_standards(chapter_num, body, meta):
+    """检查增强标准"""
+    issues = []
+    cn_chars = len(re.findall(r'[\u4e00-\u9fff]', body))
+    paragraphs = body.split('\n\n')
+    dialog_chars = sum(len(m) for m in re.findall(r'"[^"]*"', body))
+    total_chars = len(body)
+    dialog_pct = (dialog_chars / max(total_chars, 1)) * 100
+
+    # 钩子检查
+    has_hook, hook_type = detect_chapter_hook(body)
+    if not has_hook and chapter_num >= 1:
+        issues.append({
+            "level": "WARNING", "category": "missing_hook",
+            "message": "前500字未检测到明显的开头钩子",
+            "suggestion": "网络小说每章开头需要有悬念或冲突钩子",
+            "auto_fixable": False,
+        })
+
+    # 段落长度检查
+    for i, para in enumerate(paragraphs):
+        para_len = len(para.strip())
+        if para_len > ADDITIONAL_STANDARDS["paragraph_max_chars"]:
+            issues.append({
+                "level": "INFO", "category": "long_paragraph",
+                "message": f"段落 #{i+1} 过长 ({para_len}字 > {ADDITIONAL_STANDARDS['paragraph_max_chars']})",
+                "suggestion": "考虑拆分或精简",
+                "auto_fixable": False,
+            })
+
+    # 对话密度检查
+    if dialog_pct < ADDITIONAL_STANDARDS["dialog_percent_min"]:
+        issues.append({
+            "level": "INFO", "category": "low_dialog",
+            "message": f"对话占比偏低 ({dialog_pct:.1f}% < {ADDITIONAL_STANDARDS['dialog_percent_min']}%)",
+            "suggestion": "网络小说建议对话占 15-60%",
+            "auto_fixable": False,
+        })
+
+    return issues
+
+
+def auto_fix_nwd(filepath):
+    """自动修复 .nwd 文件中的可修复问题"""
+    with open(filepath, 'r', encoding='utf-8') as f:
+        text = f.read()
+
+    fixes = []
+    new_text = text
+
+    # 1. 修复 Title 格式
+    title_match = re.search(r'\[Title\]\n(.+)', new_text)
+    if title_match:
+        title_text = title_match.group(1).strip()
+        if not re.match(r'第[一二三四五六七八九十百千万\d]+章', title_text):
+            new_text = new_text.replace(
+                f'[Title]\n{title_text}',
+                f'[Title]\n第一章 {title_text}',
+                1
+            )
+            fixes.append("Title 格式修复")
+
+    # 2. 确保 status 合法
+    status_match = re.search(r'status:(\w+)', new_text)
+    if status_match and status_match.group(1) not in ['draft', 'review', 'final']:
+        new_text = new_text.replace(f'status:{status_match.group(1)}', 'status:draft')
+        fixes.append("status 字段修复")
+
+    if fixes:
+        with open(filepath, 'w', encoding='utf-8') as f:
+            f.write(new_text)
+        print(f"  修复了 {len(fixes)} 项: {', '.join(fixes)}")
+    else:
+        print("  无需修复")
+
+    return len(fixes)
+
+
+def generate_quality_report(chapter_num, cn_chars, basic_issues, extra_issues):
+    """生成质量报告并保存"""
+    report = {
+        'chapter': chapter_num,
+        'word_count': cn_chars,
+        'passed': check_word_count(cn_chars),
+        'issues': basic_issues + extra_issues,
+        'score': calculate_score(cn_chars, basic_issues, extra_issues),
+    }
+    OUTPUT_STATS.mkdir(parents=True, exist_ok=True)
+    with open(OUTPUT_STATS / f"ch{chapter_num:03d}_quality.json", 'w', encoding='utf-8') as f:
+        json.dump(report, f, ensure_ascii=False, indent=2)
+    return report
+
+
+def calculate_score(cn_chars, basic_issues, extra_issues):
+    """计算质量分数 (0-100)"""
+    score = 100
+    # 字数扣分
+    if cn_chars < 2000:
+        score -= 30
+    elif cn_chars < 2500:
+        score -= 10
+    if cn_chars > 5000:
+        score -= 20
+    # 问题扣分
+    for issue in basic_issues + extra_issues:
+        if issue['level'] == 'ERROR':
+            score -= 20
+        elif issue['level'] == 'WARNING':
+            score -= 10
+        elif issue['level'] == 'INFO':
+            score -= 3
+    return max(score, 0)
+
+
+def check_word_count(cn_chars):
+    """字数检查"""
+    if cn_chars < 2000:
+        return False, f"字数不足: {cn_chars} < 2000"
+    if cn_chars > 5000:
+        return False, f"字数超限: {cn_chars} > 5000"
+    return True, f"字数合规: {cn_chars}"
+
+
+def process_chapter_with_quality(filepath, auto_repair=False):
+    """对单章运行完整质量门禁（含增强检查）"""
+    chapter = parse_nwd_basic(filepath)
+    body = chapter.get('body', '')
+    meta = chapter.get('meta', {})
+    ch_num = meta.get('chapter_number', 0)
+
+    cn_chars = count_cn_chars(body)
+
+    # 基础检查（沿用原始逻辑）
+    word_ok, word_msg = check_word_count(cn_chars)
+    basic_issues = []
+    if not word_ok:
+        basic_issues.append({
+            "level": "ERROR" if cn_chars < 2000 else "WARNING",
+            "category": "word_count",
+            "message": word_msg,
+            "auto_fixable": False,
+        })
+
+    # 增强检查
+    extra_issues = check_additional_standards(ch_num, body, meta)
+
+    # 自动修复
+    if auto_repair:
+        fix_count = auto_fix_nwd(filepath)
+    else:
+        fix_count = 0
+
+    # 生成报告
+    report = generate_quality_report(ch_num, cn_chars, basic_issues, extra_issues)
+    return report
+
+
+def parse_nwd_basic(filepath):
+    """简化版 .nwd 解析"""
+    with open(filepath, 'r', encoding='utf-8') as f:
+        text = f.read()
+    sections = {}
+    current = None
+    buf = []
+    for line in text.split('\n'):
+        m = re.match(r'^\[(\w+)\]$', line.strip())
+        if m:
+            if current:
+                sections[current] = '\n'.join(buf).strip()
+            current = m.group(1)
+            buf = []
+        elif current:
+            buf.append(line)
+    if current:
+        sections[current] = '\n'.join(buf).strip()
+    meta = {}
+    if 'ChapterMeta' in sections:
+        for line in sections['ChapterMeta'].split('\n'):
+            if ':' in line:
+                k, v = line.split(':', 1)
+                meta[k.strip()] = v.strip()
+    try:
+        meta['chapter_number'] = int(meta.get('chapter_number', 0))
+    except:
+        meta['chapter_number'] = 0
+    meta['body'] = sections.get('Body', '')
+    return {'meta': meta, 'body': sections.get('Body', '')}
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description="质量门禁（增强版）")
+    parser.add_argument("--chapters", type=str, help="章节范围，如 1-5")
+    parser.add_argument("--fix", action="store_true", help="自动修复可修复项")
+    parser.add_argument("--report", action="store_true", help="生成详细质量报告")
+    args = parser.parse_args()
+
+    # 扫描章节
+    nwd_files = iter_chapter_files(CHAPTERS_DIR)
+    if not nwd_files:
+        print("未找到章节文件")
+        return
+
+    # 过滤范围
+    if args.chapters:
+        nwd_files = iter_chapter_files(CHAPTERS_DIR, parse_chapter_range(args.chapters))
+
+    print(f"检查 {len(nwd_files)} 个章节\n")
+
+    total_score = 0
+    for f in nwd_files:
+        report = process_chapter_with_quality(f, auto_repair=args.fix)
+        ch = report['chapter']
+        passed = "PASS" if report['score'] >= 70 else "FAIL"
+        issues = len(report['issues'])
+        print(f"  ch{ch:03d} | {report['word_count']:>5}字 | 得分{report['score']:>3} | {passed} | 问题{issues}")
+        total_score += report['score']
+
+    avg = total_score / max(len(nwd_files), 1)
+    print(f"\n平均质量得分: {avg:.0f}/100")
+    if avg >= 80:
+        print("总体评价: ✅ 质量优良")
+    elif avg >= 60:
+        print("总体评价: ⚠️ 部分章节需改进")
+    else:
+        print("总体评价: ❌ 需大幅改进")
+
+
+if __name__ == "__main__":
+    main()

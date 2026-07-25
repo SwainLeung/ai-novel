@@ -1,0 +1,141 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-06-24T18:07:47.742180",
+  "characters": {
+    "陈长生": {
+      "current_level": "元婴",
+      "current_sub_stage": "了后期",
+      "inventory": [
+        "最大的进步",
+        "百分之二十的加成",
+        "一块下品灵石作为奖励",
+        "奖励",
+        "过的最高单日寿元点",
+        "修为的提升",
+        "的灵气量",
+        "的资源报酬",
+        "他人的支持和保护",
+        "丹药",
+        "额外的寿元点",
+        "更多关于长生录的信息",
+        "一个全新的能力",
+        "极大的锤炼",
+        "筑基",
+        "元婴",
+        "更多关于修炼的信息",
+        "任何东西",
+        "前所未有的力量",
+        "进入秘境的机会",
+        "的筑基修为",
+        "一个意想不到的好处",
+        "一点寿元点",
+        "寿元点",
+        "筑基中期突破方法"
+      ],
+      "relationships": {
+        "赵铁柱": "主从/兄弟（信任但保留）",
+        "枯木老人": "师徒/引路人（敬重）"
+      },
+      "known_secrets": [
+        "岁月沉淀面板机制"
+      ],
+      "current_location": "你想去的地",
+      "qi_base": 100,
+      "lifespan_points": 0,
+      "accumulated_lifespan": 0,
+      "abilities_unlocked": [
+        "基础吐纳法（大圆满）",
+        "黄阶上品身法：缩地术（入门）",
+        "辨识药材常识",
+        "极强的记忆力"
+      ],
+      "last_seen_chapter": 0
+    }
+  },
+  "world_state": {
+    "faction_power": {
+      "玄天宗": "下界底层宗门，正邪对立表面化"
+    },
+    "significant_events": [],
+    "global_timeline": []
+  },
+  "foreshadowing_pending": [
+    {
+      "item": "面板的自动增长机制",
+      "planted_chapter": 1,
+      "expected_pickup": 50,
+      "status": "pending"
+    },
+    {
+      "item": "枯木老人的呼吸法指点",
+      "planted_chapter": 50,
+      "expected_pickup": 300,
+      "status": "pending"
+    },
+    {
+      "item": "无名散修的信息差理论",
+      "planted_chapter": 150,
+      "expected_pickup": 600,
+      "status": "pending"
+    },
+    {
+      "item": "楚狂歌的资源异常短缺",
+      "planted_chapter": 100,
+      "expected_pickup": 750,
+      "status": "pending"
+    },
+    {
+      "item": "通天塔的空间折叠特性",
+      "planted_chapter": 901,
+      "expected_pickup": 1500,
+      "status": "pending"
+    },
+    {
+      "item": "上古玉简中的天道限制",
+      "planted_chapter": 1050,
+      "expected_pickup": 1500,
+      "status": "pending"
+    },
+    {
+      "item": "墨渊身上的诅咒印记",
+      "planted_chapter": 250,
+      "expected_pickup": 1650,
+      "status": "pending"
+    },
+    {
+      "item": "孙富对主角身份的默认",
+      "planted_chapter": 550,
+      "expected_pickup": 1800,
+      "status": "pending"
+    },
+    {
+      "item": "夜阑的同类感应",
+      "planted_chapter": 801,
+      "expected_pickup": 1200,
+      "status": "pending"
+    },
+    {
+      "item": "古剑通明的剑意来源",
+      "planted_chapter": 200,
+      "expected_pickup": 1000,
+      "status": "pending"
+    }
+  ],
+  "plot_thread_status": {
+    "thread_001": "open",
+    "thread_002": "open",
+    "thread_003": "open",
+    "thread_004": "open",
+    "thread_005": "open",
+    "thread_006": "open",
+    "thread_007": "open",
+    "thread_008": "open",
+    "thread_009": "open",
+    "thread_010": "open",
+    "thread_011": "open",
+    "thread_012": "open",
+    "thread_013": "open",
+    "thread_014": "open",
+    "thread_015": "open"
+  }
+}

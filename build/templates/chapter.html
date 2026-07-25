@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{CHAPTER_TITLE}}</title>
+<style>
+  body {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.8;
+    color: #333;
+    background: #fafafa;
+  }
+  .chapter-title {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 20px 0;
+    border-bottom: 2px solid #333;
+    margin-bottom: 20px;
+  }
+  .chapter-nav {
+    text-align: center;
+    padding: 15px 0;
+    border-top: 1px solid #ddd;
+    margin-top: 30px;
+    font-size: 14px;
+    color: #666;
+  }
+  .system-msg {
+    background: #1a1a2e;
+    color: #00ff88;
+    padding: 10px 15px;
+    border-radius: 4px;
+    font-family: monospace;
+    margin: 15px 0;
+    font-size: 14px;
+  }
+  p { margin: 12px 0; text-indent: 2em; }
+</style>
+</head>
+<body>
+  <h1 class="chapter-title">{{CHAPTER_TITLE}}</h1>
+  {{CHAPTER_CONTENT}}
+  <div class="chapter-nav">
+    {{PREV_LINK}} | {{NEXT_LINK}}
+  </div>
+</body>
+</html>

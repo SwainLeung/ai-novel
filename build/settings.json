@@ -1,0 +1,15 @@
+{
+  "project": "AI Novel — 网络小说创作管线",
+  "created": "2026-06-21",
+  "settings": {
+    "base_dir": "D:\\AI novel",
+    "raw_dir": "D:\\AI novel\\build\\content",
+    "output_dir": "D:\\AI novel\\output",
+    "temp_dir": "D:\\AI novel\\temp",
+    "manifest_expires_days": 7,
+    "chapter_word_min": 2000,
+    "chapter_word_max": 4000,
+    "daily_update_target": 4000,
+    "target_platforms": ["番茄小说", "起点中文网", "七猫小说", "纵横中文网"]
+  }
+}

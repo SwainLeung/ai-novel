@@ -1,0 +1,18 @@
+# Local/editor state
+.deepseek/
+*.tmp
+*.temp
+~$*
+
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Export/runtime artifacts
+build/output/exports/
+build/output/~$*
+
+# Nested third-party repositories kept outside the top-level import
+NovelForge/
+novelWriter/

@@ -1,0 +1,25 @@
+{
+  "chapter": 322,
+  "word_count": 2039,
+  "passed": [
+    true,
+    "字数合规: 2039"
+  ],
+  "issues": [
+    {
+      "level": "WARNING",
+      "category": "missing_hook",
+      "message": "前500字未检测到明显的开头钩子",
+      "suggestion": "网络小说每章开头需要有悬念或冲突钩子",
+      "auto_fixable": false
+    },
+    {
+      "level": "INFO",
+      "category": "low_dialog",
+      "message": "对话占比偏低 (1.4% < 15%)",
+      "suggestion": "网络小说建议对话占 15-60%",
+      "auto_fixable": false
+    }
+  ],
+  "score": 77
+}

@@ -1,0 +1,2415 @@
+{
+  "arcs": [
+    {
+      "arc_number": 1,
+      "title": "第一篇：凡尘蛰伏",
+      "stages": [
+        {
+          "stage_number": 1,
+          "title": "第一章：青牛镇的蝼蚁",
+          "chapter_range": [
+            1,
+            100
+          ],
+          "power_span": "凡人(淬体九重) → 炼气一层",
+          "location": "青牛镇、玄天宗外门杂役处",
+          "main_conflict": "生存危机：如何在资源匮乏的底层宗门中活过第一个月并开启灵根测试。",
+          "key_tropes": [
+            "穿越觉醒",
+            "金手指激活",
+            "低调苟道",
+            "扮猪吃虎"
+          ],
+          "climax_chapter": 98,
+          "arc_emotion": {
+            "start": "迷茫与警惕",
+            "end": "初获力量的安心"
+          },
+          "chapter_plans": [
+            {
+              "ch": 1,
+              "title_suggestion": "第一章：穿越与长生面板",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 6,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "内心独白/环境",
+                  "content_hint": "陈长生在青牛镇破庙醒来，回忆前世郁郁而终，确认穿越事实。发现脑海中的'岁月沉淀'面板，显示'炼气基础功诀：0.00%'。感受到身体的虚弱与饥饿。",
+                  "word_estimate": 800
+                },
+                {
+                  "scene": 2,
+                  "type": "冲突前置",
+                  "content_hint": "镇上的恶霸收保护费，陈长生隐忍不发，暗中观察对方破绽，评估自身战力差距（绝对劣势）。",
+                  "word_estimate": 600
+                },
+                {
+                  "scene": 3,
+                  "type": "钩子",
+                  "content_hint": "远处传来玄天宗招收杂役的钟声，陈长生决定冒险前往，因为这是唯一的出路。面板提示：'时间流逝中...熟练度+0.1%'",
+                  "word_estimate": 500
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "青牛镇破庙"
+              ],
+              "foreshadowing_to_plant": [
+                "面板的自动增长机制",
+                "恶霸的轻视"
+              ],
+              "hooks_for_next": "能否通过初选？",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 15,
+              "title_suggestion": "第十五章：杂役的日常",
+              "plot_type": "发展",
+              "word_target": "2500-3000",
+              "tension_target": 3,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "日常修炼",
+                  "content_hint": "展示陈长生在杂役处的生活：挑水、扫地。利用碎片时间修炼，面板上'炼气基础功诀'缓慢上涨。对比其他弟子的浮躁，体现其定力。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "人际互动",
+                  "content_hint": "结识赵铁柱，赵铁柱因天赋差被欺负，陈长生给予少量鼓励（实则为了找个挡箭牌和眼线）。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "赵铁柱"
+              ],
+              "required_locations": [
+                "玄天宗外门"
+              ],
+              "foreshadowing_to_plant": [
+                "赵铁柱的忠诚",
+                "灵草的分布"
+              ],
+              "hooks_for_next": "赵铁柱发现了一株不起眼的小草？",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 50,
+              "title_suggestion": "第五十章：枯木老人的注视",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 4,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "偶遇",
+                  "content_hint": "陈长生在后山采药时遇到正在扫地的枯木老人。老人看似昏睡，实则一直在观察。陈长生表现得极为恭顺且平庸。",
+                  "word_estimate": 1200
+                },
+                {
+                  "scene": 2,
+                  "type": "点拨",
+                  "content_hint": "老人随口指点了一句呼吸节奏，陈长生立刻领悟，面板显示'熟练度+5%'。老人眼中闪过一丝诧异，但未多言。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "枯木老人"
+              ],
+              "required_locations": [
+                "后山"
+              ],
+              "foreshadowing_to_plant": [
+                "老人的真实身份",
+                "呼吸法的精妙"
+              ],
+              "hooks_for_next": "外门大比即将开始。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 98,
+              "title_suggestion": "第九十八章：炼气成功",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 8,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "危机逼近",
+                  "content_hint": "宗门清理废柴，陈长生因长期表现平庸险些被淘汰。他在最后关头利用积攒的资源（草药、微薄的贡献点）冲击瓶颈。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "突破",
+                  "content_hint": "深夜无人处，陈长生引气入体。过程痛苦但可控。面板闪烁，'炼气基础功诀：大圆满'。灵气灌体，成功突破至炼气一层。",
+                  "word_estimate": 1200
+                },
+                {
+                  "scene": 3,
+                  "type": "收尾",
+                  "content_hint": "次日清晨，陈长生以'资质稍好'为由留下，实则内心狂喜但表面依旧木讷。他意识到，只要活得够久，就能赢。",
+                  "word_estimate": 600
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "玄天宗外门"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "正式踏入修仙界，危险升级。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 2,
+          "title": "第二章：外门的阴影",
+          "chapter_range": [
+            101,
+            200
+          ],
+          "power_span": "炼气一层 → 炼气三层",
+          "location": "玄天宗外门、黑市",
+          "main_conflict": "资源争夺与初次接触地下世界。陈长生需要更多资源巩固境界，同时躲避同门的觊觎。",
+          "key_tropes": [
+            "黑市交易",
+            "信息差获利",
+            "智斗"
+          ],
+          "climax_chapter": 198,
+          "arc_emotion": {
+            "start": "谨慎扩张",
+            "end": "初步掌控"
+          },
+          "chapter_plans": [
+            {
+              "ch": 101,
+              "title_suggestion": "第一百零一章：新的任务",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 5,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "任务分配",
+                  "content_hint": "陈长生领取低危采集任务，避开高风险的战斗任务。遇到同样领取任务的楚狂歌（配角），感受其天才光环下的傲慢。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "探索",
+                  "content_hint": "在任务中发现一株稀有灵草的线索，但被其他弟子捷足先登。陈长生选择隐忍，记录对方特征。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "楚狂歌"
+              ],
+              "required_locations": [
+                "玄天宗外门"
+              ],
+              "foreshadowing_to_plant": [
+                "楚狂歌的敌意",
+                "灵草的价值"
+              ],
+              "hooks_for_next": "黑市的诱惑。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 150,
+              "title_suggestion": "第一百五十二章：无名散修",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 6,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "黑市初探",
+                  "content_hint": "陈长生首次潜入黑市，购买敛息法门和基础丹药。结识'无名散修'，学习如何分辨假货和信息价值。",
+                  "word_estimate": 1200
+                },
+                {
+                  "scene": 2,
+                  "type": "交易",
+                  "content_hint": "利用前世历史知识，预测某件古董法器将升值，低价购入并转手卖出，赚取第一桶金。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "无名散修"
+              ],
+              "required_locations": [
+                "黑市"
+              ],
+              "foreshadowing_to_plant": [
+                "敛息法的重要性"
+              ],
+              "hooks_for_next": "引来小麻烦。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 198,
+              "title_suggestion": "第一百九十八章：反杀与敛息",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "遭遇战",
+                  "content_hint": "之前被抢灵草的弟子带人报复陈长生。陈长生利用新学的敛息法和地形陷阱，将其引入死角。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "击杀",
+                  "content_hint": "陈长生冷酷出手，一击必杀。没有废话，迅速搜刮尸体，销毁痕迹。面板提示'杀戮业障+1'，但他毫不在意。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "黑市后巷"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "名声未起，但杀意已现。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 3,
+          "title": "第三章：暗流涌动",
+          "chapter_range": [
+            201,
+            300
+          ],
+          "power_span": "炼气三层 → 炼气六层",
+          "location": "玄天宗内门边缘、秘境外围",
+          "main_conflict": "卷入正邪摩擦。血煞老祖的爪牙渗透宗门，陈长生被迫在夹缝中求生。",
+          "key_tropes": [
+            "阴谋揭露",
+            "团队组建",
+            "第一次真正战斗"
+          ],
+          "climax_chapter": 298,
+          "arc_emotion": {
+            "start": "不安",
+            "end": "冷酷决断"
+          },
+          "chapter_plans": [
+            {
+              "ch": 201,
+              "title_suggestion": "第二百零一章：诡异失踪",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 5,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "氛围营造",
+                  "content_hint": "宗门内接连发生弟子失踪案，高层封锁消息。陈长生通过黑市得知是邪道所为。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "自保策略",
+                  "content_hint": "陈长生加强防守，加固洞府，并暗中联络赵铁柱互相照应。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "赵铁柱"
+              ],
+              "required_locations": [
+                "玄天宗"
+              ],
+              "foreshadowing_to_plant": [
+                "血煞老祖的计划"
+              ],
+              "hooks_for_next": "轮到谁了？",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 250,
+              "title_suggestion": "第二百五十章：墨渊现身",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 7,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "救援",
+                  "content_hint": "陈长生在一次外出采买中，目睹一名黑衣刺客（墨渊）被正道高手围攻。他本不想管，但发现刺客身上有自己需要的物品。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "交易",
+                  "content_hint": "陈长生利用陷阱帮助墨渊逃脱，并索要报酬。墨渊沉默寡言，但记住了这个不起眼的凡人。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "墨渊"
+              ],
+              "required_locations": [
+                "城外森林"
+              ],
+              "foreshadowing_to_plant": [
+                "墨渊的身手"
+              ],
+              "hooks_for_next": "墨渊成为潜在工具人。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 298,
+              "title_suggestion": "第二百九十八章：血祭之夜",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "爆发",
+                  "content_hint": "血煞老祖发动血祭，宗门大乱。陈长生早已预料，提前撤离到预设的安全屋。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "收割",
+                  "content_hint": "趁乱，陈长生潜入废弃仓库，收取之前布置的陷阱成果，并斩杀了一名受伤的邪道修士，夺取储物袋。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "宗门废墟"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "宗门重建，主角地位上升。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 4,
+          "title": "第四章：筑基之路",
+          "chapter_range": [
+            301,
+            400
+          ],
+          "power_span": "炼气六层 → 炼气大圆满",
+          "location": "闭关室、万宝楼",
+          "main_conflict": "筹集筑基资源。面对高价灵药和竞争者，陈长生利用信息差和耐心进行博弈。",
+          "key_tropes": [
+            "拍卖会",
+            "炼丹合作",
+            "心境考验"
+          ],
+          "climax_chapter": 398,
+          "arc_emotion": {
+            "start": "渴望",
+            "end": "坚定"
+          },
+          "chapter_plans": [
+            {
+              "ch": 301,
+              "title_suggestion": "第三百零一章：筑基丹方",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 6,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "目标确立",
+                  "content_hint": "陈长生意识到只有筑基才能摆脱底层挣扎。他开始寻找筑基丹的材料。",
+                  "word_estimate": 800
+                },
+                {
+                  "scene": 2,
+                  "type": "结识苏婉儿",
+                  "content_hint": "在万宝楼偶遇落魄的苏婉儿，提出合作：他提供改良丹方，她负责炼制，利润分成。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "苏婉儿"
+              ],
+              "required_locations": [
+                "万宝楼"
+              ],
+              "foreshadowing_to_plant": [
+                "苏婉儿的才华"
+              ],
+              "hooks_for_next": "第一次炼丹实验。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 350,
+              "title_suggestion": "第三百五十章：丹成九品",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 7,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "炼丹过程",
+                  "content_hint": "苏婉儿首次尝试改良丹方，陈长生在一旁辅助控制火候（利用面板对时间的感知）。",
+                  "word_estimate": 1200
+                },
+                {
+                  "scene": 2,
+                  "type": "成功",
+                  "content_hint": "成功炼制出高品质筑基丹。引起万宝楼注意，但也引来了觊觎。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "苏婉儿"
+              ],
+              "required_locations": [
+                "万宝楼密室"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "如何应对勒索？",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 398,
+              "title_suggestion": "第三百九十八章：筑基成功",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "闭关",
+                  "content_hint": "陈长生服用筑基丹，开始冲击筑基。期间遭遇心魔干扰（对孤独的恐惧），凭借历史系的坚韧心态克服。",
+                  "word_estimate": 1200
+                },
+                {
+                  "scene": 2,
+                  "type": "突破",
+                  "content_hint": "筑基成功，灵力质量大幅提升。寿元增至五百载。他感觉到自己终于有了在这个世界长久生存的资格。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "闭关室"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "新的阶段，更大的世界。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 5,
+          "title": "第五章：初露锋芒",
+          "chapter_range": [
+            401,
+            500
+          ],
+          "power_span": "筑基初期 → 筑基中期",
+          "location": "宗门任务堂、野外历练",
+          "main_conflict": "确立外门精英地位，同时暗中清除隐患。血煞老祖余孽的反扑。",
+          "key_tropes": [
+            "任务完成",
+            "清理门户",
+            "铺垫中期"
+          ],
+          "climax_chapter": 498,
+          "arc_emotion": {
+            "start": "从容",
+            "end": "深沉"
+          },
+          "chapter_plans": [
+            {
+              "ch": 401,
+              "title_suggestion": "第四百零一章：精英弟子",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 4,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "日常",
+                  "content_hint": "陈长生以筑基修士身份领取更高阶任务，表面上依旧低调，但在任务中展现出极高的效率。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "人际关系",
+                  "content_hint": "与李长风建立表面友谊，李长风的热血与陈长生的冷静形成对比。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "李长风"
+              ],
+              "required_locations": [
+                "任务堂"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "一次特殊的远征任务。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 450,
+              "title_suggestion": "第四百五十章：血煞余孽",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 7,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "调查",
+                  "content_hint": "陈长生发现任务目标地有血煞宗残余势力活动迹象。他决定独自深入探查，而非上报。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "对峙",
+                  "content_hint": "与血煞长老交手，利用地形和预先布置的符箓将其困住。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "荒野"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "彻底解决隐患。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 498,
+              "title_suggestion": "第四百九十八章：篇末高潮：清算",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "决战",
+                  "content_hint": "血煞长老临死反扑，陈长生冷静应对，利用'岁月沉淀'带来的反应速度优势，一击毙命。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "收尾",
+                  "content_hint": "陈长生拿走所有战利品，伪造现场为妖兽袭击。第一篇结束，他站在山顶，望着远方的中州方向，心中盘算着下一步。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "荒野山顶"
+              ],
+              "foreshadowing_to_plant": [
+                "中州的召唤"
+              ],
+              "hooks_for_next": "进入第二篇：隐世观潮。",
+              "chekhovs_guns": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arc_number": 2,
+      "title": "第二篇：隐世观潮",
+      "stages": [
+        {
+          "stage_number": 1,
+          "title": "第六章：中州风云",
+          "chapter_range": [
+            501,
+            600
+          ],
+          "power_span": "筑基中期 → 筑基圆满",
+          "location": "中州·神都长安",
+          "main_conflict": "适应中州的高压环境，建立初步的情报网。",
+          "key_tropes": [
+            "地图转换",
+            "势力林立",
+            "情报收集"
+          ],
+          "climax_chapter": 598,
+          "arc_emotion": {
+            "start": "震撼与敬畏",
+            "end": "融入与布局"
+          },
+          "chapter_plans": [
+            {
+              "ch": 501,
+              "title_suggestion": "第五百零一章：初入中州",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 6,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "环境描写",
+                  "content_hint": "陈长生乘坐飞舟抵达中州，感受到浓郁的灵压和强大的气息。意识到这里的修士个个都是怪物。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "立足",
+                  "content_hint": "在神都落脚，租住偏僻院落。开始打听各大宗门的情况，避免接触顶级势力。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "神都长安"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "如何获取身份？",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 550,
+              "title_suggestion": "第五百五十章：万宝楼分部",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 5,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "商业合作",
+                  "content_hint": "陈长生与万宝楼分部楼主孙富建立联系，出售低级丹药换取中州货币和情报。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "社交",
+                  "content_hint": "参加小型聚会，结识一些中层修士，收集关于'天机子'的情报。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "孙富"
+              ],
+              "required_locations": [
+                "万宝楼分部"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "卷入一场小冲突。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 598,
+              "title_suggestion": "第五百九十八章：筑基圆满",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 8,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "突破契机",
+                  "content_hint": "获得一枚珍贵的筑基草，结合面板加成，陈长生在无人知晓的情况下突破筑基圆满。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "伪装",
+                  "content_hint": "故意制造假象，让自己看起来只是普通筑基初期，继续隐藏实力。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "出租屋"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "金丹之道的探索。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 2,
+          "title": "第七章：幕后黑手",
+          "chapter_range": [
+            601,
+            700
+          ],
+          "power_span": "筑基圆满 → 金丹初期",
+          "location": "中州地下世界",
+          "main_conflict": "组建自己的势力'长生阁'（化名），通过资助天才和控制市场获取利益。",
+          "key_tropes": [
+            "资本运作",
+            "培养打手",
+            "借刀杀人"
+          ],
+          "climax_chapter": 698,
+          "arc_emotion": {
+            "start": "兴奋",
+            "end": "警惕"
+          },
+          "chapter_plans": [
+            {
+              "ch": 601,
+              "title_suggestion": "第六百零一章：长生阁成立",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 5,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "布局",
+                  "content_hint": "陈长生以匿名方式成立商会，开始收购低价灵脉和废弃法宝。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "招募",
+                  "content_hint": "招募了一批无背景但有潜力的散修，作为商会的护卫和眼线。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "中州"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "第一个天才的出现。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 650,
+              "title_suggestion": "第六百五十章：投资白浅",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 6,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "相遇",
+                  "content_hint": "在妖族贸易中结识白浅，看出她的潜力和价值。提出合作，提供人类世界的稀有资源。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "博弈",
+                  "content_hint": "白浅怀疑陈长生的身份，陈长生通过展示部分实力（敛息术）和诚意，赢得信任。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "白浅"
+              ],
+              "required_locations": [
+                "妖族集市"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "妖族与人族的矛盾。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 698,
+              "title_suggestion": "第六百九十八章：金丹雷劫",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "渡劫",
+                  "content_hint": "陈长生选择在人迹罕至的荒岛渡劫。利用提前布置的避雷阵法分散天劫威力。",
+                  "word_estimate": 1200
+                },
+                {
+                  "scene": 2,
+                  "type": "突破",
+                  "content_hint": "成功凝结金丹，虽然只是伪丹，但根基极其扎实。面板显示'金丹大道：1%'。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "荒岛"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "金丹期的力量。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 3,
+          "title": "第八章：情报之王",
+          "chapter_range": [
+            701,
+            800
+          ],
+          "power_span": "金丹初期 → 金丹中期",
+          "location": "中州各大势力",
+          "main_conflict": "情报网扩张，与天机子的手下产生交集，进行信息战。",
+          "key_tropes": [
+            "谍战",
+            "信息泄露",
+            "心理博弈"
+          ],
+          "climax_chapter": 798,
+          "arc_emotion": {
+            "start": "掌控",
+            "end": "压力"
+          },
+          "chapter_plans": [
+            {
+              "ch": 701,
+              "title_suggestion": "第七百零一章：天机子的耳目",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 6,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "发现",
+                  "content_hint": "陈长生发现自己的情报网中有天机子的人渗透。他没有立即清除，而是反向利用。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "误导",
+                  "content_hint": "向天机子传递虚假信息，引导其注意力偏离自己的真实目标。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "长生阁总部"
+              ],
+              "foreshadowing_to_plant": [
+                "天机子的多疑"
+              ],
+              "hooks_for_next": "更大的阴谋。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 750,
+              "title_suggestion": "第七百五十章：楚狂歌的陨落",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 7,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "布局",
+                  "content_hint": "陈长生暗中截断了楚狂歌的一些关键资源供应，并散布其修炼走火入魔的谣言。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "结果",
+                  "content_hint": "楚狂歌心态失衡，在一次任务中失利，修为停滞。陈长生冷眼旁观，心中无波。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "楚狂歌"
+              ],
+              "required_locations": [
+                "中州"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "夜阑登场。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 798,
+              "title_suggestion": "第七百九十八章：金丹中期",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 8,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "稳固",
+                  "content_hint": "经过几年的积累，陈长生金丹稳固，开始接触更核心的情报。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "展望",
+                  "content_hint": "他感觉到元婴期的门槛近在咫尺，但也更加危险。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "闭关室"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "元婴之机。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 4,
+          "title": "第九章：魔道圣女",
+          "chapter_range": [
+            801,
+            900
+          ],
+          "power_span": "金丹中期 → 金丹后期",
+          "location": "幽冥地府入口",
+          "main_conflict": "与夜阑的纠缠，以及处理墨渊的忠诚问题。",
+          "key_tropes": [
+            "宿敌",
+            "情感纠葛（单方面的）",
+            "背叛与忠诚"
+          ],
+          "climax_chapter": 898,
+          "arc_emotion": {
+            "start": "厌恶",
+            "end": "决裂"
+          },
+          "chapter_plans": [
+            {
+              "ch": 801,
+              "title_suggestion": "第八百零一章：夜阑的追踪",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 7,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "遭遇",
+                  "content_hint": "夜阑通过某种秘法追踪到陈长生的气息。她对这个神秘的高手产生兴趣。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "周旋",
+                  "content_hint": "陈长生多次与夜阑擦肩而过，利用阵法掩盖气息，双方进行了一场无声的猫鼠游戏。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "夜阑"
+              ],
+              "required_locations": [
+                "幽冥地府附近"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "墨渊的任务。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 850,
+              "title_suggestion": "第八百五十章：墨渊的抉择",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 8,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "危机",
+                  "content_hint": "墨渊在执行任务时被正道围捕，陈长生面临是否救援的选择。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "救援",
+                  "content_hint": "陈长生暗中出手救了墨渊，但要求他立下血誓，永远保密两人的关系。墨渊同意。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "墨渊"
+              ],
+              "required_locations": [
+                "荒野"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "夜阑的进一步接近。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 898,
+              "title_suggestion": "第八百九十八章：金丹后期",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "突破",
+                  "content_hint": "陈长生利用夜阑留下的气息样本，逆向推演魔道功法，弥补自身短板，突破至金丹后期。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "告别",
+                  "content_hint": "夜阑再次出现，陈长生果断切断联系，远走高飞。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "夜阑"
+              ],
+              "required_locations": [
+                "边境"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "元婴之邀。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 5,
+          "title": "第十章：第二篇高潮",
+          "chapter_range": [
+            901,
+            1000
+          ],
+          "power_span": "金丹后期 → 元婴初期",
+          "location": "通天塔",
+          "main_conflict": "通天塔开启，各方势力云集。陈长生在塔顶突破元婴，同时揭露天机子的一部分阴谋。",
+          "key_tropes": [
+            "副本探险",
+            "集体突破",
+            "惊天秘密"
+          ],
+          "climax_chapter": 998,
+          "arc_emotion": {
+            "start": "紧张",
+            "end": "超脱"
+          },
+          "chapter_plans": [
+            {
+              "ch": 901,
+              "title_suggestion": "第九百零一章：通天塔开",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 6,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "事件",
+                  "content_hint": "通天塔每百年开启一次，内含大量机缘。陈长生报名参加。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "入场",
+                  "content_hint": "进入塔内，发现空间折叠，层级分明。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "通天塔"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "塔内的危险。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 950,
+              "title_suggestion": "第九百五十章：天机子的败局",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 8,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "反击",
+                  "content_hint": "陈长生在塔内找到天机子隐藏的一处秘密基地，摧毁了其部分情报网络。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "逃脱",
+                  "content_hint": "天机子察觉，派高手追杀。陈长生利用塔内迷宫逃脱。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "天机子"
+              ],
+              "required_locations": [
+                "通天塔中层"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "塔顶的机会。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 998,
+              "title_suggestion": "第九百九十八章：元婴大成",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 10,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "突破",
+                  "content_hint": "在塔顶，陈长生利用通天塔汇聚的天地灵气，强行冲关。天劫降临，但他早有准备。",
+                  "word_estimate": 1200
+                },
+                {
+                  "scene": 2,
+                  "type": "成型",
+                  "content_hint": "元婴凝聚，神识外放。他感觉到自己已经超越了凡人的极限。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "通天塔顶"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "第三篇：万古争锋。",
+              "chekhovs_guns": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arc_number": 3,
+      "title": "第三篇：万古争锋",
+      "stages": [
+        {
+          "stage_number": 1,
+          "title": "第十一章：上古遗迹",
+          "chapter_range": [
+            1001,
+            1100
+          ],
+          "power_span": "元婴初期 → 元婴中期",
+          "location": "乱星海、上古战场",
+          "main_conflict": "上古遗迹现世，多方势力混战。陈长生在夹缝中求生，获取古老传承。",
+          "key_tropes": [
+            "遗迹探险",
+            "多方混战",
+            "传承争夺"
+          ],
+          "climax_chapter": 1098,
+          "arc_emotion": {
+            "start": "好奇",
+            "end": "凝重"
+          },
+          "chapter_plans": [
+            {
+              "ch": 1001,
+              "title_suggestion": "第一千零一章：遗迹开启",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 7,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "消息",
+                  "content_hint": "传闻上古大能洞府现世，陈长生决定前往。此时他已元婴初期，具备自保能力。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "集结",
+                  "content_hint": "与白浅再次合作，组成小队进入遗迹。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "白浅"
+              ],
+              "required_locations": [
+                "乱星海"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "遗迹内部。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1050,
+              "title_suggestion": "第一千零五十章：古老传承",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 8,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "探索",
+                  "content_hint": "发现上古修士留下的玉简，记载了关于'天道限制'的片段信息。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "战斗",
+                  "content_hint": "与其他队伍发生冲突，陈长生暗中出手，利用环境击杀对手。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "遗迹深处"
+              ],
+              "foreshadowing_to_plant": [
+                "天道的秘密"
+              ],
+              "hooks_for_next": "更大的危机。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1098,
+              "title_suggestion": "第一千零九十八章：元婴中期",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "突破",
+                  "content_hint": "利用遗迹中的灵气精华，陈长生突破至元婴中期。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "离开",
+                  "content_hint": "遗迹崩塌，陈长生带着收获安然退出。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "遗迹出口"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "回到中州。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 2,
+          "title": "第十二章：正道盟主",
+          "chapter_range": [
+            1101,
+            1200
+          ],
+          "power_span": "元婴中期 → 元婴后期",
+          "location": "神都长安",
+          "main_conflict": "天机子正式成为正道盟主，推行高压统治。陈长生成为其重点监控对象。",
+          "key_tropes": [
+            "政治斗争",
+            "反抗",
+            "隐蔽战线"
+          ],
+          "climax_chapter": 1198,
+          "arc_emotion": {
+            "start": "压抑",
+            "end": "反抗"
+          },
+          "chapter_plans": [
+            {
+              "ch": 1101,
+              "title_suggestion": "第一千一百零一章：天机子的铁腕",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 7,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "现状",
+                  "content_hint": "天机子清洗异己，陈长生的商会受到审查。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "应对",
+                  "content_hint": "陈长生主动上交部分利益，表现出臣服姿态，降低天机子警惕。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "天机子"
+              ],
+              "required_locations": [
+                "神都"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "暗中联络。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1150,
+              "title_suggestion": "第一千一百五十章：李长风的牺牲",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "冲突",
+                  "content_hint": "李长风公开反对天机子，被围剿。陈长生在远处观望，未出手相救。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "结局",
+                  "content_hint": "李长风战死。陈长生感到一丝冷漠后的空虚，但也更加坚定了自己的道路。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "李长风"
+              ],
+              "required_locations": [
+                "战场"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "元婴后期的瓶颈。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1198,
+              "title_suggestion": "第一千一百九十八章：元婴后期",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "突破",
+                  "content_hint": "在心境磨砺下，陈长生突破元婴后期，神识强大到可以覆盖整个神都。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "布局",
+                  "content_hint": "他开始策划对天机子的反击。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "闭关室"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "化神之路。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 3,
+          "title": "第十三章：化神萌芽",
+          "chapter_range": [
+            1201,
+            1300
+          ],
+          "power_span": "元婴后期 → 化神初期",
+          "location": "幽冥地府",
+          "main_conflict": "探寻化神契机，涉及生死法则。",
+          "key_tropes": [
+            "生死感悟",
+            "地府探险",
+            "法则触碰"
+          ],
+          "climax_chapter": 1298,
+          "arc_emotion": {
+            "start": "困惑",
+            "end": "明悟"
+          },
+          "chapter_plans": [
+            {
+              "ch": 1201,
+              "title_suggestion": "第一千二百零一章：生死之谜",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 6,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "研究",
+                  "content_hint": "陈长生研究上古玉简中的生死法则，决定前往幽冥地府寻找答案。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "准备",
+                  "content_hint": "准备各种护身法宝，特别是针对灵魂攻击的防御。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "准备中"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "进入地府。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1250,
+              "title_suggestion": "第一千二百五十章：地府深处",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 8,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "探险",
+                  "content_hint": "在地府中遭遇各种冤魂和狱卒。陈长生利用理智和法力周旋。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "感悟",
+                  "content_hint": "在忘川河边，陈长生感悟生死循环，心境大进。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "幽冥地府"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "化神契机。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1298,
+              "title_suggestion": "第一千二百九十八章：化神初期",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "突破",
+                  "content_hint": "在地府核心，陈长生借生死之气，破碎虚妄，触摸到法则之力，突破化神。",
+                  "word_estimate": 1200
+                },
+                {
+                  "scene": 2,
+                  "type": "回归",
+                  "content_hint": "带着化神威压返回人间，震惊四方。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "地府出口"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "化神的战斗。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 4,
+          "title": "第十四章：天机子的末日",
+          "chapter_range": [
+            1301,
+            1400
+          ],
+          "power_span": "化神初期 → 化神中期",
+          "location": "神都长安",
+          "main_conflict": "陈长生与天机子的最终对决。",
+          "key_tropes": [
+            "终极智斗",
+            "天道反噬",
+            "复仇"
+          ],
+          "climax_chapter": 1398,
+          "arc_emotion": {
+            "start": "冷酷",
+            "end": "释然"
+          },
+          "chapter_plans": [
+            {
+              "ch": 1301,
+              "title_suggestion": "第一千三百零一章：宣战",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 8,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "挑衅",
+                  "content_hint": "陈长生公开揭露天机子的罪证，引发正道内部动荡。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "应对",
+                  "content_hint": "天机子恼羞成怒，亲自出手追捕陈长生。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "天机子"
+              ],
+              "required_locations": [
+                "神都"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "追逐战。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1350,
+              "title_suggestion": "第一千三百五十章：布局",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "陷阱",
+                  "content_hint": "陈长生引诱天机子进入上古遗迹，利用其中的禁制削弱其实力。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "交锋",
+                  "content_hint": "两人展开激烈斗法，陈长生凭借对法则的理解略胜一筹。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "天机子"
+              ],
+              "required_locations": [
+                "上古遗迹"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "最后一击。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1398,
+              "title_suggestion": "第一千三百九十八章：天机子陨",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 10,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "击杀",
+                  "content_hint": "陈长生利用天机子过度依赖天机的弱点，引爆遗迹核心，将其埋葬。",
+                  "word_estimate": 1200
+                },
+                {
+                  "scene": 2,
+                  "type": "后果",
+                  "content_hint": "天机子之死震动天下，陈长生成为新晋强者，但他选择继续隐藏。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "天机子"
+              ],
+              "required_locations": [
+                "上古遗迹"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "化神后期的追求。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 5,
+          "title": "第十五篇：第三篇高潮",
+          "chapter_range": [
+            1401,
+            1500
+          ],
+          "power_span": "化神中期 → 化神巅峰",
+          "location": "中州全域",
+          "main_conflict": "整合中州势力，为飞升做准备。",
+          "key_tropes": [
+            "统一",
+            "飞升前夕",
+            "告别"
+          ],
+          "climax_chapter": 1498,
+          "arc_emotion": {
+            "start": "平静",
+            "end": "期待"
+          },
+          "chapter_plans": [
+            {
+              "ch": 1401,
+              "title_suggestion": "第一千四百零一章：新秩序",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 5,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "治理",
+                  "content_hint": "陈长生间接建立了新的秩序，减少了正邪争斗。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "隐居",
+                  "content_hint": "他退居幕后，继续修炼。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "中州"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "化神巅峰。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1450,
+              "title_suggestion": "第一千四百五十章：故人离去",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 6,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "离别",
+                  "content_hint": "苏婉儿、白浅等人因各种原因离开或老去。陈长生送别他们，感叹时光。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "孤独",
+                  "content_hint": "陈长生愈发孤独，但他已习惯。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "苏婉儿",
+                "白浅"
+              ],
+              "required_locations": [
+                "中州各地"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "最后的突破。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1498,
+              "title_suggestion": "第一千四百九十八章：化神巅峰",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "突破",
+                  "content_hint": "陈长生突破化神巅峰，距离炼虚只有一步之遥。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "展望",
+                  "content_hint": "他望向天空，知道真正的挑战才刚刚开始。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "中州之巅"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "第四篇：独断纪元。",
+              "chekhovs_guns": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arc_number": 4,
+      "title": "第四篇：独断纪元",
+      "stages": [
+        {
+          "stage_number": 1,
+          "title": "第十六章：炼虚之门",
+          "chapter_range": [
+            1501,
+            1600
+          ],
+          "power_span": "化神巅峰 → 炼虚初期",
+          "location": "混沌虚空",
+          "main_conflict": "尝试飞升，却发现自己被困在下界。",
+          "key_tropes": [
+            "飞升失败",
+            "世界真相",
+            "反抗天道"
+          ],
+          "climax_chapter": 1598,
+          "arc_emotion": {
+            "start": "疑惑",
+            "end": "愤怒"
+          },
+          "chapter_plans": [
+            {
+              "ch": 1501,
+              "title_suggestion": "第一千五百零一章：飞升之路",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 7,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "尝试",
+                  "content_hint": "陈长生聚集所有资源，冲击炼虚，试图打开通往仙界的通道。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "阻碍",
+                  "content_hint": "通道被某种力量强行关闭，陈长生感到一股无形的压制。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "中州"
+              ],
+              "foreshadowing_to_plant": [
+                "天道的限制"
+              ],
+              "hooks_for_next": "调查原因。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1550,
+              "title_suggestion": "第一千五百五十章：天道化身",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 8,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "接触",
+                  "content_hint": "陈长生在意识层面接触到天道化身·寂灭，得知这个世界是一个牢笼。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "对话",
+                  "content_hint": "寂灭告知陈长生，他的长生是BUG，必须被修正。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "天道化身·寂灭"
+              ],
+              "required_locations": [
+                "意识空间"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "准备战斗。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1598,
+              "title_suggestion": "第一千五百九十八章：炼虚初期",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "突破",
+                  "content_hint": "陈长生在愤怒和不甘中突破炼虚，身体半能量化，能够短暂撕裂虚空。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "誓言",
+                  "content_hint": "他发誓要打破这个牢笼。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "中州"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "全面战争。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 2,
+          "title": "第十七章：联合反抗",
+          "chapter_range": [
+            1601,
+            1700
+          ],
+          "power_span": "炼虚初期 → 炼虚中期",
+          "location": "中州全域",
+          "main_conflict": "联合所有反抗势力，对抗天道化身。",
+          "key_tropes": [
+            "联盟",
+            "大规模战斗",
+            "牺牲"
+          ],
+          "climax_chapter": 1698,
+          "arc_emotion": {
+            "start": "激昂",
+            "end": "悲壮"
+          },
+          "chapter_plans": [
+            {
+              "ch": 1601,
+              "title_suggestion": "第一千六百零一章：召集盟友",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 6,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "游说",
+                  "content_hint": "陈长生找到轮回殿主、吞天蟒等强者，告知真相。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "结盟",
+                  "content_hint": "众人震惊，但最终选择相信陈长生，结成反抗联盟。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "轮回殿主",
+                "吞天蟒"
+              ],
+              "required_locations": [
+                "中州"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "天道的反击。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1650,
+              "title_suggestion": "第一千六百五十章：天罚降临",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "灾难",
+                  "content_hint": "天道化身降下天罚，中州生灵涂炭。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "抵抗",
+                  "content_hint": "联盟成员奋力抵抗，损失惨重。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "联盟成员"
+              ],
+              "required_locations": [
+                "中州"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "墨渊的最后时刻。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1698,
+              "title_suggestion": "第一千六百九十八章：墨渊陨落",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 10,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "牺牲",
+                  "content_hint": "墨渊为保护陈长生，挡住天道化身的一击，魂飞魄散。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "悲痛",
+                  "content_hint": "陈长生第一次感受到强烈的悲痛，但也激发了更强的斗志。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "墨渊"
+              ],
+              "required_locations": [
+                "战场"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "炼虚中期。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 3,
+          "title": "第十八章：炼虚归一",
+          "chapter_range": [
+            1701,
+            1800
+          ],
+          "power_span": "炼虚中期 → 炼虚圆满",
+          "location": "混沌虚空",
+          "main_conflict": "深入混沌虚空，寻找对抗天道的方法。",
+          "key_tropes": [
+            "宇宙探索",
+            "法则融合",
+            "力量升华"
+          ],
+          "climax_chapter": 1798,
+          "arc_emotion": {
+            "start": "专注",
+            "end": "圆满"
+          },
+          "chapter_plans": [
+            {
+              "ch": 1701,
+              "title_suggestion": "第一千七百零一章：虚空漫游",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 5,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "探索",
+                  "content_hint": "陈长生进入混沌虚空，见识到宇宙的浩瀚和残酷。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "感悟",
+                  "content_hint": "在虚空中游历百年，感悟时间法则。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "混沌虚空"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "合体之机。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1750,
+              "title_suggestion": "第一千七百五十章：时间领主",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 7,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "掌控",
+                  "content_hint": "陈长生对时间法则的掌控达到新高度，可以局部操纵时间流速。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "回归",
+                  "content_hint": "回到中州，准备最后的决战。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "混沌虚空"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "合体。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1798,
+              "title_suggestion": "第一千七百九十八章：炼虚圆满",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "突破",
+                  "content_hint": "陈长生炼虚圆满，准备冲击合体。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "蓄势",
+                  "content_hint": "他积蓄全部力量，等待最佳时机。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "中州"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "合体之战。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 4,
+          "title": "第十九章：合体逆天",
+          "chapter_range": [
+            1801,
+            1900
+          ],
+          "power_span": "炼虚圆满 → 合体初期",
+          "location": "神都长安",
+          "main_conflict": "与天道化身·寂灭的最终对决。",
+          "key_tropes": [
+            "神战",
+            "法则碰撞",
+            "生死一战"
+          ],
+          "climax_chapter": 1898,
+          "arc_emotion": {
+            "start": "决绝",
+            "end": "胜利"
+          },
+          "chapter_plans": [
+            {
+              "ch": 1801,
+              "title_suggestion": "第一千八百零一章：决战前夕",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 8,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "动员",
+                  "content_hint": "陈长生动员所有剩余势力，准备最后一战。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "宁静",
+                  "content_hint": "陈长生独自静坐，回顾一生。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "神都"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "开战。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1850,
+              "title_suggestion": "第一千八百五十章：寂灭降临",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "降临",
+                  "content_hint": "天道化身·寂灭降临，中州大地颤抖。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "激战",
+                  "content_hint": "陈长生与寂灭展开惊天动地的战斗，法则碰撞撕裂空间。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "天道化身·寂灭"
+              ],
+              "required_locations": [
+                "中州"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "合体契机。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1898,
+              "title_suggestion": "第一千八百九十八章：合体初期",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 10,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "突破",
+                  "content_hint": "在战斗中，陈长生感悟神魂与肉身的融合，突破合体。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "逆转",
+                  "content_hint": "合体后的陈长生实力暴涨，开始压制寂灭。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "天道化身·寂灭"
+              ],
+              "required_locations": [
+                "中州"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "最终一击。",
+              "chekhovs_guns": []
+            }
+          ]
+        },
+        {
+          "stage_number": 5,
+          "title": "第二十章：独断纪元",
+          "chapter_range": [
+            1901,
+            2000
+          ],
+          "power_span": "合体初期 → 大乘/渡劫",
+          "location": "混沌虚空/天道禁区",
+          "main_conflict": "彻底击败天道化身，超脱此界。",
+          "key_tropes": [
+            "超脱",
+            "结局",
+            "新生"
+          ],
+          "climax_chapter": 1998,
+          "arc_emotion": {
+            "start": "苍凉",
+            "end": "永恒"
+          },
+          "chapter_plans": [
+            {
+              "ch": 1901,
+              "title_suggestion": "第一千九百零一章：斩断因果",
+              "plot_type": "开场",
+              "word_target": "2500-3000",
+              "tension_target": 7,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "准备",
+                  "content_hint": "陈长生开始斩断与这个世界的因果联系，以免被天道再次锁定。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "告别",
+                  "content_hint": "他向剩余的盟友告别，虽然他们已无法理解他的境界。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "中州"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "最终决战。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1950,
+              "title_suggestion": "第一千九百五十章：寂灭终结",
+              "plot_type": "发展",
+              "word_target": "3000-4000",
+              "tension_target": 9,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "决战",
+                  "content_hint": "陈长生进入天道禁区，与寂灭进行最终对决。",
+                  "word_estimate": 1000
+                },
+                {
+                  "scene": 2,
+                  "type": "胜利",
+                  "content_hint": "利用时间法则，陈长生将寂灭封印在时间尽头。",
+                  "word_estimate": 1000
+                }
+              ],
+              "required_characters": [
+                "陈长生",
+                "天道化身·寂灭"
+              ],
+              "required_locations": [
+                "天道禁区"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "飞升。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 1998,
+              "title_suggestion": "第一千九百九十八章：超脱",
+              "plot_type": "高潮",
+              "word_target": "3000-4000",
+              "tension_target": 10,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "突破",
+                  "content_hint": "陈长生突破大乘，迎接最后的渡劫。天劫比以往任何都要猛烈。",
+                  "word_estimate": 1200
+                },
+                {
+                  "scene": 2,
+                  "type": "超脱",
+                  "content_hint": "他扛过了天劫，身形消散，化作一道流光，冲向更高的维度。",
+                  "word_estimate": 800
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "中州之巅"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "结局。",
+              "chekhovs_guns": []
+            },
+            {
+              "ch": 2000,
+              "title_suggestion": "第二千章：尾声·万古寂静",
+              "plot_type": "结局",
+              "word_target": "2000-2500",
+              "tension_target": 3,
+              "scenes": [
+                {
+                  "scene": 1,
+                  "type": "后记",
+                  "content_hint": "多年后，中州传说着一个名为'长生'的神话。陈长生不知所踪，但他的传说永存。",
+                  "word_estimate": 1500
+                }
+              ],
+              "required_characters": [
+                "陈长生"
+              ],
+              "required_locations": [
+                "中州"
+              ],
+              "foreshadowing_to_plant": [],
+              "hooks_for_next": "全书完",
+              "chekhovs_guns": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

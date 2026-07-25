@@ -1,0 +1,193 @@
+{
+  "_meta": {
+    "project": "剑道独尊",
+    "description": "人物弧线矩阵 — 追踪每个角色的情感/能力/认知变化",
+    "created": "2026-06-21",
+    "version": "1.0"
+  },
+  "protagonist": {
+    "name": "林尘",
+    "target_final": {
+      "emotion": "坚定从容",
+      "confidence": 10,
+      "combat_power": 10,
+      "knowledge": 9,
+      "relationships": 8
+    },
+    "chapter_tracking": {
+      "1": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "2": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "3": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "4": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "5": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      }
+    }
+  },
+  "su_qingxue": {
+    "name": "苏清雪",
+    "target_final": {
+      "emotion": "温柔坚定",
+      "confidence": 8,
+      "combat_power": 7,
+      "knowledge": 6,
+      "relationships": 9
+    },
+    "chapter_tracking": {
+      "1": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "2": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "3": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "4": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "5": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      }
+    }
+  },
+  "zhao_tiezhu": {
+    "name": "赵铁柱",
+    "target_final": {
+      "emotion": "自信勇敢",
+      "confidence": 7,
+      "combat_power": 8,
+      "knowledge": 5,
+      "relationships": 9
+    },
+    "chapter_tracking": {
+      "1": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "2": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "3": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "4": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "5": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      }
+    }
+  },
+  "gu_yue": {
+    "name": "古月老人",
+    "target_final": {
+      "emotion": "释然",
+      "confidence": 10,
+      "combat_power": 10,
+      "knowledge": 10,
+      "relationships": 8
+    },
+    "chapter_tracking": {
+      "1": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "2": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "3": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "4": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "5": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      }
+    }
+  },
+  "lin_aotian": {
+    "name": "林傲天",
+    "target_final": {
+      "emotion": "悔悟",
+      "confidence": 5,
+      "combat_power": 6,
+      "knowledge": 4,
+      "relationships": 5
+    },
+    "chapter_tracking": {
+      "1": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "2": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "3": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "4": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      },
+      "5": {
+        "plot_type": "冲突开场",
+        "emotion": "neutral",
+        "note": "引入本章核心冲突，建立紧张氛围"
+      }
+    }
+  }
+}

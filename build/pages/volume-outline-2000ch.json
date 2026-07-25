@@ -1,0 +1,563 @@
+{
+  "_meta": {
+    "project": "苟在异界长生久视",
+    "total_chapters": 2000,
+    "genre": "东方玄幻/苟道流/无女主/长生流",
+    "target_platform": "番茄小说",
+    "created": "2026-06-21",
+    "version": "2.0",
+    "design_principles": [
+      "每卷30-50章，共约45-60卷",
+      "每卷有独立主线+伏笔连接上下卷",
+      "主角境界随卷数稳步提升，不跳跃",
+      "每卷至少1个大事件（高潮）+ 3-5个小事件",
+      "苟道流核心：低调发育、旁观争斗、暗中获益、从不主动卷入",
+      "长生录能力随境界解锁新功能"
+    ]
+  },
+
+  "power_progression": {
+    "rule": "每卷主角提升不超过一个大境界，小境界提升间隔10-30章",
+    "mapping": [
+      {"volume_range": "1-10", "stage": "炼气境 1-9层", "chapters": "1-200"},
+      {"volume_range": "11-20", "stage": "筑基境 初→圆满", "chapters": "201-400"},
+      {"volume_range": "21-35", "stage": "金丹境 初→圆满", "chapters": "401-700"},
+      {"volume_range": "36-50", "stage": "元婴境 初→圆满", "chapters": "701-1000"},
+      {"volume_range": "51-65", "stage": "化神境 初→圆满", "chapters": "1001-1300"},
+      {"volume_range": "66-80", "stage": "炼虚境 初→圆满", "chapters": "1301-1600"},
+      {"volume_range": "81-92", "stage": "合体境 初→圆满", "chapters": "1601-1840"},
+      {"volume_range": "93-100", "stage": "大乘境 → 飞升", "chapters": "1841-2000"}
+    ]
+  },
+
+  "volumes": [
+    {
+      "volume_number": 1,
+      "title": "穿越青云",
+      "chapters": [1, 20],
+      "power_stage": "炼气一层 → 炼气七层",
+      "location": "青云宗·外门",
+      "main_conflict": "穿越适应 + 发现长生录 + 外门底层生存",
+      "plot_summary": "陈默穿越到玄黄大陆，成为青云宗杂役弟子。发现金手指长生录，开始默默积累寿元点。三年杂役生活，低调修炼至炼气七层。",
+      "key_events": [
+        {"ch": 1, "event": "穿越醒来，发现自己是杂役弟子", "type": "opening"},
+        {"ch": 3, "event": "首次激活长生录，获得寿元点", "type": "golden_finger"},
+        {"ch": 5, "event": "外门弟子欺凌，陈默选择隐忍", "type": "conflict_low"},
+        {"ch": 8, "event": "三年时间跳跃，修为提升至炼气五层", "type": "time_skip"},
+        {"ch": 12, "event": "偶遇内门弟子切磋，旁观获益", "type": "苟道"},
+        {"ch": 15, "event": "第一次用寿元点辅助突破炼气六层", "type": "breakthrough"},
+        {"ch": 18, "event": "杂役考核，伪装平庸通过", "type": "cover"},
+        {"ch": 20, "event": "晋升内门候选，卷末钩子", "type": "hook"}
+      ],
+      "characters_introduced": ["陈默(主角)", "张管事(杂役主管)", "王胖子(同期杂役)", "李长风(内门弟子，初次露面)"],
+      "foreshadowing": ["玉佩的秘密", "长生录的来源", "玄黄大陆的上古秘辛"],
+      "tone": "压抑→希望，日常为主",
+      "word_count_target": "2000-3000/chapter"
+    },
+
+    {
+      "volume_number": 2,
+      "title": "内门苟道",
+      "chapters": [21, 50],
+      "power_stage": "炼气七层 → 炼气九层巅峰",
+      "location": "青云宗·内门",
+      "main_conflict": "内门资源争夺中的生存之道",
+      "plot_summary": "陈默晋升内门弟子，表面平庸实则暗藏修为。在内门低调修炼，利用长生录疯狂刷寿元点，同时观察各派系斗争。",
+      "key_events": [
+        {"ch": 21, "event": "初入内门，被分配到最偏远的峰", "type": "setup"},
+        {"ch": 25, "event": "内门任务：采集灵草，陈默选择最危险的路线避开人群", "type": "苟道"},
+        {"ch": 30, "event": "发现偏远山峰有上古修炼遗迹", "type": "secret"},
+        {"ch": 35, "event": "三年苦修，炼气八层", "type": "time_skip"},
+        {"ch": 40, "event": "内门大比前夕，陈默拒绝参赛", "type": "conflict_avoid"},
+        {"ch": 45, "event": "大比当晚，遗迹异动，陈默暗中进入", "type": "opportunity"},
+        {"ch": 50, "event": "获得筑基丹方，卷末钩子", "type": "hook"}
+      ],
+      "characters_introduced": ["峰主无尘子", "同门师兄赵铁牛", "炼丹房执事"],
+      "foreshadowing": ["遗迹主人身份", "筑基丹方的来历"],
+      "tone": "探索+隐忍"
+    },
+
+    {
+      "volume_number": 3,
+      "title": "筑基之路",
+      "chapters": [51, 80],
+      "power_stage": "炼气九层巅峰 → 筑基初期",
+      "location": "青云宗·后山禁地",
+      "main_conflict": "突破筑基的资源需求 vs 不想暴露实力的矛盾",
+      "plot_summary": "陈默收集筑基材料，选择在后山禁地深处闭关突破。期间宗门遭遇魔道袭击，他借乱突破筑基，事后伪装成毫不知情。",
+      "key_events": [
+        {"ch": 51, "event": "开始收集筑基材料，伪装成普通任务", "type": "prep"},
+        {"ch": 58, "event": "潜入后山禁地，发现前人遗留的辅助阵法", "type": "secret"},
+        {"ch": 65, "event": "魔道入侵青云宗，宗门大乱", "type": "crisis"},
+        {"ch": 70, "event": "借混乱突破筑基，掩盖气息波动", "type": "breakthrough"},
+        {"ch": 75, "event": "战后清算，陈默被误认为立功但实际在闭关", "type": "misunderstanding"},
+        {"ch": 80, "event": "被提升为筑基执事，卷末钩子——收到神秘信件", "type": "hook"}
+      ],
+      "characters_introduced": ["魔道卧底(未揭露)", "青云宗宗主"],
+      "foreshadowing": ["神秘信件的来源", "后山禁地的真正秘密"],
+      "tone": "危机+突破"
+    },
+
+    {
+      "volume_number": 4,
+      "title": "神秘信件",
+      "chapters": [81, 110],
+      "power_stage": "筑基初期 → 筑基中期",
+      "location": "玄黄大陆·各地",
+      "main_conflict": "追查信件来源 vs 保持低调的矛盾",
+      "plot_summary": "一封来自上古遗迹的信件引来陈默注意。他决定暗中调查，途中结识多位盟友（但不暴露实力），逐步揭开长生录的更多秘密。",
+      "key_events": [
+        {"ch": 81, "event": "信件内容：指引前往上古遗迹", "type": "inciting"},
+        {"ch": 85, "event": "伪装成散修外出，开始旅程", "type": "journey"},
+        {"ch": 90, "event": "途中救助一位受伤老者（实为隐藏高人）", "type": "ally"},
+        {"ch": 95, "event": "抵达遗迹外围，遇到其他寻宝者", "type": "conflict_low"},
+        {"ch": 100, "event": "遗迹内部，陈默利用长生录特性破解谜题", "type": "dungeon"},
+        {"ch": 105, "event": "发现长生录是上古大能遗留的传承", "type": "lore"},
+        {"ch": 110, "event": "获得筑基中期突破方法，返回宗门", "type": "hook"}
+      ],
+      "characters_introduced": ["神秘老者(盟友)", "遗迹守护者(已故)"],
+      "foreshadowing": ["上古大能的身份", "长生录的真正用途"],
+      "tone": "冒险+解谜"
+    },
+
+    {
+      "volume_number": 5,
+      "title": "宗门暗流",
+      "chapters": [111, 140],
+      "power_stage": "筑基中期 → 筑基后期",
+      "location": "青云宗",
+      "main_conflict": "宗门内部权力斗争波及陈默",
+      "plot_summary": "青云宗高层内斗，陈默被迫选边站但巧妙周旋。暗中提升修为的同时，发现宗门老祖的秘密。",
+      "key_events": [
+        {"ch": 111, "event": "宗门内斗爆发，两派争权", "type": "political"},
+        {"ch": 118, "event": "陈默被卷入，选择表面中立", "type": "苟道"},
+        {"ch": 125, "event": "暗中帮助弱势一方换取人情", "type": "maneuver"},
+        {"ch": 130, "event": "发现宗门老祖修炼有缺陷", "type": "discovery"},
+        {"ch": 135, "event": "利用老祖缺陷获取资源", "type": "exploit"},
+        {"ch": 140, "event": "内斗平息，陈默修为达筑基后期", "type": "resolution"}
+      ],
+      "tone": "权谋+暗战"
+    },
+
+    {
+      "volume_number": 6,
+      "title": "苍云深渊",
+      "chapters": [141, 170],
+      "power_stage": "筑基后期 → 筑基圆满",
+      "location": "苍云深渊秘境",
+      "main_conflict": "秘境探险中的各方势力博弈",
+      "plot_summary": "苍云深渊秘境开启，陈默参加但全程低调。在秘境深处获得关键机缘，为结丹做准备。",
+      "key_events": [
+        {"ch": 141, "event": "秘境开启，各宗弟子进入", "type": "dungeon_open"},
+        {"ch": 148, "event": "陈默选择最危险的路线避开人群", "type": "苟道"},
+        {"ch": 155, "event": "遭遇秘境守护兽，借他人之手解决", "type": "indirect"},
+        {"ch": 162, "event": "到达秘境深处，发现上古剑修洞府", "type": "treasure"},
+        {"ch": 168, "event": "获得剑意碎片，修为达筑基圆满", "type": "breakthrough"},
+        {"ch": 170, "event": "秘境关闭前发现更大秘密的线索", "type": "hook"}
+      ],
+      "tone": "探险+机缘"
+    },
+
+    {
+      "volume_number": 7,
+      "title": "结丹风云",
+      "chapters": [171, 200],
+      "power_stage": "筑基圆满 → 结丹初期",
+      "location": "青云宗·闭关室",
+      "main_conflict": "结丹需要海量资源，陈默必须在不暴露的情况下完成",
+      "plot_summary": "陈默筹备结丹资源，利用多年积累的寿元点和暗中获取的资源成功结丹。宗门大比中再次隐藏实力。",
+      "key_events": [
+        {"ch": 171, "event": "开始秘密收集结丹材料", "type": "prep"},
+        {"ch": 178, "event": "黑市交易，险些暴露身份", "type": "danger"},
+        {"ch": 185, "event": "成功集齐材料，开始闭关结丹", "type": "breakthrough_prep"},
+        {"ch": 190, "event": "结丹成功，长生录解锁新功能", "type": "breakthrough"},
+        {"ch": 195, "event": "出关恰逢宗门大比", "type": "event"},
+        {"ch": 200, "event": "伪装成筑基巅峰参赛，卷末钩子——大陆裂缝出现", "type": "hook"}
+      ],
+      "tone": "突破+新危机"
+    },
+
+    {
+      "volume_number": 8,
+      "title": "裂缝异变",
+      "chapters": [201, 230],
+      "power_stage": "结丹初期",
+      "location": "玄黄大陆·裂缝周边",
+      "main_conflict": "大陆裂缝引发的魔物入侵",
+      "plot_summary": "玄黄大陆出现空间裂缝，魔族生物涌入。陈默被征调参与防御，但始终躲在后方。",
+      "key_events": [
+        {"ch": 201, "event": "裂缝出现，魔物涌入", "type": "crisis"},
+        {"ch": 208, "event": "陈默被编入后勤部队", "type": "苟道"},
+        {"ch": 215, "event": "前线溃败，陈默暗中转移伤员获利", "type": "opportunity"},
+        {"ch": 222, "event": "发现裂缝源头有上古传送阵", "type": "discovery"},
+        {"ch": 230, "event": "裂缝暂时封闭，陈默决定探索传送阵", "type": "hook"}
+      ],
+      "tone": "战争+探索"
+    },
+
+    {
+      "volume_number": 9,
+      "title": "上古传送",
+      "chapters": [231, 260],
+      "power_stage": "结丹初期 → 结丹中期",
+      "location": "上古传送阵→天外天",
+      "main_conflict": "陌生世界的生存",
+      "plot_summary": "陈默通过传送阵到达天外天（更高位面），这里灵气更浓郁但也更危险。他需要在新环境重新扎根。",
+      "key_events": [
+        {"ch": 231, "event": "传送阵启动，到达天外天", "type": "transition"},
+        {"ch": 238, "event": "天外天法则不同，长生录效率大幅提升", "type": "advantage"},
+        {"ch": 245, "event": "融入当地散修群体", "type": "integration"},
+        {"ch": 252, "event": "发现天外天也有上古遗迹", "type": "explore"},
+        {"ch": 260, "event": "结丹中期，获得返回线索", "type": "hook"}
+      ],
+      "tone": "新世界+适应"
+    },
+
+    {
+      "volume_number": 10,
+      "title": "归来仍是苟道",
+      "chapters": [261, 290],
+      "power_stage": "结丹中期",
+      "location": "玄黄大陆·回到宗门",
+      "main_conflict": "离开十年宗门已变，需要重新适应",
+      "plot_summary": "陈默返回玄黄大陆，发现宗门已衰落。他选择暗中重建势力，同时继续修炼。",
+      "key_events": [
+        {"ch": 261, "event": "返回时发现宗门已被其他势力压制", "type": "change"},
+        {"ch": 268, "event": "暗中帮助宗门恢复", "type": "maneuver"},
+        {"ch": 275, "event": "结识新一代天才（未来盟友）", "type": "ally"},
+        {"ch": 282, "event": "长生录解锁第三阶段功能", "type": "golden_finger"},
+        {"ch": 290, "event": "外部势力觊觎宗门，大战一触即发", "type": "hook"}
+      ],
+      "tone": "回归+新局"
+    },
+
+    {
+      "volume_number": 11,
+      "title": "金丹之战",
+      "chapters": [291, 320],
+      "power_stage": "结丹中期 → 结丹后期",
+      "location": "玄黄大陆·苍云国",
+      "main_conflict": "正魔大战的波及",
+      "plot_summary": "正魔两道全面开战，陈默的宗门被卷入。他在战争中保持中立，但暗中收割利益。",
+      "key_events": [
+        {"ch": 291, "event": "正魔大战爆发", "type": "war"},
+        {"ch": 298, "event": "陈默选择观战，记录双方功法", "type": "苟道"},
+        {"ch": 305, "event": "战场尸气滋养长生录", "type": "opportunity"},
+        {"ch": 312, "event": "结丹后期，准备冲击元婴", "type": "breakthrough"},
+        {"ch": 320, "event": "大战结束，陈默已成隐形强者", "type": "hook"}
+      ],
+      "tone": "战争+崛起"
+    },
+
+    {
+      "volume_number": 12,
+      "title": "元婴之劫",
+      "chapters": [321, 350],
+      "power_stage": "结丹后期 → 元婴初期",
+      "location": "玄黄大陆·天劫之地",
+      "main_conflict": "渡劫元婴的天劫考验",
+      "plot_summary": "陈默选择在天劫之地闭关渡劫，利用长生录的寿元储备硬抗天劫。",
+      "key_events": [
+        {"ch": 321, "event": "选定天劫之地", "type": "prep"},
+        {"ch": 330, "event": "天劫降临，陈默以寿元点抵消部分雷劫", "type": "tribulation"},
+        {"ch": 338, "event": "元婴成功，长生录解锁第四阶段", "type": "breakthrough"},
+        {"ch": 345, "event": "元婴期能力展现", "type": "new_power"},
+        {"ch": 350, "event": "得知上古秘境真相，前往探索", "type": "hook"}
+      ],
+      "tone": "渡劫+新目标"
+    },
+
+    {
+      "volume_number": 13,
+      "title": "上古秘境",
+      "chapters": [351, 380],
+      "power_stage": "元婴初期 → 元婴中期",
+      "location": "上古秘境",
+      "main_conflict": "秘境中的上古传承争夺",
+      "plot_summary": "陈默进入上古秘境，发现长生录的真正来源——它是上古长生道统的唯一传承。",
+      "key_events": [
+        {"ch": 351, "event": "进入秘境", "type": "dungeon"},
+        {"ch": 360, "event": "发现长生道统遗址", "type": "lore"},
+        {"ch": 368, "event": "与其他寻宝者竞争", "type": "conflict_low"},
+        {"ch": 375, "event": "继承长生道统，元婴中期", "type": "breakthrough"},
+        {"ch": 380, "event": "秘境崩塌，陈默带走核心传承", "type": "hook"}
+      ],
+      "tone": "传承+揭秘"
+    },
+
+    {
+      "volume_number": 14,
+      "title": "大陆统一",
+      "chapters": [381, 410],
+      "power_stage": "元婴中期 → 元婴后期",
+      "location": "玄黄大陆全境",
+      "main_conflict": "玄黄大陆各势力整合",
+      "plot_summary": "陈默在幕后推动大陆统一，建立新的秩序。他成为传说中的存在，但依旧低调。",
+      "key_events": [
+        {"ch": 381, "event": "开始布局大陆统一", "type": "strategy"},
+        {"ch": 390, "event": "培养代理人", "type": "maneuver"},
+        {"ch": 398, "event": "统一战争爆发", "type": "war"},
+        {"ch": 405, "event": "元婴后期，准备化神", "type": "breakthrough"},
+        {"ch": 410, "event": "新秩序建立，陈默成为传说", "type": "hook"}
+      ],
+      "tone": "霸业+传说"
+    },
+
+    {
+      "volume_number": 15,
+      "title": "化神问道",
+      "chapters": [411, 440],
+      "power_stage": "元婴后期 → 化神初期",
+      "location": "玄黄大陆·问道台",
+      "main_conflict": "化神需要感悟天道，陈默选择最稳妥的方式",
+      "plot_summary": "陈默在问道台上感悟天道，利用长生录的积累完成化神。",
+      "key_events": [
+        {"ch": 411, "event": "登上问道台", "type": "prep"},
+        {"ch": 420, "event": "天道考验", "type": "trial"},
+        {"ch": 428, "event": "化神成功", "type": "breakthrough"},
+        {"ch": 435, "event": "化神期能力", "type": "new_power"},
+        {"ch": 440, "event": "飞升通道开启", "type": "hook"}
+      ],
+      "tone": "问道+飞升"
+    },
+
+    {
+      "volume_number": 16,
+      "title": "仙界初临",
+      "chapters": [441, 470],
+      "power_stage": "化神初期 → 化神中期",
+      "location": "仙界·下界",
+      "main_conflict": "仙界法则完全不同，需要重新适应",
+      "plot_summary": "陈默飞升仙界，发现仙界等级森严。他选择从最底层重新开始，继续苟道流。",
+      "key_events": [
+        {"ch": 441, "event": "飞升仙界", "type": "transition"},
+        {"ch": 448, "event": "仙界底层生存", "type": "adaptation"},
+        {"ch": 455, "event": "长生录在仙界效果更强", "type": "advantage"},
+        {"ch": 462, "event": "结识仙界盟友", "type": "ally"},
+        {"ch": 470, "event": "化神中期，发现仙界秘密", "type": "hook"}
+      ],
+      "tone": "新世界+适应"
+    },
+
+    {
+      "volume_number": 17,
+      "title": "仙界暗流",
+      "chapters": [471, 500],
+      "power_stage": "化神中期 → 化神后期",
+      "location": "仙界·各方势力",
+      "main_conflict": "仙界各大宗门的明争暗斗",
+      "plot_summary": "陈默在仙界暗中发展势力，利用长生录的优势快速提升。",
+      "key_events": [
+        {"ch": 471, "event": "卷入仙界势力斗争", "type": "political"},
+        {"ch": 480, "event": "暗中建立自己的势力", "type": "maneuver"},
+        {"ch": 488, "event": "化神后期", "type": "breakthrough"},
+        {"ch": 495, "event": "发现仙界飞升瓶颈的秘密", "type": "discovery"},
+        {"ch": 500, "event": "准备冲击炼虚", "type": "hook"}
+      ],
+      "tone": "权谋+突破"
+    },
+
+    {
+      "volume_number": 18,
+      "title": "炼虚大道",
+      "chapters": [501, 530],
+      "power_stage": "化神后期 → 炼虚初期",
+      "location": "仙界·天道深处",
+      "main_conflict": "炼虚需要领悟大道法则",
+      "plot_summary": "陈默深入天道法则核心，领悟炼虚之道。",
+      "key_events": [
+        {"ch": 501, "event": "进入天道法则领域", "type": "trial"},
+        {"ch": 510, "event": "领悟大道法则", "type": "enlightenment"},
+        {"ch": 518, "event": "炼虚成功", "type": "breakthrough"},
+        {"ch": 525, "event": "炼虚期能力", "type": "new_power"},
+        {"ch": 530, "event": "仙界大战一触即发", "type": "hook"}
+      ],
+      "tone": "悟道+大战"
+    },
+
+    {
+      "volume_number": 19,
+      "title": "仙界大战",
+      "chapters": [531, 560],
+      "power_stage": "炼虚初期 → 炼虚中期",
+      "location": "仙界全境",
+      "main_conflict": "仙界正魔两道全面开战",
+      "plot_summary": "仙界大战爆发，陈默依旧选择旁观但从中获益。",
+      "key_events": [
+        {"ch": 531, "event": "大战爆发", "type": "war"},
+        {"ch": 540, "event": "陈默在后方收割", "type": "苟道"},
+        {"ch": 548, "event": "炼虚中期", "type": "breakthrough"},
+        {"ch": 555, "event": "大战结束，仙界格局重塑", "type": "resolution"},
+        {"ch": 560, "event": "发现更高位面的线索", "type": "hook"}
+      ],
+      "tone": "战争+新局"
+    },
+
+    {
+      "volume_number": 20,
+      "title": "更高的世界",
+      "chapters": [561, 590],
+      "power_stage": "炼虚中期 → 炼虚后期",
+      "location": "灵界",
+      "main_conflict": "灵界的法则和危险远超仙界",
+      "plot_summary": "陈默突破到灵界，面对全新的挑战和机遇。",
+      "key_events": [
+        {"ch": 561, "event": "进入灵界", "type": "transition"},
+        {"ch": 570, "event": "灵界生存", "type": "adaptation"},
+        {"ch": 578, "event": "炼虚后期", "type": "breakthrough"},
+        {"ch": 585, "event": "灵界上古遗迹", "type": "dungeon"},
+        {"ch": 590, "event": "准备合体", "type": "hook"}
+      ],
+      "tone": "新大陆+适应"
+    },
+
+    {
+      "volume_number": 21,
+      "title": "合体之境",
+      "chapters": [591, 620],
+      "power_stage": "炼虚后期 → 合体初期",
+      "location": "灵界",
+      "main_conflict": "合体需要融合多种大道法则",
+      "plot_summary": "陈默在灵界寻找融合大道法则的方法。",
+      "key_events": [
+        {"ch": 591, "event": "开始寻找融合之法", "type": "prep"},
+        {"ch": 600, "event": "灵界各大势力介入", "type": "political"},
+        {"ch": 608, "event": "合体成功", "type": "breakthrough"},
+        {"ch": 615, "event": "合体期能力", "type": "new_power"},
+        {"ch": 620, "event": "灵界危机", "type": "hook"}
+      ],
+      "tone": "突破+危机"
+    },
+
+    {
+      "volume_number": 22,
+      "title": "灵界危机",
+      "chapters": [621, 650],
+      "power_stage": "合体初期 → 合体中期",
+      "location": "灵界",
+      "main_conflict": "灵界遭遇外域入侵",
+      "plot_summary": "外域强者入侵灵界，陈默在战争中暗中提升。",
+      "key_events": [
+        {"ch": 621, "event": "外域入侵", "type": "crisis"},
+        {"ch": 630, "event": "陈默选择观望", "type": "苟道"},
+        {"ch": 638, "event": "合体中期", "type": "breakthrough"},
+        {"ch": 645, "event": "战争转折点", "type": "turning_point"},
+        {"ch": 650, "event": "发现外域背后的真相", "type": "hook"}
+      ],
+      "tone": "战争+真相"
+    },
+
+    {
+      "volume_number": 23,
+      "title": "外域真相",
+      "chapters": [651, 680],
+      "power_stage": "合体中期 → 合体后期",
+      "location": "灵界→外域",
+      "main_conflict": "追查外域入侵的真实目的",
+      "plot_summary": "陈默追踪到外域，发现长生录的终极秘密。",
+      "key_events": [
+        {"ch": 651, "event": "进入外域", "type": "journey"},
+        {"ch": 660, "event": "外域真相", "type": "reveal"},
+        {"ch": 668, "event": "合体后期", "type": "breakthrough"},
+        {"ch": 675, "event": "长生录终极秘密", "type": "lore"},
+        {"ch": 680, "event": "准备大乘", "type": "hook"}
+      ],
+      "tone": "揭秘+突破"
+    },
+
+    {
+      "volume_number": 24,
+      "title": "大乘之路",
+      "chapters": [681, 710],
+      "power_stage": "合体后期 → 大乘初期",
+      "location": "灵界·天道尽头",
+      "main_conflict": "大乘需要超越天道",
+      "plot_summary": "陈默在灵界天道尽头寻求大乘之道。",
+      "key_events": [
+        {"ch": 681, "event": "抵达天道尽头", "type": "prep"},
+        {"ch": 690, "event": "天道考验", "type": "trial"},
+        {"ch": 698, "event": "大乘成功", "type": "breakthrough"},
+        {"ch": 705, "event": "大乘期能力", "type": "new_power"},
+        {"ch": 710, "event": "准备最终飞升", "type": "hook"}
+      ],
+      "tone": "超脱+最终"
+    },
+
+    {
+      "volume_number": 25,
+      "title": "终极飞升",
+      "chapters": [711, 740],
+      "power_stage": "大乘初期 → 大乘圆满",
+      "location": "灵界→神界",
+      "main_conflict": "最终飞升的挑战",
+      "plot_summary": "陈默飞升神界，开始新的篇章。",
+      "key_events": [
+        {"ch": 711, "event": "飞升神界", "type": "transition"},
+        {"ch": 720, "event": "神界底层", "type": "adaptation"},
+        {"ch": 728, "event": "大乘圆满", "type": "breakthrough"},
+        {"ch": 735, "event": "神界新格局", "type": "new_world"},
+        {"ch": 740, "event": "长生录终极形态", "type": "hook"}
+      ],
+      "tone": "新开始+终极"
+    }
+  ],
+
+  "volume_template": {
+    "description": "从第25卷开始，每卷遵循此模板扩展",
+    "structure": {
+      "chapter_count": "30章/卷",
+      "power_step": "每2-3卷提升一个大境界",
+      "conflict_scale": "逐步扩大：宗门→大陆→仙界→灵界→神界→超脱",
+      "location_change": "每5-8卷更换主要舞台",
+      "golden_finger_upgrade": "长生录每5卷解锁一个新阶段功能",
+      "foreshadowing_chain": "每卷埋1-2个伏笔，3-5卷后回收"
+    },
+    "recurring_patterns": [
+      "新地图适应（10章）→ 暗中发展（10章）→ 机缘/突破（5章）→ 大事件高潮（5章）",
+      "每次大事件后必有1-2章的平静期用于修炼和恢复",
+      "每10章一个小高潮，每30章一个大高潮",
+      "主角永远选择风险最小的方案，但总能意外获益"
+    ]
+  },
+
+  "long_term_roadmap": {
+    "chapters_1_200": "已实现 - 青云宗篇 (Vol 1-7)",
+    "chapters_201_500": "仙界篇 - Vol 8-17",
+    "chapters_501_740": "灵界+神界篇 - Vol 18-25",
+    "chapters_741_1000": "神界崛起 - Vol 26-33 (约8卷)",
+    "chapters_1001_1300": "法则之争 - Vol 34-41 (约8卷)",
+    "chapters_1301_1600": "超脱之路 - Vol 42-48 (约7卷)",
+    "chapters_1601_1840": "永恒之道 - Vol 49-55 (约7卷)",
+    "chapters_1841_2000": "最终章 - Vol 56-60 (约5卷)"
+  },
+
+  "golden_finger_progression": {
+    "phase_1": {"chapters": "1-100", "name": "寿元积累", "description": "通过坚持日常修炼获得寿元点"},
+    "phase_2": {"chapters": "101-300", "name": "寿元转化", "description": "寿元点可转化为修为突破助力"},
+    "phase_3": {"chapters": "301-600", "name": "法则感知", "description": "长生录可感知周围法则波动"},
+    "phase_4": {"chapters": "601-1000", "name": "时空穿梭", "description": "可短暂回溯时间获取更多信息"},
+    "phase_5": {"chapters": "1001-1500", "name": "因果律", "description": "可操纵小范围因果关系"},
+    "phase_6": {"chapters": "1501-2000", "name": "永恒", "description": "长生录终极形态——自身即永恒"}
+  },
+
+  "character_arc": {
+    "chen_mo": {
+      "early": "谨慎到偏执，只求自保",
+      "mid": "开始承担责任但依然低调",
+      "late": "成为传说但仍选择幕后",
+      "end": "超脱一切，永恒存在"
+    },
+    "supporting_cast_rotation": "每卷引入3-5个新角色，其中1-2个成为长期盟友"
+  },
+
+  "conflict_escalation": {
+    "scale": [
+      {"range": "1-200", "level": "个人生存", "description": "杂役生存、内门适应"},
+      {"range": "201-500", "level": "宗门存亡", "description": "正魔大战、宗门危机"},
+      {"range": "501-800", "level": "大陆命运", "description": "大陆统一、仙界入侵"},
+      {"range": "801-1200", "level": "位面存亡", "description": "灵界危机、外域战争"},
+      {"range": "1201-1600", "level": "法则之争", "description": "天道规则争夺"},
+      {"range": "1601-2000", "level": "永恒超脱", "description": "超越天道，成为永恒"}
+    ]
+  }
+}

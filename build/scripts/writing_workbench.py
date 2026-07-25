@@ -1,0 +1,616 @@
+#!/usr/bin/env python3
+"""
+writing_workbench.py — 写作工作台
+
+一体化工具：选章→看规范→AI写→审稿→人审→标记
+
+用法:
+    python writing_workbench.py                  # 交互式模式
+    python writing_workbench.py --chapter 1      # 直接操作第1章
+    python writing_workbench.py --chapter 1 --ai  # AI写第1章草稿
+    python writing_workbench.py --review 1       # 审稿第1章
+    python writing_workbench.py --status 1       # 查看第1章的状态
+    python writing_workbench.py --dashboard      # 全局进度看板
+"""
+
+import json, os, re, sys, textwrap, urllib.request, urllib.error
+from pathlib import Path
+from datetime import datetime
+sys.stdout.reconfigure(encoding='utf-8')
+
+# ==================== 路径 ====================
+
+BASE_DIR = Path(__file__).parent.parent
+CHAPTERS_DIR = BASE_DIR / "content" / "chapters"
+ARC_OUTLINE = BASE_DIR / "pages" / "arc-outline.json"
+FRAMING = BASE_DIR / "pages" / "framing.json"
+CHARACTERS = BASE_DIR / "dict" / "characters.json"
+PLOT_THREADS = BASE_DIR / "pages" / "plot-threads.json"
+MEMORY_BANK = BASE_DIR / "workspace" / "memory_bank.json"
+SOUL_FILE = BASE_DIR.parent / "novel.SOUL.md"
+OUTPUT_STATS = BASE_DIR / "output" / "stats"
+
+# ==================== API 配置 ====================
+
+LLM_API_KEY = os.environ.get("AGNES_API_KEY", "")
+LLM_BASE_URL = "https://apihub.agnes-ai.com/v1"
+LLM_MODEL = "agnes-2.0-flash"
+
+if not LLM_API_KEY:
+    hermes_env = Path.home() / ".hermes" / ".env"
+    if hermes_env.exists():
+        for line in hermes_env.read_text(encoding='utf-8').split('\n'):
+            if line.startswith("AGNES_API_KEY="):
+                LLM_API_KEY = line.split("=", 1)[1].strip()
+                break
+
+# ==================== 数据加载 ====================
+
+def load_json(path):
+    if path.exists():
+        with open(path, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    return {}
+
+def save_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+
+def load_chapter_plan(chapter_num):
+    """从 arc-outline.json 加载指定章节的规划"""
+    outline = load_json(ARC_OUTLINE)
+    for arc in outline.get('arcs', []):
+        for stage in arc.get('stages', []):
+            cr = stage.get('chapter_range', [0, 0])
+            if cr[0] <= chapter_num <= cr[1]:
+                plans = stage.get('chapter_plans', []) or stage.get('detailed_chapters', [])
+                for plan in plans:
+                    if plan.get('ch') == chapter_num:
+                        return {
+                            'arc': arc['arc_number'],
+                            'arc_title': arc['title'],
+                            'stage': stage['stage_number'],
+                            'stage_title': stage['title'],
+                            'chapter_range': cr,
+                            'plan': plan,
+                            'climax_chapter': stage.get('climax_chapter'),
+                        }
+    return None
+
+def load_chapter_file(chapter_num):
+    """加载已写的 .nwd 文件"""
+    path = CHAPTERS_DIR / f"ch{chapter_num:03d}.nwd"
+    if path.exists():
+        text = path.read_text(encoding='utf-8')
+        sections = {}
+        current = None
+        buf = []
+        for line in text.split('\n'):
+            m = re.match(r'^\[(\w+)\]$', line.strip())
+            if m:
+                if current:
+                    sections[current] = '\n'.join(buf).strip()
+                current = m.group(1)
+                buf = []
+            elif current:
+                buf.append(line)
+        if current:
+            sections[current] = '\n'.join(buf).strip()
+        meta = {}
+        if 'ChapterMeta' in sections:
+            for line in sections['ChapterMeta'].split('\n'):
+                if ':' in line:
+                    k, v = line.split(':', 1)
+                    meta[k.strip()] = v.strip()
+        return {
+            'title': sections.get('Title', '').strip(),
+            'meta': meta,
+            'body': sections.get('Body', ''),
+            'status': meta.get('status', 'none'),
+        }
+    return None
+
+# ==================== 写作规范 ====================
+
+def get_writing_specs():
+    """从 novel.SOUL.md 和 framing 生成写作规范文本"""
+    specs = []
+    
+    # 字数规范
+    specs.append("【字数规范】")
+    specs.append("  • 每章正文：2000-4000字（含标点）")
+    specs.append("  • 目标字数：2500字/章")
+    specs.append("  • 最低阈值：2000字（不足自动扩展）")
+    
+    # 结构规范
+    specs.append("\n【结构规范】")
+    specs.append("  • 必须包含三个Section：[Title], [ChapterMeta], [Body]")
+    specs.append("  • ChapterMeta 必须包含 chapter_number, volume, word_count_target, tension_target, status")
+    specs.append("  • 标题格式：第X章 XXX")
+    specs.append("  • 章末必须留悬念/钩子")
+    
+    # 风格规范（从 novel.SOUL.md）
+    soul = SOUL_FILE.read_text(encoding='utf-8') if SOUL_FILE.exists() else ""
+    if "对话占比" in soul:
+        specs.append("\n【风格规范】")
+        specs.append("  • 对话占比：40-60%")
+        specs.append("  • 叙述占比：20-30%")
+        specs.append("  • 描写占比：10-20%")
+        specs.append("  • 战斗用短句、动词密集、少形容词")
+        specs.append("  • 日常用细节描写、心理活动、环境烘托")
+        specs.append("  • 每章至少1个爽点（打脸/升级/收获/揭秘）")
+    
+    # 力量体系规范
+    framing = load_json(FRAMING)
+    if framing:
+        ps = framing.get('power_system', {})
+        specs.append(f"\n【力量体系 - {ps.get('name', '未命名')}】")
+        for level in ps.get('levels', []):
+            specs.append(f"  • {level['name']} ({level.get('stage_count','')}) — {level.get('description','')}")
+        specs.append(f"\n  专属机制: {ps.get('unique_mechanics', '无')}")
+    
+    return '\n'.join(specs)
+
+def get_chapter_specs(chapter_num, plan_info):
+    """生成单章的写作规范"""
+    plan = plan_info['plan']
+    specs = []
+    
+    specs.append(f"【{plan_info['arc_title']} → {plan_info['stage_title']}】")
+    specs.append(f"  章节号: ch{chapter_num:03d}")
+    specs.append(f"  建议标题: {plan.get('title_suggestion', '待定')}")
+    specs.append(f"  剧情类型: {plan.get('plot_type', '未指定')}")
+    specs.append(f"  字数目标: {plan.get('word_target', '2000-4000')}")
+    specs.append(f"  张力目标: {plan.get('tension_target', 5)}/10")
+    
+    if plan.get('required_characters'):
+        specs.append(f"\n  出场角色: {', '.join(plan['required_characters'])}")
+    if plan.get('required_locations'):
+        specs.append(f"\n  场景地点: {', '.join(plan['required_locations'])}")
+    
+    specs.append(f"\n  章末钩子: {plan.get('hooks_for_next', '（需设计）')}")
+    
+    if plan.get('foreshadowing_to_plant'):
+        specs.append(f"\n  需埋下伏笔:")
+        for f in plan['foreshadowing_to_plant']:
+            specs.append(f"    • {f}")
+    
+    return '\n'.join(specs)
+
+# ==================== AI 写作 ====================
+
+def call_llm(messages, max_tokens=16000, temperature=0.8):
+    """调用 LLM API"""
+    if not LLM_API_KEY:
+        return "[ERROR: AGNES_API_KEY 未配置]"
+    payload = json.dumps({
+        'model': LLM_MODEL, 'messages': messages,
+        'max_tokens': max_tokens, 'temperature': temperature,
+    }).encode()
+    req = urllib.request.Request(f"{LLM_BASE_URL}/chat/completions", payload)
+    req.add_header('Content-Type', 'application/json')
+    req.add_header('Authorization', f'Bearer {LLM_API_KEY}')
+    try:
+        resp = urllib.request.urlopen(req, timeout=300)
+        return json.loads(resp.read())['choices'][0]['message']['content']
+    except urllib.error.HTTPError as e:
+        return f"[HTTP {e.code}] {e.read().decode()[:200]}"
+
+def ai_write_chapter(chapter_num, plan_info):
+    """AI 根据规划写章节草稿"""
+    plan = plan_info['plan']
+    specs = get_writing_specs()
+    ch_specs = get_chapter_specs(chapter_num, plan_info)
+    
+    # 加载前章摘要（如果有）
+    prev_summary = ""
+    if chapter_num > 1:
+        prev = load_chapter_file(chapter_num - 1)
+        if prev and prev['body']:
+            prev_cn = len(re.findall(r'[\u4e00-\u9fff]', prev['body']))
+            prev_summary = f"前章 (ch{chapter_num-1:03d}) 字数: {prev_cn}\n前章章末钩子: {prev.get('meta', {}).get('hooks_for_next', '无')}"
+
+    # 加载当前 memory_bank 状态
+    mb = load_json(MEMORY_BANK)
+    prot_state = ""
+    for name, state in mb.get('characters', {}).items():
+        if state.get('current_level'):
+            prot_state += f"  {name}: {state['current_level']} {state.get('current_sub_stage','')}"
+            if state.get('inventory'):
+                prot_state += f" | 物品: {', '.join(state['inventory'][:5])}"
+            prot_state += "\n"
+
+    system_prompt = f"""你是网络小说作家，按照以下规范生成章节正文。
+
+{specs}
+
+{ch_specs}
+
+{prot_state}
+
+{prev_summary}
+
+输出格式:
+[Title]
+第X章 标题
+
+[ChapterMeta]
+chapter_number:{chapter_num}
+volume:{plan_info['stage']}
+word_count_target:{plan.get('word_target', '2000-4000')}
+tension_target:{plan.get('tension_target', 5)}
+status:draft
+hooks_for_next:{plan.get('hooks_for_next', '')}
+
+[Body]
+(正文内容，不少于2000字)
+"""
+
+    messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": f"请生成第{chapter_num}章的正文章节，包含标题、元数据和正文。字数2000-4000字。"}
+    ]
+    
+    print(f"  AI 生成中 (max_tokens=16000)...")
+    response = call_llm(messages, max_tokens=16000)
+    if response.startswith("[ERROR") or response.startswith("[HTTP"):
+        print(f"  {response}")
+        return None
+    
+    # 提取并保存
+    nwd_content = extract_nwd_from_response(response, chapter_num)
+    if nwd_content:
+        save_chapter(chapter_num, nwd_content)
+        print(f"  ✓ ch{chapter_num:03d}.nwd 已保存")
+        
+        # 自动运行质量检查
+        run_quality_check(chapter_num)
+    return nwd_content
+
+def extract_nwd_from_response(response, chapter_num):
+    """从 LLM 回复中提取或构建 .nwd 内容"""
+    # 如果回复包含 [Title] 标记，直接使用
+    if '[Title]' in response:
+        # 提取 [Title] 到结尾
+        start = response.index('[Title]')
+        content = response[start:]
+        # 清理多余的前置内容
+        return content
+    # 没有标记，构建一个
+    cn_chars = len(re.findall(r'[\u4e00-\u9fff]', response))
+    return f"""[Title]
+第{chapter_num}章
+
+[ChapterMeta]
+chapter_number:{chapter_num}
+word_count_target:2000-4000
+tension_target:5
+status:draft
+
+[Body]
+{response}"""
+
+def save_chapter(chapter_num, nwd_content):
+    """保存 .nwd 文件"""
+    path = CHAPTERS_DIR / f"ch{chapter_num:03d}.nwd"
+    path.write_text(nwd_content, encoding='utf-8')
+    # 同步更新 meta 中的章节号
+    lines = nwd_content.split('\n')
+    new_lines = []
+    found_meta = False
+    found_number = False
+    for line in lines:
+        if line.strip() == '[ChapterMeta]':
+            found_meta = True
+        elif found_meta and not found_number and line.strip().startswith('chapter_number:'):
+            new_lines.append(f'chapter_number:{chapter_num}')
+            found_number = True
+            continue
+        new_lines.append(line)
+    if found_meta and not found_number:
+        # 插入 chapter_number
+        idx = new_lines.index('[ChapterMeta]') if '[ChapterMeta]' in new_lines else -1
+        if idx >= 0:
+            new_lines.insert(idx + 1, f'chapter_number:{chapter_num}')
+    path.write_text('\n'.join(new_lines), encoding='utf-8')
+
+# ==================== 审稿 ====================
+
+def run_quality_check(chapter_num):
+    """运行质量检查"""
+    import subprocess
+    try:
+        result = subprocess.run(
+            [sys.executable, str(BASE_DIR / "scripts" / "quality_gate_v2.py"),
+             "--chapters", str(chapter_num)],
+            capture_output=True, text=True, timeout=30,
+            env={**os.environ, 'Path': os.environ.get('Path', ''),
+                 'AGNES_API_KEY': os.environ.get('AGNES_API_KEY', '')}
+        )
+        print(f"  质量检查: {'通过' if 'PASS' in result.stdout else '发现问题'}")
+        return result.stdout
+    except Exception as e:
+        return f"  质量检查失败: {e}"
+
+def generate_review(chapter_num):
+    """生成审稿报告"""
+    chapter = load_chapter_file(chapter_num)
+    if not chapter:
+        return "章节不存在"
+    
+    body = chapter['body']
+    cn_chars = len(re.findall(r'[\u4e00-\u9fff]', body))
+    paragraphs = body.split('\n\n')
+    dialog_chars = sum(len(m) for m in re.findall(r'"[^"]*"', body))
+    dialog_pct = (dialog_chars / max(len(body), 1)) * 100
+    
+    # 从规划获取期望
+    plan_info = load_chapter_plan(chapter_num)
+    
+    review = []
+    review.append(f"{'='*55}")
+    review.append(f"  审稿报告 — ch{chapter_num:03d}")
+    review.append(f"{'='*55}")
+    review.append(f"  标题: {chapter['title']}")
+    review.append(f"  状态: {chapter['status']}")
+    
+    # 字数检查
+    review.append(f"\n【字数】")
+    review.append(f"  正文中文字数: {cn_chars}")
+    if cn_chars >= 2000:
+        review.append(f"  ✅ 达标 (≥2000)")
+    else:
+        review.append(f"  ❌ 不足 ({cn_chars} < 2000)")
+    if cn_chars > 5000:
+        review.append(f"  ⚠️ 超长 ({cn_chars} > 5000)")
+    
+    # 对话密度
+    review.append(f"\n【对话密度】")
+    review.append(f"  对话占比: {dialog_pct:.1f}%")
+    if 15 <= dialog_pct <= 60:
+        review.append(f"  ✅ 合理区间")
+    elif dialog_pct < 15:
+        review.append(f"  ⚠️ 偏低 (< 15%)")
+    else:
+        review.append(f"  ⚠️ 偏高 (> 60%)")
+    
+    # 结构检查
+    review.append(f"\n【结构】")
+    has_title = '[Title]' in chapter.get('title', '') or any(kw in chapter.get('title', '') for kw in ['第', '章'])
+    has_meta = chapter.get('meta', {}) != {}
+    has_body = len(body) > 100
+    review.append(f"  Title: {'✅' if has_title else '❌'}")
+    review.append(f"  ChapterMeta: {'✅' if has_meta else '❌'}")
+    review.append(f"  Body: {'✅' if has_body else '❌'}")
+    
+    # 钩子检查
+    first_500 = body[:500]
+    hook_keywords = ['突然', '怎么会', '为什么', '难道', '究竟', '意外', '震惊', '头痛', '穿越', '系统', '金手指', '面板']
+    found_hooks = [kw for kw in hook_keywords if kw in first_500]
+    review.append(f"\n【开头钩子】")
+    if found_hooks:
+        review.append(f"  ✅ 检测到: {'/'.join(found_hooks)}")
+    else:
+        review.append(f"  ⚠️ 前500字无显著钩子")
+    
+    # 与规划对比
+    if plan_info:
+        plan = plan_info['plan']
+        review.append(f"\n【与规划对比】")
+        review.append(f"  规划标题: {plan.get('title_suggestion', '未指定')}")
+        review.append(f"  剧情类型: {plan.get('plot_type', '未指定')}")
+        review.append(f"  规划张力: {plan.get('tension_target', '?')} → 实际: 待人工评估")
+        if plan.get('required_characters'):
+            mentioned = [c for c in plan['required_characters'] if c in body]
+            missing = [c for c in plan['required_characters'] if c not in body]
+            review.append(f"  出场角色: {'全部出场' if not missing else f'缺 {missing}'}")
+        if plan.get('foreshadowing_to_plant'):
+            planted = [f for f in plan['foreshadowing_to_plant'] if f[:4] in body]
+            review.append(f"  伏笔: {'已埋下' if planted else '待补充'}")
+    
+    review.append(f"\n{'='*55}")
+    review.append("  审稿人意见:")
+    review.append("  [    ] 通过 (status=final)")
+    review.append("  [    ] 需修改 (记录意见)")
+    review.append("  [    ] 重写 (status=draft)")
+    review.append(f"{'='*55}")
+    
+    return '\n'.join(review)
+
+# ==================== 状态管理 ====================
+
+def get_chapter_status(chapter_num):
+    """获取章节完整状态"""
+    chapter = load_chapter_file(chapter_num)
+    plan_info = load_chapter_plan(chapter_num)
+    
+    status = {
+        'chapter': chapter_num,
+        'exists': chapter is not None,
+        'status': chapter['status'] if chapter else 'none',
+        'title': chapter['title'] if chapter else (plan_info['plan']['title_suggestion'] if plan_info else ''),
+        'word_count': 0,
+        'plan_match': plan_info is not None,
+    }
+    if chapter and chapter['body']:
+        status['word_count'] = len(re.findall(r'[\u4e00-\u9fff]', chapter['body']))
+    return status
+
+def show_dashboard():
+    """显示全局进度看板"""
+    outline = load_json(ARC_OUTLINE)
+    
+    print(f"\n{'='*60}")
+    print(f"  全局进度看板")
+    print(f"{'='*60}\n")
+    
+    total_planned = 0
+    total_written = 0
+    total_final = 0
+    
+    for arc in outline.get('arcs', []):
+        print(f"📖 {arc['title']}")
+        for stage in arc.get('stages', []):
+            cr = stage.get('chapter_range', [0, 0])
+            planned = cr[1] - cr[0] + 1
+            written = 0
+            finalized = 0
+            for ch in range(cr[0], cr[1] + 1):
+                ch_data = get_chapter_status(ch)
+                if ch_data['exists']:
+                    written += 1
+                    if ch_data['status'] == 'final':
+                        finalized += 1
+            bar_len = 20
+            fill = int(written / max(planned, 1) * bar_len)
+            bar = '█' * fill + '░' * (bar_len - fill)
+            pct = written / max(planned, 1) * 100
+            print(f"  {stage['title']:<20s} [{bar}] {pct:4.0f}% ({written}/{planned}) final={finalized}")
+            total_planned += planned
+            total_written += written
+            total_final += finalized
+    
+    print(f"\n{'─'*60}")
+    fill = int(total_written / max(total_planned, 1) * 30)
+    bar = '█' * fill + '░' * (30 - fill)
+    total_pct = total_written / max(total_planned, 1) * 100
+    print(f"  全书进度 [{bar}] {total_pct:.1f}% ({total_written}/{total_planned}章)")
+    print(f"  已定稿: {total_final} 章")
+    print(f"  草稿中: {total_written - total_final} 章")
+    print(f"  待写: {total_planned - total_written} 章")
+    return total_written, total_planned
+
+# ==================== 主入口 ====================
+
+def cmd_dashboard():
+    show_dashboard()
+
+def cmd_chapter_info(chapter_num):
+    """显示章节详情"""
+    plan_info = load_chapter_plan(chapter_num)
+    chapter = load_chapter_file(chapter_num)
+    
+    print(f"\n{'='*55}")
+    print(f"  章节 ch{chapter_num:03d} 详情")
+    print(f"{'='*55}")
+    
+    if plan_info:
+        print(f"\n【规划】")
+        print(get_chapter_specs(chapter_num, plan_info))
+    else:
+        print(f"\n  未找到第{chapter_num}章的规划")
+    
+    if chapter:
+        print(f"\n【已写内容】")
+        print(f"  状态: {chapter['status']}")
+        cn = len(re.findall(r'[\u4e00-\u9fff]', chapter['body']))
+        print(f"  字数: {cn}")
+        print(f"  前200字: {chapter['body'][:200]}...")
+    else:
+        print(f"\n  未写 → 用 --ai 参数自动生成")
+
+def cmd_ai_write(chapter_num):
+    """AI 写章节"""
+    plan_info = load_chapter_plan(chapter_num)
+    if not plan_info:
+        print(f"错误: 未找到第{chapter_num}章的规划")
+        return
+    print(f"\n{'='*55}")
+    print(f"  AI 写作 — ch{chapter_num:03d}")
+    print(f"{'='*55}")
+    print(get_chapter_specs(chapter_num, plan_info))
+    print()
+    ai_write_chapter(chapter_num, plan_info)
+
+def cmd_review(chapter_num):
+    """审稿"""
+    plan_info = load_chapter_plan(chapter_num)
+    chapter = load_chapter_file(chapter_num)
+    if not chapter:
+        print(f"ch{chapter_num:03d} 尚未写作")
+        return
+    report = generate_review(chapter_num)
+    print(report)
+
+def cmd_set_status(chapter_num, new_status):
+    """修改章节状态"""
+    path = CHAPTERS_DIR / f"ch{chapter_num:03d}.nwd"
+    if not path.exists():
+        print(f"章节文件不存在: {path}")
+        return
+    text = path.read_text(encoding='utf-8')
+    if new_status in ['draft', 'review', 'final']:
+        text = re.sub(r'status:\w+', f'status:{new_status}', text)
+        path.write_text(text, encoding='utf-8')
+        print(f"  ✓ ch{chapter_num:03d} 状态已更新为: {new_status}")
+    else:
+        print(f"无效状态: {new_status} (可选: draft/review/final)")
+
+def cmd_list_chapters(range_str=None):
+    """列出章节规划"""
+    outline = load_json(ARC_OUTLINE)
+    if range_str:
+        parts = range_str.split('-')
+        start, end = int(parts[0]), int(parts[1]) if len(parts) > 1 else int(parts[0])
+    else:
+        start, end = 1, 10
+    
+    for arc in outline.get('arcs', []):
+        for stage in arc.get('stages', []):
+            cr = stage.get('chapter_range', [0, 0])
+            if cr[0] > end or cr[1] < start:
+                continue
+            plans = stage.get('chapter_plans', []) or stage.get('detailed_chapters', [])
+            for plan in plans:
+                ch = plan.get('ch')
+                if start <= ch <= end:
+                    st = get_chapter_status(ch)
+                    mark = {'none': '○', 'draft': '✎', 'review': '◎', 'final': '✅'}
+                    status_mark = mark.get(st['status'], '○')
+                    wc = st.get('word_count', 0)
+                    wt = plan.get('word_target', '')
+                    print(f"  {status_mark} ch{ch:03d} | {plan.get('title_suggestion',''):20s} | {plan.get('plot_type',''):8s} | {wc:>4}字")
+            break  # 只显示第一篇
+        break
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description="写作工作台")
+    parser.add_argument("--chapter", "-c", type=int, help="章节号")
+    parser.add_argument("--ai", "-a", action="store_true", help="AI 写该章节")
+    parser.add_argument("--review", "-r", action="store_true", help="审稿")
+    parser.add_argument("--status", "-s", type=str, help="设置状态 (draft/review/final)")
+    parser.add_argument("--dashboard", "-d", action="store_true", help="全局进度看板")
+    parser.add_argument("--list", "-l", type=str, nargs='?', const="1-10", help="列出章节规划 (默认1-10)")
+    parser.add_argument("--info", "-i", action="store_true", help="显示章节详情")
+    args = parser.parse_args()
+    
+    if args.dashboard:
+        cmd_dashboard()
+    elif args.list:
+        cmd_list_chapters(args.list)
+    elif args.chapter:
+        if args.ai:
+            cmd_ai_write(args.chapter)
+        elif args.review:
+            cmd_review(args.chapter)
+        elif args.status:
+            cmd_set_status(args.chapter, args.status)
+        elif args.info:
+            cmd_chapter_info(args.chapter)
+        else:
+            cmd_chapter_info(args.chapter)
+    else:
+        # 交互式模式
+        cmd_dashboard()
+        print(f"\n常用命令:")
+        print(f"  python writing_workbench.py --chapter 1 --info    查看第1章详情")
+        print(f"  python writing_workbench.py --chapter 1 --ai       AI写第1章")
+        print(f"  python writing_workbench.py --chapter 1 --review   审稿第1章")
+        print(f"  python writing_workbench.py --chapter 1 --status final  标记为终稿")
+        print(f"  python writing_workbench.py --list 1-20            列出1-20章规划")
+        print(f"  python writing_workbench.py --dashboard            全局进度")
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,117 @@
+{
+  "project": "剑道独尊",
+  "version": "1.0",
+  "characters": {
+    "林尘": {
+      "full_name": "林尘",
+      "alias": ["小林", "林家废物（嘲讽）"],
+      "age_start": 16,
+      "species": "人类",
+      "gender": "男",
+      "occupation": "林家旁系子弟 → 天剑宗弟子",
+      "personality_traits": ["隐忍", "坚韧", "杀伐果断", "护短", "不善表达"],
+      "appearance_key_features": ["黑发黑瞳", "左肩剑痕", "眼神坚毅"],
+      "abilities": ["林家基础剑法", "上古剑意（玉佩传承）"],
+      "equipment": ["普通铁剑", "母亲玉佩"],
+      "backstory_summary": "母亲为外族女子，12岁时病逝。父亲林战偏爱嫡子，对其冷淡。",
+      "relationships": {
+        "林傲天": "敌对 — 嫡系天才，长期欺压",
+        "苏清雪": "暗恋 → 伴侣",
+        "赵铁柱": "挚友 — 从小一起长大",
+        "古月老人": "师徒 — 玉佩中的意识体"
+      },
+      "consistency_rules": [
+        "不会主动炫耀实力",
+        "对敌人绝不手软",
+        "答应过的事一定做到",
+        "不轻易相信陌生人",
+        "战斗时习惯先观察再出手"
+      ]
+    },
+    "苏清雪": {
+      "full_name": "苏清雪",
+      "alias": ["冰仙子"],
+      "age_start": 15,
+      "species": "人类",
+      "gender": "女",
+      "occupation": "天剑宗内门弟子",
+      "personality_traits": ["清冷", "天赋异禀", "外冷内热", "骄傲"],
+      "abilities": ["冰灵根", "寒霜剑诀"],
+      "relationships": {
+        "林尘": "好感但不善表达",
+        "掌门": "敬重"
+      },
+      "consistency_rules": [
+        "说话简洁，不超过15字",
+        "不主动关心别人但会默默帮忙",
+        "战斗时剑法凌厉如冰霜"
+      ]
+    },
+    "赵铁柱": {
+      "full_name": "赵铁柱",
+      "alias": ["铁柱", "牛哥"],
+      "age_start": 16,
+      "species": "人类",
+      "gender": "男",
+      "occupation": "体修",
+      "personality_traits": ["憨厚", "直爽", "重义气", "胆小但可靠"],
+      "abilities": ["炼体九重", "蛮牛劲"],
+      "relationships": {
+        "林尘": "从小穿一条裤子的兄弟",
+        "苏清雪": "敬畏（觉得太漂亮不敢靠近）"
+      },
+      "consistency_rules": [
+        "口头禅：'俺说...', '大不了...' ",
+        "遇到危险先跑但会被林尘叫回来",
+        "吃东西很猛"
+      ]
+    }
+  },
+  "locations": {
+    "苍云城": {
+      "tier": "凡俗界",
+      "description": "苍云国边境小城，灵气稀薄",
+      "key_places": ["林家大院", "城比剑台", "灵药铺", "城门"],
+      "associated_chapters": [1, 40],
+      "consistency_rules": ["城主是凝气八层", "每年举办一次全城大比"]
+    },
+    "天剑宗": {
+      "tier": "修仙界",
+      "description": "苍云国第一剑修宗门，弟子三千",
+      "key_places": ["入门试炼峰", "藏剑阁", "论剑台", "后山禁地", "弟子宿舍"],
+      "associated_chapters": [20, 100],
+      "consistency_rules": ["宗主是元婴后期", "每月有一次论剑台切磋"]
+    },
+    "苍云深渊": {
+      "tier": "秘境",
+      "description": "上古战场遗迹，充满剑意碎片和危险生物",
+      "key_places": ["剑冢", "上古剑碑", "深渊核心", "入口"],
+      "associated_chapters": [30, 50],
+      "consistency_rules": ["每百年开启一次", "入口处有结界", "深处有上古剑灵守护"]
+    }
+  },
+  "items_and_artifacts": {
+    "母亲玉佩": {
+      "type": "传承法宝",
+      "rarity": "传说",
+      "abilities": ["容纳古月老人意识", "释放上古剑意", "保护持有者"],
+      "current_holder": "林尘",
+      "origin": "林尘母亲遗留",
+      "consistency_rules": ["只有林尘的血脉能激活", "古月老人实力受玉佩能量限制"]
+    },
+    "寒霜剑": {
+      "type": "灵器",
+      "rarity": "稀有",
+      "abilities": ["附带冰属性攻击", "克制火系功法"],
+      "current_holder": "苏清雪",
+      "origin": "天剑宗配剑",
+      "consistency_rules": []
+    }
+  },
+  "events_timeline": {
+    "pre_story": [
+      {"time": "林尘12岁", "event": "母亲病逝，留下玉佩"},
+      {"time": "林尘12-16岁", "event": "在林家受欺辱，默默修炼"}
+    ]
+  }
+}

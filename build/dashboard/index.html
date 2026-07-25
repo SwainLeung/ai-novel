@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>长生纪 — 写作工作台</title>
+<style>
+:root{--bg:#0f0f1a;--card:#1a1a2e;--border:#2a2a4a;--text:#e0e0e0;--text-dim:#8888aa;--accent:#00ff88;--warn:#ffaa44;--error:#ff4466;--draft:#4488ff;--review:#ffaa44;--final:#00ff88;--publish:#ff66cc}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;font-size:14px}
+.app{max-width:100%;margin:0 auto;padding:12px}
+.header{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.header h1{font-size:18px;color:var(--accent)}.header .subtitle{font-size:11px;color:var(--text-dim);margin-left:6px}.nav{display:flex;gap:2px;flex-wrap:wrap}
+.nav a{color:var(--text-dim);text-decoration:none;padding:5px 10px;border-radius:5px;font-size:12px;cursor:pointer;transition:.1s}
+.nav a:hover{background:var(--card)}.nav a.active{background:var(--accent);color:#000;font-weight:600}
+.page{display:none}.page.active{display:block}
+
+/* Dashboard */
+.summary{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:16px}
+.summary-card{background:var(--card);border-radius:10px;padding:14px;border:1px solid var(--border)}
+.summary-card .num{font-size:26px;font-weight:700}.summary-card .label{font-size:11px;color:var(--text-dim);margin-top:2px}
+.num.green{color:var(--accent)}.num.blue{color:var(--draft)}.num.orange{color:var(--review)}.num.pink{color:var(--error)}
+.volume{border-left:2px solid var(--accent);margin-bottom:12px}.vol-title{font-size:14px;font-weight:600;color:var(--accent);padding:6px 10px;background:var(--card);border-radius:6px;border-left:3px solid var(--accent);margin-bottom:4px}
+.part-row{display:flex;align-items:center;padding:4px 10px;border-bottom:1px solid rgba(255,255,255,.03);cursor:pointer;border-radius:4px;font-size:12px;transition:.1s}
+.part-row:hover{background:rgba(255,255,255,.05)}
+.part-name{width:140px;flex-shrink:0;font-size:12px}
+.part-bar{flex:1;height:14px;background:#222;border-radius:7px;overflow:hidden;margin:0 8px}
+.part-bar .fill{height:100%;border-radius:7px;transition:width .5s}
+.part-bar .fill.draft{background:linear-gradient(90deg,var(--draft),#66aaff)}
+.part-bar .fill.final{background:linear-gradient(90deg,var(--final),#66ffaa)}
+.part-bar .fill.mixed{background:linear-gradient(90deg,var(--draft),var(--review),var(--final))}
+.part-stats{font-size:11px;color:var(--text-dim);width:80px;text-align:right}
+
+/* Editor layout */
+.editor-layout{display:flex;gap:12px;height:calc(100vh - 80px)}
+.sidebar{width:260px;flex-shrink:0;overflow-y:auto;background:var(--card);border-radius:8px;padding:10px;border:1px solid var(--border)}
+.sidebar h3{font-size:12px;color:var(--accent);margin-bottom:6px}.tree-item{padding:2px 0;cursor:pointer;font-size:12px;border-radius:3px}
+.tree-item:hover{background:rgba(255,255,255,.05)}
+.tree-arc{font-weight:600;color:var(--accent);padding:4px 4px;margin-top:4px;border-left:2px solid var(--accent);font-size:13px}
+.tree-stage{padding-left:12px;color:var(--text);font-size:12px;padding:3px 4px}
+.tree-ch{padding-left:20px;display:flex;align-items:center;gap:4px;font-size:11px}
+.tree-ch:hover{background:rgba(255,255,255,.08);border-radius:3px}
+.tree-ch .ch-num{color:var(--text-dim);min-width:32px}
+.tree-ch .ch-title{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.tree-ch .ch-st{font-size:9px;padding:0 4px;border-radius:2px}
+.tree-ch.active{background:rgba(0,255,136,.1)}
+.main-area{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.editor-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;flex-wrap:wrap;gap:6px}
+.editor-header h2{font-size:15px}.editor-actions{display:flex;gap:4px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:3px;padding:4px 10px;border-radius:5px;border:none;font-size:11px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn-primary{background:var(--accent);color:#000}.btn-save{background:var(--draft);color:#fff}.btn-publish{background:var(--publish);color:#fff}
+.btn-sm{padding:2px 6px;font-size:10px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.editor-tabs{display:flex;background:#111;border-radius:6px 6px 0 0;border-bottom:1px solid var(--border)}
+.editor-tab{padding:5px 12px;font-size:11px;cursor:pointer;color:var(--text-dim);border-right:1px solid var(--border)}
+.editor-tab.active{background:var(--card);color:var(--text)}
+.editor-textarea{width:100%;min-height:350px;padding:12px;background:#0a0a14;color:#c8d6e5;border:none;font-family:'Consolas',monospace;font-size:12px;line-height:1.6;resize:vertical;tab-size:2}
+.editor-textarea:focus{outline:none;background:#0d0d1a}
+.editor-preview{padding:14px;background:#0a0a14;min-height:350px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-y:auto}
+.impulse-panel{background:var(--card);border-radius:6px;padding:10px;margin-top:8px;border:1px solid var(--border);font-size:11px}
+
+/* World/Settings */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.settings-card{background:var(--card);border-radius:8px;padding:14px;border:1px solid var(--border)}
+.settings-card h3{font-size:13px;color:var(--accent);margin-bottom:8px}
+.settings-card .item{padding:3px 0;font-size:12px;border-bottom:1px solid rgba(255,255,255,.04)}
+.settings-card .item .k{color:var(--text-dim);min-width:60px;display:inline-block}
+
+/* Threads */
+.thread-card{background:var(--card);border-radius:6px;padding:10px;border:1px solid var(--border);margin-bottom:6px;font-size:12px}
+.thread-card .th-title{font-size:13px;font-weight:600}
+.thread-card .th-meta{font-size:10px;color:var(--text-dim);display:flex;gap:10px;margin:3px 0}
+
+/* Publish */
+.pub-table{width:100%;font-size:11px;border-collapse:collapse}
+.pub-table th{text-align:left;padding:4px 6px;border-bottom:2px solid var(--border);color:var(--text-dim);font-weight:600;font-size:11px}
+.pub-table td{padding:3px 6px;border-bottom:1px solid rgba(255,255,255,.04)}
+
+/* Common */
+.tag{font-size:10px;padding:1px 4px;border-radius:3px;font-weight:600}
+.tag.none{background:#333;color:#666}.tag.draft{background:rgba(68,136,255,.2);color:var(--draft)}
+.tag.review{background:rgba(255,170,68,.2);color:var(--review)}.tag.final{background:rgba(0,255,136,.2);color:var(--final)}
+.loading{text-align:center;padding:30px;color:var(--text-dim)}
+.spinner{display:inline-block;width:18px;height:18px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:s .8s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--card);border:1px solid var(--accent);padding:8px 14px;border-radius:6px;font-size:12px;z-index:999;animation:si .3s;max-width:350px}
+@keyframes si{from{transform:translateY(20px);opacity:0}}
+.hidden{display:none!important}
+pre{background:#111;padding:8px;border-radius:4px;font-size:11px;line-height:1.4;max-height:200px;overflow:auto}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="header">
+  <div><h1>📖 苟在异界长生久视 <span class="subtitle" style="font-size:10px">不杀人·诛心·时间跳跃·弄拙成巧</span></h1></div>
+  <div class="nav">
+    <a class="active" onclick="switchPage('dashboard')">📊 进度</a>
+    <a onclick="switchPage('editor')">✍️ 编辑</a>
+    <a onclick="switchPage('world')">🌍 设定</a>
+    <a onclick="switchPage('threads')">🔗 伏笔</a>
+  </div>
+</div>
+
+<!-- 📊 进度 -->
+<div class="page active" id="page-dashboard"><div class="summary" id="summaryCards"></div><div id="unsyncedBar"></div><div id="volumesContainer"></div></div>
+
+<!-- ✍️ 编辑 -->
+<div class="page" id="page-editor">
+<div class="editor-layout">
+  <div class="sidebar">
+    <h3>📂 章节目录</h3>
+    <div id="treeContent"><div class="loading"><div class="spinner"></div></div></div>
+  </div>
+  <div class="main-area">
+    <div class="editor-header">
+      <h2 id="editorTitle">选择章节</h2>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span id="editorStatus" class="tag draft" style="font-size:10px;padding:2px 6px;cursor:pointer" onclick="cycleStatus()" title="点击切换状态">draft</span>
+        <div class="editor-actions" style="display:flex;gap:4px">
+          <input type="text" id="saveLabel" placeholder="版本说明" style="background:#222;border:1px solid var(--border);border-radius:4px;padding:3px 6px;color:var(--text);font-size:11px;width:120px">
+          <button class="btn btn-save" onclick="saveChapter()">💾 保存</button>
+        </div>
+      </div>
+    </div>
+    <div class="editor-tabs">
+      <div class="editor-tab active" onclick="switchEditorTab('write',this)">✍️ 编辑</div>
+      <div class="editor-tab" onclick="switchEditorTab('preview',this)">👁 预览</div>
+      <div class="editor-tab" onclick="switchEditorTab('zhuque',this)">🔍 朱雀</div>
+      <div class="editor-tab" onclick="switchEditorTab('versions',this)">📦 版本</div>
+    </div>
+    <textarea class="editor-textarea" id="editorContent" placeholder="在此编辑章节正文..." oninput="updateZhuqueInline()"></textarea>
+    <!-- 朱雀实时检测条（编辑器内联） -->
+    <div id="zhuqueInlineBar" style="padding:6px 10px;background:#0d0d1a;border-top:1px solid var(--border);font-size:11px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+      <span style="color:var(--text-dim);font-weight:600">🦅 朱雀</span>
+      <span id="zqDots" style="display:flex;gap:3px;flex:1;min-height:16px"></span>
+      <span id="zqScore" style="color:var(--text-dim);margin-left:auto;white-space:nowrap"></span>
+    </div>
+    <!-- 朱雀高亮预览（编辑器内联） -->
+    <div id="zhuqueInlineView" style="display:none;padding:10px;background:#0a0a14;border-top:1px solid var(--border);font-size:13px;line-height:1.8;max-height:200px;overflow-y:auto;font-family:'PingFang SC','Microsoft YaHei',sans-serif;white-space:pre-wrap"></div>
+    <div class="editor-preview hidden" id="editorPreview"></div>
+    <div class="hidden" id="editorZhuque" style="padding:0">
+      <div style="margin-bottom:6px;display:flex;gap:6px;flex-wrap:wrap;font-size:11px">
+        <span style="background:#ffdddd;padding:2px 6px;border-radius:3px">🔴 高危AI词</span>
+        <span style="background:#ffe0cc;padding:2px 6px;border-radius:3px">🔴 连接词堆砌</span>
+        <span style="background:#fff4cc;padding:2px 6px;border-radius:3px">🟡 不确定性/情绪标签</span>
+        <span style="background:#ddffdd;padding:2px 6px;border-radius:3px">🟢 人工特征（好的）</span>
+        <span id="zhuqueCount" style="margin-left:auto;color:var(--text-dim)"></span>
+      </div>
+      <div id="zhuqueBody" style="white-space:pre-wrap;font-size:13px;line-height:1.8;padding:12px;background:#0a0a14;border-radius:6px;min-height:300px;font-family:'PingFang SC','Microsoft YaHei',sans-serif"></div>
+      <div id="zhuqueStats" style="margin-top:6px;font-size:11px;color:var(--text-dim)"></div>
+    </div>
+    <div class="hidden" id="editorVersions" style="padding:10px;background:#0a0a14;min-height:200px;font-size:12px"></div>
+    <div id="charPanel" style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap"></div>
+    <div id="reviewPanel" style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px"></div>
+    <div id="impulsePanel"></div>
+  </div>
+</div>
+</div>
+
+<!-- 🌍 设定 -->
+<div class="page" id="page-world"><div class="settings-grid" id="worldGrid"><div class="loading"><div class="spinner"></div></div></div></div>
+
+<!-- 🔗 伏笔 -->
+<div class="page" id="page-threads"><div id="threadsContainer"><div class="loading"><div class="spinner"></div></div></div></div>
+
+</div>
+
+<script>
+const API='';let _ch=0,_curVer='';
+function $(id){return document.getElementById(id)}
+function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
+async function api(p,m,b){const r=await fetch(`${API}${p}`,{method:m||'GET',body:b?JSON.stringify(b):undefined,headers:b?{'Content-Type':'application/json'}:{}});return r.json()}
+
+function switchPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'))
+  $(`page-${name}`).classList.add('active')
+  ;[...document.querySelectorAll('.nav a')].find(a=>a.textContent.includes({dashboard:'进度',editor:'编辑',world:'设定',threads:'伏笔',publish:'发布'}[name]))?.classList.add('active')
+  if(name==='dashboard')loadDashboard()
+  if(name==='editor'){loadTree()}
+  if(name==='world')loadWorld()
+  if(name==='threads')loadThreads()
+}
+
+// ===== DASHBOARD =====
+async function loadDashboard(){
+  const d=await api('/api/dashboard')
+  const pct=Math.round(d.total_written/d.total_planned*100||0)
+  $('summaryCards').innerHTML=`
+    <div class="summary-card"><div class="num green">${d.total_planned}</div><div class="label">规划章节</div></div>
+    <div class="summary-card"><div class="num blue">${d.total_written}<span style="font-size:12px;color:var(--text-dim);margin-left:4px">/${d.total_planned} ${pct}%</span></div><div class="label">已有内容</div></div>
+    <div class="summary-card"><div class="num orange">${d.total_final}</div><div class="label">已定稿</div></div>
+    <div class="summary-card"><div class="num" style="color:var(--accent)">${d.total_optimized||0}</div><div class="label">已优化</div></div>
+    <div class="summary-card"><div class="num pink">${d.unsynced_count||0}</div><div class="label">未同步</div></div>`
+  // 未同步警告已移除（自动同步）
+  $('unsyncedBar').innerHTML=''
+  for(const v of d.volumes){
+    h+=`<div class="volume"><div class="vol-title">${v.title}</div>`
+    for(const p of v.parts){
+      const pct=Math.round(p.written/p.planned*100||0),fc=p.finalized>0?'final':p.written>0?'draft':''
+      h+=`<div class="part-row" onclick="goEditor(${p.chapter_range[0]})">
+        <div class="part-name">${p.title}</div>
+        <div class="part-bar"><div class="fill ${fc}" style="width:${pct}%"></div></div>
+        <div class="part-stats">${p.written}/${p.planned}</div></div>`
+    }h+=`</div>`
+  }
+  $('volumesContainer').innerHTML=h
+  // Load quality summary for ch001-010
+  try{
+    const q=await api('/api/quality-summary')
+    if(q&&q.chapters){
+      let qh='<div class="volume" style="margin-top:16px"><div class="vol-title" style="border-left-color:var(--accent)">✨ 优化状态 (ch001-010)</div>'
+      qh+='<div style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px;padding:6px 0">'
+      for(const c of q.chapters){
+        const st=c.optimized?'✅':c.exists?'❌':'⬜'
+        const pct=c.dialog_pct||0
+        qh+=`<div style="text-align:center;font-size:11px;padding:4px;border-radius:4px;background:${c.optimized?'rgba(0,255,136,.1)':'rgba(255,68,102,.08)'}">
+          <div style="font-size:16px">${st}</div>
+          <div style="color:var(--text-dim);font-size:10px">ch${String(c.chapter).padStart(3,'0')}</div>
+          <div style="color:var(--accent);font-size:10px">${pct}%</div>
+        </div>`
+      }
+      qh+='</div></div>'
+      // Table
+      qh+='<div style="font-size:11px;background:var(--card);border-radius:6px;padding:8px;border:1px solid var(--border)">'
+      for(const c of q.chapters){
+        const hk=c.hooks&&c.hooks.length?c.hooks.join(', '):'-'
+        const eh=c.end_hooks&&c.end_hooks.length?'✅':'❌'
+        qh+=`<div style="display:flex;gap:8px;padding:2px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+          <span style="min-width:44px;color:var(--text-dim)">ch${String(c.chapter).padStart(3,'0')}</span>
+          <span style="min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.title||''}</span>
+          <span style="min-width:50px;color:var(--accent)">${c.cn_chars||0}字</span>
+          <span style="min-width:50px">对话 ${c.dialog_pct||0}%</span>
+          <span style="min-width:30px">钩子 ${eh}</span>
+        </div>`
+      }
+      qh+='</div>'
+      $('arcsContainer').innerHTML+=qh
+    }
+  }catch(e){}
+  // Load thread progress
+  try{
+    const tr=await api('/api/threads')
+    if(tr&&tr.threads){
+      const total=tr.threads.length, done=tr.threads.filter(t=>t.status==='closed'||t.status==='revealed').length
+      let th=`<div class="volume" style="margin-top:12px"><div class="vol-title" style="border-left-color:var(--warn)">🔗 伏笔进度 (${done}/${total})</div>
+        <div class="part-row"><div class="part-name">解开</div>
+        <div class="part-bar"><div class="fill final" style="width:${Math.round(done/total*100)}%"></div></div>
+        <div class="part-stats">${Math.round(done/total*100)}%</div></div>`
+      for(const t of tr.threads){
+        const ic={open:'🔵',hinted:'🟡',revealed:'🟠',closed:'🟢'}[t.status]||'⚪'
+        th+=`<div style="display:flex;align-items:center;padding:2px 8px;font-size:11px;border-bottom:1px solid rgba(255,255,255,.03)">
+          <span>${ic}</span>
+          <span style="flex:1;margin:0 6px">${t.name}</span>
+          <span style="color:var(--text-dim);font-size:10px">ch${t.first_hint_chapter}→ch${t.closure_chapter}</span>
+        </div>`
+      }
+      th+=`</div>`
+      $('arcsContainer').innerHTML+=th
+    }
+  }catch(e){}
+}
+async function syncAll(){const r=await api('/api/sync-all','POST');toast(`同步${r.synced}章`);loadDashboard()}
+
+// ===== STATUS CYCLE =====
+async function cycleStatus(){
+  if(!_ch){toast('请选章节');return}
+  const cur=$('editorStatus')
+  const order=['draft','review','final','draft']
+  const next=order[order.indexOf(cur.textContent)+1]||'draft'
+  const r=await api(`/api/chapter/${_ch}/status?status=${next}`,'POST')
+  if(r.error){toast(r.error);return}
+  cur.textContent=next
+  cur.className=`tag ${next}`
+  cur.style.cssText='font-size:10px;padding:2px 6px;cursor:pointer'
+  toast(`状态 → ${next}`)
+  loadDashboard()
+}
+
+// ===== TREE =====
+let _treeData=[]
+async function loadTree(){
+  _treeData=await api('/api/tree')
+  let t=''
+  for(const ai in _treeData){
+    const a=_treeData[ai]
+    t+=`<div class="tree-item tree-arc" onclick="toggleArc('arc${ai}')" style="cursor:pointer">📖 ${a.title} <span style="font-size:10px;color:var(--text-dim)">▶</span></div>`
+    t+=`<div id="arc${ai}" style="${ai==0?'':'display:none'}">`
+    for(const pi in a.parts){
+      const p=a.parts[pi]
+      const pct=Math.round(p.written/p.planned*100||0)
+      const partId=ai+'-'+pi
+      t+=`<div class="tree-item tree-part" onclick="togglePart('part${partId}',event)" style="cursor:pointer">
+        ${p.title} <span style="color:var(--text-dim);font-size:10px">${p.written}/${p.planned} ${pct}%</span>
+        <span style="font-size:9px;color:var(--text-dim)">▸</span>
+      </div>`
+      t+=`<div id="part${partId}" style="${pi==0?'':'display:none'}">`
+      if(p.chapters&&p.chapters.length){
+        for(const c of p.chapters){
+          const opt=c.optimized?'style="color:var(--accent)"':''
+          t+=`<div class="tree-ch ${_ch===c.chapter?'active':''}" onclick="goEditor(${c.chapter})" ${opt}>
+            <span class="ch-num">ch${String(c.chapter).padStart(3,'0')}</span>
+            <span class="ch-title">${(c.title||'').slice(0,20)}</span>
+            <span class="ch-st tag ${c.optimized?'final':'draft'}" style="font-size:8px;padding:0 3px">${c.cn_chars||0}</span>
+          </div>`
+        }
+      }
+      t+=`</div>`
+    }
+    t+=`</div>`
+  }
+  $('treeContent').innerHTML=t
+}
+function toggleArc(id){const e=$(id);if(e)e.style.display=e.style.display==='none'?'block':'none'}
+function togglePart(id,e){e.stopPropagation();const el=$(id);if(el)el.style.display=el.style.display==='none'?'block':'none'}
+
+function goEditor(ch){_ch=ch;switchPage('editor');loadEditor(ch)}
+
+// ===== EDITOR =====
+async function loadEditor(ch){
+  _ch=ch
+  const d=await api(`/api/chapter/${ch}/full`)
+  const title=d?.plan?.plan?.title_suggestion||d?.file?.title||`第${ch}章`
+  $('editorTitle').textContent=`ch${String(ch).padStart(3,'0')} — ${title}`
+  $('editorContent').value=d.content||''
+  // Status tag
+  const st=d?.file?.status||'draft'
+  const es=$('editorStatus')
+  es.textContent=st
+  es.className=`tag ${st}`
+  es.style.cssText='font-size:10px;padding:2px 6px;cursor:pointer'
+  _curVer=''
+  if(d.published)_curVer=d.published.version_id
+  previewChapter()
+  // Highlight tree
+  document.querySelectorAll('.tree-ch').forEach(e=>e.classList.remove('active'))
+  loadCharacters(ch)
+  loadImpulse(ch)
+  loadZhuque()
+}
+function switchEditorTab(name,el){
+  document.querySelectorAll('.editor-tab').forEach(t=>t.classList.remove('active'))
+  el.classList.add('active')
+  ;['editorContent','editorPreview','editorZhuque','editorVersions'].forEach(id=>$(id).classList.add('hidden'))
+  if(name==='write')$('editorContent').classList.remove('hidden')
+  if(name==='preview'){$('editorPreview').classList.remove('hidden');previewChapter()}
+  if(name==='versions'){$('editorVersions').classList.remove('hidden');loadVersions()}
+  if(name==='zhuque'){$('editorZhuque').classList.remove('hidden');loadZhuque()}
+}
+function previewChapter(){
+  const t=$('editorContent').value
+  let body=t;const m=t.match(/\[Body\]\n?([\s\S]*)/)
+  if(m)body=m[1]
+  $('editorPreview').innerHTML=`<div style="margin-bottom:6px;display:flex;gap:4px">
+    <button class="btn btn-primary btn-sm" onclick="copyBody()">📋 复制</button>
+    <button class="btn btn-sm" style="background:var(--error);color:#fff" onclick="clearEditor()">🗑 清空</button>
+    <span style="color:var(--text-dim);font-size:11px;line-height:24px;margin-left:4px">复制到检测工具查看 → 清空后粘贴修改版 → 保存</span>
+  </div>
+  <div style="white-space:pre-wrap;font-size:13px;line-height:1.7;color:var(--text)">${(body||'(空)').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`
+}
+function copyBody(){
+  const t=$('editorContent').value
+  const body=t.replace(/\[Title\].*?\[Body\]\n?/s,'')
+  navigator.clipboard.writeText(body).then(()=>toast('已复制正文到剪贴板')).catch(()=>toast('复制失败'))
+}
+function clearEditor(){
+  if(confirm('清空编辑器内容？确认后可以粘贴修改后的文稿再保存。')){$('editorContent').value='';previewChapter();toast('已清空')}
+}
+async function saveChapter(){
+  const c=_ch;if(!c){toast('请选章节');return}
+  const content=$('editorContent').value,lbl=$('saveLabel').value
+  if(!content||content.length<50){toast('内容太短');return}
+  const r=await api(`/api/chapter/${c}/save`,'POST',{content,label:lbl})
+  if(r.ok){_curVer=r.version_id;toast(`已保存 (${r.cn_chars}字)`);$('saveLabel').value='';loadDashboard()}
+  else toast('保存失败')
+}
+async function publishCurrent(){
+  const c=_ch;if(!c)return
+  const content=$('editorContent').value
+  if(!content||content.length<50){toast('内容太短');return}
+  const sr=await api(`/api/chapter/${c}/save`,'POST',{content,label:'发布版'})
+  if(!sr.ok){toast('保存失败');return}
+  const pr=await api(`/api/chapter/${c}/publish-version`,'POST',{version_id:sr.version_id})
+  if(pr.ok){_curVer=sr.version_id;toast('已发布');loadDashboard()}
+}
+async function aiWrite(){
+  const c=_ch;if(!c)return
+  $('editorContent').value='AI写作中...'
+  const r=await api(`/api/chapter/${c}/ai`,'POST')
+  if(r.error){toast(r.error);return}
+  const d=await api(`/api/chapter/${c}/full`)
+  $('editorContent').value=d.content||''
+  toast(`AI完成 (${r.cn_chars}字)`)
+  previewChapter()
+}
+async function loadVersions(){
+  const c=_ch;if(!c){$('editorVersions').innerHTML='<div style="color:var(--text-dim)">请选章节</div>';return}
+  const d=await api(`/api/chapter/${c}/versions`)
+  let h=`<div style="color:var(--accent);font-weight:600;margin-bottom:6px">📦 版本 (${d.versions?.length||0}个)</div>`
+  for(const v of d.versions||[]){
+    const pub=v.is_published?'📌':'';const cur=v.version_id===_curVer?'⬅️':''
+    h+=`<div style="display:flex;padding:3px 0;font-size:11px;border-bottom:1px solid rgba(255,255,255,.04)">
+      <span style="color:var(--text-dim);min-width:120px">${v.timestamp||''}</span>
+      <span style="flex:1">${v.label||''}</span>
+      <span style="color:var(--text-dim)">${v.cn_chars||0}字</span>
+      <span style="color:var(--publish)">${pub}</span><span style="color:var(--accent)">${cur}</span>
+    </div>`
+  }$('editorVersions').innerHTML=h
+}
+async function loadImpulse(ch){
+  try{
+    const r=await api(`/api/chapter/${ch}/impulse`)
+    if(!r||r.error){$('impulsePanel').innerHTML='';return}
+    const sc=r.impulse_score||0,col=sc>=70?'var(--final)':sc>=40?'var(--warn)':'var(--error)'
+    let h=`<div style="display:flex;gap:10px;align-items:center"><span style="font-size:24px;font-weight:700;color:${col}">${sc}</span>
+      <span style="font-size:11px;color:var(--text-dim)">冲动度</span>
+      <span style="font-size:10px;color:var(--text-dim)">开头${r.opening?.score||0}分 钩子${r.hook?.score||0}分 爽点${r.pleasure?.count||0}个</span></div>`
+    if(r.hook?.found?.length)h+=`<div style="font-size:10px;color:var(--text-dim)">钩子: ${r.hook.found.map(h=>h.type).join('→')}</div>`
+    if(r.pleasure?.types?.length)h+=`<div style="font-size:10px;color:var(--accent)">爽点: ${r.pleasure.types.join('、')}</div>`
+    $('impulsePanel').innerHTML=h
+  }catch(e){}
+  loadReview(ch)
+}
+
+// ===== 朱雀实时检测（编辑器内联，无API调用）=====
+function updateZhuqueInline(){
+  const raw=$('editorContent').value
+  const m=raw.match(/\[Body\]\n?([\s\S]*)/)
+  const body=m?m[1].trim():raw
+  if(!body||body.length<50){$('zqDots').innerHTML='';$('zqScore').textContent='';$('zhuqueInlineView').style.display='none';return}
+  
+  // 风险定义（同后端一致，包含扩展检测维度）
+  const patterns=[
+    {label:'推理词',words:['试图','这意味着','也就是说','综上所述','显而易见','不禁'],color:'#ffdddd',lvl:'high'},
+    {label:'描写三板斧',words:['仿佛','如同','宛若','映入眼帘'],color:'#ffdddd',lvl:'high'},
+    {label:'连接词堆砌',words:['因此','然而','不过','随着'],color:'#ffe0cc',lvl:'high'},
+    {label:'不确定性',words:['似乎','好像','某种','一定程度'],color:'#fff4cc',lvl:'med'},
+    {label:'情绪标签',words:['感到','觉得','意识到'],color:'#fff4cc',lvl:'med'},
+    {label:'AI句式·随着',words:['随着'],color:'#ffcccc',lvl:'high'},
+    {label:'高频副词',words:['突然','忽然','终于','其实','当然','确实'],color:'#ffe0aa',lvl:'med'},
+    {label:'过度因果',words:['因为','所以','从而','故而'],color:'#ffe0aa',lvl:'med'},
+    {label:'对话标签·说道',words:['说道','回答道','应道','答道'],color:'#ffeedd',lvl:'med'},
+    {label:'对话标签·问',words:['问道','问他','问她'],color:'#ffeedd',lvl:'med'},
+    {label:'口语特征(好)',words:['好家伙','得嘞','敢情','合着','啥','咋','甭','咯','嘞','嘛'],color:'#ddffdd',lvl:'low'},
+    {label:'口语特征(语气词)',words:['啊','吧','吗','呢','嘛','哈','噢'],color:'#ddffdd',lvl:'low'},
+  ]
+  
+  let allHits=[]
+  // 词匹配
+  for(const p of patterns){
+    for(const w of p.words){
+      let pos=0
+      while((pos=body.indexOf(w,pos))>=0){
+        allHits.push({start:pos,end:pos+w.length,word:w,color:p.color,label:p.label,lvl:p.lvl})
+        pos+=1
+      }
+    }
+  }
+  // 破折号（好的特征）
+  let posD=0
+  while((posD=body.indexOf('\u2014\u2014',posD))>=0){
+    allHits.push({start:posD,end:posD+2,word:'——',color:'#ddffdd',label:'破折号(人工特征)',lvl:'low'})
+    posD+=1
+  }
+  
+  // 短句检测（好的特征）
+  const paras=body.split('\n')
+  let cumPos=0
+  for(const pa of paras){
+    if(pa.trim()&&pa.trim().length<12&&pa.trim().length>1){
+      const p=body.indexOf(pa.trim(),cumPos)
+      if(p>=0){
+        allHits.push({start:p,end:p+pa.trim().length,word:pa.trim().slice(0,15),color:'#ddffdd',label:'短句冲击(好)',lvl:'low'})
+        cumPos=p+1
+      }
+    }
+  }
+  
+  // 段落均匀度检测
+  const longParas=paras.filter(p=>p.trim().length>10)
+  if(longParas.length>3){
+    const lens=longParas.map(p=>p.trim().length)
+    const avg=lens.reduce((a,b)=>a+b,0)/lens.length
+    const std=Math.sqrt(lens.reduce((a,b)=>a+(b-avg)**2,0)/lens.length)
+    const cv=std/avg
+    if(cv<0.5){
+      allHits.push({start:0,end:5,word:'[均匀]',color:'#ffcccc',label:'段落太均匀(CV='+cv.toFixed(2)+')',lvl:'high'})
+    }
+  }
+  
+  // 对话标签多样性检测
+  const talkTags=(body.match(/说道|回答道|应道|答道/g)||[]).length
+  const actTags=(body.match(/[哭笑叹摇点摆攥握拍]了[口气头掌拳]|[皱眉咧嘴挑眉]/g)||[]).length
+  if(talkTags>3&&actTags<talkTags/2){
+    allHits.push({start:Math.max(0,body.length-80),end:body.length,word:'[对话标签]',color:'#ffeedd',label:'对话标签单一(说道x'+talkTags+')',lvl:'med'})
+  }
+  
+  // 去重
+  const seen=new Set()
+  const deduped=allHits.filter(h=>{const k=h.start+'-'+h.end+'-'+h.label;if(seen.has(k))return false;seen.add(k);return true})
+  
+  // 状态条：彩色圆点
+  const high=deduped.filter(h=>h.lvl==='high').length
+  const med=deduped.filter(h=>h.lvl==='med').length
+  const low=deduped.filter(h=>h.lvl==='low').length
+  
+  let dots=''
+  // 最多显示30个圆点
+  const showHits=deduped.slice(0,30)
+  for(const h of showHits){
+    const col=h.lvl==='high'?'#ff4466':h.lvl==='med'?'#ffaa44':'#44cc66'
+    dots+=`<span title="${h.label}: ${h.word}" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${col};cursor:pointer;border:1px solid rgba(255,255,255,.1)"></span>`
+  }
+  if(deduped.length>30)dots+=`<span style="color:var(--text-dim);font-size:10px">+${deduped.length-30}</span>`
+  
+  $('zqDots').innerHTML=dots||'<span style="color:var(--accent);font-size:10px">✅ 干净</span>'
+  
+  // 分数
+  const score=high*10+med*5+low*2
+  const level=score>=30?'高':score>=15?'中':'低'
+  const col=score>=30?'var(--error)':score>=15?'var(--warn)':'var(--accent)'
+  $('zqScore').innerHTML=`<span style="color:${col};font-weight:600">${level}</span> 风险 · ${high}高${med}中${low}低 · ${deduped.length}处`
+  
+  // 高亮预览（点击状态条切换）
+  const view=$('zhuqueInlineView')
+  if(deduped.length>0){
+    const sorted=[...deduped].sort((a,b)=>b.start-a.start)
+    let html=body
+    for(const h of sorted){
+      const w=html.substring(h.start,h.end)
+      html=html.substring(0,h.start)+`<span style="background:${h.color};color:#000;border-radius:2px;padding:0 2px" title="${h.label}">${w}</span>`+html.substring(h.end)
+    }
+    view.innerHTML=html
+    view.style.display='block'
+    // 点击切换展开/折叠
+    if(!view._initialized){
+      $('zqDots').onclick=()=>{view.style.display=view.style.display==='none'?'block':'none'}
+      view._initialized=true
+    }
+  }else{
+    view.style.display='none'
+  }
+}
+
+// ===== 朱雀高亮检测（全量API版，用于独立标签页）=====
+async function loadZhuque(){
+  const ch=_ch;if(!ch){$('zhuqueBody').innerHTML='<span style="color:var(--text-dim)">请先选择章节</span>';return}
+  try{
+    const r=await api(`/api/chapter/${ch}/highlights`)
+    if(!r||r.error||!r.highlights||!r.highlights.length){
+      $('zhuqueBody').innerHTML='<span style="color:var(--accent)">✅ 未检测到AI风险词</span>'
+      $('zhuqueCount').textContent='0处标记'
+      $('zhuqueStats').textContent=''
+      return
+    }
+    // 获取编辑器内的正文（纯文本）
+    const raw=$('editorContent').value
+    const m=raw.match(/\[Body\]\n?([\s\S]*)/)
+    const body=m?m[1].trim():raw
+    if(!body||body.length<50){$('zhuqueBody').innerHTML='<span style="color:var(--warn)">正文为空或太短</span>';return}
+    // 按位置排序（从后往前插span）
+    const sorted=[...r.highlights].sort((a,b)=>b.start-a.start)
+    let html=body
+    let hlCount={'high':0,'medium':0,'low':0}
+    for(const h of sorted){
+      const word=html.substring(h.start,h.end)
+      const tag=`<span style="background:${h.color};color:#000;border-radius:2px;padding:0 2px" title="${h.label}: 【${h.word}】">${word}</span>`
+      html=html.substring(0,h.start)+tag+html.substring(h.end)
+      if(h.level in hlCount)hlCount[h.level]++
+    }
+    $('zhuqueBody').innerHTML=html
+    const total=r.highlights.length
+    $('zhuqueCount').textContent=`${total}处标记（高${hlCount.high}·中${hlCount.medium}·低${hlCount.low}）`
+    $('zhuqueStats').innerHTML=r.highlights.slice(0,20).map(h=>
+      `<span style="display:inline-block;background:${h.color};color:#000;font-size:10px;padding:1px 4px;margin:1px;border-radius:2px">${h.label.split(' ').pop()}：${h.word}</span>`
+    ).join('')+(r.highlights.length>20?`<span style="font-size:10px;color:var(--text-dim)">…还有${r.highlights.length-20}处</span>`:'')
+  }catch(e){$('zhuqueBody').innerHTML='<span style="color:var(--error)">加载失败</span>'}
+}
+
+// ===== CHARACTERS =====
+async function loadCharacters(ch){
+  try{
+    const r=await api(`/api/chapter/${ch}/characters`)
+    if(!r||!r.length){$('charPanel').innerHTML='';return}
+    let h='<span style="font-size:10px;color:var(--text-dim);line-height:22px">👤 </span>'
+    for(const c of r){
+      h+=`<span style="font-size:10px;background:var(--card);border:1px solid var(--border);border-radius:3px;padding:1px 5px;line-height:20px" title="${c.personality}">${c.name} <span style="color:var(--text-dim)">${c.personality.slice(0,12)}</span></span>`
+    }
+    $('charPanel').innerHTML=h
+  }catch(e){$('charPanel').innerHTML=''}
+}
+
+// ===== REVIEW PANEL =====
+async function loadReview(ch){
+  try{
+    const r=await api(`/api/chapter/${ch}/review`)
+    if(!r||r.error){$('reviewPanel').innerHTML='';return}
+    const sc=r.score||0, col=sc>=80?'var(--final)':sc>=60?'var(--warn)':'var(--error)'
+    const p=r.pleasure||{}, h=r.hooks||{}, rh=r.rhythm||{}
+    let cards=''
+    // 综合评分
+    cards+=`<div class="settings-card"><h3>📊 综合评分 <span style="float:right;font-size:24px;color:${col}">${sc}</span></h3>
+      <div class="item"><span class="k">字数</span>${r.word_count||0}字 ${r.word_count>=2000?'✅':'⚠️'}</div>
+      <div class="item"><span class="k">对话率</span>${r.dialog_pct||0}% ${r.dialog_pct>=15?'✅':r.dialog_pct>=8?'⚠️':'❌'}</div>
+      <div class="item"><span class="k">状态</span><span class="tag ${r.status}">${r.status}</span></div>
+    </div>`
+    // 爽点
+    cards+=`<div class="settings-card"><h3>⚡ 爽点 (${p.count||0}个)</h3>`
+    if(p.types&&p.types.length){p.types.forEach(t=>{cards+=`<div class="item" style="color:var(--accent)">✦ ${t}</div>`})}
+    else{cards+=`<div class="item" style="color:var(--text-dim)">未检测到明显爽点</div>`}
+    cards+=`</div>`
+    // 钩子
+    cards+=`<div class="settings-card"><h3>🪝 章末钩子 (${h.count||0}个)</h3>`
+    if(h.types&&h.types.length){h.types.forEach(t=>{cards+=`<div class="item" style="color:var(--warn)">➤ ${t}</div>`})}
+    else{cards+=`<div class="item" style="color:var(--text-dim)">未检测到章末钩子</div>`}
+    cards+=`</div>`
+    // 节奏
+    cards+=`<div class="settings-card"><h3>🎵 节奏分析</h3>
+      <div class="item"><span class="k">段落</span>${rh.paragraphs||0}段 (均长${rh.avg_para_len||0}字)</div>
+      <div class="item"><span class="k">长段</span>${rh.long_paras||0}段 ⚠️ ${rh.short_paras||0}段短</div>
+      <div class="item"><span class="k">张力切换</span>${rh.tension_switches||0}次</div>
+    </div>`
+    // 问题列表
+    if(r.issues&&r.issues.length){
+      cards+=`<div class="settings-card" style="grid-column:1/3"><h3>⚠️ 待改进 (${r.issues.length}项)</h3>`
+      r.issues.forEach(iss=>{
+        const ic=iss.level==='ERROR'?'var(--error)':iss.level==='WARNING'?'var(--warn)':'var(--text-dim)'
+        cards+=`<div class="item" style="color:${ic}">${iss.level==='ERROR'?'🔴':iss.level==='WARNING'?'🟡':'🔵'} ${iss.msg}</div>`
+      })
+      cards+=`</div>`
+    }
+    // Skill 合规检查
+    if(r.skill_check){
+      const sc=r.skill_check, scCol=sc.pct>=70?'var(--final)':sc.pct>=50?'var(--warn)':'var(--error)'
+      cards+=`<div class="settings-card" style="grid-column:1/3"><h3>📋 Skill 合规 <span style="float:right;font-size:16px;color:${scCol}">${sc.passed}/${sc.total} ${sc.pct}%</span></h3>`
+      for(const item of sc.items||[]){
+        const icon=item.pass_?'✅':'❌'; const det=item.detail?' <span style="color:var(--text-dim);font-size:10px">'+item.detail+'</span>':''
+        cards+=`<div class="item" style="font-size:11px">${icon} ${item.label}${det}</div>`
+      }
+      cards+=`</div>`
+    }
+    // 风格专项检测
+    if(r.style_check){
+      const s=r.style_check, w=s.wulitou||{}, n=s.nongzhuo||{}, z=s.zhuxin||{}
+      cards+=`<div class="settings-card" style="grid-column:1/3"><h3>🎭 风格检测</h3>
+        <div class="item"><span class="k">🎪 无厘头</span>${w.count||0}处${w.points?.length?' <span style="color:var(--accent);font-size:10px">'+w.points.join('、')+'</span>':''} ${s.escape?'<span style="color:var(--warn)">🏃逃跑有</span>':''}</div>
+        <div class="item"><span class="k">🔄 弄巧成拙</span><span style="color:${n.stage==='成巧'?'var(--accent)':'var(--warn)'}">${n.stage||'—'}</span> <span style="color:var(--text-dim);font-size:10px">${n.desc||''}</span></div>
+        <div class="item"><span class="k">💔 诛心</span><span style="color:${z.stage==='有诛心'?'var(--final)':z.stage==='弱诛心'?'var(--warn)':'var(--text-dim)'}">${z.stage||'—'}</span>${z.hits?' <span style="font-size:10px;color:var(--text-dim)">('+z.hits+'处)</span>':''}</div>
+      </div>`
+    }
+    $('reviewPanel').innerHTML=cards
+  }catch(e){$('reviewPanel').innerHTML='<div style="font-size:11px;color:var(--text-dim)">审核加载失败</div>'}
+}
+
+// ===== WORLD =====
+async function loadWorld(){
+  const f=await api('/api/specs')||{}
+  const w=await api('/api/world')||{}
+  let h=''
+  // 世界观
+  const proj=w.identity?._meta?.project||f.framing?.project||'长生纪：从凡人到万古'
+  const ident=w.identity||{}
+  h+=`<div class="settings-card"><h3>🌍 ${proj}</h3>`
+  h+=`<div class="item"><span class="k">卖点</span>${ident.selling_point||f.unique_selling_point||'极致的‘时间差’博弈。靠活得久积累信息差，熬死对手。'}</div>`
+  h+=`<div class="item"><span class="k">主题</span>${ident.theme||f.theme||'时间是最公平的武器。活得够久就是胜利。'}</div>`
+  h+=`<div class="item"><span class="k">基调</span>${ident.tone||f.tone||f.framing?.tone||'前期苟活生存剧，中期智斗博弈，后期俯瞰万古。'}</div>`
+  if(ident.style_evolution)h+=`<div class="item"><span class="k">风格进化</span><span style="color:var(--accent)">${ident.style_evolution}</span></div>`
+  h+=`</div>`
+  // 力量体系
+  h+=`<div class="settings-card"><h3>⚡ 力量体系</h3>`
+  if(w.power_system?.levels){
+    for(const lv of w.power_system.levels){
+      h+=`<div class="item"><span class="k">${lv.name}</span>${lv.stage_count||''} ${lv.description||''}</div>`
+    }
+  }
+  h+=`</div>`
+  // 🃏 金手指独立卡片
+  const gf=w.golden_finger||w.power_system?.golden_finger||w.characters?.protagonist?.golden_finger||{}
+  if(gf.name){
+    h+=`<div class="settings-card" style="border:1px solid var(--accent)"><h3 style="color:var(--accent)">🃏 ${gf.name}</h3>`
+    if(gf.ultimate_reveal)h+=`<div class="item" style="font-size:10px;color:var(--publish);margin-top:4px">🔮 ${gf.ultimate_reveal.slice(0,120)}</div>`
+    if(gf.personality)h+=`<div class="item" style="font-size:10px;color:var(--text)">🗣 ${gf.personality.slice(0,100)}</div>`
+    if(gf.core_mechanic)h+=`<div class="item" style="font-size:11px;color:var(--text)">⚙️ ${gf.core_mechanic}</div>`
+    if(gf.origin)h+=`<div class="item" style="font-size:10px;color:var(--text-dim)">📜 ${gf.origin.slice(0,80)}</div>`
+    // 寿元机制
+    if(gf.lifespan_mechanics){
+      const lm=gf.lifespan_mechanics
+      h+=`<div style="margin:4px 0;font-size:10px;background:rgba(0,0,0,.06);border-radius:3px;padding:4px"><span style="font-weight:600">❤️ 寿元机制</span> 初始${lm.initial_lifespan}${lm.unit||''}</div>`
+      h+=`<div style="font-size:9px;display:flex;flex-wrap:wrap;gap:2px">`
+      if(lm.growth_methods)for(const g of lm.growth_methods)h+=`<span style="background:rgba(68,170,68,.08);padding:1px 4px;border-radius:2px">+${g.rate} ${g.method}</span>`
+      if(lm.decay_methods)for(const d of lm.decay_methods)h+=`<span style="background:rgba(255,68,68,.08);padding:1px 4px;border-radius:2px">${d.rate} ${d.method}</span>`
+      h+=`</div>`
+    }
+    // 阴阳博弈
+    if(gf.yin_yang_cycle){
+      const yy=gf.yin_yang_cycle
+      h+=`<div style="font-size:10px;margin-top:4px"><span style="font-weight:600">☯ 阴阳博弈</span></div>`
+      if(yy.yang_phase)h+=`<div class="item" style="font-size:9px">☀ ${yy.yang_phase}: ${(yy.yang_description||'').slice(0,60)}</div>`
+      if(yy.yin_phase)h+=`<div class="item" style="font-size:9px">🌙 ${yy.yin_phase}: ${(yy.yin_description||'').slice(0,60)}</div>`
+      if(yy.cycle_trigger){
+        h+=`<div style="font-size:9px;color:var(--text-dim);padding:2px">`
+        if(yy.cycle_trigger.escalation_1)h+=`<div>⚠️ ${yy.cycle_trigger.escalation_1}</div>`
+        if(yy.cycle_trigger.escalation_2)h+=`<div>⚠️⚠️ ${yy.cycle_trigger.escalation_2}</div>`
+        if(yy.cycle_trigger.escalation_3)h+=`<div>⚠️⚠️⚠️ ${yy.cycle_trigger.escalation_3}</div>`
+        h+=`</div>`
+      }
+    }
+    if(gf.rules&&gf.rules.length){
+      h+=`<div style="font-size:9px;color:var(--text-dim);margin-top:4px">${gf.rules.map(r=>'<div>• '+r+'</div>').join('')}</div>`
+    }
+    if(gf.comedy_effect)h+=`<div class="item" style="font-size:10px;color:var(--warn);background:rgba(255,170,68,.05);padding:4px;border-radius:3px;margin-top:4px">🎭 ${gf.comedy_effect}</div>`
+    h+=`</div>`
+  }
+  // 角色
+  h+=`<div class="settings-card"><h3>👤 角色</h3>`
+  if(w.characters?.protagonist){
+    const p=w.characters.protagonist
+    h+=`<div class="item"><span class="k">主角</span>${p.name} | ${(p.personality||[]).slice(0,3).join('、')}</div>`
+    h+=`<div class="item"><span class="k">金手指</span>${p.golden_finger?.name||''}: ${p.golden_finger?.core_ability||''}</div>`
+  }
+  if(w.characters?.main_characters){
+    for(const [k,v] of Object.entries(w.characters.main_characters)){
+      if(v&&v.length)h+=`<div class="item"><span class="k">${k}</span>${v.map(c=>c.name).join('、')}</div>`
+    }
+  }
+  h+=`</div>`
+  // 地图
+  h+=`<div class="settings-card"><h3>🗺️ 地图层级</h3>`
+  const mapTiers=w.map_tiers||w.world_structure?.tiers||[]
+  if(mapTiers.length){
+    for(const t of mapTiers){
+      const locs=(t.key_locations||t.locations||[])
+      const cr=t.chapter_range?` ch${t.chapter_range[0]}-${t.chapter_range[1]}`:''
+      const pl=t.power_limit?' | '+t.power_limit:''
+      h+=`<div class="item"><span class="k">${t.tier||t.name}</span>${locs.join('、')}<span style="color:var(--text-dim);font-size:10px">${cr}${pl}</span></div>`
+    }
+  }else{
+    h+=`<div class="item" style="color:var(--text-dim)">暂无地图数据</div>`
+  }
+  h+=`</div>`
+  // 篇章×力量×地理 合并一览
+  h+=`<div class="settings-card"><h3>📋 全书脉络 · 篇章×力量×地理</h3>`
+  const levels=w.power_system?.levels||[]
+  const tiers=(w.map_tiers||w.world_structure?.tiers||[])
+  const sgs=w.stage_groups||[]
+  // 如果后端没传 stage_groups, 从 arcs 反推
+  const stages=sgs.length?sgs:(w.volumes||w.arcs||[]).flatMap(v=>(v.parts||v.stages||[]).map(p=>({title:p.title,ch_range:[p.chapter_range?.[0]||0,p.chapter_range?.[1]||0]})))
+  // 按 ch_range 排序
+  stages.sort((a,b)=>(a.ch_range?.[0]||0)-(b.ch_range?.[0]||0))
+  if(stages.length){
+    h+=`<table style="width:100%;font-size:10px;border-collapse:collapse">`
+    h+=`<tr style="border-bottom:1px solid var(--border)"><td style="padding:2px 4px;font-weight:600">篇章</td><td style="padding:2px 4px;font-weight:600">章节</td><td style="padding:2px 4px;font-weight:600">力量等级</td><td style="padding:2px 4px;font-weight:600">地图层级</td></tr>`
+    for(const s of stages){
+      const chStart=s.ch_range?.[0]||s.chapter_range?.[0]||0
+      const chEnd=s.ch_range?.[1]||s.chapter_range?.[1]||0
+      // 找该章节段内的力量等级
+      const lvNames=levels.filter(l=>{
+        const lo=l.chapter_start||0
+        return lo>0&&lo>=chStart&&lo<=chEnd
+      }).map(l=>l.name).filter(Boolean)
+      // 找该章节段内的地图层级
+      const tierNames=tiers.filter(t=>{
+        const tr=t.chapter_range||[]
+        if(!tr.length||!tr[0]||!tr[1])return false
+        return tr[0]<=chEnd&&tr[1]>=chStart
+      }).map(t=>t.tier||t.name).filter(Boolean)
+      h+=`<tr style="border-bottom:1px solid var(--border)"><td style="padding:2px 4px;">${s.title||'—'}</td>`
+      h+=`<td style="padding:2px 4px;color:var(--text-dim)">ch${chStart}-${chEnd}</td>`
+      h+=`<td style="padding:2px 4px;color:var(--link)">${lvNames.join('→')||'凡人'}</td>`
+      h+=`<td style="padding:2px 4px">${tierNames.join('·')||'—'}</td></tr>`
+    }
+    h+=`</table>`
+  }
+  h+=`</div>`
+  // 力量体系规则（单独保留）
+  if(w.power_system?.rules?.length){
+    h+=`<div class="settings-card"><h3>📜 力量规则</h3>`
+    for(const r of w.power_system.rules)h+=`<div class="item">• ${r}</div>`
+    h+=`</div>`
+  }
+  $('worldGrid').innerHTML=h
+}
+
+// ===== THREADS =====
+async function loadThreads(){
+  const d=await api('/api/threads')
+  $('threadsContainer').innerHTML='<div style="font-size:14px;font-weight:600;margin-bottom:10px;color:var(--accent)">🧩 伏笔拼图看板</div>'
+  let h=''
+  for(const t of d.threads||[]){
+    const milestones=[t.first_hint_chapter,...(t.development_chapters||[]),t.revelation_chapter,t.closure_chapter].filter(m=>m>0)
+    const uniqueMs=[...new Set(milestones)].sort((a,b)=>a-b)
+    // Puzzle progress bar
+    let puzzleHtml='<div style="display:flex;gap:2px;margin:4px 0">'
+    for(let i=0;i<uniqueMs.length;i++){
+      const m=uniqueMs[i]
+      const isPast=m<=30 // current progress chapter=30
+      const isKey=m===t.first_hint_chapter?'首':m===t.revelation_chapter?'揭':m===t.closure_chapter?'终':'·'
+      puzzleHtml+=`<div style="flex:1;height:18px;background:${isPast?'var(--accent)':'#333'};border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#000;position:relative" title="ch${m}: ${isPast?'已到达':'未到达'}">${isKey}</div>`
+    }
+    puzzleHtml+=`</div>`
+    // Progress label
+    const pp=t.progress_pct||0
+    const pl=t.progress_label||''
+    // Piece count
+    const st={open:'🔵',hinted:'🟡',revealed:'🟠',closed:'🟢'}[t.status]||'⚪'
+    h+=`<div class="thread-card">
+      <div class="th-title">${st} ${t.name} <span style="float:right;font-size:11px;color:${pp>=100?'var(--final)':'var(--warn)'}">${pl}</span></div>
+      <div class="th-meta">
+        <span>⭐${'★'.repeat(Math.round(t.importance/2))}${'☆'.repeat(5-Math.round(t.importance/2))}</span>
+        <span style="color:var(--text-dim)">ch${t.first_hint_chapter}→${t.closure_chapter}</span>
+        <span style="color:var(--text-dim)">${uniqueMs.length}块拼图</span>
+      </div>
+      ${puzzleHtml}
+      <div style="font-size:11px;color:var(--text-dim);margin:2px 0">${(t.description||'').slice(0,150)}</div>
+      ${t.expected_twist?`<div style="font-size:10px;color:var(--warn)">💡 ${t.expected_twist}</div>`:''}
+      <div style="margin-top:4px;display:flex;gap:4px;flex-wrap:wrap">
+      ${t.status!=='hinted'?`<button class="btn btn-sm btn-primary" onclick="updThread('${t.id}','hinted')">📌 埋坑</button>`:''}
+      ${t.status!=='revealed'?`<button class="btn btn-sm btn-primary" onclick="updThread('${t.id}','revealed')">🔍 揭晓</button>`:''}
+      ${t.status!=='closed'?`<button class="btn btn-sm btn-primary" onclick="updThread('${t.id}','closed')">✅ 闭环</button>`:''}
+      </div>
+    </div>`
+  }
+  $('threadsContainer').innerHTML+=h
+}
+async function updThread(id,s){await api('/api/threads/update','POST',{id,status:s});toast('已更新');loadThreads()}
+
+// ===== PUBLISH =====
+async function loadPublish(){
+  const cs=await api('/api/publish-dashboard')
+  $('publishContainer').innerHTML=`<div style="font-size:14px;font-weight:600;margin-bottom:10px;color:var(--accent)">📋 发布管理</div>`
+  let h=`<table class="pub-table"><tr><th>章节</th><th>字数</th><th>状态</th><th>发布</th><th>操作</th></tr>`
+  for(const c of cs.slice(0,200)){
+    const st=c.status||'none'
+    h+=`<tr><td>ch${String(c.chapter).padStart(3,'0')}</td><td>${c.cn_chars||0}</td>
+      <td><span class="tag ${st}">${st}</span></td>
+      <td>${c.has_published_version?'✅':'—'}</td>
+      <td><button class="btn btn-sm btn-primary" onclick="goEditor(${c.chapter})">编辑</button></td></tr>`
+  }h+=`</table>`
+  $('publishContainer').innerHTML+=h
+}
+
+// === INIT ===
+loadDashboard()
+</script>
+</body>
+</html>

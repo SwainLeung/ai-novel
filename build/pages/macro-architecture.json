@@ -1,0 +1,601 @@
+{
+  "_meta": {
+    "project": "苟在异界长生久视 — 2000章完整架构",
+    "total_chapters": 2000,
+    "total_volumes": 67,
+    "created": "2026-06-21",
+    "version": "3.0",
+    "note": "结构升级：统一为 卷(Volume)→篇(Part)→章(Chapter) 体系。ch001-100 为凡间篇"
+  },
+  "volumes": {
+    "第一卷：凡尘蛰伏": {
+      "title": "第一卷：凡尘蛰伏",
+      "volume_number": 1,
+      "chapter_range": [
+        1,
+        740
+      ],
+      "chapter_count": 740,
+      "power_range": [
+        "炼气一层 → 炼气七层",
+        "大乘初期 → 大乘圆满"
+      ],
+      "location_range": [
+        "青云宗·外门",
+        "灵界→神界"
+      ],
+      "conflict_range": [
+        "穿越适应 + 发现长生录 + 外门底层生存",
+        "最终飞升的挑战"
+      ],
+      "parts": [
+        {
+          "title": "第一篇：凡间孤童",
+          "chapter_range": [
+            1,
+            100
+          ],
+          "power_span": "凡人",
+          "location": "大炎皇朝·凡间界",
+          "main_conflict": "十岁孤童在屠城后的乱世中挣扎求生，最终饿死穿越"
+        },
+        {
+          "title": "第2篇：内门苟道",
+          "chapter_range": [
+            21,
+            50
+          ],
+          "power_span": "炼气七层 → 炼气九层巅峰",
+          "location": "青云宗·内门",
+          "main_conflict": "内门资源争夺中的生存之道"
+        },
+        {
+          "title": "第3篇：筑基之路",
+          "chapter_range": [
+            51,
+            80
+          ],
+          "power_span": "炼气九层巅峰 → 筑基初期",
+          "location": "青云宗·后山禁地",
+          "main_conflict": "突破筑基的资源需求 vs 不想暴露实力"
+        },
+        {
+          "title": "第4篇：神秘信件",
+          "chapter_range": [
+            81,
+            110
+          ],
+          "power_span": "筑基初期 → 筑基中期",
+          "location": "玄黄大陆·各地",
+          "main_conflict": "追查信件来源 vs 保持低调"
+        },
+        {
+          "title": "第5篇：宗门暗流",
+          "chapter_range": [
+            111,
+            140
+          ],
+          "power_span": "筑基中期 → 筑基后期",
+          "location": "青云宗",
+          "main_conflict": "宗门内部权力斗争波及陈默"
+        },
+        {
+          "title": "第6篇：苍云深渊",
+          "chapter_range": [
+            141,
+            170
+          ],
+          "power_span": "筑基后期 → 筑基圆满",
+          "location": "苍云深渊秘境",
+          "main_conflict": "秘境探险中的各方势力博弈"
+        },
+        {
+          "title": "第7篇：结丹风云",
+          "chapter_range": [
+            171,
+            200
+          ],
+          "power_span": "筑基圆满 → 结丹初期",
+          "location": "青云宗·闭关室",
+          "main_conflict": "结丹需要海量资源"
+        },
+        {
+          "title": "第8篇：裂缝异变",
+          "chapter_range": [
+            201,
+            230
+          ],
+          "power_span": "结丹初期",
+          "location": "玄黄大陆·裂缝周边",
+          "main_conflict": "大陆裂缝引发的魔物入侵"
+        },
+        {
+          "title": "第9篇：上古传送",
+          "chapter_range": [
+            231,
+            260
+          ],
+          "power_span": "结丹初期 → 结丹中期",
+          "location": "上古传送阵→天外天",
+          "main_conflict": "陌生世界的生存"
+        },
+        {
+          "title": "第10篇：归来仍是苟道",
+          "chapter_range": [
+            261,
+            290
+          ],
+          "power_span": "结丹中期",
+          "location": "玄黄大陆·回到宗门",
+          "main_conflict": "离开十年宗门已变"
+        },
+        {
+          "title": "第11篇：金丹之战",
+          "chapter_range": [
+            291,
+            320
+          ],
+          "power_span": "结丹中期 → 结丹后期",
+          "location": "玄黄大陆·苍云国",
+          "main_conflict": "正魔大战的波及"
+        },
+        {
+          "title": "第12篇：元婴之劫",
+          "chapter_range": [
+            321,
+            350
+          ],
+          "power_span": "结丹后期 → 元婴初期",
+          "location": "玄黄大陆·天劫之地",
+          "main_conflict": "渡劫元婴的天劫考验"
+        },
+        {
+          "title": "第13篇：上古秘境",
+          "chapter_range": [
+            351,
+            380
+          ],
+          "power_span": "元婴初期 → 元婴中期",
+          "location": "上古秘境",
+          "main_conflict": "秘境中的上古传承争夺"
+        },
+        {
+          "title": "第14篇：大陆统一",
+          "chapter_range": [
+            381,
+            410
+          ],
+          "power_span": "元婴中期 → 元婴后期",
+          "location": "玄黄大陆全境",
+          "main_conflict": "玄黄大陆各势力整合"
+        },
+        {
+          "title": "第15篇：化神问道",
+          "chapter_range": [
+            411,
+            440
+          ],
+          "power_span": "元婴后期 → 化神初期",
+          "location": "玄黄大陆·问道台",
+          "main_conflict": "化神需要感悟天道"
+        },
+        {
+          "title": "第16篇：仙界初临",
+          "chapter_range": [
+            441,
+            470
+          ],
+          "power_span": "化神初期 → 化神中期",
+          "location": "仙界·下界",
+          "main_conflict": "仙界法则完全不同"
+        },
+        {
+          "title": "第17篇：仙界暗流",
+          "chapter_range": [
+            471,
+            500
+          ],
+          "power_span": "化神中期 → 化神后期",
+          "location": "仙界·各方势力",
+          "main_conflict": "仙界各大宗门的明争暗斗"
+        },
+        {
+          "title": "第18篇：炼虚大道",
+          "chapter_range": [
+            501,
+            530
+          ],
+          "power_span": "化神后期 → 炼虚初期",
+          "location": "仙界·天道深处",
+          "main_conflict": "炼虚需要领悟大道法则"
+        },
+        {
+          "title": "第19篇：仙界大战",
+          "chapter_range": [
+            531,
+            560
+          ],
+          "power_span": "炼虚初期 → 炼虚中期",
+          "location": "仙界全境",
+          "main_conflict": "仙界正魔两道全面开战"
+        },
+        {
+          "title": "第20篇：更高的世界",
+          "chapter_range": [
+            561,
+            590
+          ],
+          "power_span": "炼虚中期 → 炼虚后期",
+          "location": "灵界",
+          "main_conflict": "灵界的法则和危险远超仙界"
+        },
+        {
+          "title": "第21篇：合体之境",
+          "chapter_range": [
+            591,
+            620
+          ],
+          "power_span": "炼虚后期 → 合体初期",
+          "location": "灵界",
+          "main_conflict": "合体需要融合多种大道法则"
+        },
+        {
+          "title": "第22篇：灵界危机",
+          "chapter_range": [
+            621,
+            650
+          ],
+          "power_span": "合体初期 → 合体中期",
+          "location": "灵界",
+          "main_conflict": "灵界遭遇外域入侵"
+        },
+        {
+          "title": "第23篇：外域真相",
+          "chapter_range": [
+            651,
+            680
+          ],
+          "power_span": "合体中期 → 合体后期",
+          "location": "灵界→外域",
+          "main_conflict": "追查外域入侵的真实目的"
+        },
+        {
+          "title": "第24篇：大乘之路",
+          "chapter_range": [
+            681,
+            710
+          ],
+          "power_span": "合体后期 → 大乘初期",
+          "location": "灵界·天道尽头",
+          "main_conflict": "大乘需要超越天道"
+        },
+        {
+          "title": "第25篇：终极飞升",
+          "chapter_range": [
+            711,
+            740
+          ],
+          "power_span": "大乘初期 → 大乘圆满",
+          "location": "灵界→神界",
+          "main_conflict": "最终飞升的挑战"
+        }
+      ]
+    },
+    "第二卷：隐世观潮": {
+      "title": "第二卷：隐世观潮",
+      "volume_number": 2,
+      "chapter_range": [
+        741,
+        1340
+      ],
+      "chapter_count": 600,
+      "power_range": [
+        "大乘圆满 → 神人境",
+        "超脱境初期"
+      ],
+      "location_range": [
+        "神界·边缘地带",
+        "虚空·超脱之门"
+      ],
+      "conflict_range": [
+        "神界等级森严，从最底层重新开始",
+        "推开超脱之门，进入更高维度"
+      ],
+      "parts": [
+        {
+          "title": "第26篇：神界底层",
+          "chapter_range": [
+            741,
+            770
+          ],
+          "power_span": "大乘圆满 → 神人境",
+          "location": "神界·边缘地带",
+          "main_conflict": "神界等级森严，从最底层重新开始"
+        },
+        {
+          "title": "第27篇：神人觉醒",
+          "chapter_range": [
+            771,
+            800
+          ],
+          "power_span": "神人境初期 → 中期",
+          "location": "神界·边缘地带",
+          "main_conflict": "适应神界法则，长生录在神界的效果"
+        },
+        {
+          "title": "第28篇：神界商会",
+          "chapter_range": [
+            801,
+            830
+          ],
+          "power_span": "神人境中期 → 后期",
+          "location": "神界·万宝神城",
+          "main_conflict": "通过商会积累资源，暗中扩张"
+        },
+        {
+          "title": "第29篇：神战前夜",
+          "chapter_range": [
+            831,
+            860
+          ],
+          "power_span": "神人后期 → 神尊境",
+          "location": "神界",
+          "main_conflict": "神界大战一触即发，陈默选择中立"
+        },
+        {
+          "title": "第30篇：神尊之路",
+          "chapter_range": [
+            861,
+            890
+          ],
+          "power_span": "神尊境初期",
+          "location": "神界·天道神殿",
+          "main_conflict": "冲击神尊，长生录解锁第五阶段"
+        },
+        {
+          "title": "第31篇：神界格局",
+          "chapter_range": [
+            891,
+            920
+          ],
+          "power_span": "神尊境中期",
+          "location": "神界全境",
+          "main_conflict": "神界十大神族崛起"
+        },
+        {
+          "title": "第32篇：十大神族",
+          "chapter_range": [
+            921,
+            950
+          ],
+          "power_span": "神尊境中期 → 后期",
+          "location": "神界·各族领地",
+          "main_conflict": "与十大神族周旋，暗中获取资源"
+        },
+        {
+          "title": "第33篇：神族联盟",
+          "chapter_range": [
+            951,
+            980
+          ],
+          "power_span": "神尊后期 → 神王境",
+          "location": "神界·神王殿",
+          "main_conflict": "组建神族联盟，陈默成为幕后推手"
+        },
+        {
+          "title": "第34篇：神王之争",
+          "chapter_range": [
+            981,
+            1010
+          ],
+          "power_span": "神王境初期",
+          "location": "神界",
+          "main_conflict": "神王宝座争夺战"
+        },
+        {
+          "title": "第35篇：神界传说",
+          "chapter_range": [
+            1011,
+            1040
+          ],
+          "power_span": "神王境中期",
+          "location": "神界",
+          "main_conflict": "陈默成为神界传说，但依旧低调"
+        },
+        {
+          "title": "第36篇：法则海洋",
+          "chapter_range": [
+            1041,
+            1070
+          ],
+          "power_span": "神王境 → 法则境",
+          "location": "神界·法则海洋",
+          "main_conflict": "进入法则海洋感悟本源法则"
+        },
+        {
+          "title": "第37篇：本源法则",
+          "chapter_range": [
+            1071,
+            1100
+          ],
+          "power_span": "法则境初期",
+          "location": "法则海洋深处",
+          "main_conflict": "争夺本源法则碎片"
+        },
+        {
+          "title": "第38篇：法则融合",
+          "chapter_range": [
+            1101,
+            1130
+          ],
+          "power_span": "法则境中期",
+          "location": "法则海洋",
+          "main_conflict": "融合多种法则，长生录解锁终极感知"
+        },
+        {
+          "title": "第39篇：法则之战",
+          "chapter_range": [
+            1131,
+            1160
+          ],
+          "power_span": "法则境中期 → 后期",
+          "location": "神界",
+          "main_conflict": "法则之争引发神界大战"
+        },
+        {
+          "title": "第40篇：法则之主",
+          "chapter_range": [
+            1161,
+            1190
+          ],
+          "power_span": "法则境后期 → 主宰境",
+          "location": "法则核心",
+          "main_conflict": "成为法则之主，掌控神界法则"
+        },
+        {
+          "title": "第41篇：神界新序",
+          "chapter_range": [
+            1191,
+            1220
+          ],
+          "power_span": "主宰境初期",
+          "location": "神界",
+          "main_conflict": "建立新的神界秩序"
+        },
+        {
+          "title": "第42篇：跨界者",
+          "chapter_range": [
+            1221,
+            1250
+          ],
+          "power_span": "主宰境中期",
+          "location": "神界→虚空",
+          "main_conflict": "发现其他位面的跨界者"
+        },
+        {
+          "title": "第43篇：虚空探索",
+          "chapter_range": [
+            1251,
+            1280
+          ],
+          "power_span": "主宰境中期 → 后期",
+          "location": "虚空",
+          "main_conflict": "探索虚空中的上古遗迹"
+        },
+        {
+          "title": "第44篇：虚空霸主",
+          "chapter_range": [
+            1281,
+            1310
+          ],
+          "power_span": "主宰境后期 → 超脱境",
+          "location": "虚空深处",
+          "main_conflict": "虚空霸主争夺"
+        },
+        {
+          "title": "第45篇：超脱之门",
+          "chapter_range": [
+            1311,
+            1340
+          ],
+          "power_span": "超脱境初期",
+          "location": "虚空·超脱之门",
+          "main_conflict": "推开超脱之门，进入更高维度"
+        }
+      ]
+    },
+    "第四卷：独断纪元": {
+      "title": "第四卷：独断纪元",
+      "volume_number": 4,
+      "chapter_range": [
+        1801,
+        2000
+      ],
+      "chapter_count": 200,
+      "power_range": [
+        "回顾",
+        "永恒"
+      ],
+      "location_range": [
+        "回忆",
+        "一切"
+      ],
+      "conflict_range": [
+        "回顾凡间岁月，长生录的第一次重大升级",
+        "最终的归宿——长生即是永恒"
+      ],
+      "parts": [
+        {
+          "title": "第61篇：回忆录·凡间篇",
+          "chapter_range": [
+            1801,
+            1830
+          ],
+          "power_span": "回顾",
+          "location": "回忆",
+          "main_conflict": "回顾凡间岁月，长生录的第一次重大升级"
+        },
+        {
+          "title": "第62篇：回忆录·仙界篇",
+          "chapter_range": [
+            1831,
+            1860
+          ],
+          "power_span": "回顾",
+          "location": "回忆",
+          "main_conflict": "回顾仙界岁月，长生录的第二阶段"
+        },
+        {
+          "title": "第63篇：回忆录·灵界篇",
+          "chapter_range": [
+            1861,
+            1890
+          ],
+          "power_span": "回顾",
+          "location": "回忆",
+          "main_conflict": "回顾灵界岁月，长生录的第三阶段"
+        },
+        {
+          "title": "第64篇：回忆录·神界篇",
+          "chapter_range": [
+            1891,
+            1920
+          ],
+          "power_span": "回顾",
+          "location": "回忆",
+          "main_conflict": "回顾神界岁月，长生录的第四阶段"
+        },
+        {
+          "title": "第65篇：回忆录·超脱篇",
+          "chapter_range": [
+            1921,
+            1950
+          ],
+          "power_span": "回顾",
+          "location": "回忆",
+          "main_conflict": "回顾超脱之旅，长生录的第五阶段"
+        },
+        {
+          "title": "第66篇：新纪元",
+          "chapter_range": [
+            1951,
+            1980
+          ],
+          "power_span": "无量境",
+          "location": "新宇宙",
+          "main_conflict": "在新纪元中重新开始，但带着所有经验"
+        },
+        {
+          "title": "第67篇：终章·长生",
+          "chapter_range": [
+            1981,
+            2000
+          ],
+          "power_span": "永恒",
+          "location": "一切",
+          "main_conflict": "最终的归宿——长生即是永恒"
+        }
+      ]
+    }
+  }
+}

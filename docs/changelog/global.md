@@ -1,0 +1,139 @@
+# 全局变更记录 — 《苟在异界长生久视》
+
+## 2026-06-21 — 项目初始化
+
+### 新增
+- 项目管线初始化：目录结构、基础配置
+- `build/dict/world.json` — 世界观设定（力量体系/地图/势力）
+- `build/dict/characters.json` — 角色设定（主角+14名主要角色）
+- `build/pages/volume-outline.json` — 67卷卷纲（第1版）
+- `build/pages/macro-architecture.json` — 2000章完整架构
+- `build/pages/plot-threads.json` — 9条剧情线设计
+- `build/pages/framing.json` — 章节框架配置
+- `build/pages/chapter-plans/` — 逐章细纲
+- `build/content/chapters/ch001-ch003` — 前三章手写版
+- `build/content/chapters/ch004-ch2000` — 批量生成版（bulk_generator_v2）
+- `build/scripts/` — 25+ 管线脚本
+- `build/output/` — HTML/DOCX/EPUB/TXT 导出
+- `build/output/stats/` — 质量检测报告（ch001-ch999）
+- `build/memory/` — 三层记忆系统
+- `build/canon/` — 一致性档案
+- `build/director/` — AI统筹规划
+- `build/dashboard/` — Web仪表盘
+- `build/workspace/` — 运行态管理
+- `docs/arcs/arc-{1..4}/` — 分篇文档
+- `docs/system/architecture.md` — 系统架构说明
+
+### 创作规格
+- 单章字数目标：2000-4000字
+- 总规划：2000章 · 67卷
+- 首发平台：待定
+
+## 2026-06-24 — 质量优化阶段（P0-P2）
+
+### 已完成
+- `novel.MEMORY.md` 数据全面更新
+- 质量检测覆盖：ch001-ch2000 全线覆盖（2000章）
+- ch2000 终章修复：删除模板扩展污染
+- ch001-ch003 恢复：从备份恢复
+- `docs/changelog/global.md` — 创建
+
+### 发现的问题
+| 问题 | 影响 |
+|------|------|
+| 对话占比极低（术改造前） | 2000/2000 |
+| 缺少章末钩子 | 1986/2000 |
+| 节奏失控（ch015即元婴） | ch011-030 |
+
+## 2026-06-25 — 前50章完整重写（新设定版）
+
+### 完成
+- ✅ **ch001-050 全部按新设定重写:** 纪元天道残魂·长生录（阴阳博弈盘）
+- ✅ 力量严格遵守 **凡人期**（无越级/筑基/结丹）
+- ✅ 风格统一：不杀人诛心 + 无厘头弄拙成巧
+- ✅ 每5章一个反转块，前4弄拙第5成巧
+- ✅ 残魂升级线：沉睡→闪烁→半醒→正式觉醒→完整对话
+- ✅ 寿元机制：初始100点，增减逻辑对齐新设定
+- ✅ 50章规划文档 `docs/arcs/arc-1/plan-ch001-050.md`
+- ✅ 金手指定稿文档 `docs/system/golden-finger.md`
+
+### 10个反转块速览
+| 块 | 章节 | 核心反转 | 残魂状态 |
+|----|------|---------|---------|
+| 块1 | ch001-005 | 测试面板→撞掌门→仓库→账本→立功 | 沉睡 |
+| 块2 | ch006-010 | 考核垫底→态度端正→提组长→后勤→反转 | 面板闪烁 |
+| 块3 | ch011-015 | 当导师→教笨法→差生进步→教材→成名 | 半睡半醒 |
+| 块4 | ch016-020 | 猎妖队→怕死选偏路→预判大师→枯木老人 | 第一句"你这怂包" |
+| 块5 | ch021-025 | 站太直被点名→被迫发言→站队→政治新星 | 频繁吐槽 |
+| 块6 | ch026-030 | 苏小蛮接近→双面板→藏书阁→枯木警告 | 提到"上一纪元" |
+| 块7 | ch031-035 | **残魂正式觉醒**→发任务→拒绝→惩罚→弄拙成巧 | ⭐ 完整觉醒 |
+| 块8 | ch036-040 | 阴阳博弈成形→讨价还价→临界任务→默契 | 双向操控 |
+| 块9 | ch041-045 | 外门冲突→借刀杀人→**诛心初现**→数据暴涨 | 修复度10% |
+| 块10 | ch046-050 | 面板99%→突破抉择→残魂秘密→高潮→离开宗门 | 🔥 修复度10%+规则感知 |
+
+### ch050篇末高潮
+- 后山禁地石碑：**"天道已死，传承者当立"**
+- 残魂秘密揭晓一角（利用主角复活）
+- 主角选第四路：离开青云宗
+- 篇末钩子：主角第一次主动选择——不是跑路，是走自己的路
+
+### 世界观完善
+- `build/dict/world.json` v2.0 — 从"剑道独尊"完全重建为"长生纪"
+- 卖点/主题/基调 三维度补充
+- 5层界域体系（凡间界→超脱）
+- 7大势力详细设定
+- 67卷完整时间线
+
+### 数据体系
+- `build/dashboard/noveldb.py` — 统一数据模型（448行）
+- 封装所有JSON CRUD + 版本管理 + 审核引擎
+- Dashboard 完全基于 NovelDB，不再散乱读取
+
+### 编辑器审核面板（新增）
+- 综合评分卡片（字数/对话率/状态）
+- 爽点检测（打脸/升级/获得宝物/身份揭晓等）
+- 章末钩子分类检测（8种类型）
+- 节奏分析（段落分布/张力切换）
+- 待改进列表（分级显示ERROR/WARNING/INFO）
+
+### ch011-100 规划
+- 原有 arc-outline.json 仅3章有内容 → 补全为 **91/100章**
+- 划分6个阶段：导师生涯→外门暗流→引气准备→引气入体→篇末高潮
+- 每章含标题/场景/任务/剧情/出场角色
+
+### ch011-030 正文重写
+- 20章全部重写，替换原"元婴期/秒杀/越级"失控内容
+- 力量重置为 **凡人→炼气一层**（慢节奏苟道流）
+- 每章对话≥15%、章末有钩子、开头有悬念
+- 新增角色：苏小蛮（双面板设定）、林轩（隐藏单灵根）、枯木老人
+
+### Dashboard 修复
+- 路由bug修复（/full 被通用匹配吞掉）
+- 统计逻辑修正（written=优化数而非文件存在数）
+- 同步警告移除
+- 章节树展开到每章（可点击编辑）
+- 设定页正确显示卖点/主题/基调
+
+### 钩子补全
+- ch007 章末钩子增强（监视/秘密关键词）
+- ch010 章末钩子增强（接下来/究竟关键词）
+
+## 2026-07-25 — Loop Engineering 管线审查与加固
+
+### 新增
+- `analysis/loop-engineering-audit-2026-07-25.md` — 写作管线审查报告。
+- `build/scripts/nwd_utils.py` — 共享 `.nwd` 工具，统一章节解析、数字排序、范围过滤与原子写入。
+
+### 变更
+- `build/scripts/export_pipeline.py`：改为数字章节排序，`--chapters`、`--single`、`--output`、`--platform`、`--stats` 参数经 argparse 统一处理。
+- `build/scripts/quality_gate_v2.py`：复用共享章节排序与范围解析，避免字符串排序导致的章节顺序偏差。
+- `build/scripts/workflow_pipeline.py`：工作流数据库与章节文件改为原子写入；优化稿覆盖与最终发布前保留快照；子进程失败会返回错误状态。
+
+### 修复
+- 修复 `export_pipeline.py txt --chapters 21-25` 误导出全部 2000 章的问题；现在仅导出 ch021-ch025。
+
+### 验证
+- `python -m py_compile build\scripts\nwd_utils.py build\scripts\workflow_pipeline.py build\scripts\quality_gate_v2.py build\scripts\export_pipeline.py`
+- `python build\scripts\quality_gate_v2.py --chapters 21-25`
+- `python build\scripts\export_pipeline.py txt --chapters 21-25 --output build\output\exports\txt_range_test`
+- `python build\scripts\workflow_pipeline.py --status 21`
