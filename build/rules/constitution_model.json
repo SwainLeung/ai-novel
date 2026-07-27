@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "description": "Arboris-Novel Constitution Model - 用于故事写作的全局约束系统",
+  "fields": {
+    "core_theme": {
+      "type": "string",
+      "description": "核心主题，如时间是最公平的武器"
+    },
+    "genre": {
+      "type": "string",
+      "description": "故事类型，如修仙/凡人流/苟道流"
+    },
+    "core_conflict": {
+      "type": "string",
+      "description": "核心冲突，如主角与天道系统的根本矛盾"
+    },
+    "story_direction": {
+      "type": "string",
+      "description": "故事走向"
+    },
+    "core_values": {
+      "type": "string",
+      "description": "核心价值观"
+    },
+    "pov_type": {
+      "type": "string",
+      "description": "叙事视角类型，如第三人称有限"
+    },
+    "pov_character": {
+      "type": "string",
+      "description": "主视角角色"
+    },
+    "pov_restrictions": {
+      "type": "string",
+      "description": "POV限制，如不能写其他角色的内心想法"
+    },
+    "target_age_group": {
+      "type": "string",
+      "description": "目标年龄组"
+    },
+    "reading_level": {
+      "type": "string",
+      "description": "阅读水平"
+    },
+    "violence_rating": {
+      "type": "string",
+      "description": "暴力内容分级"
+    },
+    "romance_rating": {
+      "type": "string",
+      "description": "情感/性内容分级"
+    },
+    "overall_tone": {
+      "type": "string",
+      "description": "整体基调"
+    },
+    "realism_level": {
+      "type": "string",
+      "description": "现实程度"
+    },
+    "language_style": {
+      "type": "string",
+      "description": "语言风格"
+    },
+    "world_type": {
+      "type": "string",
+      "description": "世界设定类型"
+    },
+    "power_system": {
+      "type": "text",
+      "description": "力量/魔法系统详细描述"
+    },
+    "world_rules": {
+      "type": "json",
+      "description": "世界规则JSON对象"
+    },
+    "forbidden_content": {
+      "type": "array",
+      "description": "禁忌内容列表"
+    },
+    "allowed_character_types": {
+      "type": "array",
+      "description": "允许的角色类型"
+    },
+    "character_power_limits": {
+      "type": "text",
+      "description": "角色能力上限"
+    },
+    "allowed_relationship_types": {
+      "type": "array",
+      "description": "允许的关系类型"
+    },
+    "allowed_plot_types": {
+      "type": "array",
+      "description": "允许的喜剧类型"
+    },
+    "twist_frequency": {
+      "type": "string",
+      "description": "转折频率"
+    },
+    "foreshadowing_rules": {
+      "type": "text",
+      "description": "伏笔规则"
+    },
+    "time_span": {
+      "type": "string",
+      "description": "时间跨度"
+    },
+    "geographical_scope": {
+      "type": "string",
+      "description": "地理范围"
+    },
+    "time_flow": {
+      "type": "string",
+      "description": "时间流动方式"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "version": "2.0",
+  "extended_with_arboris_fields": true,
+  "fields": {
+    "global_summary": {
+      "type": "text",
+      "max_len": 2000,
+      "description": "全局摘要，每章定稿后更新"
+    },
+    "plot_arcs": {
+      "type": "json",
+      "description": "剧情线追踪（未回收伏笔、主线矛盾、角色弧线）"
+    },
+    "story_timeline_summary": {
+      "type": "text",
+      "description": "故事时间线摘要"
+    },
+    "last_updated_chapter": {
+      "type": "int",
+      "default": 0,
+      "description": "最后更新的章节号"
+    },
+    "version": {
+      "type": "int",
+      "default": 1,
+      "description": "乐观锁版本号"
+    },
+    "extra": {
+      "type": "json",
+      "description": "扩展字段"
+    },
+    "character_state_refs": {
+      "type": "array",
+      "description": "本章节活跃的角色ID列表，用于加载CharacterState"
+    }
+  },
+  "integration_note": "与 build/memory/longterm/ 中的现有 memory_bank.json 整合时需注意字段映射关系"
+}

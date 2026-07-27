@@ -1,0 +1,59 @@
+{
+  "version": "2.0",
+  "based_on_arboris_v1.1.3": true,
+  "integrated_fields": {
+    "suspense_density": {
+      "description": "悬念密度：compact/gradual/explosive/relaxed"
+    },
+    "foreshadowing_ops": {
+      "description": "伏笔操作：plant/reinforce/payoff/none，可逗号分隔"
+    },
+    "cognitive_twist_level": {
+      "description": "认知颠覆等级1-5，控制反转强度"
+    },
+    "chapter_function": {
+      "description": "章节功能：progression/turning/revelation/buildup/climax/resolution/interlude"
+    },
+    "emotional_arc": {
+      "description": "情感基调迁移，如\"怀疑→恐惧→决绝\""
+    },
+    "beat_sheet": {
+      "description": "详细场景节拍表（JSON）"
+    },
+    "mission_constraints": {
+      "description": "must_include/must_not_include/word_budget/pov_character"
+    }
+  },
+  "example": {
+    "chapter_number": 21,
+    "title": "采药为生",
+    "volume": 1,
+    "part": 1,
+    "word_count_target": {
+      "min": 2000,
+      "max": 3000
+    },
+    "tension_target": 5,
+    "style": "mortal",
+    "suspense_density": "gradual",
+    "foreshadowing_ops": "plant",
+    "cognitive_twist_level": 1,
+    "chapter_function": "progression",
+    "emotional_arc": "紧张→疑惑→决心",
+    "beat_sheet": null,
+    "mission_constraints": {
+      "must_include": [
+        "坊市晨景",
+        "与老李对话"
+      ],
+      "must_not_include": [
+        "直接战斗升级"
+      ],
+      "word_budget": {
+        "min": 2000,
+        "max": 3000
+      },
+      "pov_character": "陈默"
+    }
+  }
+}
