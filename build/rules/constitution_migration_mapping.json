@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "description": "Field mapping from build/dict/world.json to build/rules/constitution_model.json",
+  "mappings": [
+    {
+      "source": "world_structure.name",
+      "target": "world_type",
+      "type": "string"
+    },
+    {
+      "source": "power_system.name",
+      "target": "power_system",
+      "type": "text"
+    },
+    {
+      "source": "identity.theme",
+      "target": "core_theme",
+      "type": "string"
+    },
+    {
+      "source": "identity.selling_point",
+      "target": "story_direction",
+      "type": "string"
+    },
+    {
+      "source": "golden_finger.personality",
+      "target": "overall_tone",
+      "type": "string"
+    },
+    {
+      "source": "key_characters.protagonist.name",
+      "target": "pov_character",
+      "type": "string"
+    },
+    {
+      "source": "key_characters.antagonists[0].name",
+      "target": "antagonist_primary",
+      "type": "string"
+    },
+    {
+      "source": "timeline.prologue.event",
+      "target": "inciting_incident",
+      "type": "string"
+    }
+  ],
+  "notes": "This mapping config is used by the migration script to automatically convert existing world.json data into Constitution format."
+}
