@@ -29,6 +29,8 @@ project/
 │   ├── dict/               # 世界观 + 角色 JSON
 │   ├── pages/              # 规划（卷纲/细纲/剧情线）
 │   ├── scripts/            # 管线脚本
+│   │   ├── deepseek_style_integration.py # ★ 风格检测引擎
+│   │   └── quality_gate_v2.py            # 已集成风格检测
 │   └── output/             # 导出产物 + 质量统计
 ├── docs/
 │   ├── arcs/               # 分篇文档
@@ -160,7 +162,6 @@ HOOK_TYPES = {
     '悬念提问': ['接下来怎么办','等待他的是','究竟'],
     '变化突破': ['突破','晋升','觉醒','蜕变'],
     '秘密泄露': ['秘密被','隐藏','不为人知'],
-    '情感冲击': ['泪水','拥抱','离别','再也不'],
 }
 ```
 
@@ -212,6 +213,72 @@ HOOK_TYPES = {
 | 8 | **过度象征** | "这盏灯象征着他的希望" → 删掉象征解读，让读者自己品 |
 | 9 | **破折号硬约束** | 最终文本中不允许有 em dash（—）或 en dash（–），发现一个重写一轮 |
 | 10 | **信息密度均匀** | 每句都有内容 = AI 特征 → 加入 1-2 句废话/重复/无关观察 |
+
+## AI-Nova 集成组件 (已吸收 — 含 DeepSeek API 风格检测)
+
+从 GitHub repo `AI-Novel-Writing-Assistant` 抽取的质量控制、风格引擎组件与 11 条 Anti-AI 规则已全部集成。
+
+### 目录结构
+```
+skills/novel-writing-pipeline/
+├── ai_nova_integration/
+│   ├── __init__.py              # 整合桥接模块 (QualityIntegrationBridge)
+│   ├── quality-audit/
+│   │   ├── models.py            # Pydantic 质量审核模型
+│   │   └── utils.py             # 转换工具函数
+│   ├── style-engine/
+│   │   └── models.py            # Style Detection 模型
+│   └── director-runtime/        # (待扩展)
+└── SKILL.md
+
+build/scripts/
+├── deepseek_style_integration.py # ★ 新增: DeepSeek API + Anti-AI 风格检测引擎
+└── quality_gate_v2.py            # 已自动集成风格检测步骤
+```
+
+### Pipeline 集成（DeepSeek API + dry_run 本地检查）
+
+`build/scripts/deepseek_style_integration.py` 是核心风格检测引擎，包含：
+
+- **11 条 Anti-AI 规则**（从 `defaults.ts` 提取）：4 forbidden + 4 risk + 3 encourage
+- **20 个高频模板词**：仿佛、似乎、命运、真相、不可名状等
+- **`run_style_detection_llm(body)`**：调用 DeepSeek API（需要 `DEEPSEEK_API_KEY`）
+- **`dry_run_style_check(body)`**：本地 regex + 统计模式，无需 API
+
+`quality_gate_v2.py` 已自动集成：`process_chapter_with_quality()` 中内置风格检测步骤，有 API Key 自动调用 DeepSeek，否则走 dry_run。
+
+```python
+from deepseek_style_integration import run_style_detection_llm, dry_run_style_check
+
+# 有 API Key 则调 DeepSeek，否则本地检查
+payload = run_style_detection_llm(body) if os.getenv("DEEPSEEK_API_KEY") else dry_run_style_check(body)
+
+# 遍历检测结果
+for v in payload.violations:
+    print(f"[{v.ruleType}] {v.ruleName}: {v.reason}")
+```
+
+### 桥接模块
+
+```python
+from skills.novel_writing_pipeline.ai_nova_integration import QualityIntegrationBridge
+from skills.novel_writing_pipeline.ai_nova_integration.quality_audit.models import ReviewIssue
+
+bridge = QualityIntegrationBridge()
+# 将 AI-Nova 的风格检测结果转换为现有系统的 ReviewIssue 对象
+style_issues = bridge.integrate_style_detection(style_payload)
+existing_issues.extend(style_issues)
+```
+
+### 特性对齐
+| AI-Nova 特性 | 当前映射方向 | 状态 |
+|-------------|-------------|------|
+| Style Detection Violation → Review Issue | `integrate_style_detection()` 桥接方法 | ✅ 可用 |
+| Anti-AI Rule Catalog (11 条) | `ANTI_AI_RULES` 常量 + `dry_run_style_check()` | ✅ 已实现 |
+| DeepSeek API 风格检测 | `run_style_detection_llm()` | ✅ 已实现 |
+| dry_run 本地检查 | regex + 统计模式 | ✅ 已实现 |
+| 高频模板词检测 (20 词) | `HIGH_FREQ_TEMPLATE_WORDS` | ✅ 已实现 |
+| LightAuditOutput 流程 | ⏸️ 待适配 (light_assessment_result 可用) |
 
 ## Dashboard 界面规范
 

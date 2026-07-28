@@ -26,6 +26,17 @@ sys.stdout.reconfigure(encoding='utf-8')
 
 from nwd_utils import count_cn_chars, iter_chapter_files, parse_chapter_range
 
+# === AI-NOVA 风格引擎集成 ===
+try:
+    from skills.novel_writing_pipeline.ai_nova_integration.style_engine.models import (
+        StyleDetectionPayload, StyleDetectionViolation, StyleRuleTypeEnum, SeverityEnum
+    )
+    from skills.novel_writing_pipeline.ai_nova_integration import QualityIntegrationBridge
+    AI_NOVA_INTEGRATED = True
+except ImportError:
+    AI_NOVA_INTEGRATED = False
+    # 风格检测由 deepseek_style_integration.py 独立处理（含退化模式）
+
 # 保留原始 quality_gate.py 的全部逻辑
 # 以下是增强部分
 
@@ -213,7 +224,42 @@ def process_chapter_with_quality(filepath, auto_repair=False):
 
     # 增强检查
     extra_issues = check_additional_standards(ch_num, body, meta)
+    
+    # === AI-NOVA 风格引擎集成（DeepSeek + Anti-AI 规则） ===
+    if body:
+        try:
+            from deepseek_style_integration import run_style_detection_llm, dry_run_style_check
 
+            # 有 API Key 则调用 DeepSeek，否则使用本地快速模式
+            if os.getenv("DEEPSEEK_API_KEY"):
+                style_payload = run_style_detection_llm(body)
+            else:
+                style_payload = dry_run_style_check(body)
+
+            # 将风格检测结果合并到 extra_issues
+            for v in style_payload.violations or []:
+                # 安全提取 severity（兼容 pydantic Enum 和 SimpleNamespace 退化）
+                sev_val = v.severity.value if hasattr(v.severity, 'value') else v.severity
+                level_map = {"high": "WARNING", "medium": "INFO", "low": "INFO"}
+                cat_val = v.issueCategory.value if hasattr(v.issueCategory, 'value') else v.issueCategory
+
+                extra_issues.append({
+                    "level": level_map.get(sev_val, "INFO"),
+                    "category": f"style_{cat_val or 'expression'}",
+                    "message": f"[{v.ruleName}] {v.reason[:100]}",
+                    "suggestion": v.suggestion[:300] if v.suggestion else "请检查风格",
+                    "auto_fixable": v.canAutoRewrite,
+                })
+
+            if style_payload.violations:
+                print(f"  🎯 风格检测: {len(style_payload.violations)} 个问题 (riskScore={style_payload.riskScore})")
+
+        except ImportError as e:
+            if AI_NOVA_INTEGRATED:
+                print(f"⚠️ deepseek_style_integration 模块未找到: {e}")
+        except Exception as e:
+            print(f"⚠️ 风格检测异常: {e}")
+    
     # 自动修复
     if auto_repair:
         fix_count = auto_fix_nwd(filepath)
