@@ -199,3 +199,9 @@
 ### 约定
 - 明确 6 步章节主流程：Step 1 AI 初稿 → Step 2 人工初审 → Step 3 AI 对比 → Step 4 AI 优化 → Step 5 人工审批 → Step 6 质量门禁与最终定稿。
 - 区分已实现能力与未来规划，后续 workflow 变化按文档内维护约定同步更新。
+
+## 2026-07-28 — Workflow 版本迭代约束
+
+### 变更
+- `docs/system/workflow.md` 升级至 `v1.1.0`。
+- 增加 `MAJOR.MINOR.PATCH` 版本规则：流程节点、分支、门禁、状态、输入、输出或责任边界发生变化时，必须同步迭代版本并更新 changelog。
