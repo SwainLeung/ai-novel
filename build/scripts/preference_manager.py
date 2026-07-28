@@ -8,6 +8,7 @@ preference_manager.py - 偏好管理系统
 
 import json
 import os
+from pathlib import Path
 from datetime import datetime
 from typing import Dict, Any, Optional, List
 
@@ -15,8 +16,9 @@ from typing import Dict, Any, Optional, List
 class PreferenceManager:
     """偏好管理器，加载并持久化用户创作偏好"""
     
-    def __init__(self, pref_path: str = "build/preferences/user-preferences.json"):
-        self.pref_path = pref_path
+    def __init__(self, pref_path: Optional[str] = None):
+        default_path = Path(__file__).resolve().parents[2] / "build" / "memory" / "preferences" / "user-preferences.json"
+        self.pref_path = str(Path(pref_path) if pref_path else default_path)
         self.data = self._load()
     
     def _load(self) -> Dict[str, Any]:
@@ -49,7 +51,8 @@ class PreferenceManager:
     
     def _save(self):
         """保存偏好文件"""
-        self.data["preferences"]["updatedAt"] = datetime.now().strftime("%Y-%m-%d")
+        Path(self.pref_path).parent.mkdir(parents=True, exist_ok=True)
+        self.data["updatedAt"] = datetime.now().strftime("%Y-%m-%d")
         self.data["metadata"]["lastAccessTime"] = datetime.now().isoformat()
         with open(self.pref_path, 'w', encoding='utf-8') as f:
             json.dump(self.data, f, ensure_ascii=False, indent=2)
@@ -102,10 +105,11 @@ class PreferenceManager:
         prefs = self.data["preferences"]["favoriteGenres"]
         suggested = [g for g in prefs if g in all_genres]
         remaining = [g for g in all_genres if g not in prefs]
-        
+
         from random import shuffle
         shuffle(remaining)
-        return suggested[:min(limit - len(remaining), len(remaining))] + remaining[:min(len(remaining), limit - len(suggested))]
+        remaining_slots = max(0, limit - len(suggested))
+        return suggested[:limit] + remaining[:remaining_slots]
     
     def create_project_directory(self, timestamp: str, novel_name: str) -> str:
         """按标准创建项目目录格式"""

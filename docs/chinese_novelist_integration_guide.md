@@ -4,7 +4,7 @@
 
 **整合方式：**
 1. `build/scripts/preference_manager.py` - 提供跨会话学习用户偏好的核心类
-2. `build/preferences/user-preferences.json` - 存储偏好数据的标准格式
+2. `build/memory/preferences/user-preferences.json` - 存储偏好数据的标准格式
 3. 在 NovelForge 的 Phase 0（初始化）加载偏好，并用于：
    - 选项排序（ favoriteGenres 中的题材优先显示）
    - 个性化欢迎语（"欢迎回来！基于你的习惯..."）

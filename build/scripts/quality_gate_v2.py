@@ -162,7 +162,7 @@ def generate_quality_report(chapter_num, cn_chars, basic_issues, extra_issues):
     report = {
         'chapter': chapter_num,
         'word_count': cn_chars,
-        'passed': check_word_count(cn_chars),
+        'passed': check_word_count(cn_chars)[0],
         'issues': basic_issues + extra_issues,
         'score': calculate_score(cn_chars, basic_issues, extra_issues),
     }

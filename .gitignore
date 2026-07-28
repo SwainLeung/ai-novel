@@ -16,3 +16,6 @@ build/output/~$*
 # Nested third-party repositories kept outside the top-level import
 NovelForge/
 novelWriter/
+
+# Nested imported repositories
+libs/ai-nova-assistant/

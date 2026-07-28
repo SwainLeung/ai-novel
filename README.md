@@ -10,7 +10,7 @@ soul: D:\AI novel\novel.SOUL.md
 
 **项目：** 《苟在异界长生久视》（又名 长生纪）  
 **状态：** ✅ 正文 2000 章全部生成 | ✅ 前 30 章优化完成 | ✅ 数据体系搭建  
-**最新更新：** 2026-07-25
+**最新更新：** 2026-07-28
 
 ---
 
@@ -35,6 +35,12 @@ soul: D:\AI novel\novel.SOUL.md
 - 以 卷(Volume)→篇(Part)→章(Chapter) 三级结构展示
 - 进度追踪 / 在线编辑 / 世界观管理 / 伏笔追踪 / 审核面板
 - 每章审核：爽点检测 · 钩子检测 · 节奏分析 · 综合评分
+
+### 近期更新（2026-07-27—2026-07-28）
+- 完成 Arboris-Novel 特性整合：Constitution 设定约束、一致性检查、角色状态、时间线、伏笔记忆，以及旧 `world.json` / `.nwd` 迁移工具。
+- 接入 AI-Nova 风格质量控制：11 条 Anti-AI 规则、DeepSeek API 风格检测、本地 `dry_run` 检查、章节字数检查、偏好管理与“三大黄金法则”验证。
+- 新增集成说明：`docs/chinese_novelist_integration_guide.md`；后续整合计划：`docs/future_arboris_integration_plan.json`。
+- 完整变更记录见：`docs/changelog/global.md`。
 
 ### 🗄️ NovelDB 数据模型
 - 统一 10+ JSON 文件的 CRUD 接口

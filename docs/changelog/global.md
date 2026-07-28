@@ -148,3 +148,43 @@
 - 修改前检查 `git status --short --branch`，必要时执行 `git pull --ff-only origin main`。
 - 涉及功能、管线、正文批量处理或协作规则的变更，需要同步更新 `docs/changelog/global.md`。
 - 若推送失败，最终回复必须说明失败原因、当前 commit hash、未推送状态和可继续执行的命令。
+
+## 2026-07-27 — Arboris-Novel 能力整合
+
+### 新增
+- `build/rules/constitution_model.json`、`build/rules/constitution.json`：将世界观、创作约束和禁用内容集中为 Constitution 规则层。
+- `build/services/`：新增角色状态、时间线、知识检索与章节上下文服务。
+- `build/memory/longterm/foreshadowing.json`、`build/memory/project_memory_template.json`：补充伏笔账本和项目记忆模板。
+- `build/scripts/integration_bridge.py`、`build/scripts/integration_demo.py`、`build/scripts/arboris_integration_demo.py`：提供整合桥接与演示入口。
+- `build/scripts/constitution_migrate.py`、`build/scripts/nwd_conversion.py`：支持旧 `world.json` 迁移和 ChapterBlueprint ↔ `.nwd` 转换。
+- `docs/future_arboris_integration_plan.json`：记录 LLM 语义一致性检查、流水线挂接、旧项目迁移和 novelWriter 深度集成计划。
+
+### 变更
+- `build/scripts/consistency_service.py` 完成四维度一致性检查：设定、角色状态、剧情逻辑和伏笔回收，并按 `CRITICAL/MAJOR/MINOR` 分级。
+- 章节规划模板增加悬念密度、认知反转、伏笔操作等 ChapterBlueprint 字段。
+
+## 2026-07-28 — AI-Nova 风格质量控制整合
+
+### 新增
+- `build/scripts/deepseek_style_integration.py`：11 条 Anti-AI 规则、模板词检测、DeepSeek API 检查和无 API 的 `dry_run` 模式。
+- `build/scripts/chapter_wordcount_checker.py`：章节中文字符统计及 Markdown 正文提取。
+- `build/scripts/preference_manager.py`、`build/memory/preferences/user-preferences.json`：跨会话创作偏好保存。
+- `build/rules/golden_rules.py`：展示而非讲述、冲突驱动、悬念钩子三条黄金法则验证器。
+- `skills/novel-writing-pipeline/ai_nova_integration/`：风格检测与质量审核模型、兼容桥接模块。
+- `docs/chinese_novelist_integration_guide.md`：中文网文质量规则与现有管线的接入说明。
+
+### 变更
+- `build/scripts/quality_gate_v2.py` 已在章节质量门禁中接入风格检测：有 `DEEPSEEK_API_KEY` 时调用 DeepSeek，否则自动使用本地 `dry_run`。
+- `skills/novel-writing-pipeline/SKILL.md` 补充 AI-Nova 组件目录、调用示例和能力状态。
+
+## 2026-07-28 — 工作区盘点与维护优化
+
+### 已整理
+- 修正 AI-Nova 质量桥接脚本的模块路径、风格违规模型字段、报告列表初始化和旧拼写兼容。
+- 修正偏好管理器默认路径，使其指向 `build/memory/preferences/user-preferences.json`。
+- 修正偏好推荐列表的配额计算，以及质量报告 `passed` 字段错误写入二元组的问题。
+- 将嵌套第三方仓库 `libs/ai-nova-assistant` 加入主仓库忽略规则，避免误跟踪其完整源码和自身 `.git` 目录。
+- 修复 Arboris 演示脚本当前工作区版本缺失 `os` 导入的问题。
+
+### 待整理
+- `build/output/stats/ch021_quality.json`、`ch023_quality.json`、`ch024_quality.json`、`ch025_quality.json` 仍是工作区未提交的质量报告更新；应与对应质量门禁运行结果一起确认后提交。
