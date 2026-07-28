@@ -27,6 +27,7 @@ docs/
 ├── system/                 ← 系统文档
 │   ├── architecture.md    架构说明
 │   ├── workflow.md        整体 workflow 分层、主流程和 Mermaid 图
+│   ├── workflow-overview.mmd  整体系统主流程 Mermaid 源文件
 │   ├── anti-ai-review-gate.md  Anti-AI 内部评审 Gate
 │   └── scripts.md         脚本手册
 └── changelog/              ← 全局变更记录

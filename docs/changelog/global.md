@@ -230,3 +230,12 @@
 - `python build\\scripts\\anti_ai_review_gate.py --self-test`
 - `python build\\scripts\\anti_ai_review_gate.py --chapters 1-5`
 - `python build\\scripts\\quality_gate_v2.py --chapters 1-5`
+
+## 2026-07-28 — 整体系统 Workflow Mermaid 归档
+
+### 变更
+- 新增 `docs/system/workflow-overview.mmd`，作为整体系统主流程的 Mermaid 源文件。
+- 主流程补齐：项目治理 → 宏观规划 → 章节生产 → 人工初审 → AI 对比/优化 → 质量门禁 → Anti-AI Gate → Web UI 人工确认 → 一致性检查 → 锁定同步 → 导出发布 → 反馈回写。
+- `docs/system/workflow.md` 同步嵌入图和源文件维护约定。
+- `README.md` 增加整体 workflow 和 Mermaid 源文件入口。
+- `docs/system/workflow.md` 从 `v1.3.0` 迭代到 `v1.4.0`。

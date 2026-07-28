@@ -1,0 +1,32 @@
+%% AI Novel 整体系统主流程
+%% 版本：v1.4.0
+%% 维护：流程语义变化时同步更新 workflow.md、README.md 和 global.md
+
+flowchart TD
+    A[项目设定与治理\nSOUL / world / characters / constitution] --> B[宏观规划\n卷 / 篇 / 阶段 / 剧情线]
+    B --> C[章节计划与 Blueprint\n目标 / 场景 / 角色 / 伏笔 / 时间线]
+    C --> D[上下文装配\n长期记忆 + 中期记忆 + 当前章状态]
+    D --> E[Step 1 AI 生成初稿\n写入 .nwd + 版本快照]
+    E --> F{Step 2 人工初审}
+    F -->|修改并保存| G[Step 3 AI 对比\n原稿 vs 人工稿]
+    F -->|方向不符| E
+    G --> H[Step 4 AI 逐项优化\n风格 / 钩子 / 节奏 / 一致性]
+    H --> I{Step 5 人工审批优化稿}
+    I -->|退回修改| F
+    I -->|批准进入定稿| J[Step 6 形成定稿候选]
+    J --> K[质量门禁\n字数 / 格式 / 网文表现 / 黄金法则]
+    K --> L{质量通过?}
+    L -->|否| H
+    L -->|是| M[Anti-AI Review Gate\n一般 / 优秀 / 高级]
+    M -->|BLOCKED| H
+    M -->|通过内部 Gate| N[Web UI 审核面板\n证据 / 风险 / 自然度 / 下一步动作]
+    N --> O{人工确认发布?}
+    O -->|否，继续修改| H
+    O -->|是| P[一致性与事实检查\nConstitution / 角色 / 时间线 / 伏笔]
+    P --> Q{一致性通过?}
+    Q -->|否| H
+    Q -->|是| R[锁定版本并同步事实\ncanon / memory / workflow / dashboard]
+    R --> S[导出交付产物\nTXT / DOCX / HTML / EPUB]
+    S --> T[发布或内部验收]
+    T --> U[反馈回写\n质量报告 / 人工意见 / 读者反馈 / 下一章计划]
+    U --> C

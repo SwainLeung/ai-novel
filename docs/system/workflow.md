@@ -5,10 +5,10 @@
 | 字段 | 内容 |
 |---|---|
 | 文档定位 | 项目级 workflow 总览，不替代具体脚本手册 |
-| 当前版本 | v1.3.0 |
+| 当前版本 | v1.4.0 |
 | 最后更新 | 2026-07-28 |
 | 适用范围 | 从项目规划到章节生成、审核、定稿、导出和反馈回写 |
-| 事实来源 | `README.md`、`docs/system/architecture.md`、`build/scripts/` |
+| 事实来源 | `README.md`、`docs/system/architecture.md`、`build/scripts/`、`workflow-overview.mmd` |
 
 ## 1. 文档目的
 
@@ -139,29 +139,36 @@
 
 ```mermaid
 flowchart TD
-    A[项目设定与治理\nSOUL / world / characters / constitution] --> B[宏观规划\n卷篇阶段剧情线]
+    A[项目设定与治理\nSOUL / world / characters / constitution] --> B[宏观规划\n卷 / 篇 / 阶段 / 剧情线]
     B --> C[章节计划与 Blueprint\n目标 / 场景 / 角色 / 伏笔 / 时间线]
-    C --> D[装配写作上下文\n长期记忆 + 中期记忆 + 当前章状态]
-    D --> E[Step 1 AI 生成初稿\n写入 .nwd 并保留快照]
+    C --> D[上下文装配\n长期记忆 + 中期记忆 + 当前章状态]
+    D --> E[Step 1 AI 生成初稿\n写入 .nwd + 版本快照]
     E --> F{Step 2 人工初审}
     F -->|修改并保存| G[Step 3 AI 对比\n原稿 vs 人工稿]
-    F -->|退回重写| E
-    G --> H[Step 4 AI 逐项优化\n风格 / 钩子 / 节奏 / 一致性建议]
-    H --> I{Step 5 人工审批}
-    I -->|不通过| F
-    I -->|通过| J[Step 6 最终定稿]
-    J --> K[质量门禁\n字数 / 格式 / 风格 / 黄金法则]
+    F -->|方向不符| E
+    G --> H[Step 4 AI 逐项优化\n风格 / 钩子 / 节奏 / 一致性]
+    H --> I{Step 5 人工审批优化稿}
+    I -->|退回修改| F
+    I -->|批准进入定稿| J[Step 6 形成定稿候选]
+    J --> K[质量门禁\n字数 / 格式 / 网文表现 / 黄金法则]
     K --> L{质量通过?}
     L -->|否| H
-    L -->|是| M[一致性与事实检查\nConstitution / 角色 / 时间线 / 伏笔]
-    M --> N{一致性通过?}
-    N -->|否| H
-    N -->|是| O[锁定版本并同步事实\ncanon / memory / workflow / dashboard]
-    O --> P[导出交付产物\nTXT / DOCX / HTML / EPUB]
-    P --> Q[发布或内部验收]
-    Q --> R[反馈回写\n质量报告 / 读者反馈 / 下一章计划]
-    R --> C
+    L -->|是| M[Anti-AI Review Gate\n一般 / 优秀 / 高级]
+    M -->|BLOCKED| H
+    M -->|通过内部 Gate| N[Web UI 审核面板\n证据 / 风险 / 自然度 / 下一步动作]
+    N --> O{人工确认发布?}
+    O -->|否，继续修改| H
+    O -->|是| P[一致性与事实检查\nConstitution / 角色 / 时间线 / 伏笔]
+    P --> Q{一致性通过?}
+    Q -->|否| H
+    Q -->|是| R[锁定版本并同步事实\ncanon / memory / workflow / dashboard]
+    R --> S[导出交付产物\nTXT / DOCX / HTML / EPUB]
+    S --> T[发布或内部验收]
+    T --> U[反馈回写\n质量报告 / 人工意见 / 读者反馈 / 下一章计划]
+    U --> C
 ```
+
+> 主流程 Mermaid 源文件：`docs/system/workflow-overview.mmd`。修改主流程时先改源文件，再同步本节嵌入图。
 
 ### 3.1 主流程的输入输出
 
@@ -385,3 +392,4 @@ Workflow 版本采用 `MAJOR.MINOR.PATCH` 三段式版本号。流程变更必�
 | v1.1.0 | 2026-07-28 | 增加 Workflow 版本迭代规则，要求流程语义变更必须同步升级版本。 |
 | v1.2.0 | 2026-07-28 | 增加 Anti-AI 内部评审 Gate，并接入质量门禁报告。 |
 | v1.3.0 | 2026-07-28 | Web UI 显示 Gate 分级，发布前要求人工确认并阻断 Gate 失败版本。 |
+| v1.4.0 | 2026-07-28 | 抽出整体系统 Mermaid 源文件，并把 Web UI Gate、人工发布确认和反馈回写纳入主流程。 |
