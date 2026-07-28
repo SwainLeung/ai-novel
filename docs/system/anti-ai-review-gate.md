@@ -109,7 +109,18 @@ python build\scripts\anti_ai_review_gate.py --file build\content\chapters\ch021.
 python build\scripts\quality_gate_v2.py --chapters 21-25
 ```
 
-## 7. 与主流程的关系
+## 7. Web UI 人工审核闭环
+
+默认 Dashboard 现在在章节审核面板中显示 Gate 级别、风险分、自然度分、黄金法则合规率、证据和下一步动作。编辑器提供“提交审核并发布”按钮，但发布前必须：
+
+1. Gate 不能是 `BLOCKED` 或 `GATE_ERROR`；
+2. 当前版本先保存为“待审核版”；
+3. 人工确认当前 Gate 级别和修改结果；
+4. 通过确认后才调用版本发布接口。
+
+发布接口也在后端重复校验，不能只依赖前端按钮。默认后端为 `build/dashboard/dashboard_server.py`，FastAPI 路由同步提供 `/api/chapter/{ch}/review-gate`。
+
+## 8. 与主流程的关系
 
 ```mermaid
 flowchart LR
@@ -125,7 +136,7 @@ flowchart LR
     H --> I[Step 6 最终定稿]
 ```
 
-## 8. 更新约定
+## 9. 更新约定
 
 - 新增或删除 Anti-AI 规则：更新 `anti_ai_review_gate.json`、本文件和 changelog；
 - 修改等级阈值：升级 Gate 配置版本，并补充一组回归样本文本；

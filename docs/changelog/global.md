@@ -218,6 +218,14 @@
 - `docs/system/workflow.md` 从 `v1.1.0` 迭代到 `v1.2.0`，将 Anti-AI Gate 纳入质量主流程。
 - Gate 配置从 `v1.0.0` 迭代到 `v1.1.0`，高级级别增加至少 1200 字、80 句的最小样本门槛。
 
+## 2026-07-28 — Web UI 人工审核闭环
+
+### 变更
+- Dashboard 审核面板接入 `anti_ai_review_gate`：展示一般 / 优秀 / 高级、风险分、自然度分、黄金法则合规率和证据。
+- 编辑器增加“提交审核并发布”按钮，发布前保存为“待审核版”，必须人工确认。
+- 默认后端与 FastAPI 后端均提供 `/api/chapter/{ch}/review-gate`；后端发布接口重复阻断 `BLOCKED` / `GATE_ERROR`，避免绕过前端直接发布。
+- `docs/system/workflow.md` 从 `v1.2.0` 迭代到 `v1.3.0`。
+
 ### 验证
 - `python build\\scripts\\anti_ai_review_gate.py --self-test`
 - `python build\\scripts\\anti_ai_review_gate.py --chapters 1-5`

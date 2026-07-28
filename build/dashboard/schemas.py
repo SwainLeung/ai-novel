@@ -90,6 +90,7 @@ class ChapterReview(BaseModel):
     rhythm: ReviewRhythm = ReviewRhythm()
     skill_check: SkillCheckResult = SkillCheckResult()
     style_check: StyleCheck = StyleCheck()
+    anti_ai_review_gate: Optional[dict] = None
     issues: list[ReviewIssue] = []
     status: str = 'draft'
 

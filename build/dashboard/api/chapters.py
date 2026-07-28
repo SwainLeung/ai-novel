@@ -1,8 +1,15 @@
 """API — 章节 CRUD + 审核"""
 import re
+import sys
+from pathlib import Path
 from fastapi import APIRouter, HTTPException
 from noveldb import NovelDB
 from schemas import *
+
+SCRIPTS_DIR = Path(__file__).resolve().parents[2] / 'scripts'
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+from anti_ai_review_gate import evaluate_text
 
 router = APIRouter(prefix='/api/chapter')
 db = NovelDB()
@@ -30,7 +37,24 @@ def get_chapter_review(ch: int):
     result = db.review_chapter(ch)
     if 'error' in result:
         raise HTTPException(404, result['error'])
+    result['anti_ai_review_gate'] = get_review_gate(ch)
     return ChapterReview(**result)
+
+
+def get_review_gate(ch: int, content: str = None):
+    if content is None:
+        path = db.CHAPTERS / f'ch{ch:03d}.nwd'
+        if not path.exists():
+            raise HTTPException(404, '章节不存在')
+        content = path.read_text(encoding='utf-8')
+    match = re.search(r'\[Body\]\s*(.*)', content, re.DOTALL)
+    body = match.group(1).strip() if match else content
+    return evaluate_text(body).to_dict()
+
+
+@router.get('/{ch}/review-gate')
+def get_chapter_review_gate(ch: int):
+    return get_review_gate(ch)
 
 @router.get('/{ch}/impulse')
 def get_chapter_impulse(ch: int):
@@ -61,6 +85,12 @@ def publish_chapter_version(ch: int, data: dict):
     vid = data.get('version_id', '')
     if not vid:
         raise HTTPException(400, 'version_id 必填')
+    if not data.get('human_approved'):
+        raise HTTPException(409, '需要人工审核确认后才能发布')
+    version_path = db.base / 'output' / 'versions' / f'{vid}.nwd'
+    gate = get_review_gate(ch, version_path.read_text(encoding='utf-8') if version_path.exists() else None)
+    if gate.get('gate') in ('BLOCKED', 'GATE_ERROR'):
+        raise HTTPException(409, detail={'message': 'Anti-AI Gate 阻断发布', 'review_gate': gate})
     db.publish_chapter(ch, vid)
     return {'chapter': ch, 'published_version_id': vid, 'ok': True}
 

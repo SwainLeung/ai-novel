@@ -243,6 +243,20 @@ def sync_single_chapter(chapter_num):
 def publish_chapter(chapter_num):
     """一站式发布：质量检查 → 同步联动 → 导出"""
     steps = []
+
+    gate = get_review_gate(chapter_num)
+    gate_ok = gate.get('gate') not in ('BLOCKED', 'GATE_ERROR')
+    steps.append({
+        'step': 'anti_ai_review_gate',
+        'ok': gate_ok,
+        'level': gate.get('level', '一般'),
+        'gate': gate.get('gate', 'GATE_ERROR'),
+        'naturalness_score': gate.get('naturalness_score', 0),
+        'risk_score': gate.get('risk_score', 0),
+        'output': gate.get('next_action', ''),
+    })
+    if not gate_ok:
+        return {'chapter': chapter_num, 'ok': False, 'steps': steps}
     
     # Step 1: 质量检查
     try:
@@ -379,7 +393,35 @@ def get_chapter_list(start,end):
     return result
 
 def generate_review(chapter_num):
-    return _db.review_chapter(chapter_num)
+    result = _db.review_chapter(chapter_num)
+    if isinstance(result, dict) and 'error' not in result:
+        result['anti_ai_review_gate'] = get_review_gate(chapter_num)
+    return result
+
+
+def get_review_gate(chapter_num, content=None):
+    """读取当前章节的 Anti-AI 内部评审 Gate 结果。"""
+    try:
+        if content is None:
+            path = CHAPTERS_DIR / f"ch{chapter_num:03d}.nwd"
+            if not path.exists():
+                return {'gate': 'BLOCKED', 'level': '一般', 'next_action': '章节不存在'}
+            content = path.read_text(encoding='utf-8')
+        body_match = re.search(r'\[Body\]\s*(.*)', content, re.DOTALL)
+        body = body_match.group(1).strip() if body_match else content
+        if str(SCRIPTS_DIR) not in sys.path:
+            sys.path.insert(0, str(SCRIPTS_DIR))
+        from anti_ai_review_gate import evaluate_text
+        return evaluate_text(body).to_dict()
+    except Exception as exc:
+        return {
+            'gate': 'GATE_ERROR',
+            'level': '一般',
+            'risk_score': 0,
+            'naturalness_score': 0,
+            'evidence': [str(exc)],
+            'next_action': '评审 Gate 不可用，禁止直接发布并转人工检查。',
+        }
 
 def ai_write_chapter(chapter_num):
     plan = load_chapter_plan(chapter_num)
@@ -518,6 +560,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._send_json(get_chapter_list(int(params.get('start',[1])[0]),int(params.get('end',[20])[0])))
         elif path.startswith('/api/chapter/') and path.endswith('/review'):
             self._send_json(generate_review(int(path.split('/')[3])))
+        elif path.startswith('/api/chapter/') and path.endswith('/review-gate'):
+            self._send_json(get_review_gate(int(path.split('/')[3])))
         elif path.startswith('/api/chapter/') and path.endswith('/full'):
             ch = int(path.split('/')[3])
             cf = load_chapter_file(ch)
@@ -659,6 +703,13 @@ class DashboardHandler(BaseHTTPRequestHandler):
             vid = data.get('version_id', '')
             if not vid:
                 self._send_json({'error':'version_id 必填'},400); return
+            if not data.get('human_approved'):
+                self._send_json({'error':'需要人工审核确认后才能发布','code':'HUMAN_APPROVAL_REQUIRED'},409); return
+            vpath = VERSIONS_DIR / f"{vid}.nwd"
+            gate_content = vpath.read_text(encoding='utf-8') if vpath.exists() else None
+            gate = get_review_gate(ch, gate_content)
+            if gate.get('gate') in ('BLOCKED', 'GATE_ERROR'):
+                self._send_json({'error':'Anti-AI Gate 阻断发布','code':'REVIEW_GATE_BLOCKED','review_gate':gate},409); return
             pub = _load_published()
             pub[str(ch)] = vid
             _save_published(pub)
