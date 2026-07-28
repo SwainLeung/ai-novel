@@ -205,3 +205,20 @@
 ### 变更
 - `docs/system/workflow.md` 升级至 `v1.1.0`。
 - 增加 `MAJOR.MINOR.PATCH` 版本规则：流程节点、分支、门禁、状态、输入、输出或责任边界发生变化时，必须同步迭代版本并更新 changelog。
+
+## 2026-07-28 — Anti-AI 内部评审 Gate
+
+### 新增
+- `build/rules/anti_ai_review_gate.json`：内部评审阈值配置。
+- `build/scripts/anti_ai_review_gate.py`：合并风格风险、句式结构、重复率、短语多样性和黄金法则，输出一般 / 优秀 / 高级分级。
+- `docs/system/anti-ai-review-gate.md`：GitHub 研究转化、Gate 标准、运行方式和维护约定。
+
+### 变更
+- `build/scripts/quality_gate_v2.py` 写入 `anti_ai_review_gate` 报告字段，并在一般级/阻断时追加内部评审问题。
+- `docs/system/workflow.md` 从 `v1.1.0` 迭代到 `v1.2.0`，将 Anti-AI Gate 纳入质量主流程。
+- Gate 配置从 `v1.0.0` 迭代到 `v1.1.0`，高级级别增加至少 1200 字、80 句的最小样本门槛。
+
+### 验证
+- `python build\\scripts\\anti_ai_review_gate.py --self-test`
+- `python build\\scripts\\anti_ai_review_gate.py --chapters 1-5`
+- `python build\\scripts\\quality_gate_v2.py --chapters 1-5`

@@ -35,6 +35,7 @@ soul: D:\AI novel\novel.SOUL.md
 - 以 卷(Volume)→篇(Part)→章(Chapter) 三级结构展示
 - 进度追踪 / 在线编辑 / 世界观管理 / 伏笔追踪 / 审核面板
 - 每章审核：爽点检测 · 钩子检测 · 节奏分析 · 综合评分
+- Anti-AI 内部评审 Gate：一般 / 优秀 / 高级分级，支持阻断、人工复审和高级复审出口
 
 ### 近期更新（2026-07-27—2026-07-28）
 - 完成 Arboris-Novel 特性整合：Constitution 设定约束、一致性检查、角色状态、时间线、伏笔记忆，以及旧 `world.json` / `.nwd` 迁移工具。
@@ -138,3 +139,4 @@ python dashboard_server.py
 | 质量统计 | `build/output/stats/` |
 | 变更记录 | `docs/changelog/global.md` |
 | Workflow 总览 | `docs/system/workflow.md` |
+| Anti-AI 评审 Gate | `docs/system/anti-ai-review-gate.md` |

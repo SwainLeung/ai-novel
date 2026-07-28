@@ -5,7 +5,7 @@
 | 字段 | 内容 |
 |---|---|
 | 文档定位 | 项目级 workflow 总览，不替代具体脚本手册 |
-| 当前版本 | v1.1.0 |
+| 当前版本 | v1.2.0 |
 | 最后更新 | 2026-07-28 |
 | 适用范围 | 从项目规划到章节生成、审核、定稿、导出和反馈回写 |
 | 事实来源 | `README.md`、`docs/system/architecture.md`、`build/scripts/` |
@@ -100,6 +100,7 @@
 
 - `quality_gate_v2.py`：章节质量门禁，已接入 DeepSeek API / 本地 `dry_run` 风格检测；
 - `deepseek_style_integration.py`：风格与 Anti-AI 检查；
+- `anti_ai_review_gate.py`：将风格规则、结构统计和黄金法则合并为一般 / 优秀 / 高级内部评审 Gate；
 - `golden_rules.py`：展示而非讲述、冲突驱动、悬念钩子三条黄金法则；
 - `consistency_service.py`：设定、角色、剧情逻辑和伏笔四维一致性检查；
 - `check_consistency.py`：一致性检查入口；
@@ -312,6 +313,7 @@ flowchart LR
 | 6 步人机协同章节流程 | 已实现 | `workflow_pipeline.py` 提供 Step 1/3/4/6，Step 2/5 由人工界面承接 |
 | 数字章节排序与范围导出 | 已实现 | `nwd_utils.py`、`export_pipeline.py` |
 | 章节质量门禁 | 已实现 | `quality_gate_v2.py`，含本地风格检测和可选 DeepSeek |
+| Anti-AI 内部评审 Gate | 已实现 | `anti_ai_review_gate.py`，输出一般 / 优秀 / 高级及阻断/复审决策 |
 | AI-Nova 风格桥接 | 已实现 | `skills/novel-writing-pipeline/ai_nova_integration/` |
 | Constitution 规则层 | 已实现 | `build/rules/constitution.json` 和迁移工具 |
 | 角色/时间线/伏笔一致性检查 | 已实现基础版本 | 当前以规则和启发式检查为主 |
@@ -381,3 +383,4 @@ Workflow 版本采用 `MAJOR.MINOR.PATCH` 三段式版本号。流程变更必�
 |---|---|---|
 | v1.0 | 2026-07-28 | 建立项目级分层 workflow、章节主流程、质量门禁、记忆回写和导出发布图。 |
 | v1.1.0 | 2026-07-28 | 增加 Workflow 版本迭代规则，要求流程语义变更必须同步升级版本。 |
+| v1.2.0 | 2026-07-28 | 增加 Anti-AI 内部评审 Gate，并接入质量门禁报告。 |

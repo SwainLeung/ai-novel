@@ -1,0 +1,29 @@
+{
+  "version": "v1.1.0",
+  "description": "AI Novel 内部 Anti-AI 文字评审 Gate 阈值",
+  "levels": {
+    "一般": {
+      "max_risk_score": 60,
+      "min_naturalness_score": 55,
+      "min_golden_compliance": 0.34
+    },
+    "优秀": {
+      "max_risk_score": 40,
+      "min_naturalness_score": 70,
+      "min_golden_compliance": 0.67
+    },
+    "高级": {
+      "max_risk_score": 25,
+      "min_naturalness_score": 82,
+      "min_golden_compliance": 1.0,
+      "max_high_severity_violations": 0,
+      "min_text_chars": 1200,
+      "min_sentence_count": 80
+    }
+  },
+  "block": {
+    "risk_score": 75,
+    "critical_violation_count": 1,
+    "min_naturalness_score": 45
+  }
+}

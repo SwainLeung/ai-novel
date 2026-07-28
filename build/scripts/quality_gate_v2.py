@@ -26,6 +26,11 @@ sys.stdout.reconfigure(encoding='utf-8')
 
 from nwd_utils import count_cn_chars, iter_chapter_files, parse_chapter_range
 
+try:
+    from anti_ai_review_gate import evaluate_text as evaluate_anti_ai_gate
+except ImportError:
+    evaluate_anti_ai_gate = None
+
 # === AI-NOVA 风格引擎集成 ===
 try:
     from skills.novel_writing_pipeline.ai_nova_integration.style_engine.models import (
@@ -157,7 +162,7 @@ def auto_fix_nwd(filepath):
     return len(fixes)
 
 
-def generate_quality_report(chapter_num, cn_chars, basic_issues, extra_issues):
+def generate_quality_report(chapter_num, cn_chars, basic_issues, extra_issues, anti_ai_gate=None):
     """生成质量报告并保存"""
     report = {
         'chapter': chapter_num,
@@ -166,6 +171,8 @@ def generate_quality_report(chapter_num, cn_chars, basic_issues, extra_issues):
         'issues': basic_issues + extra_issues,
         'score': calculate_score(cn_chars, basic_issues, extra_issues),
     }
+    if anti_ai_gate is not None:
+        report['anti_ai_review_gate'] = anti_ai_gate
     OUTPUT_STATS.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_STATS / f"ch{chapter_num:03d}_quality.json", 'w', encoding='utf-8') as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
@@ -224,6 +231,7 @@ def process_chapter_with_quality(filepath, auto_repair=False):
 
     # 增强检查
     extra_issues = check_additional_standards(ch_num, body, meta)
+    style_payload = None
     
     # === AI-NOVA 风格引擎集成（DeepSeek + Anti-AI 规则） ===
     if body:
@@ -259,6 +267,29 @@ def process_chapter_with_quality(filepath, auto_repair=False):
                 print(f"⚠️ deepseek_style_integration 模块未找到: {e}")
         except Exception as e:
             print(f"⚠️ 风格检测异常: {e}")
+
+    anti_ai_gate = None
+    if evaluate_anti_ai_gate:
+        try:
+            anti_ai_gate = evaluate_anti_ai_gate(body, style_payload=style_payload).to_dict()
+            if anti_ai_gate['gate'] == 'BLOCKED':
+                extra_issues.append({
+                    "level": "ERROR",
+                    "category": "anti_ai_review_gate",
+                    "message": f"Anti-AI Gate 阻断：{anti_ai_gate['level']} / naturalness={anti_ai_gate['naturalness_score']}",
+                    "suggestion": anti_ai_gate['next_action'],
+                    "auto_fixable": False,
+                })
+            elif anti_ai_gate['gate'] == 'GENERAL_REVIEW':
+                extra_issues.append({
+                    "level": "INFO",
+                    "category": "anti_ai_review_gate",
+                    "message": "Anti-AI Gate：一般级，必须人工润色后复评",
+                    "suggestion": anti_ai_gate['next_action'],
+                    "auto_fixable": False,
+                })
+        except Exception as e:
+            print(f"⚠️ Anti-AI Gate 异常: {e}")
     
     # 自动修复
     if auto_repair:
@@ -267,7 +298,7 @@ def process_chapter_with_quality(filepath, auto_repair=False):
         fix_count = 0
 
     # 生成报告
-    report = generate_quality_report(ch_num, cn_chars, basic_issues, extra_issues)
+    report = generate_quality_report(ch_num, cn_chars, basic_issues, extra_issues, anti_ai_gate)
     return report
 
 
@@ -329,7 +360,9 @@ def main():
         ch = report['chapter']
         passed = "PASS" if report['score'] >= 70 else "FAIL"
         issues = len(report['issues'])
-        print(f"  ch{ch:03d} | {report['word_count']:>5}字 | 得分{report['score']:>3} | {passed} | 问题{issues}")
+        gate = report.get('anti_ai_review_gate', {})
+        gate_text = f" | Gate:{gate.get('level', 'N/A')}" if gate else ""
+        print(f"  ch{ch:03d} | {report['word_count']:>5}字 | 得分{report['score']:>3} | {passed} | 问题{issues}{gate_text}")
         total_score += report['score']
 
     avg = total_score / max(len(nwd_files), 1)

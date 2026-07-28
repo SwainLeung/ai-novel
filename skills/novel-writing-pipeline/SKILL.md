@@ -279,6 +279,7 @@ existing_issues.extend(style_issues)
 | dry_run 本地检查 | regex + 统计模式 | ✅ 已实现 |
 | 高频模板词检测 (20 词) | `HIGH_FREQ_TEMPLATE_WORDS` | ✅ 已实现 |
 | LightAuditOutput 流程 | ⏸️ 待适配 (light_assessment_result 可用) |
+| Anti-AI 内部评审 Gate | `anti_ai_review_gate.py`：一般 / 优秀 / 高级 + 阻断/人工复审 | ✅ 已实现 |
 
 ## Dashboard 界面规范
 
