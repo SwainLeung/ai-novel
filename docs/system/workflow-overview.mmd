@@ -1,11 +1,11 @@
 %% AI Novel 整体系统主流程
-%% 版本：v1.4.0
+%% 版本：v1.5.0
 %% 维护：流程语义变化时同步更新 workflow.md、README.md 和 global.md
 
 flowchart TD
     A[项目设定与治理\nSOUL / world / characters / constitution] --> B[宏观规划\n卷 / 篇 / 阶段 / 剧情线]
     B --> C[章节计划与 Blueprint\n目标 / 场景 / 角色 / 伏笔 / 时间线]
-    C --> D[上下文装配\n长期记忆 + 中期记忆 + 当前章状态]
+    C --> D[World Model 上下文装配\n实体索引 + 记忆 + 当前章状态]
     D --> E[Step 1 AI 生成初稿\n写入 .nwd + 版本快照]
     E --> F{Step 2 人工初审}
     F -->|修改并保存| G[Step 3 AI 对比\n原稿 vs 人工稿]

@@ -11,6 +11,7 @@ __pycache__/
 
 # Export/runtime artifacts
 build/output/exports/
+build/workspace/context_manifests/
 build/output/~$*
 
 # Nested third-party repositories kept outside the top-level import

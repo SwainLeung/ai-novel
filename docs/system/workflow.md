@@ -5,10 +5,10 @@
 | 字段 | 内容 |
 |---|---|
 | 文档定位 | 项目级 workflow 总览，不替代具体脚本手册 |
-| 当前版本 | v1.4.0 |
+| 当前版本 | v1.5.0 |
 | 最后更新 | 2026-07-28 |
 | 适用范围 | 从项目规划到章节生成、审核、定稿、导出和反馈回写 |
-| 事实来源 | `README.md`、`docs/system/architecture.md`、`build/scripts/`、`workflow-overview.mmd` |
+| 事实来源 | `README.md`、`docs/system/architecture.md`、`build/scripts/`、`world-model.md`、`workflow-overview.mmd` |
 
 ## 1. 文档目的
 
@@ -141,7 +141,7 @@
 flowchart TD
     A[项目设定与治理\nSOUL / world / characters / constitution] --> B[宏观规划\n卷 / 篇 / 阶段 / 剧情线]
     B --> C[章节计划与 Blueprint\n目标 / 场景 / 角色 / 伏笔 / 时间线]
-    C --> D[上下文装配\n长期记忆 + 中期记忆 + 当前章状态]
+    C --> D[World Model 上下文装配\n实体索引 + 记忆 + 当前章状态]
     D --> E[Step 1 AI 生成初稿\n写入 .nwd + 版本快照]
     E --> F{Step 2 人工初审}
     F -->|修改并保存| G[Step 3 AI 对比\n原稿 vs 人工稿]
@@ -325,6 +325,9 @@ flowchart LR
 | Constitution 规则层 | 已实现 | `build/rules/constitution.json` 和迁移工具 |
 | 角色/时间线/伏笔一致性检查 | 已实现基础版本 | 当前以规则和启发式检查为主 |
 | Dashboard / NovelDB | 已实现 | 用于聚合状态、编辑和审核 |
+| World Model 适配层 | 已实现基础版本 | 统一实体/关系/体系、状态和 visibility，不替换旧数据源 |
+| 章节 context manifest | 已实现基础版本 | 记录实际进入写作上下文的实体和排除项 |
+| 续写后检 | 已实现基础版本 | 提示未知专名、未确认实体和 hidden 实体命中 |
 | LLM 语义一致性检查 | 规划中 | 见 `docs/future_arboris_integration_plan.json` |
 | 质量门禁自动触发重写 | 部分实现 | 已有优化入口，复杂语义返工仍需人工确认 |
 | novelWriter 深度 UI 集成 | 规划中 | 见 Arboris 后续整合计划 |
@@ -393,3 +396,4 @@ Workflow 版本采用 `MAJOR.MINOR.PATCH` 三段式版本号。流程变更必�
 | v1.2.0 | 2026-07-28 | 增加 Anti-AI 内部评审 Gate，并接入质量门禁报告。 |
 | v1.3.0 | 2026-07-28 | Web UI 显示 Gate 分级，发布前要求人工确认并阻断 Gate 失败版本。 |
 | v1.4.0 | 2026-07-28 | 抽出整体系统 Mermaid 源文件，并把 Web UI Gate、人工发布确认和反馈回写纳入主流程。 |
+| v1.5.0 | 2026-07-28 | 增加 World Model 适配层、章节上下文清单和续写后检。 |

@@ -239,3 +239,18 @@
 - `docs/system/workflow.md` 同步嵌入图和源文件维护约定。
 - `README.md` 增加整体 workflow 和 Mermaid 源文件入口。
 - `docs/system/workflow.md` 从 `v1.3.0` 迭代到 `v1.4.0`。
+
+## 2026-07-28 — World Model 与上下文层
+
+### 新增
+- `build/scripts/world_model_adapter.py`：从现有世界观、角色、剧情线、时间线和伏笔数据构建统一 World Model。
+- `build/scripts/continuation_postcheck.py`：对未知专名、未确认实体和 hidden 实体进行续写后检。
+- `build/world_model/world_model.json`：首版归一化索引，当前包含 42 个实体、2 个体系、34 条关系。
+- `build/workspace/context_manifests/`：章节上下文清单输出目录。
+- `docs/system/world-model.md`：World Model、状态/可见性、上下文清单和后检说明。
+
+### 变更
+- Dashboard 设定页增加 World Model 摘要卡。
+- 默认 Dashboard 和 FastAPI 后端增加 `/api/world-model`、`/api/chapter/{ch}/context-manifest`、`/api/chapter/{ch}/postcheck`。
+- `docs/system/workflow-overview.mmd` 和 `docs/system/workflow.md` 将 World Model 上下文装配纳入主流程。
+- `docs/system/workflow.md` 从 `v1.4.0` 迭代到 `v1.5.0`。

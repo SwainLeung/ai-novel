@@ -41,7 +41,8 @@ soul: D:\AI novel\novel.SOUL.md
 - 完成 Arboris-Novel 特性整合：Constitution 设定约束、一致性检查、角色状态、时间线、伏笔记忆，以及旧 `world.json` / `.nwd` 迁移工具。
 - 接入 AI-Nova 风格质量控制：11 条 Anti-AI 规则、DeepSeek API 风格检测、本地 `dry_run` 检查、章节字数检查、偏好管理与“三大黄金法则”验证。
 - Web UI 已接入整体人工审核闭环：Anti-AI Gate 分级展示、待审核版保存、人工确认发布和 Gate 阻断。
-- 整体系统 Workflow 已迭代至 `v1.4.0`，主流程 Mermaid 源文件为 `docs/system/workflow-overview.mmd`。
+- 新增 World Model 适配层：统一实体/关系/体系索引、人工确认状态、章节上下文清单和续写后检。
+- 整体系统 Workflow 已迭代至 `v1.5.0`，主流程 Mermaid 源文件为 `docs/system/workflow-overview.mmd`。
 - 新增集成说明：`docs/chinese_novelist_integration_guide.md`；后续整合计划：`docs/future_arboris_integration_plan.json`。
 - 完整变更记录见：`docs/changelog/global.md`。
 
@@ -143,3 +144,4 @@ python dashboard_server.py
 | Workflow 总览 | `docs/system/workflow.md` |
 | Anti-AI 评审 Gate | `docs/system/anti-ai-review-gate.md` |
 | Workflow Mermaid 源文件 | `docs/system/workflow-overview.mmd` |
+| World Model | `build/world_model/`、`docs/system/world-model.md` |

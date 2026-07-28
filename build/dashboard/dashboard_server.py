@@ -423,6 +423,38 @@ def get_review_gate(chapter_num, content=None):
             'next_action': '评审 Gate 不可用，禁止直接发布并转人工检查。',
         }
 
+
+def get_world_model_summary():
+    """同步并返回 World Model 摘要。"""
+    try:
+        if str(SCRIPTS_DIR) not in sys.path:
+            sys.path.insert(0, str(SCRIPTS_DIR))
+        from world_model_adapter import sync_model
+        model = sync_model()
+        counts = model.get('summary', {})
+        states = {}
+        for item in model.get('entities', []) + model.get('systems', []):
+            key = f"{item.get('status', 'unknown')}:{item.get('visibility', 'unknown')}"
+            states[key] = states.get(key, 0) + 1
+        return {'schema_version': model.get('schema_version'), 'model_version': model.get('model_version'),
+                'summary': counts, 'states': states, 'sources': model.get('sources', [])}
+    except Exception as exc:
+        return {'error': str(exc)}
+
+
+def get_context_manifest(chapter_num):
+    if str(SCRIPTS_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPTS_DIR))
+    from world_model_adapter import write_context_manifest
+    return write_context_manifest(chapter_num)
+
+
+def get_postcheck(chapter_num):
+    if str(SCRIPTS_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPTS_DIR))
+    from continuation_postcheck import run_postcheck
+    return run_postcheck(chapter_num)
+
 def ai_write_chapter(chapter_num):
     plan = load_chapter_plan(chapter_num)
     if not plan: return {'error':'该章没有规划'}
@@ -562,6 +594,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
             self._send_json(generate_review(int(path.split('/')[3])))
         elif path.startswith('/api/chapter/') and path.endswith('/review-gate'):
             self._send_json(get_review_gate(int(path.split('/')[3])))
+        elif path.startswith('/api/chapter/') and path.endswith('/context-manifest'):
+            self._send_json(get_context_manifest(int(path.split('/')[3])))
+        elif path.startswith('/api/chapter/') and path.endswith('/postcheck'):
+            self._send_json(get_postcheck(int(path.split('/')[3])))
         elif path.startswith('/api/chapter/') and path.endswith('/full'):
             ch = int(path.split('/')[3])
             cf = load_chapter_file(ch)
@@ -595,6 +631,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
                              'theme': framing.get('framing',{}).get('theme',''),
                              'tone': framing.get('framing',{}).get('tone',''),
                              'soul_excerpt': soul[:1000]})
+        elif path == '/api/world-model':
+            self._send_json(get_world_model_summary())
         elif path == '/api/world':
             framing = load_json(FRAMING)
             chars = load_json(CHARACTERS)

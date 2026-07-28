@@ -1,0 +1,1627 @@
+{
+  "schema_version": "v1.0.0",
+  "model_version": "v1.0.0",
+  "generated_at": "2026-07-28T18:07:24",
+  "sources": [
+    "build/dict/world.json",
+    "build/dict/characters.json",
+    "build/pages/plot-threads.json",
+    "build/canon/events/timeline.json",
+    "build/memory/longterm/foreshadowing.json"
+  ],
+  "entities": [
+    {
+      "id": "world_aedc0ff3e3fb",
+      "kind": "world",
+      "name": "玄黄宇宙·多层界域",
+      "aliases": [],
+      "description": "时间是最公平的武器。天赋、背景、资源都不如活得够久。主角用最笨的方法——坚持——走完最远的路。但坚持到极致变成了一种荒诞：他越是想苟，越是搞出大事；越是想躲，越是站在风口浪尖。『弄拙成巧』才是长生路上的常态：你以为是运气，实则是活得够久之后的因果必然。",
+      "attributes": {
+        "world_rules": {}
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "faction_eb346432fdd2",
+      "kind": "faction",
+      "name": "青云宗",
+      "aliases": [],
+      "description": "凡间界中等剑修宗门，主角穿越初入之地。内分杂役/外门/内门/长老四级。表面平和，实则暗流涌动。",
+      "attributes": {
+        "name": "青云宗",
+        "type": "正派·宗门",
+        "description": "凡间界中等剑修宗门，主角穿越初入之地。内分杂役/外门/内门/长老四级。表面平和，实则暗流涌动。",
+        "key_figures": [
+          "掌门",
+          "枯木老人（藏书阁长老）",
+          "赵铁柱（杂役弟子→外门弟子）"
+        ],
+        "chapter_range": [
+          1,
+          500
+        ],
+        "status": "早期场景"
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "faction_2de2364643df",
+      "kind": "faction",
+      "name": "长生阁",
+      "aliases": [],
+      "description": "主角暗中建立的情报网络，以信息差为核心竞争力。从黑市交易起步，逐步发展为横跨多界的情报帝国。",
+      "attributes": {
+        "name": "长生阁",
+        "type": "中立·情报组织",
+        "description": "主角暗中建立的情报网络，以信息差为核心竞争力。从黑市交易起步，逐步发展为横跨多界的情报帝国。",
+        "founder": "陈长生",
+        "chapter_range": [
+          150,
+          1900
+        ],
+        "status": "中期至后期核心势力"
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "faction_3b8f7a17c48e",
+      "kind": "faction",
+      "name": "血煞殿",
+      "aliases": [],
+      "description": "修炼血道功法的魔宗，多次入侵青云宗。前期主要反派，后期被揭示只是天道化身的棋子。",
+      "attributes": {
+        "name": "血煞殿",
+        "type": "魔道",
+        "description": "修炼血道功法的魔宗，多次入侵青云宗。前期主要反派，后期被揭示只是天道化身的棋子。",
+        "rival": "青云宗",
+        "chapter_range": [
+          50,
+          1000
+        ],
+        "status": "前期反派→中期揭示为棋子"
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "faction_baecbfe76f1e",
+      "kind": "faction",
+      "name": "万宝楼",
+      "aliases": [],
+      "description": "横跨三界的超然商会，情报网络遍布各层界域。与长生阁既合作又竞争。",
+      "attributes": {
+        "name": "万宝楼",
+        "type": "中立·商会",
+        "description": "横跨三界的超然商会，情报网络遍布各层界域。与长生阁既合作又竞争。",
+        "chapter_range": [
+          100,
+          2000
+        ]
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "faction_2f5158cfaa64",
+      "kind": "faction",
+      "name": "天机盟",
+      "aliases": [],
+      "description": "天机子领导的正道联盟，表面维护正义，实则是天道在人间清除「变数」的代理人。与主角的博弈贯穿全书中后期。",
+      "attributes": {
+        "name": "天机盟",
+        "type": "正派·联盟",
+        "description": "天机子领导的正道联盟，表面维护正义，实则是天道在人间清除「变数」的代理人。与主角的博弈贯穿全书中后期。",
+        "leader": "天机子",
+        "chapter_range": [
+          500,
+          1800
+        ],
+        "status": "中期主要对手"
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "faction_9ece5a8a91a9",
+      "kind": "faction",
+      "name": "轮回殿",
+      "aliases": [],
+      "description": "游走于各界的刺客/情报组织，墨渊曾是其成员。体内种有轮回诅咒，用于追踪目标。",
+      "attributes": {
+        "name": "轮回殿",
+        "type": "神秘组织",
+        "description": "游走于各界的刺客/情报组织，墨渊曾是其成员。体内种有轮回诅咒，用于追踪目标。",
+        "chapter_range": [
+          600,
+          1500
+        ]
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "faction_8a40621e07fe",
+      "kind": "faction",
+      "name": "天道化身·寂灭",
+      "aliases": [],
+      "description": "上一个纪元失败超脱者的堕落产物，成为天道意志的执行者。主角最终的对手。",
+      "attributes": {
+        "name": "天道化身·寂灭",
+        "type": "最终Boss",
+        "description": "上一个纪元失败超脱者的堕落产物，成为天道意志的执行者。主角最终的对手。",
+        "chapter_range": [
+          1000,
+          2000
+        ],
+        "status": "最终Boss"
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_bb798cfba3e0",
+      "kind": "character",
+      "name": "陈长生",
+      "aliases": [
+        "陈默"
+      ],
+      "description": "前世因研究古代王朝兴衰而郁郁而终，今生誓要以长寿为筹码换取最终的超脱",
+      "attributes": {
+        "name": "陈长生",
+        "age_start": 16,
+        "origin": "现代地球历史系研究生，性格沉稳，擅长宏观叙事与人性分析",
+        "personality": [
+          "极度理智",
+          "谨慎多疑",
+          "隐忍低调",
+          "冷血旁观",
+          "守序善良"
+        ],
+        "golden_finger": {
+          "name": "纪元天道残魂·长生录",
+          "type": "天道碎片·寄生型·阴阳博弈盘",
+          "origin": "上一个纪元的天道在纪元毁灭时破碎，仅剩的一缕残魂附着在玉简上穿越时空而来",
+          "core_ability": "阴阳博弈：残魂发布任务→主角收集规则数据→修复残魂→解锁寿元上限",
+          "rules": [
+            "残魂发布冒险任务获取规则样本，主角完成则加速修复",
+            "主角拒绝任务则奖励递减，但零风险",
+            "残魂和主角共享寿命——一方死亡另一方也会消散",
+            "残魂修复程度越高，能给予主角的权限越大，但离最终Boss化也越近"
+          ],
+          "personality": "古老傲慢毒舌，看不起本纪元天道，和主角互相嫌弃又离不开",
+          "combat_support": "不直接提升战力，但活得久本身就是最大的优势",
+          "growth_curve": "残魂修复度0-100%，随主角参与的关键事件逐步解锁，ch1500后开始侵蚀主角意识"
+        },
+        "appearance": "面容清秀平凡，眼神深邃如古井，常穿青色或灰色布衣，周身无灵压波动，极易被忽视",
+        "background": "前世因研究古代王朝兴衰而郁郁而终，今生誓要以长寿为筹码换取最终的超脱",
+        "goal": "活着。顺便搞清楚自己身上的天道残魂到底是什么",
+        "motivation": "对死亡的恐惧。以及后来：不想被残魂控制",
+        "flaw": "情感淡漠，视他人为棋子，容易陷入孤独导致的虚无主义",
+        "starting_abilities": [
+          "基础吐纳法（大圆满）",
+          "黄阶上品身法：缩地术（入门）",
+          "辨识药材常识",
+          "极强的记忆力"
+        ],
+        "character_arc": {
+          "ch001-050/凡人期": "emotion: 迷茫求生 → 谨慎试探 | confidence: 1-2",
+          "ch051-500/炼气-筑基": "emotion: 初步安稳 → 发现残魂异常 | confidence: 2-4",
+          "ch501-1000/筑基金丹": "emotion: 掌控节奏 → 残魂暴露 | confidence: 4-6",
+          "ch1001-1500/元婴化神": "emotion: 丰碑建立 → 与残魂博弈 | confidence: 6-8",
+          "ch1501-2000/大乘超脱": "emotion: 直面残魂 → 亲手毁掉金手指 → 重塑天道 | confidence: 8-10"
+        }
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_1bade54ad4f4",
+      "kind": "character",
+      "name": "赵铁柱",
+      "aliases": [],
+      "description": "从杂役成长为情报网关键执行者，主角在世俗层面的锚点",
+      "attributes": {
+        "name": "赵铁柱",
+        "role": "结义兄弟/后勤管家",
+        "period": "ch001-800",
+        "personality": [
+          "憨厚忠诚",
+          "贪财好色但守底线",
+          "执行力强"
+        ],
+        "arc_summary": "从杂役成长为情报网关键执行者，主角在世俗层面的锚点",
+        "role_group": "allies"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_0cb6ef2b4f2f",
+      "kind": "character",
+      "name": "苏婉儿",
+      "aliases": [],
+      "description": "因家族变故投靠主角，利用残方成为一流炼丹师",
+      "attributes": {
+        "name": "苏婉儿",
+        "role": "炼丹师/盟友",
+        "period": "ch100-1200",
+        "personality": [
+          "聪慧灵动",
+          "唯利是图",
+          "重情义"
+        ],
+        "arc_summary": "因家族变故投靠主角，利用残方成为一流炼丹师",
+        "role_group": "allies"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_2abaf890a770",
+      "kind": "character",
+      "name": "墨渊",
+      "aliases": [],
+      "description": "轮回殿出身的杀手，为主角牺牲——全书第一个情感刀",
+      "attributes": {
+        "name": "墨渊",
+        "role": "刺客/影卫首领",
+        "period": "ch300-1100（牺牲）",
+        "personality": [
+          "沉默寡言",
+          "绝对服从",
+          "嗜血"
+        ],
+        "arc_summary": "轮回殿出身的杀手，为主角牺牲——全书第一个情感刀",
+        "role_group": "allies"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_efc075eb7e9d",
+      "kind": "character",
+      "name": "白浅",
+      "aliases": [],
+      "description": "人族与妖族关系的缩影，通过她获得妖族秘境通道",
+      "attributes": {
+        "name": "白浅",
+        "role": "妖族公主/盟约者",
+        "period": "ch600-1800",
+        "personality": [
+          "高傲",
+          "纯粹",
+          "守信"
+        ],
+        "arc_summary": "人族与妖族关系的缩影，通过她获得妖族秘境通道",
+        "role_group": "allies"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_8d6d24af9bb4",
+      "kind": "character",
+      "name": "李长风",
+      "aliases": [],
+      "description": "正道修士的代表，他的死标志着主角彻底走向孤独",
+      "attributes": {
+        "name": "李长风",
+        "role": "理想主义剑修/战友",
+        "period": "ch400-1300（陨落）",
+        "personality": [
+          "正直",
+          "热血",
+          "固执"
+        ],
+        "arc_summary": "正道修士的代表，他的死标志着主角彻底走向孤独",
+        "role_group": "allies"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_fd967f95ee8a",
+      "kind": "character",
+      "name": "血煞老祖",
+      "aliases": [],
+      "description": "血煞殿之主，前中期主要冲突来源。后期被揭示只是残魂实验的棋子",
+      "attributes": {
+        "name": "血煞老祖",
+        "role": "前期反派的顶点",
+        "period": "ch050-950",
+        "personality": [
+          "残忍",
+          "狡猾",
+          "自负"
+        ],
+        "arc_summary": "血煞殿之主，前中期主要冲突来源。后期被揭示只是残魂实验的棋子",
+        "role_group": "antagonists"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_9e38b1f481d2",
+      "kind": "character",
+      "name": "天机子",
+      "aliases": [],
+      "description": "正道联盟领袖，与主角的智力博弈贯穿中后期。实为残魂的「对照组样本」",
+      "attributes": {
+        "name": "天机子",
+        "role": "正道领袖/中期对手",
+        "period": "ch500-1800",
+        "personality": [
+          "城府极深",
+          "表面正义",
+          "实则被天道意志操控"
+        ],
+        "arc_summary": "正道联盟领袖，与主角的智力博弈贯穿中后期。实为残魂的「对照组样本」",
+        "role_group": "antagonists"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_ddf01ff5204f",
+      "kind": "character",
+      "name": "夜阑",
+      "aliases": [],
+      "description": "对主角产生基于同类认知的病态依恋，亦敌亦友。最终兵解成魔",
+      "attributes": {
+        "name": "夜阑",
+        "role": "魔道圣女/扭曲执念",
+        "period": "ch700-1700（兵解）",
+        "personality": [
+          "病态",
+          "执念深重",
+          "天才"
+        ],
+        "arc_summary": "对主角产生基于同类认知的病态依恋，亦敌亦友。最终兵解成魔",
+        "role_group": "antagonists"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_f2c872c3780b",
+      "kind": "character",
+      "name": "楚狂歌",
+      "aliases": [],
+      "description": "从看不起主角到嫉妒主角到被主角熬死——典型的『他死了我还活着』样本",
+      "attributes": {
+        "name": "楚狂歌",
+        "role": "天才修士/嫉妒化身",
+        "period": "ch400-1400（陨落）",
+        "personality": [
+          "骄傲",
+          "嫉妒",
+          "偏执"
+        ],
+        "arc_summary": "从看不起主角到嫉妒主角到被主角熬死——典型的『他死了我还活着』样本",
+        "role_group": "antagonists"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_cea097df0071",
+      "kind": "character",
+      "name": "天道化身·寂灭",
+      "aliases": [],
+      "description": "本纪元天道意志的执行者，负责清除残魂的影响。主角和残魂被迫联手对抗它",
+      "attributes": {
+        "name": "天道化身·寂灭",
+        "role": "最终Boss前的最后一道门",
+        "period": "ch1000-1900（消散）",
+        "personality": [
+          "无情",
+          "秩序维护者",
+          "冷漠"
+        ],
+        "arc_summary": "本纪元天道意志的执行者，负责清除残魂的影响。主角和残魂被迫联手对抗它",
+        "role_group": "antagonists"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_783e550798ae",
+      "kind": "character",
+      "name": "枯木老人",
+      "aliases": [],
+      "description": "藏书阁看门老人，实为上一纪元的幸存者。他知道残魂的存在，一直暗中观察主角",
+      "attributes": {
+        "name": "枯木老人",
+        "role": "引路人/上一纪元的观测者",
+        "period": "ch001-800（身份揭晓）",
+        "personality": [
+          "古怪",
+          "通透",
+          "慵懒"
+        ],
+        "arc_summary": "藏书阁看门老人，实为上一纪元的幸存者。他知道残魂的存在，一直暗中观察主角",
+        "role_group": "mentors"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_b4bfc11f511c",
+      "kind": "character",
+      "name": "古剑通明",
+      "aliases": [],
+      "description": "上古剑灵，在主角一次机缘中被唤醒。和残魂互相看不顺眼，但都是寄宿在主角身上的老东西",
+      "attributes": {
+        "name": "古剑通明",
+        "role": "剑灵/战斗导师",
+        "period": "ch200-1200",
+        "personality": [
+          "高傲",
+          "博学",
+          "毒舌"
+        ],
+        "arc_summary": "上古剑灵，在主角一次机缘中被唤醒。和残魂互相看不顺眼，但都是寄宿在主角身上的老东西",
+        "role_group": "mentors"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_23372212cea3",
+      "kind": "character",
+      "name": "无名散修",
+      "aliases": [],
+      "description": "在关键节点出现的关键人物。实际上是上一个纪元残魂的旧友——他知道残魂的真面目",
+      "attributes": {
+        "name": "无名散修",
+        "role": "机缘型导师/残魂的老朋友",
+        "period": "ch800-1500（坐化）",
+        "personality": [
+          "洒脱",
+          "看破红尘",
+          "智慧"
+        ],
+        "arc_summary": "在关键节点出现的关键人物。实际上是上一个纪元残魂的旧友——他知道残魂的真面目",
+        "role_group": "mentors"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_5642326a1cef",
+      "kind": "character",
+      "name": "万宝楼楼主·孙富",
+      "aliases": [],
+      "description": "横跨三界的超然商会之主，和主角做交易但不站队。全书活得最长的人类",
+      "attributes": {
+        "name": "万宝楼楼主·孙富",
+        "role": "商会主人/情报贩子",
+        "period": "ch100-2000",
+        "personality": [
+          "圆滑",
+          "精明",
+          "中立但不傻"
+        ],
+        "arc_summary": "横跨三界的超然商会之主，和主角做交易但不站队。全书活得最长的人类",
+        "role_group": "neutrals"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_456f46021343",
+      "kind": "character",
+      "name": "清虚仙子",
+      "aliases": [],
+      "description": "不属任何势力的散修，她早就察觉到天道的异常，但选择不干预。最终章帮主角做了关键选择",
+      "attributes": {
+        "name": "清虚仙子",
+        "role": "散修/天道观察者",
+        "period": "ch900-1900",
+        "personality": [
+          "清冷",
+          "通透",
+          "出尘"
+        ],
+        "arc_summary": "不属任何势力的散修，她早就察觉到天道的异常，但选择不干预。最终章帮主角做了关键选择",
+        "role_group": "neutrals"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_9d965e61a407",
+      "kind": "character",
+      "name": "荒古巨兽·吞天蟒",
+      "aliases": [],
+      "description": "守护一扇通往纪元真相的门。主角的冒险任务中残魂故意引他去见它",
+      "attributes": {
+        "name": "荒古巨兽·吞天蟒",
+        "role": "上古异兽/守门者",
+        "period": "ch1100-1600",
+        "personality": [
+          "原始",
+          "本能",
+          "不讲道理"
+        ],
+        "arc_summary": "守护一扇通往纪元真相的门。主角的冒险任务中残魂故意引他去见它",
+        "role_group": "neutrals"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_d759c44bd3dc",
+      "kind": "character",
+      "name": "轮回殿主",
+      "aliases": [],
+      "description": "管理整个纪元的轮回。不是人，不是神，是规则本身。它知道残魂的存在但不干预",
+      "attributes": {
+        "name": "轮回殿主",
+        "role": "轮回规则的执行者",
+        "period": "ch600-2000（若隐若现）",
+        "personality": [
+          "超然",
+          "不可名状",
+          "机械"
+        ],
+        "arc_summary": "管理整个纪元的轮回。不是人，不是神，是规则本身。它知道残魂的存在但不干预",
+        "role_group": "neutrals"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_22d0644d440b",
+      "kind": "character",
+      "name": "凡间皇帝·李世民转世",
+      "aliases": [],
+      "description": "一统凡间的帝王，他身上的人道气运可以对抗天道规则。残魂想吸收他，主角要保护他",
+      "attributes": {
+        "name": "凡间皇帝·李世民转世",
+        "role": "天命帝王/人道气运的化身",
+        "period": "ch1300-2000",
+        "personality": [
+          "雄才大略",
+          "野心",
+          "兼听则明"
+        ],
+        "arc_summary": "一统凡间的帝王，他身上的人道气运可以对抗天道规则。残魂想吸收他，主角要保护他",
+        "role_group": "neutrals"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_15f6b540f201",
+      "kind": "plot_thread",
+      "name": "纪元天道残魂的真相",
+      "aliases": [],
+      "description": "主角的金手指不是工具——它是上一个纪元天道破碎后的残魂。它发布冒险任务不是为了帮主角，而是收集世界规则数据来修复自己、取代本纪元天道。",
+      "attributes": {
+        "id": "thread_001",
+        "name": "纪元天道残魂的真相",
+        "type": "核心悬疑",
+        "importance": 10,
+        "status": "hinted",
+        "first_hint_chapter": 1,
+        "development_chapters": [
+          500,
+          1000,
+          1500
+        ],
+        "revelation_chapter": 1800,
+        "closure_chapter": 2000,
+        "characters_involved": [
+          "陈长生",
+          "枯木老人",
+          "残魂·长生录",
+          "清虚仙子"
+        ],
+        "description": "主角的金手指不是工具——它是上一个纪元天道破碎后的残魂。它发布冒险任务不是为了帮主角，而是收集世界规则数据来修复自己、取代本纪元天道。",
+        "expected_twist": "系统就是最终Boss。主角要亲手毁掉陪伴了2000章的金手指。",
+        "hints_along_the_way": [
+          {
+            "ch": 1,
+            "hint": "面板自称『长生录』，但偶尔闪烁的字符不属于这个纪元的文字体系"
+          },
+          {
+            "ch": 500,
+            "hint": "面板在特定地点会有异常的兴奋反应——那些地方有「规则裂隙」"
+          },
+          {
+            "ch": 1000,
+            "hint": "面板开始用『本座』自称，说出不属于这个纪元的古老秘辛"
+          },
+          {
+            "ch": 1500,
+            "hint": "面板承认自己『曾经是天道』——但没说全"
+          }
+        ]
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_4c04f96c8662",
+      "kind": "plot_thread",
+      "name": "枯木老人·上一纪元的守墓者",
+      "aliases": [],
+      "description": "枯木老人不是普通老人——他是上一个纪元的幸存者。他一直在观察主角，因为他在主角身上感受到了『熟悉的气息』——上一个纪元的天道残魂。他知道残魂的真面目，但选择不直接告诉主角，因为『有些真相需要自己发现』。",
+      "attributes": {
+        "id": "thread_002",
+        "name": "枯木老人·上一纪元的守墓者",
+        "type": "side",
+        "importance": 9,
+        "status": "hinted",
+        "first_hint_chapter": 50,
+        "development_chapters": [
+          300,
+          800
+        ],
+        "revelation_chapter": 1200,
+        "closure_chapter": 1400,
+        "characters_involved": [
+          "陈长生",
+          "枯木老人",
+          "残魂·长生录"
+        ],
+        "description": "枯木老人不是普通老人——他是上一个纪元的幸存者。他一直在观察主角，因为他在主角身上感受到了『熟悉的气息』——上一个纪元的天道残魂。他知道残魂的真面目，但选择不直接告诉主角，因为『有些真相需要自己发现』。",
+        "expected_twist": "枯木老人是残魂的旧敌。上一个纪元的天道（残魂）就是被他参与毁掉的。他留在这个纪元的任务就是确保残魂不能重铸。"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_37a08f4a3ece",
+      "kind": "plot_thread",
+      "name": "长生阁的情报网扩张",
+      "aliases": [],
+      "description": "主角暗中建立的情报网络，以时间差和信息差为核心竞争力。残魂发布的任务中经常包含关于各地局势的隐秘信息，主角用这些信息倒卖获利，逐步建立起横跨多界的情报帝国。",
+      "attributes": {
+        "id": "thread_003",
+        "name": "长生阁的情报网扩张",
+        "type": "main",
+        "importance": 8,
+        "status": "open",
+        "first_hint_chapter": 150,
+        "development_chapters": [
+          500,
+          700,
+          900,
+          1100
+        ],
+        "revelation_chapter": 1300,
+        "closure_chapter": 1900,
+        "characters_involved": [
+          "陈长生",
+          "赵铁柱",
+          "万宝楼楼主·孙富"
+        ],
+        "description": "主角暗中建立的情报网络，以时间差和信息差为核心竞争力。残魂发布的任务中经常包含关于各地局势的隐秘信息，主角用这些信息倒卖获利，逐步建立起横跨多界的情报帝国。"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_216e1e9ce111",
+      "kind": "plot_thread",
+      "name": "天机子·残魂的对照组样本",
+      "aliases": [],
+      "description": "天机子是正道联盟领袖，表面正义实则被天道意志操控。但他的『正义』是装出来的——真正的原因是：他也是残魂的实验样本，只是不知道。残魂同时培养了『冒险组』（天机子）和『苟活组』（主角），看哪条路径能走到最后。",
+      "attributes": {
+        "id": "thread_004",
+        "name": "天机子·残魂的对照组样本",
+        "type": "main",
+        "importance": 8,
+        "status": "hinted",
+        "first_hint_chapter": 550,
+        "development_chapters": [
+          800,
+          1100,
+          1400
+        ],
+        "revelation_chapter": 1600,
+        "closure_chapter": 1800,
+        "characters_involved": [
+          "陈长生",
+          "天机子",
+          "残魂·长生录"
+        ],
+        "description": "天机子是正道联盟领袖，表面正义实则被天道意志操控。但他的『正义』是装出来的——真正的原因是：他也是残魂的实验样本，只是不知道。残魂同时培养了『冒险组』（天机子）和『苟活组』（主角），看哪条路径能走到最后。",
+        "expected_twist": "天机子发现真相后选择和主角联手对抗残魂——但残魂早就料到这一步，准备了后手。"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_ebd66f00d296",
+      "kind": "plot_thread",
+      "name": "世界牢笼·天道的实验场",
+      "aliases": [],
+      "description": "整个修仙界不是自然形成的——它是被改造过的实验场。上一个纪元的天道（残魂的前身）在崩坏前设定了『规则采集程序』，这个纪元的所有修炼者都在为它提供数据。飞升不是终点，是数据上传。",
+      "attributes": {
+        "id": "thread_005",
+        "name": "世界牢笼·天道的实验场",
+        "type": "world",
+        "importance": 9,
+        "status": "open",
+        "first_hint_chapter": 1050,
+        "development_chapters": [
+          1200,
+          1500,
+          1700
+        ],
+        "revelation_chapter": 1900,
+        "closure_chapter": 2000,
+        "characters_involved": [
+          "陈长生",
+          "残魂·长生录",
+          "清虚仙子",
+          "轮回殿主"
+        ],
+        "description": "整个修仙界不是自然形成的——它是被改造过的实验场。上一个纪元的天道（残魂的前身）在崩坏前设定了『规则采集程序』，这个纪元的所有修炼者都在为它提供数据。飞升不是终点，是数据上传。",
+        "expected_twist": "主角的『苟』意外地成了唯一的数据盲区——残魂采集不到他的冒险数据。这就是为什么残魂一直诱他冒险，也是为什么主角最终能成为『变量』掀翻棋盘。"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_bde9b6e03336",
+      "kind": "plot_thread",
+      "name": "墨渊的忠诚与牺牲",
+      "aliases": [],
+      "description": "轮回殿出身的杀手，被主角所救。他的存在证明了主角在冷漠外表下仍有人性的一面。他的死是全书第一个情感刀——轮回殿主亲自出手清除他，因为他在主角身边待太久，知道太多了。",
+      "attributes": {
+        "id": "thread_006",
+        "name": "墨渊的忠诚与牺牲",
+        "type": "side",
+        "importance": 7,
+        "status": "open",
+        "first_hint_chapter": 300,
+        "development_chapters": [
+          600,
+          900
+        ],
+        "revelation_chapter": 1100,
+        "closure_chapter": 1100,
+        "characters_involved": [
+          "陈长生",
+          "墨渊",
+          "轮回殿主"
+        ],
+        "description": "轮回殿出身的杀手，被主角所救。他的存在证明了主角在冷漠外表下仍有人性的一面。他的死是全书第一个情感刀——轮回殿主亲自出手清除他，因为他在主角身边待太久，知道太多了。",
+        "expected_twist": "墨渊体内的轮回诅咒是残魂暗中种下的——他在利用墨渊监视主角。墨渊的死让主角第一次对残魂产生怀疑。"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_c1b99a9c58ce",
+      "kind": "plot_thread",
+      "name": "夜阑的扭曲执念",
+      "aliases": [],
+      "description": "魔道圣女，对主角产生了基于『同类认知』的病态依恋。因为她感知到了主角身上的残魂气息——她以为主角是和她一样的『非人者』。",
+      "attributes": {
+        "id": "thread_007",
+        "name": "夜阑的扭曲执念",
+        "type": "romance",
+        "importance": 7,
+        "status": "hinted",
+        "first_hint_chapter": 700,
+        "development_chapters": [
+          900,
+          1100,
+          1300
+        ],
+        "revelation_chapter": 1500,
+        "closure_chapter": 1700,
+        "characters_involved": [
+          "陈长生",
+          "夜阑"
+        ],
+        "description": "魔道圣女，对主角产生了基于『同类认知』的病态依恋。因为她感知到了主角身上的残魂气息——她以为主角是和她一样的『非人者』。",
+        "expected_twist": "夜阑最终发现主角身上的气息来自残魂而非主角本人，她的执念从主角转移到残魂。她选择兵解成魔，试图在另一个维度永远追随（或毁灭）残魂。"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_c25e55bc2c18",
+      "kind": "plot_thread",
+      "name": "白浅与妖族的盟约",
+      "aliases": [],
+      "description": "人族与妖族关系的缩影。白浅代表妖族年轻一代对人类的开放态度。通过她，主角获得妖族秘境通道——这些秘境都是残魂当年留下的规则裂隙。",
+      "attributes": {
+        "id": "thread_008",
+        "name": "白浅与妖族的盟约",
+        "type": "side",
+        "importance": 6,
+        "status": "open",
+        "first_hint_chapter": 650,
+        "development_chapters": [
+          1000,
+          1300,
+          1500
+        ],
+        "revelation_chapter": 1700,
+        "closure_chapter": 1800,
+        "characters_involved": [
+          "陈长生",
+          "白浅",
+          "荒古巨兽·吞天蟒"
+        ],
+        "description": "人族与妖族关系的缩影。白浅代表妖族年轻一代对人类的开放态度。通过她，主角获得妖族秘境通道——这些秘境都是残魂当年留下的规则裂隙。",
+        "expected_twist": "白浅的家族被寂灭利用，主角面临抉择——但残魂插手了，因为它需要妖族秘境的规则数据。残魂帮主角解决了问题，但主角知道它不是为了自己。"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_e1320c1f6b4b",
+      "kind": "plot_thread",
+      "name": "古剑通明·两个老东西的斗嘴日常",
+      "aliases": [],
+      "description": "上古剑灵和纪元天道残魂——两个寄宿在主角身上的老东西。一个看另一个不爽，互相毒舌。古剑通明隐约感知到残魂不对劲，但说不出哪里不对。它的存在客观上延缓了残魂对主角的完全控制。",
+      "attributes": {
+        "id": "thread_009",
+        "name": "古剑通明·两个老东西的斗嘴日常",
+        "type": "comedy",
+        "importance": 5,
+        "status": "open",
+        "first_hint_chapter": 250,
+        "development_chapters": [
+          500,
+          800,
+          1000
+        ],
+        "revelation_chapter": 1200,
+        "closure_chapter": 1200,
+        "characters_involved": [
+          "陈长生",
+          "古剑通明",
+          "残魂·长生录"
+        ],
+        "description": "上古剑灵和纪元天道残魂——两个寄宿在主角身上的老东西。一个看另一个不爽，互相毒舌。古剑通明隐约感知到残魂不对劲，但说不出哪里不对。它的存在客观上延缓了残魂对主角的完全控制。",
+        "expected_twist": "古剑通明消散前把自己的剑意留给主角——不是为了杀敌，是为了『有朝一日，如果你需要斩断什么不该有的联系』。暗示主角终有一天要斩断和残魂的绑定。"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_33877f71acb2",
+      "kind": "plot_thread",
+      "name": "李长风的理想主义与陨落",
+      "aliases": [],
+      "description": "一个真正的好人。正直、热血、有理想。他的存在和主角形成了鲜明对比——他是残魂的『对照组中对照组』：一个真正冒险的人的下场。",
+      "attributes": {
+        "id": "thread_010",
+        "name": "李长风的理想主义与陨落",
+        "type": "side",
+        "importance": 6,
+        "status": "open",
+        "first_hint_chapter": 450,
+        "development_chapters": [
+          700,
+          1000
+        ],
+        "revelation_chapter": 1200,
+        "closure_chapter": 1300,
+        "characters_involved": [
+          "陈长生",
+          "李长风",
+          "天机子"
+        ],
+        "description": "一个真正的好人。正直、热血、有理想。他的存在和主角形成了鲜明对比——他是残魂的『对照组中对照组』：一个真正冒险的人的下场。",
+        "expected_twist": "李长风死于天机子之手。他的死让主角第一次认识到：在这个世界，好人没有好下场。这也是主角决定『我就要做那个苟到最后的人』的转折点。"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_b2e3bcaec13d",
+      "kind": "plot_thread",
+      "name": "万宝楼·中立中的不中立",
+      "aliases": [],
+      "description": "横跨三界的商会之主，全书活得最长的人类（ch100-2000）。他一直对主角保持中立态度——不是因为他真的中立，而是因为他察觉到主角身上的『异常』，他在观望。",
+      "attributes": {
+        "id": "thread_011",
+        "name": "万宝楼·中立中的不中立",
+        "type": "side",
+        "importance": 5,
+        "status": "open",
+        "first_hint_chapter": 150,
+        "development_chapters": [
+          600,
+          1000,
+          1500
+        ],
+        "revelation_chapter": 1900,
+        "closure_chapter": 2000,
+        "characters_involved": [
+          "陈长生",
+          "孙富",
+          "残魂·长生录"
+        ],
+        "description": "横跨三界的商会之主，全书活得最长的人类（ch100-2000）。他一直对主角保持中立态度——不是因为他真的中立，而是因为他察觉到主角身上的『异常』，他在观望。"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_2e93075d26a4",
+      "kind": "plot_thread",
+      "name": "楚狂歌·天才的陨落",
+      "aliases": [],
+      "description": "从看不起主角到嫉妒主角到被主角熬死——典型的『他死了我还活着』样本。他是残魂最满意的『冒险组样本』：天赋极高，冒险精神极强，但死得最早。数据已采集完毕。",
+      "attributes": {
+        "id": "thread_012",
+        "name": "楚狂歌·天才的陨落",
+        "type": "side",
+        "importance": 5,
+        "status": "open",
+        "first_hint_chapter": 100,
+        "development_chapters": [
+          400,
+          700,
+          900
+        ],
+        "revelation_chapter": 1400,
+        "closure_chapter": 1400,
+        "characters_involved": [
+          "陈长生",
+          "楚狂歌"
+        ],
+        "description": "从看不起主角到嫉妒主角到被主角熬死——典型的『他死了我还活着』样本。他是残魂最满意的『冒险组样本』：天赋极高，冒险精神极强，但死得最早。数据已采集完毕。"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_543c6a22e2c4",
+      "kind": "plot_thread",
+      "name": "赵铁柱·凡人的坚持",
+      "aliases": [],
+      "description": "一个没有灵根的凡人，靠主角的资源硬生生堆成了修士。他是主角在世俗层面唯一的锚点——当主角越来越非人化（被残魂影响），赵铁柱是提醒他『你还是人』的存在。",
+      "attributes": {
+        "id": "thread_013",
+        "name": "赵铁柱·凡人的坚持",
+        "type": "side",
+        "importance": 6,
+        "status": "open",
+        "first_hint_chapter": 3,
+        "development_chapters": [
+          200,
+          500,
+          700
+        ],
+        "revelation_chapter": 800,
+        "closure_chapter": 800,
+        "characters_involved": [
+          "陈长生",
+          "赵铁柱"
+        ],
+        "description": "一个没有灵根的凡人，靠主角的资源硬生生堆成了修士。他是主角在世俗层面唯一的锚点——当主角越来越非人化（被残魂影响），赵铁柱是提醒他『你还是人』的存在。"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_3a16f13fd910",
+      "kind": "plot_thread",
+      "name": "轮回殿主·规则的执行者",
+      "aliases": [],
+      "description": "管理轮回的不是神——是规则本身。轮回殿主知道残魂的存在，但它不干预，因为『这是上一纪元遗留的问题，不在本纪元的轮回管辖范围内』。它对主角的态度是：你可以用它，但你也要承受它的代价。",
+      "attributes": {
+        "id": "thread_014",
+        "name": "轮回殿主·规则的执行者",
+        "type": "world",
+        "importance": 7,
+        "status": "open",
+        "first_hint_chapter": 800,
+        "development_chapters": [
+          1200,
+          1600
+        ],
+        "revelation_chapter": 1900,
+        "closure_chapter": 1950,
+        "characters_involved": [
+          "陈长生",
+          "轮回殿主",
+          "残魂·长生录"
+        ],
+        "description": "管理轮回的不是神——是规则本身。轮回殿主知道残魂的存在，但它不干预，因为『这是上一纪元遗留的问题，不在本纪元的轮回管辖范围内』。它对主角的态度是：你可以用它，但你也要承受它的代价。",
+        "expected_twist": "轮回殿主在最终决战时出手——不是帮主角，也不是帮残魂。它是来回收残魂的『天道碎片』的。对轮回来说，残魂是一个bug，需要被修复。"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_2cfebec218e2",
+      "kind": "plot_thread",
+      "name": "凡间皇帝·人道气运对抗天道",
+      "aliases": [],
+      "description": "一统凡间的帝王，李世民转世。他身上聚集的人道气运——亿万人的意志总和——是唯一能对抗天道规则的力量。残魂想吸收他来加速重铸，主角要保护他。",
+      "attributes": {
+        "id": "thread_015",
+        "name": "凡间皇帝·人道气运对抗天道",
+        "type": "main",
+        "importance": 8,
+        "status": "hinted",
+        "first_hint_chapter": 1300,
+        "development_chapters": [
+          1500,
+          1700,
+          1800
+        ],
+        "revelation_chapter": 1900,
+        "closure_chapter": 2000,
+        "characters_involved": [
+          "陈长生",
+          "李世民转世",
+          "残魂·长生录"
+        ],
+        "description": "一统凡间的帝王，李世民转世。他身上聚集的人道气运——亿万人的意志总和——是唯一能对抗天道规则的力量。残魂想吸收他来加速重铸，主角要保护他。",
+        "expected_twist": "李世民全程知道主角身上的秘密。他愿意帮主角对抗残魂——不是因为善良，而是因为『朕不想被任何天道管着，上一纪元的也不行。』"
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation_bb18d7ebc050",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_15f6b540f201",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_1aa735dff33b",
+      "source_id": "character_783e550798ae",
+      "target_id": "plot_thread_15f6b540f201",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_e351ea7077f0",
+      "source_id": "character_456f46021343",
+      "target_id": "plot_thread_15f6b540f201",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_cda6e444f8f7",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_4c04f96c8662",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_e5638926b793",
+      "source_id": "character_783e550798ae",
+      "target_id": "plot_thread_4c04f96c8662",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_8eacbb38dc52",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_37a08f4a3ece",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_d1d5b4070a7b",
+      "source_id": "character_1bade54ad4f4",
+      "target_id": "plot_thread_37a08f4a3ece",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_d7b84a212904",
+      "source_id": "character_5642326a1cef",
+      "target_id": "plot_thread_37a08f4a3ece",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_215de896ecc5",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_216e1e9ce111",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_6c761040af39",
+      "source_id": "character_9e38b1f481d2",
+      "target_id": "plot_thread_216e1e9ce111",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_5bde08793999",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_ebd66f00d296",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_df0bd9db536f",
+      "source_id": "character_456f46021343",
+      "target_id": "plot_thread_ebd66f00d296",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_9f6b3382ad08",
+      "source_id": "character_d759c44bd3dc",
+      "target_id": "plot_thread_ebd66f00d296",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_cb3adfc23638",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_bde9b6e03336",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_5616041664a3",
+      "source_id": "character_2abaf890a770",
+      "target_id": "plot_thread_bde9b6e03336",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_54b4da03f641",
+      "source_id": "character_d759c44bd3dc",
+      "target_id": "plot_thread_bde9b6e03336",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_d90c30af0423",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_c1b99a9c58ce",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_a4d5daca633b",
+      "source_id": "character_ddf01ff5204f",
+      "target_id": "plot_thread_c1b99a9c58ce",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_65ebc885b4ed",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_c25e55bc2c18",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_e2ae58801f7e",
+      "source_id": "character_efc075eb7e9d",
+      "target_id": "plot_thread_c25e55bc2c18",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_b677c49770f7",
+      "source_id": "character_9d965e61a407",
+      "target_id": "plot_thread_c25e55bc2c18",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_95abf4defbd9",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_e1320c1f6b4b",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_742ddf6e800e",
+      "source_id": "character_b4bfc11f511c",
+      "target_id": "plot_thread_e1320c1f6b4b",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_9e07b2d331eb",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_33877f71acb2",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_bd391f70268c",
+      "source_id": "character_8d6d24af9bb4",
+      "target_id": "plot_thread_33877f71acb2",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_dcc3cb91619a",
+      "source_id": "character_9e38b1f481d2",
+      "target_id": "plot_thread_33877f71acb2",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_ad81d427d832",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_b2e3bcaec13d",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_70c2c5e44bd2",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_2e93075d26a4",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_5c75421f0187",
+      "source_id": "character_f2c872c3780b",
+      "target_id": "plot_thread_2e93075d26a4",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_9d690b5fe0ec",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_543c6a22e2c4",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_79cc4da75e30",
+      "source_id": "character_1bade54ad4f4",
+      "target_id": "plot_thread_543c6a22e2c4",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_3317c20bb534",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_3a16f13fd910",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_5c00a1b5df12",
+      "source_id": "character_d759c44bd3dc",
+      "target_id": "plot_thread_3a16f13fd910",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_b6aaf90b5d29",
+      "source_id": "character_bb798cfba3e0",
+      "target_id": "plot_thread_2cfebec218e2",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    }
+  ],
+  "systems": [
+    {
+      "id": "power_system_74b2c02234dc",
+      "kind": "power_system",
+      "name": "灵气修炼体系·冒险者悖论",
+      "aliases": [],
+      "description": "",
+      "attributes": {
+        "description": "传统修仙体系，但主角拥有「冒险者面板（长生录）」。系统每天发布一个冒险任务，完成给高额奖励；但主角选择不执行——奖励递减但零风险。而那些去冒险的人大部分挂了。冒险者悖论：不冒险的净收益 > 冒险的净收益。",
+        "levels": [
+          {
+            "name": "炼气境",
+            "stages": "一层至九层",
+            "description": "引气入体，淬炼经脉",
+            "lifespan": 100,
+            "chapter_start": 1
+          },
+          {
+            "name": "筑基境",
+            "stages": "初/中/后/圆满",
+            "description": "铸造道基，灵力质变",
+            "lifespan": 200,
+            "chapter_start": 101
+          },
+          {
+            "name": "结丹境",
+            "stages": "初/中/后/圆满",
+            "description": "凝结金丹，神识初开",
+            "lifespan": 500,
+            "chapter_start": 201
+          },
+          {
+            "name": "元婴境",
+            "stages": "初/中/后/圆满",
+            "description": "破丹成婴，可瞬移千里",
+            "lifespan": 1000,
+            "chapter_start": 401
+          },
+          {
+            "name": "化神境",
+            "stages": "初/中/后/圆满",
+            "description": "感悟天地法则，领域初成",
+            "lifespan": 2000,
+            "chapter_start": 701
+          },
+          {
+            "name": "大乘境",
+            "stages": "一至九转",
+            "description": "修为圆满，法则融合",
+            "lifespan": 5000,
+            "chapter_start": 1001
+          },
+          {
+            "name": "真仙境",
+            "stages": "人仙/地仙/天仙",
+            "description": "踏入仙道，超越轮回",
+            "lifespan": 10000,
+            "chapter_start": 1501
+          },
+          {
+            "name": "超脱",
+            "stages": "唯一",
+            "description": "打破天道规则，重塑纪元",
+            "lifespan": "无限",
+            "chapter_start": 1901
+          }
+        ],
+        "golden_finger": {
+          "name": "纪元天道残魂·长生录",
+          "origin": "上一个纪元的天道在纪元毁灭时破碎，仅剩的一缕残魂附着在一枚玉简上，穿越时空落入本纪元。它不是天道的工具——它本身就是上一个纪元的「天道碎片」。",
+          "core_mechanic": "残魂需要收集「本纪元世界规则数据」来修复自己、重铸完整天道。它发布冒险任务是为了获取「规则样本」——冒险行为会产生世界规则波动，它可以通过这些波动反推本纪元的规则结构。主角越冒险，它修复越快。但主角偏不。拉锯战的核心不是奖励，而是：残魂想要数据，主角想要活命。",
+          "rules": [
+            "残魂的身份（伏笔期ch001-1000）：表现为一个普通的系统面板，发布冒险任务，给丰厚奖励。偶尔流露出不属于这个纪元的古老气息——但主角没在意",
+            "残魂的目的（发展期ch1001-1500）：主角发现系统发布的任务都在特定地点产生「规则波动」——这些波动在修复某个东西。系统说『别多想，做任务就行』",
+            "残魂的暴露（高潮期ch1501-1800）：残魂修复到一定程度后开始恢复记忆。主角发现系统在和他对话时会用『本座』自称，偶尔说出这个纪元不应该知道的古老秘辛",
+            "残魂的真身（反转期ch1801-2000）：系统就是最终Boss。它不是要筛选超脱者，它是要利用主角的数据重铸自己，取代这个纪元的完整天道。主角最大的金手指——他要亲手毁掉它",
+            "终极抉择：帮残魂重铸（代价是本纪元天道崩溃）？还是毁掉残魂（代价是失去金手指和所有修为）？还是第三条路——让残魂和本纪元天道融合，创造一个新的、更包容的天道规则？"
+          ],
+          "personality": "古老、傲慢、毒舌、偶尔流露出不属于这个纪元的沧桑感。它看不起这个纪元的天道（『比上一届差远了』），但同时又依赖主角这个唯一能承载它的宿主。它和主角的关系是：互相嫌弃但又离不开对方。它教主角修炼，主角气它半死。像一对老夫老妻。",
+          "comedy_effect": "残魂：『去后山，那里有道规则裂隙，我需要采集数据。』主角：『不去，有妖兽。』残魂：『本座当年一念可灭万界，你现在连只妖兽都怕？』主角：『上一纪元的天道被一只妖兽咬死了？』残魂：『…放肆！』主角：『不去。』残魂（沉默很久）：『…那你去后山脚下也行，裂隙的余波也能采集到一点。』主角：『不去。』残魂：『你到底想怎样？！』主角：『活着。』残魂：『…………本座怎么会选了你当宿主。』",
+          "relationship_with_mc": "残魂看不起主角的怂，但离不开他。主角看不惯残魂的傲，但得靠它变强。两人（一人一魂）的日常就是斗嘴。残魂偶尔会不情不愿地帮主角擦屁股——因为主角死了它也完了。到后期，当残魂恢复记忆、露出真面目时，主角要亲手毁掉这个陪伴了他2000章的『老朋友』。这是全书最大的情感刀。"
+        },
+        "resources": [
+          "灵石（下品/中品/上品/极品）",
+          "丹药（聚气丹/筑基丹/结金丹/元婴丹等）",
+          "灵草（血灵芝/银叶花/清泉露等）",
+          "机缘（上古传承/法则碎片/纪元遗物）"
+        ]
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "golden_finger_93ccd18abd3d",
+      "kind": "golden_finger",
+      "name": "纪元天道残魂·长生录",
+      "aliases": [],
+      "description": "上一个纪元的天道在纪元毁灭时破碎，仅剩的一缕残魂附着在玉简上，被陈默穿越时无意激活。残魂寄生在主角神识海中，通过长生录面板与主角交互。",
+      "attributes": {
+        "type": "天道碎片·寄生型·阴阳博弈盘",
+        "ultimate_reveal": "残魂不是单纯的金手指——它是上个纪元天道的最后一缕意识。它发布冒险任务的真正目的不是帮助主角变强，而是收集本纪元天道的规则数据，找到漏洞修复自己。当修复到一定程度，它会把主角的身体作为『母体』重塑纪元——主角就是最终的Boss的容器。",
+        "personality": "古老傲慢毒舌，看不起本纪元天道，和主角互相嫌弃又离不开。说话阴阳怪气，经常嘲讽主角『怂包』『怂出新高度』，但主角真遇到生命危险时会暗中出手——不是担心主角死，是担心自己没地方住。",
+        "core_mechanic": "阴阳博弈盘——残魂靠『发布任务→宿主完成』收集规则数据修复自己；主角靠『完成任务→获得寿元』在修仙界活下去。双方各有所需，但行动逻辑完全相反：残魂要冒险（获取数据多），主角要苟活（死亡率低）。这种根本矛盾构成了整个故事的驱动力。",
+        "lifespan_mechanics": {
+          "initial_lifespan": 100,
+          "unit": "寿元点（每点约等于1天）",
+          "growth_methods": [
+            {
+              "method": "自然增长",
+              "rate": "+1/天",
+              "description": "每日零点自动刷新，活着就有。残魂强制保底——宿主死了它也没了"
+            },
+            {
+              "method": "苟且奖励",
+              "rate": "+10~50/次",
+              "description": "成功避开必死局面/大劫后触发。残魂一边骂一边给寿元：『你运气好。』实则暗中消耗能量补偿"
+            },
+            {
+              "method": "任务奖励（接）",
+              "rate": "+100~500/次",
+              "description": "完成残魂发布的冒险任务。残魂修复数据的同时，大方奖励寿元"
+            },
+            {
+              "method": "任务补偿（不接）",
+              "rate": "+5~20/次",
+              "description": "拒绝任务后，残魂骂骂咧咧但暗中给『保底补偿』——它怕宿主死了"
+            },
+            {
+              "method": "时间跳跃奖励",
+              "rate": "+500~5000/次",
+              "description": "每完成一次50年时间跳跃，面板给予大量寿元奖励"
+            },
+            {
+              "method": "诛心成就",
+              "rate": "+50~200/次",
+              "description": "不杀人但解决冲突后触发。『你没动手就赢了？这数据值钱。』"
+            }
+          ],
+          "decay_methods": [
+            {
+              "method": "长期躺平惩罚",
+              "rate": "-5/天",
+              "description": "连续7天无任何剧情行动（纯日常/啥也不干）触发"
+            },
+            {
+              "method": "天谴警告",
+              "rate": "-10/天",
+              "description": "连续30天无任何行动→残魂主动搞事制造麻烦→寿元加速流失"
+            },
+            {
+              "method": "必死抉择",
+              "rate": "-50/次",
+              "description": "残魂发『必接任务』（红色警告），拒绝则扣寿元+强制触发事件"
+            },
+            {
+              "method": "重伤惩罚",
+              "rate": "-20~100/次",
+              "description": "主角受伤，残魂消耗能量修复，扣除对应寿元"
+            },
+            {
+              "method": "暴露惩罚",
+              "rate": "-30/次",
+              "description": "金手指存在被他人察觉，残魂被迫加速数据消耗"
+            }
+          ],
+          "lower_bound": 30,
+          "lower_bound_rule": "寿元降至30点以下时，残魂强制触发『应急复苏』——免费给寿元+紧急任务，保主角不死。不是好心，是怕自己没地方住。"
+        },
+        "yin_yang_cycle": {
+          "yang_phase": "冒险模式",
+          "yang_description": "残魂发布正式任务→主角执行→收集规则数据→双方受益。但暴露风险高，可能引来天道注意",
+          "yin_phase": "苟活模式",
+          "yin_description": "主角躺平过日子→自然增长保底寿元→零风险。但残魂焦虑→开始暗中搞事→周围的麻烦会主动找上门",
+          "cycle_trigger": {
+            "consecutive_inactive_days": 7,
+            "escalation_1": "7天躺平 → 残魂嘲讽+暗示周围有小怪在靠近",
+            "escalation_2": "15天躺平 → 残魂制造小麻烦（路过的人多看了主角一眼→引发误会→引来麻烦）",
+            "escalation_3": "30天躺平 → 残魂发动『天道共振』强制吸引Boss注意→主角被迫卷入事件",
+            "note": "每一次升级都是残魂在消耗自己的能量推动剧情——它越急，语气越暴躁，给的寿元奖励和惩罚也越大。"
+          }
+        },
+        "comedy_effect": "核心喜剧矛盾：残魂想当『老爷爷』——发布高深任务让主角出去装逼。主角只想躺着——但残魂不让他躺。残魂搞事→主角慌乱→阴差阳错解决事件→残魂：『你是故意的吧？』主角：『我他妈就是想活着。』",
+        "rules": [
+          "【阴阳平衡】残魂发布冒险任务→主角可接可不接。接则高奖励高暴露风险；不接则保底寿元+残魂暗中搞事",
+          "【共享命运】主角死亡=残魂消散。所以残魂再不爽也会保主角不死——但它可以『让主角吃点苦头』",
+          "【数据收集】残魂修复自身需要触发『世界规则异常事件』——主角越『弄拙成巧』，收集的数据越值钱",
+          "【最终反转】残魂修复到一定程度会开始侵蚀主角意识。ch1500后主角和残魂从『互相嫌弃的室友』变成『争夺身体控制权的对手』",
+          "【金刚不坏】主角不直接杀人，但他弄死的对手比谁都多——都是间接的：借刀/误会/布局/时间熬死",
+          "【上限锁定】寿元上限与力量等级挂钩：炼气期上限500年，筑基期1000年，金丹3000年……超脱后无限"
+        ]
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    }
+  ],
+  "summary": {
+    "entities": 42,
+    "systems": 2,
+    "relations": 34,
+    "sources": 5
+  }
+}
