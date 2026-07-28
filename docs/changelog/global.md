@@ -188,3 +188,14 @@
 
 ### 待整理
 - `build/output/stats/ch021_quality.json`、`ch023_quality.json`、`ch024_quality.json`、`ch025_quality.json` 仍是工作区未提交的质量报告更新；应与对应质量门禁运行结果一起确认后提交。
+
+## 2026-07-28 — 整体 Workflow 文档归档
+
+### 新增
+- `docs/system/workflow.md`：建立项目级分层 workflow 文档。
+- 文档覆盖项目治理、宏观规划、章级设计、章节生产、人机协同、质量与一致性、记忆同步、导出交付和反馈回写。
+- 新增 Mermaid 主流程、章节人机协同流程、质量门禁流程、Dashboard 聚合流程、记忆回写流程和导出发布流程。
+
+### 约定
+- 明确 6 步章节主流程：Step 1 AI 初稿 → Step 2 人工初审 → Step 3 AI 对比 → Step 4 AI 优化 → Step 5 人工审批 → Step 6 质量门禁与最终定稿。
+- 区分已实现能力与未来规划，后续 workflow 变化按文档内维护约定同步更新。

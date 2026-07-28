@@ -26,7 +26,7 @@ docs/
 │       └── notes/
 ├── system/                 ← 系统文档
 │   ├── architecture.md    架构说明
-│   ├── workflow.md        写作流程
+│   ├── workflow.md        整体 workflow 分层、主流程和 Mermaid 图
 │   └── scripts.md         脚本手册
 └── changelog/              ← 全局变更记录
     └── global.md

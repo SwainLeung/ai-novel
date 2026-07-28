@@ -137,3 +137,4 @@ python dashboard_server.py
 | 篇章规划 | `build/pages/arc-outline.json` |
 | 质量统计 | `build/output/stats/` |
 | 变更记录 | `docs/changelog/global.md` |
+| Workflow 总览 | `docs/system/workflow.md` |
