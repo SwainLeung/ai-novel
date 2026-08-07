@@ -1,32 +1,31 @@
 ---
-# Lazy-load entry point. Top-level memory activates by detecting the project signal.
-# Non-active → Sleep.SOUL.md (wake on read).
-activation: AI novel / 网络小说 / 番茄小说 / 起点 / 写作管线
+activation: AI novel / 网络小说 / 番茄小说 / 都市异能 / 马甲流 / 末世谍战 / 写作管线
 sub_memory: D:\AI novel\.hermes\novel.MEMORY.md
 soul: D:\AI novel\novel.SOUL.md
 ---
 
 # AI Novel — 网络小说创作管线
 
-**项目：** 《苟在异界长生久视》（又名 长生纪）  
-**状态：** ✅ 正文 2000 章全部生成 | ✅ 前 30 章优化完成 | ✅ 数据体系搭建  
-**最新更新：** 2026-07-28
+**项目：** 《这具身份又死了，完成任务的我依旧在基地重生》  
+**状态：** 🆕 大纲体系已建立（2026-08-07 从零重建）| 正文未开始  
+**最新更新：** 2026-08-07
 
 ---
 
-> 面向番茄小说、起点中文网等平台的 AI 辅助网络小说创作系统。
+> 面向番茄小说平台的 AI 辅助网络小说创作系统。
 
 ## 小说速览
 
 | 项目 | 内容 |
 |------|------|
-| **书名** | 《苟在异界长生久视》（长生纪） |
-| **主角** | 陈默（陈长生）— 历史系研究生穿越 |
-| **金手指** | 长生录/岁月沉淀面板（将时间转化为修为） |
-| **题材** | 修仙·苟道流·长生流 |
-| **总规划** | 2000章 · 4卷 · 20篇 |
-| **已完成** | ch001-100 凡间篇规划重构 · ch001-030 优化版 |
-| **总字数** | ~405 万汉字 |
+| **书名** | 这具身份又死了，完成任务的我依旧在基地重生 |
+| **主角** | 季爽（代号：蚯蚓）— 冷血独狼 / 一号实验体（真相） |
+| **金手指** | 不死身（马甲克隆体：伪装身份死亡，本体回归基地） |
+| **题材** | 都市异能 · 末世谍战 · 马甲流 · 苟道 |
+| **暗线** | 不死不是天赋，是实验——每次死亡都有数据从大脑被抽走 |
+| **总规划** | 2000章 · 10卷 · 20篇（每篇100章） |
+| **核心反转** | 守墓人三转：基地NPC→谋害者→最终BOSS（主角用马甲骗世界，守墓人用马甲骗主角） |
+| **人设红线** | 冷血 · 单身 · 不圣母 · 不CP |
 
 ## 核心能力
 
@@ -37,67 +36,67 @@ soul: D:\AI novel\novel.SOUL.md
 - 每章审核：爽点检测 · 钩子检测 · 节奏分析 · 综合评分
 - Anti-AI 内部评审 Gate：一般 / 优秀 / 高级分级，支持阻断、人工复审和高级复审出口
 
-### 近期更新（2026-07-27—2026-07-28）
-- 完成 Arboris-Novel 特性整合：Constitution 设定约束、一致性检查、角色状态、时间线、伏笔记忆，以及旧 `world.json` / `.nwd` 迁移工具。
-- 接入 AI-Nova 风格质量控制：11 条 Anti-AI 规则、DeepSeek API 风格检测、本地 `dry_run` 检查、章节字数检查、偏好管理与“三大黄金法则”验证。
-- Web UI 已接入整体人工审核闭环：Anti-AI Gate 分级展示、待审核版保存、人工确认发布和 Gate 阻断。
-- 新增 World Model 适配层：统一实体/关系/体系索引、人工确认状态、章节上下文清单和续写后检。
-- 整体系统 Workflow 已迭代至 `v1.5.0`，主流程 Mermaid 源文件为 `docs/system/workflow-overview.mmd`。
-- 新增集成说明：`docs/chinese_novelist_integration_guide.md`；后续整合计划：`docs/future_arboris_integration_plan.json`。
-- 完整变更记录见：`docs/changelog/global.md`。
-
 ### 🗄️ NovelDB 数据模型
-- 统一 10+ JSON 文件的 CRUD 接口
+- 统一 JSON 文件的 CRUD 接口（`build/dashboard/noveldb.py`）
 - 自动版本管理 / 同步追踪 / 审核引擎
-- `build/dashboard/noveldb.py` — 448行
 
-### 📝 章节规格
-| Tier | 类型 | 字数 |
-|------|------|------|
-| T1 | 大纲/设定 | 3000-5000 |
-| T2 | 主线章节 | 2000-4000 |
-| T3 | 日常/过渡 | 1500-2500 |
-| T4 | 番外/短篇 | 1000-2000 |
+## 大纲体系（2026-08-07 从零构建）
 
-## Loop Engineering 更新（2026-07-25）
+### 十卷骨架
 
-- 完成写作管线审查报告：`analysis/loop-engineering-audit-2026-07-25.md`
-- 新增共享工具：`build/scripts/nwd_utils.py`，统一 `.nwd` 章节解析、数字排序、章节范围过滤与原子写入。
-- 修复导出范围缺陷：`export_pipeline.py txt --chapters 21-25` 现在只导出 ch021-ch025，不再误导出全部 2000 章。
-- 优化质量门禁：`quality_gate_v2.py` 复用数字章节排序与 `--chapters` 范围解析。
-- 加固工作流：`workflow_pipeline.py` 对工作流数据库与章节文件采用原子写入，并在覆盖优化稿/发布稿前保留快照。
-- 已验证：
-  - `python -m py_compile build\scripts\nwd_utils.py build\scripts\workflow_pipeline.py build\scripts\quality_gate_v2.py build\scripts\export_pipeline.py`
-  - `python build\scripts\quality_gate_v2.py --chapters 21-25`
-  - `python build\scripts\export_pipeline.py txt --chapters 21-25 --output build\output\exports\txt_range_test`
-  - `python build\scripts\workflow_pipeline.py --status 21`
+| 卷 | 章节 | 主题 | 卷末钩子 |
+|----|------|------|---------|
+| 1 | 001-200 | 无名之辈 | 旧徽章背后浮出名字：棋手 |
+| 2 | 201-400 | 风声 | 监控拍到守墓人记录数据 |
+| 3 | 401-600 | 棋局 | "你按住的，不是我"；悬赏一号实验体 |
+| 4 | 601-800 | 断线 | 假死钓鱼钓出"执棋者" |
+| 5 | 801-1000 | 猎人与猎物 | "完美体"=守墓人 |
+| 6 | 1001-1200 | 深渊 | "你终于要走了。"弃守基地 |
+| 7 | 1201-1400 | 兵变 | 牢房空了：守墓人自己走了出来 |
+| 8 | 1401-1600 | 猎王 | 数据流反向，燃料断供 |
+| 9 | 1601-1800 | 终极伪装 | "你杀了我的第一张脸，现在要杀最后一张？" |
+| 10 | 1801-2000 | 独狼之王 | 焚毁数据·真名揭晓·"又回来了" |
+
+### 节奏设计（番茄适配）
+- 黄金三章：ch001-003 完成第一次完整"接单→伪装→潜入→破坏→暴露→死亡→苏醒"循环
+- 弧段混用：卷1-2 短弧（3-8章/任务）→ 卷3-6 中弧（20-50章）→ 卷7-10 长弧（百章级）
+- 节拍：每 10 章一个小循环，每 50 章一个阶段高潮，每 200 章一个卷高潮
+- 独狼赏金任务贯穿全书做节奏调节器
+
+### 世界观要点
+- **末世背景**：X-30 年"潮汐事件"全球异能觉醒，旧秩序崩溃，大城邦崛起
+- **核心矛盾**：首批觉醒者衰老，"不死"成为掌控阶层唯一话题
+- **异能等级**：D→C→B→A→S→王座级（全球不超过10人）
+- **主角异能**：D级特异系"存在感稀释"（最废→王座级雏形）
+- **阵营**：荣光塔（资本）/黎明教会（信仰）/灰烬军团（军阀）/守夜人公会（行会）/棋手组织（暗面·最隐秘）
 
 ## 目录结构
 
 ```
 D:\AI novel\
 ├── README.md              ← 本文件（项目入口）
-├── novel.SOUL.md          ← 创作灵魂（写作规范/平台规则）
+├── novel.SOUL.md          ← 创作灵魂（新书完整规范）
 ├── .hermes\
 │   └── novel.MEMORY.md    ← 持久记忆（项目状态快照）
 │
 ├── build\                 ★ 核心工作目录
-│   ├── content\chapters\  ← 2000 章正文 (.nwd 格式)
-│   ├── pages\             ← 规划文件（卷纲/篇章/细纲）
-│   ├── dict\              ← 世界观 + 角色设定
-│   ├── output\            ← 导出产物 + 质量统计
+│   ├── dict\              ← 世界观 + 角色设定（world.json / characters.json）
+│   ├── pages\             ← 规划文件（arc-outline / volume-outline / plot-threads / framing / macro-architecture）
 │   ├── scripts\           ← 25+ 管线脚本
 │   ├── dashboard\         ← Web 工作台（noveldb.py + server + HTML）
-│   ├── memory\            ← 三层记忆系统
-│   ├── canon\             ← 一致性档案
-│   ├── workspace\         ← 运行态数据
-│   └── templates\         ← 导出模板
+│   ├── director\          ← AI 统筹规划
+│   ├── rules\             ← 系统规则（constitution / golden_rules / anti_ai_review_gate）
+│   ├── services\          ← 一致性服务（character / timeline / chapter_context）
+│   ├── templates\         ← 导出模板
+│   ├── content\chapters\  ← 正文 .nwd（待生成）
+│   └── output\            ← 导出产物 + 质量统计（待生成）
 │
-├── docs\                  ← 文档
-│   ├── arcs\arc-{1..4}\   ← 4 篇 README + 写作笔记
+├── docs\
+│   ├── arcs\arc-{1..10}\  ← 分卷规划文档
 │   ├── system\            ← 系统架构文档
 │   └── changelog\         ← 变更记录
 │
+├── skills\novel-writing-pipeline\  ← 创作管线技能
 ├── NovelForge\            ← 卡片式创作引擎（第三方）
 ├── novelWriter\           ← 结构化写作工具（第三方）
 ├── code\                  ← 工具脚本
@@ -109,7 +108,7 @@ D:\AI novel\
 ```powershell
 # 启动 Dashboard
 cd D:\AI novel\build\dashboard
-python dashboard_server.py
+python server.py
 # 浏览器打开 http://127.0.0.1:8765
 ```
 
@@ -138,10 +137,12 @@ python dashboard_server.py
 | Dashboard | `build/dashboard/` |
 | 世界观 | `build/dict/world.json` |
 | 角色设定 | `build/dict/characters.json` |
-| 篇章规划 | `build/pages/arc-outline.json` |
-| 质量统计 | `build/output/stats/` |
+| 卷→篇→章大纲 | `build/pages/arc-outline.json` |
+| 卷级大纲 | `build/pages/volume-outline.json` |
+| 伏笔网 | `build/pages/plot-threads.json` |
+| 宏观架构 | `build/pages/macro-architecture.json` |
+| 框架 | `build/pages/framing.json` |
+| 分卷文档 | `docs/arcs/arc-{1..10}/README.md` |
 | 变更记录 | `docs/changelog/global.md` |
 | Workflow 总览 | `docs/system/workflow.md` |
 | Anti-AI 评审 Gate | `docs/system/anti-ai-review-gate.md` |
-| Workflow Mermaid 源文件 | `docs/system/workflow-overview.mmd` |
-| World Model | `build/world_model/`、`docs/system/world-model.md` |

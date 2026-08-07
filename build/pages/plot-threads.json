@@ -1,0 +1,201 @@
+{
+  "threads": [
+    {
+      "id": "thread_001",
+      "name": "守墓人三转（全书最大反转）",
+      "type": "核心悬疑",
+      "importance": 10,
+      "status": "hinted",
+      "first_hint_chapter": 1,
+      "development_chapters": [300, 600, 1300],
+      "revelation_chapter": 1500,
+      "closure_chapter": 1800,
+      "characters_involved": ["季爽", "守墓人"],
+      "description": "守墓人三转：一转人畜无害的基地NPC（ch001埋）；二转卷3-4谋害暴露、被主角按住囚禁；三转卷7-9终极反转——棋手组织只是守墓人手里的一层壳，他才是最终BOSS，比主角更早的不死者，主角是他实验的延续。被囚的'守墓人'只是他的一层皮。",
+      "expected_twist": "主角用马甲骗世界，守墓人用马甲骗主角。主角以为是'实验体反杀制造者'，实际是'两代不死者的传承与厮杀'。",
+      "hints_along_the_way": [
+        {"ch": 1, "hint": "守墓人报数据像盘库存：'第八百七十四次了，还差得远。'看主角的眼神和看培养皿一致"},
+        {"ch": 300, "hint": "守墓人对主角日志习惯的评价，平淡得像夸陌生人的盆栽"},
+        {"ch": 600, "hint": "守墓人被按住时笑：'你按住的，不是我。'"},
+        {"ch": 1300, "hint": "牢房空了，纸条：'你按住的，不是我。现在你信了。'"}
+      ]
+    },
+    {
+      "id": "thread_002",
+      "name": "记忆编辑（组织在借磨损删记忆）",
+      "type": "核心悬疑",
+      "importance": 9,
+      "status": "hinted",
+      "first_hint_chapter": 5,
+      "development_chapters": [400, 800],
+      "revelation_chapter": 950,
+      "closure_chapter": 1200,
+      "characters_involved": ["季爽", "守墓人", "老账本"],
+      "description": "每次马甲死亡有精神磨损，早期丢失任务细节。主角发现丢失的记忆里有重要线索——组织在借'磨损'删他的记忆。孤儿院细节对不上是记忆编辑的实锤。",
+      "expected_twist": "主角的独狼生涯起源记忆是植入的。他的'从业十年'是组织的安排。",
+      "hints_along_the_way": [
+        {"ch": 5, "hint": "第一次发现死亡丢失了十几秒记忆：爆炸后到死亡之间一片空白"},
+        {"ch": 400, "hint": "丢失的正好是与徽章相关的部分——记忆在被人动"},
+        {"ch": 800, "hint": "写日记+加密备份对抗：他发现自己的字迹有细微的不一致"},
+        {"ch": 950, "hint": "孤儿院细节对不上：记忆编辑实锤"}
+      ]
+    },
+    {
+      "id": "thread_003",
+      "name": "基地真相（牢笼被设计成家的样子）",
+      "type": "核心悬疑",
+      "importance": 9,
+      "status": "hinted",
+      "first_hint_chapter": 1,
+      "development_chapters": [300, 700],
+      "revelation_chapter": 900,
+      "closure_chapter": 1500,
+      "characters_involved": ["季爽", "守墓人"],
+      "description": "主角以为是靠自己攒下的秘密地下掩体——实为棋手组织的实验设施。基地是牢笼，守墓人是狱卒，主角却以为那是唯一的家。",
+      "expected_twist": "'独狼'是牢笼的设计。主角从第一天起就不是自由的，而他认为的自由正是最大的不自由。",
+      "hints_along_the_way": [
+        {"ch": 1, "hint": "基地细节：休眠舱的走线、管道布局，工整得不像人住的地方"},
+        {"ch": 300, "hint": "基地里没有一件'多余'的物品——连墙上的划痕都像是被清点过的"},
+        {"ch": 700, "hint": "休眠舱被人动过的痕迹——守墓人刚离开"},
+        {"ch": 900, "hint": "资料室深处的实验日志：'一号实验体'的档案照片是主角的脸"}
+      ]
+    },
+    {
+      "id": "thread_004",
+      "name": "意识空白期的数据流（死亡即收割）",
+      "type": "核心悬疑",
+      "importance": 8,
+      "status": "hinted",
+      "first_hint_chapter": 10,
+      "development_chapters": [400, 700],
+      "revelation_chapter": 1000,
+      "closure_chapter": 1600,
+      "characters_involved": ["季爽"],
+      "description": "死亡瞬间有意识空白，空白里有画面闪影（数据流、眼睛）。真相：每次死亡，数据从大脑被抽走——有人在用他的死亡研究可控不死。",
+      "expected_twist": "死亡不是结束，是传输。主角的'不死'是实验的持续运行。",
+      "hints_along_the_way": [
+        {"ch": 10, "hint": "失眠夜'看见'数据流中有一只眼睛在看他"},
+        {"ch": 400, "hint": "空白画面的时间在变长——从零点几秒到两秒"},
+        {"ch": 700, "hint": "主角开始记录空白画面的规律：每次死亡后的'画面'内容不一样"},
+        {"ch": 1000, "hint": "确认：死亡瞬间有数据流出，流向基地之外的某处"}
+      ]
+    },
+    {
+      "id": "thread_005",
+      "name": "真名'季爽'（全书唯一的真相）",
+      "type": "情感",
+      "importance": 8,
+      "status": "hinted",
+      "first_hint_chapter": 1,
+      "development_chapters": [600, 900],
+      "revelation_chapter": 1150,
+      "closure_chapter": 2000,
+      "characters_involved": ["季爽", "守墓人"],
+      "description": "主角对外只有代号没有名字。'季爽'是孤儿院名牌上的名字——但孤儿院是组织安排的。真名指向守墓人失去的儿子：主角是他造的'另一个自己'。",
+      "expected_twist": "结局真名揭晓——'季爽。爽是痛快的爽。'主角第一次以真名站在阳光下，完成自我定义。",
+      "hints_along_the_way": [
+        {"ch": 1, "hint": "主角自称只有代号没有名字——读者以为酷，实为伏笔"},
+        {"ch": 600, "hint": "孤儿院线索：主角对孤儿院的记忆开始模糊，但'季爽'两个字异常清晰"},
+        {"ch": 900, "hint": "孤儿院细节对不上：查无此院"},
+        {"ch": 1150, "hint": "记忆里的孤儿院与守墓人年轻时住过的地方是同一个坐标"}
+      ]
+    },
+    {
+      "id": "thread_006",
+      "name": "'还差得远'（874次与完美体）",
+      "type": "悬疑",
+      "importance": 7,
+      "status": "hinted",
+      "first_hint_chapter": 1,
+      "development_chapters": [400],
+      "revelation_chapter": 1450,
+      "closure_chapter": 1500,
+      "characters_involved": ["守墓人", "季爽"],
+      "description": "守墓人ch001台词：'第八百七十四次了，还差得远。'——差得远什么？真相：指主角离'完美体'差得远。守墓人的终极形态需要主角的死亡数据作为燃料。",
+      "expected_twist": "'完美体'=守墓人。主角的每次死亡都是他意识传输完善度提升的燃料。",
+      "hints_along_the_way": [
+        {"ch": 1, "hint": "守墓人：'第八百七十四次了，还差得远。'无人追问差得远什么"},
+        {"ch": 400, "hint": "守墓人对死亡次数的记录精确到个位——像在数一笔存款"},
+        {"ch": 1450, "hint": "真相揭晓：主角离'完美体'差得远，而完美体就是守墓人"}
+      ]
+    },
+    {
+      "id": "thread_007",
+      "name": "873次对账（记忆里的任务数=组织的死亡数）",
+      "type": "悬疑",
+      "importance": 7,
+      "status": "hinted",
+      "first_hint_chapter": 50,
+      "development_chapters": [900],
+      "revelation_chapter": 950,
+      "closure_chapter": 1000,
+      "characters_involved": ["季爽", "守墓人"],
+      "description": "主角记忆里的任务是'任务脱身'，组织记录里是'实验体死亡'。对账873次——数字一致，意义完全不同。",
+      "expected_twist": "主角的'任务失败'全是'实验数据'。他引以为傲的独狼生涯，是一场持续十年的实验。",
+      "hints_along_the_way": [
+        {"ch": 50, "hint": "主角日志里的任务编号连续无缺——但有些'成功'任务他完全没有破坏记忆"},
+        {"ch": 900, "hint": "殡葬公司流水记录与主角的日志逐条对得上"},
+        {"ch": 950, "hint": "对账完成：873次死亡，一次不多一次不少"}
+      ]
+    },
+    {
+      "id": "thread_008",
+      "name": "存在感稀释（最废异能→王座级雏形）",
+      "type": "成长",
+      "importance": 8,
+      "status": "hinted",
+      "first_hint_chapter": 2,
+      "development_chapters": [600, 900],
+      "revelation_chapter": 1500,
+      "closure_chapter": 1900,
+      "characters_involved": ["季爽"],
+      "description": "D级特异系'存在感稀释'：让存在在他人感知中变淡。看似最废，实为完美伪装的核心组合。真相：是组织植入的防逃脱开关，同时也是王座级雏形。",
+      "expected_twist": "终极形态：把自己从意识层面'稀释'掉——让夺舍者找不到目标。主角用它破解守墓人的夺舍。",
+      "hints_along_the_way": [
+        {"ch": 2, "hint": "第一次主动运用：在C级守卫面前'变淡'——练了八年第一次敢用"},
+        {"ch": 600, "hint": "异能有时会'自己发动'——在主角极度紧张时，守卫会下意识忽略他"},
+        {"ch": 900, "hint": "组织资料：'存在感稀释'的实验记录远早于主角的觉醒时间"},
+        {"ch": 1500, "hint": "真相：是防逃脱开关，也是王座级雏形——组织自己也没想到它能长到这一步"}
+      ]
+    },
+    {
+      "id": "thread_009",
+      "name": "四阵营追不死（明面上的角逐）",
+      "type": "main",
+      "importance": 7,
+      "status": "hinted",
+      "first_hint_chapter": 150,
+      "development_chapters": [400, 800, 1200],
+      "revelation_chapter": 1300,
+      "closure_chapter": 1900,
+      "characters_involved": ["季爽", "荣光塔", "黎明教会", "灰烬军团", "守夜人公会"],
+      "description": "末世30年，首批觉醒者衰老，'不死'成为顶层唯一的话题。荣光塔卖永生血清、教会收圣骸、军团造不死士兵、公会垄断信息——四条线全指向不死。",
+      "expected_twist": "四阵营追不死，而'不死'的答案（棋手组织的伪不死技术）就藏在最隐秘的阵营里。四阵营大乱斗被主角引爆，成为终局舞台。",
+      "hints_along_the_way": [
+        {"ch": 150, "hint": "荣光塔下级经销商倒卖'编号货物'——活体实验品"},
+        {"ch": 400, "hint": "教会圣骸'有温度'——异能者尸体残余活性"},
+        {"ch": 800, "hint": "荣光塔实验室：不死实验进度远低于棋手"},
+        {"ch": 1200, "hint": "四阵营都在打同一个算盘：谁拿到不死技术谁称王"}
+      ]
+    },
+    {
+      "id": "thread_010",
+      "name": "独狼生涯的起源（我是谁）",
+      "type": "悬疑",
+      "importance": 8,
+      "status": "hinted",
+      "first_hint_chapter": 30,
+      "development_chapters": [900],
+      "revelation_chapter": 1150,
+      "closure_chapter": 2000,
+      "characters_involved": ["季爽"],
+      "description": "主角以为自己是从业十年的老练独狼，一步步从底层打拼出来。真相：独狼生涯是植入的记忆，'从业十年'是组织的安排。",
+      "expected_twist": "主角不是'成为'独狼的——他是被'制造'成独狼的。结局他烧掉一切，第一次自己定义自己是谁。",
+      "hints_along_the_way": [
+        {"ch": 30, "hint": "回忆片段（不可靠）：'第一次接单'的场景过于清晰，像排练过的"},
+        {"ch": 900, "hint": "孤儿院细节对不上：查无此院"},
+        {"ch": 1150, "hint": "记忆里的'入行十年'与组织档案的'实验启动'是同一年"}
+      ]
+    }
+  ]
+}

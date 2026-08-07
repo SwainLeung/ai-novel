@@ -1,0 +1,143 @@
+{
+  "_meta": {
+    "project": "这具身份又死了，完成任务的我依旧在基地重生 — 2000章完整架构",
+    "total_chapters": 2000,
+    "total_volumes": 10,
+    "total_parts": 20,
+    "created": "2026-08-07",
+    "version": "1.0",
+    "note": "从零构建。卷(Volume)→篇(Part)→章(Chapter)。暗线：不死身=实验，守墓人三转贯穿全书"
+  },
+  "volumes": {
+    "第一卷：无名之辈": {
+      "title": "第一卷：无名之辈",
+      "volume_number": 1,
+      "chapter_range": [1, 200],
+      "chapter_count": 200,
+      "power_range": ["无评级（装备流）", "D级边缘"],
+      "location_range": ["烬城外环", "烬城中环"],
+      "conflict_range": ["机制立威 + 黄金三章", "被认识代号的人追杀，棋手之名浮出"],
+      "parts": [
+        {"title": "第一篇：第一张脸", "chapter_range": [1, 100], "power_span": "无评级（装备流）", "location": "烬城外环→中环", "main_conflict": "黄金三章机制展示；连环短任务立威；首次中弧炸中环据点"},
+        {"title": "第二篇：谁认识我", "chapter_range": [101, 200], "power_span": "无评级→D级边缘", "location": "烬城中环→外环", "main_conflict": "护送任务失败、雇主灭口、旧徽章；被认识'蚯蚓'代号的人追杀"}
+      ]
+    },
+    "第二卷：风声": {
+      "title": "第二卷：风声",
+      "volume_number": 2,
+      "chapter_range": [201, 400],
+      "chapter_count": 200,
+      "power_range": ["D级边缘", "D级"],
+      "location_range": ["烬城中环", "城外废土边缘"],
+      "conflict_range": ["清理追杀尾巴 + 查徽章", "监控拍到守墓人记录数据"],
+      "parts": [
+        {"title": "第三篇：旧徽章", "chapter_range": [201, 300], "power_span": "D级边缘", "location": "烬城中环", "main_conflict": "查徽章；黎明教会圣骸走私"},
+        {"title": "第四篇：圣骸与死兵", "chapter_range": [301, 400], "power_span": "D级", "location": "烬城→废土边缘", "main_conflict": "灰烬军团前哨站；记忆缺口；基地异常"}
+      ]
+    },
+    "第三卷：棋局": {
+      "title": "第三卷：棋局",
+      "volume_number": 3,
+      "chapter_range": [401, 600],
+      "chapter_count": 200,
+      "power_range": ["D级", "D级巅峰"],
+      "location_range": ["烬城中环", "基地"],
+      "conflict_range": ["实验日志'一号实验体'", "按住守墓人，'你按住的，不是我'"],
+      "parts": [
+        {"title": "第五篇：一号实验体", "chapter_range": [401, 500], "power_span": "D级", "location": "守夜人公会总部", "main_conflict": "实验日志破译；公会渗透"},
+        {"title": "第六篇：狱卒", "chapter_range": [501, 600], "power_span": "D级巅峰", "location": "基地", "main_conflict": "守墓人动手；假死反制；按住狱卒"}
+      ]
+    },
+    "第四卷：断线": {
+      "title": "第四卷：断线",
+      "volume_number": 4,
+      "chapter_range": [601, 800],
+      "chapter_count": 200,
+      "power_range": ["D级巅峰", "C级边缘"],
+      "location_range": ["基地", "烬城全域"],
+      "conflict_range": ["从被囚守墓人挖信息", "假死测试钓出'执棋者'"],
+      "parts": [
+        {"title": "第七篇：活体情报库", "chapter_range": [601, 700], "power_span": "D级巅峰", "location": "基地→荣光塔实验室", "main_conflict": "守墓人审讯；日记对抗；荣光塔实验"},
+        {"title": "第八篇：蚯蚓已死", "chapter_range": [701, 800], "power_span": "C级边缘", "location": "烬城全域", "main_conflict": "假死测试；执棋者浮出"}
+      ]
+    },
+    "第五卷：猎人与猎物": {
+      "title": "第五卷：猎人与猎物",
+      "volume_number": 5,
+      "chapter_range": [801, 1000],
+      "chapter_count": 200,
+      "power_range": ["C级", "C级中期"],
+      "location_range": ["烬城", "棋手组织边缘机构"],
+      "conflict_range": ["借四阵营矛盾引火", "'完美体'=守墓人"],
+      "parts": [
+        {"title": "第九篇：殡葬公司", "chapter_range": [801, 900], "power_span": "C级", "location": "殡葬公司", "main_conflict": "主动设局；殡葬公司潜伏"},
+        {"title": "第十篇：完美体", "chapter_range": [901, 1000], "power_span": "C级中期", "location": "棋手边缘机构", "main_conflict": "873次对账；记忆实锤；完美体情报"}
+      ]
+    },
+    "第六卷：深渊": {
+      "title": "第六卷：深渊",
+      "volume_number": 6,
+      "chapter_range": [1001, 1200],
+      "chapter_count": 200,
+      "power_range": ["C级中期", "C级巅峰"],
+      "location_range": ["棋手组织主设施", "基地"],
+      "conflict_range": ["全书最长潜伏", "弃守基地"],
+      "parts": [
+        {"title": "第十一篇：董事会", "chapter_range": [1001, 1100], "power_span": "C级中期", "location": "棋手主设施", "main_conflict": "董事会潜伏；世界观大展开"},
+        {"title": "第十二篇：弃守", "chapter_range": [1101, 1200], "power_span": "C级巅峰", "location": "棋手主设施→基地", "main_conflict": "执棋者交锋；夺数据；弃守基地"}
+      ]
+    },
+    "第七卷：兵变": {
+      "title": "第七卷：兵变",
+      "volume_number": 7,
+      "chapter_range": [1201, 1400],
+      "chapter_count": 200,
+      "power_range": ["C级巅峰", "B级边缘"],
+      "location_range": ["棋手组织各设施", "烬城全域"],
+      "conflict_range": ["反向爆破棋手内部", "牢房空了：守墓人自己走了出来"],
+      "parts": [
+        {"title": "第十三篇：内部爆破", "chapter_range": [1201, 1300], "power_span": "C级巅峰", "location": "棋手设施", "main_conflict": "完美体派vs不死士兵派互斗"},
+        {"title": "第十四篇：四阵营大乱斗", "chapter_range": [1301, 1400], "power_span": "B级边缘", "location": "烬城全域", "main_conflict": "乱斗引爆；名义BOSS；更高的存在"}
+      ]
+    },
+    "第八卷：猎王": {
+      "title": "第八卷：猎王",
+      "volume_number": 8,
+      "chapter_range": [1401, 1600],
+      "chapter_count": 200,
+      "power_range": ["B级", "B级中期"],
+      "location_range": ["烬城", "废土"],
+      "conflict_range": ["与守墓人隔空博弈", "数据流反向，燃料断供"],
+      "parts": [
+        {"title": "第十五篇：猫鼠", "chapter_range": [1401, 1500], "power_span": "B级", "location": "烬城→废土", "main_conflict": "隔空博弈；创始人真相；燃料真相"},
+        {"title": "第十六篇：断供", "chapter_range": [1501, 1600], "power_span": "B级中期", "location": "废土→烬城", "main_conflict": "异能觉醒；数据流反向；断供"}
+      ]
+    },
+    "第九卷：终极伪装": {
+      "title": "第九卷：终极伪装",
+      "volume_number": 9,
+      "chapter_range": [1601, 1800],
+      "chapter_count": 200,
+      "power_range": ["B级中期", "B级巅峰"],
+      "location_range": ["多个城邦", "守墓人核心设施"],
+      "conflict_range": ["守墓人回收其他实验体", "面对面：父子式真相"],
+      "parts": [
+        {"title": "第十七篇：回收", "chapter_range": [1601, 1700], "power_span": "B级中期", "location": "烬城→多城邦", "main_conflict": "回收风暴；最后借刀"},
+        {"title": "第十八篇：另一张脸", "chapter_range": [1701, 1800], "power_span": "B级巅峰", "location": "守墓人核心设施", "main_conflict": "伪装成伪装者；父子真相"}
+      ]
+    },
+    "第十卷：独狼之王": {
+      "title": "第十卷：独狼之王",
+      "volume_number": 10,
+      "chapter_range": [1801, 2000],
+      "chapter_count": 200,
+      "power_range": ["B级巅峰", "A级（王座级雏形）"],
+      "location_range": ["守墓人核心设施", "烬城→废土"],
+      "conflict_range": ["核心设施大爆破", "真名揭晓 + 开放式尾声"],
+      "parts": [
+        {"title": "第十九篇：加冕", "chapter_range": [1801, 1900], "power_span": "A级", "location": "守墓人核心设施", "main_conflict": "大爆破；夺舍博弈"},
+        {"title": "第二十篇：自由", "chapter_range": [1901, 2000], "power_span": "王座级雏形", "location": "烬城→废土", "main_conflict": "焚毁数据；真名揭晓；尾声彩蛋"}
+      ]
+    }
+  }
+}

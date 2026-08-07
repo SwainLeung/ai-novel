@@ -1,0 +1,40 @@
+{
+  "chapter": 30,
+  "word_count": 2109,
+  "passed": true,
+  "issues": [
+    {
+      "level": "INFO",
+      "category": "style_style_expression",
+      "message": "[句式重复率过高] 连续句式过于整齐，容易显得机械",
+      "suggestion": "拉开句式长度和起句方式，打散结构",
+      "auto_fixable": false
+    }
+  ],
+  "score": 87,
+  "anti_ai_review_gate": {
+    "gate": "HUMAN_REVIEW",
+    "level": "优秀",
+    "risk_score": 10,
+    "naturalness_score": 83,
+    "golden_compliance": 0.67,
+    "high_severity_violations": 0,
+    "critical_violations": 0,
+    "structure": {
+      "sentence_count": 138,
+      "paragraph_count": 38,
+      "sentence_length_mean": 17.3,
+      "sentence_length_cv": 0.644,
+      "bigram_diversity": 0.613,
+      "duplicate_sentence_ratio": 0.101,
+      "structure_score": 77
+    },
+    "evidence": [
+      "风格风险分=10/100，违规=1，高危=0，严重=0",
+      "命中规则：句式重复率过高",
+      "黄金法则合规率=0.67，命中：展示而非讲述"
+    ],
+    "next_action": "进入人工复审；重点确认语气、细节和本章钩子。",
+    "config_version": "v1.1.0"
+  }
+}

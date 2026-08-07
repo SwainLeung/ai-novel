@@ -1,0 +1,40 @@
+{
+  "chapter": 4,
+  "word_count": 2006,
+  "passed": true,
+  "issues": [
+    {
+      "level": "INFO",
+      "category": "anti_ai_review_gate",
+      "message": "Anti-AI Gate：一般级，必须人工润色后复评",
+      "suggestion": "允许继续内部流程，但必须完成一轮人工润色和复评。",
+      "auto_fixable": false
+    }
+  ],
+  "score": 87,
+  "anti_ai_review_gate": {
+    "gate": "GENERAL_REVIEW",
+    "level": "一般",
+    "risk_score": 0,
+    "naturalness_score": 82,
+    "golden_compliance": 0.33,
+    "high_severity_violations": 0,
+    "critical_violations": 0,
+    "structure": {
+      "sentence_count": 166,
+      "paragraph_count": 59,
+      "sentence_length_mean": 14.05,
+      "sentence_length_cv": 0.763,
+      "bigram_diversity": 0.716,
+      "duplicate_sentence_ratio": 0.181,
+      "structure_score": 72
+    },
+    "evidence": [
+      "风格风险分=0/100，违规=0，高危=0，严重=0",
+      "重复句比例偏高（0.18）",
+      "黄金法则合规率=0.33，命中：冲突驱动剧情、展示而非讲述"
+    ],
+    "next_action": "允许继续内部流程，但必须完成一轮人工润色和复评。",
+    "config_version": "v1.1.0"
+  }
+}
