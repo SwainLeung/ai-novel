@@ -20,3 +20,6 @@ novelWriter/
 
 # Nested imported repositories
 libs/ai-nova-assistant/
+
+# Codewhale runtime state (never commit)
+.codewhale/
