@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "integration_source": "Arboris-Novel (github.com/t59688/arboris-novel)",
+  "last_updated": "2026-07-27",
+  "recommended_next_steps": [
+    {
+      "id": "NEXT-001",
+      "title": "ConsistencyService LLM-powered semantic verification",
+      "description": "Replace heuristic string checks with actual LLM-based semantic analysis for cross-chapter consistency validation. Integrate with NovelForge's existing LLM API to generate comprehensive consistency reports.",
+      "priority": "HIGH",
+      "estimated_effort": "3-5 days",
+      "dependencies": [
+        "build/scripts/consistency_service.py",
+        "NovelForge's LLM integration"
+      ],
+      "research_needed": "Determine optimal prompt format for consistency checking; benchmark against heuristic baseline"
+    },
+    {
+      "id": "NEXT-002",
+      "title": "Build pipeline integration hook",
+      "description": "Insert ConsistencyService.check() into the chapter generation workflow pipeline (build/scripts/generate_chapter.py or similar). Define automatic revision triggers for MAJOR/Critical violations.",
+      "priority": "HIGH",
+      "estimated_effort": "1-2 days",
+      "dependencies": [
+        "consistent_service fully tested",
+        "chapter generation workflow"
+      ],
+      "research_needed": "Identify exact injection point in workflow; design feedback loop that triggers rewrite"
+    },
+    {
+      "id": "NEXT-003",
+      "title": "Backfill existing projects with Constitution",
+      "description": "Run constitution_migrate.py against all existing project world.json files to generate initial constitution.json entries. Create migration tool to gradually transition old world.json data to the new constitution schema.",
+      "priority": "MEDIUM",
+      "estimated_effort": "1 day + scripting",
+      "dependencies": [
+        "constitution_migrate.py verified"
+      ],
+      "research_needed": "Identify all legacy project locations; create version compatibility layer"
+    },
+    {
+      "id": "NEXT-004",
+      "title": "novelWriter GUI deep integration",
+      "description": "Expose ChapterBlueprint rhythm fields (suspense_density, cognitive_twist_level, foreshadowing_ops) as editor UI elements in novelWriter's Qt interface. Add visual rhythm dashboard and real-time consistency indicators.",
+      "priority": "MEDIUM",
+      "estimated_effort": "2-3 days",
+      "dependencies": [
+        "nwd_conversion working",
+        "novelWriter source access"
+      ],
+      "research_needed": "Review novelWriter's UI architecture; determine best place to inject new fields/editors"
+    }
+  ],
+  "storage_location": "D:/AI novel/docs/future_arboris_integration_plan.json"
+}

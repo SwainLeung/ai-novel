@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "updatedAt": "2026-07-27",
+  "preferences": {
+    "favoriteGenres": [],
+    "preferredProtagonist": "",
+    "preferredPerspective": "",
+    "preferredTone": "",
+    "typicalChapterCount": null,
+    "styleReferences": [],
+    "dislikes": [],
+    "creationHistory": []
+  },
+  "metadata": {
+    "lastAccessTime": null,
+    "autoCreateOnFirstUse": true
+  }
+}
