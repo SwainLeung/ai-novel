@@ -1,0 +1,39 @@
+{
+  "chapter": 74,
+  "word_count": 2003,
+  "passed": true,
+  "issues": [
+    {
+      "level": "WARNING",
+      "category": "missing_hook",
+      "message": "前500字未检测到明显的开头钩子",
+      "suggestion": "网络小说每章开头需要有悬念或冲突钩子",
+      "auto_fixable": false
+    }
+  ],
+  "score": 80,
+  "anti_ai_review_gate": {
+    "gate": "HUMAN_REVIEW",
+    "level": "优秀",
+    "risk_score": 0,
+    "naturalness_score": 89,
+    "golden_compliance": 0.67,
+    "high_severity_violations": 0,
+    "critical_violations": 0,
+    "structure": {
+      "sentence_count": 146,
+      "paragraph_count": 28,
+      "sentence_length_mean": 15.57,
+      "sentence_length_cv": 0.648,
+      "bigram_diversity": 0.721,
+      "duplicate_sentence_ratio": 0.096,
+      "structure_score": 81
+    },
+    "evidence": [
+      "风格风险分=0/100，违规=0，高危=0，严重=0",
+      "黄金法则合规率=0.67，命中：展示而非讲述"
+    ],
+    "next_action": "进入人工复审；重点确认语气、细节和本章钩子。",
+    "config_version": "v1.1.0"
+  }
+}
