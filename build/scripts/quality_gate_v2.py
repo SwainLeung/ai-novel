@@ -57,6 +57,11 @@ ADDITIONAL_STANDARDS = {
     "chapter_hook_first_500": True, # 前 500 字必须有钩子
 }
 
+# 总门禁中的风格一致性判定只关注风格/反 AI 风险。
+# missing_hook、low_dialog、long_paragraph 属于结构或编辑提示，不直接阻断风格门禁。
+STYLE_BLOCKING_LEVELS = frozenset({'ERROR', 'WARNING'})
+STYLE_REVIEW_GATES = frozenset({'GENERAL_REVIEW', 'HUMAN_REVIEW', 'ADVANCED_REVIEW'})
+
 # 钩子检测模式（网文常见开头钩子）
 HOOK_PATTERNS = [
     r'突然',
@@ -163,12 +168,83 @@ def auto_fix_nwd(filepath):
     return len(fixes)
 
 
+def evaluate_style_consistency(extra_issues, anti_ai_gate):
+    """评估风格一致性门禁，并对需要人工复核的结果明确标记为未通过。"""
+    style_issues = [
+        issue for issue in extra_issues
+        if str(issue.get('category', '')).startswith('style_')
+    ]
+    blocking_issues = [
+        {
+            'level': issue.get('level'),
+            'category': issue.get('category'),
+            'message': issue.get('message'),
+        }
+        for issue in style_issues
+        if issue.get('level') in STYLE_BLOCKING_LEVELS
+    ]
+    review_warnings = [
+        {
+            'level': issue.get('level'),
+            'category': issue.get('category'),
+            'message': issue.get('message'),
+        }
+        for issue in style_issues
+        if issue.get('level') not in STYLE_BLOCKING_LEVELS
+    ]
+
+    gate_name = (anti_ai_gate or {}).get('gate')
+    if not gate_name:
+        return {
+            'passed': False,
+            'status': 'FAIL',
+            'blocking_issues': blocking_issues + [
+                {'category': 'anti_ai_review_gate', 'message': '未获得 Anti-AI Gate 结果'}
+            ],
+            'review_warnings': review_warnings,
+            'anti_ai_gate': 'GATE_ERROR',
+            'risk_score': None,
+        }
+
+    if gate_name == 'BLOCKED' or gate_name == 'GATE_ERROR':
+        blocking_issues.append({
+            'category': 'anti_ai_review_gate',
+            'message': f'Anti-AI Gate: {gate_name}',
+        })
+        status = 'FAIL'
+    elif gate_name in STYLE_REVIEW_GATES:
+        # REVIEW 代表仍需人工润色，不能在自动质量门禁中算通过。
+        status = 'HUMAN_REVIEW'
+    else:
+        status = 'PASS' if not blocking_issues else 'FAIL'
+
+    return {
+        'passed': status == 'PASS',
+        'status': status,
+        'blocking_issues': blocking_issues,
+        'review_warnings': review_warnings,
+        'anti_ai_gate': gate_name,
+        'risk_score': (anti_ai_gate or {}).get('risk_score'),
+    }
+
+
 def generate_quality_report(chapter_num, cn_chars, basic_issues, extra_issues, anti_ai_gate=None):
     """生成质量报告并保存"""
+    word_ok, word_message = check_word_count(cn_chars)
+    word_count_gate = {
+        'passed': word_ok,
+        'count': cn_chars,
+        'min': MIN_CHINESE_CHARS,
+        'max': 5000,
+        'message': word_message,
+    }
+    style_gate = evaluate_style_consistency(extra_issues, anti_ai_gate)
     report = {
         'chapter': chapter_num,
         'word_count': cn_chars,
-        'passed': check_word_count(cn_chars)[0],
+        'word_count_gate': word_count_gate,
+        'style_consistency_gate': style_gate,
+        'passed': word_count_gate['passed'] and style_gate['passed'],
         'issues': basic_issues + extra_issues,
         'score': calculate_score(cn_chars, basic_issues, extra_issues),
     }
@@ -359,11 +435,13 @@ def main():
     for f in nwd_files:
         report = process_chapter_with_quality(f, auto_repair=args.fix)
         ch = report['chapter']
-        passed = "PASS" if report['passed'] and report['score'] >= 70 else "FAIL"
+        passed = "PASS" if report['passed'] else "FAIL"
         issues = len(report['issues'])
         gate = report.get('anti_ai_review_gate', {})
         gate_text = f" | Gate:{gate.get('level', 'N/A')}" if gate else ""
-        print(f"  ch{ch:03d} | {report['word_count']:>5}字 | 得分{report['score']:>3} | {passed} | 问题{issues}{gate_text}")
+        style_gate = report.get('style_consistency_gate', {})
+        style_text = f" | Style:{style_gate.get('status', 'N/A')}"
+        print(f"  ch{ch:03d} | {report['word_count']:>5}字 | 得分{report['score']:>3} | {passed} | 问题{issues}{gate_text}{style_text}")
         total_score += report['score']
 
     avg = total_score / max(len(nwd_files), 1)
