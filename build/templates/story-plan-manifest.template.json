@@ -49,6 +49,8 @@
     "causal_chains": []
   },
   "risk_rules": [
+    "unique_title",
+    "unique_semantic_title",
     "no_unmotivated_turn",
     "no_free_power_up",
     "no_early_reveal",

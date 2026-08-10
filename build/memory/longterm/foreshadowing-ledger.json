@@ -1,12 +1,12 @@
 {
   "schema_version": "v1.0.0",
   "scope": {
-    "start": 101,
-    "end": 200,
-    "chapter_count": 100
+    "start": 1,
+    "end": 2000,
+    "chapter_count": 2000
   },
-  "generated_at": "2026-08-10T11:32:20",
-  "source_hash": "a926fe37c71f52279c5704cc35375d1733a87ed40349c5166243f2d5fd2eae71",
+  "generated_at": "2026-08-10T11:58:10",
+  "source_hash": "a7b9c00d6670f67756a777d978a564c0b47c5fdf2be90012b64d5b63e9752968",
   "threads": [
     {
       "id": "thread_001",
@@ -191,7 +191,32 @@
         194,
         195,
         198,
-        200
+        200,
+        1902,
+        1906,
+        1910,
+        1914,
+        1918,
+        1922,
+        1926,
+        1930,
+        1934,
+        1938,
+        1942,
+        1946,
+        1950,
+        1954,
+        1958,
+        1962,
+        1966,
+        1970,
+        1974,
+        1978,
+        1982,
+        1986,
+        1990,
+        1994,
+        1998
       ],
       "description": "主角对外只有代号没有名字。'季爽'是孤儿院名牌上的名字——但孤儿院是组织安排的。真名指向守墓人失去的儿子：主角是他造的'另一个自己'。",
       "expected_twist": "结局真名揭晓——'季爽。爽是痛快的爽。'主角第一次以真名站在阳光下，完成自我定义。"
@@ -280,6 +305,7 @@
         }
       ],
       "planned_touch_chapters": [
+        2,
         181,
         184
       ],
@@ -355,17 +381,8 @@
   ],
   "validation": {
     "error_count": 0,
-    "warning_count": 1,
+    "warning_count": 0,
     "errors": [],
-    "warnings": [
-      {
-        "category": "duplicate_title",
-        "chapters": [
-          153,
-          172
-        ],
-        "message": "章节标题重复：反跟踪"
-      }
-    ]
+    "warnings": []
   }
 }

@@ -25,8 +25,10 @@ THREAD_FILE = BUILD_DIR / "pages" / "plot-threads.json"
 VOLUME_FILE = BUILD_DIR / "pages" / "volume-outline.json"
 MANIFEST_FILE = BUILD_DIR / "pages" / "story-plan-manifest.json"
 LEDGER_FILE = BUILD_DIR / "memory" / "longterm" / "foreshadowing-ledger.json"
+FULL_PLAN_FILE = BUILD_DIR / "pages" / "full-book-chapter-plan.json"
 
 PLAN_CANDIDATES = (
+    FULL_PLAN_FILE,
     ROOT / "docs" / "story-plan.md",
     ROOT / "docs" / "arcs" / "arc-1" / "chapter-plan.md",
     ROOT / "docs" / "arcs" / "arc-1" / "part2-ch101-200-plan.md",
@@ -100,6 +102,20 @@ def parse_markdown_plan(path: Path) -> Dict[int, Dict[str, Any]]:
             "source": str(path.relative_to(ROOT)).replace("\\", "/"),
         }
     return rows
+
+
+def parse_plan_source(path: Path) -> Dict[int, Dict[str, Any]]:
+    if path.suffix.lower() == ".json":
+        document = _read_json(path, {})
+        rows: Dict[int, Dict[str, Any]] = {}
+        for item in document.get("chapters", []) if isinstance(document, dict) else []:
+            if not isinstance(item, dict) or item.get("chapter") is None:
+                continue
+            chapter = int(item["chapter"])
+            rows[chapter] = dict(item)
+            rows[chapter]["source"] = str(path.relative_to(ROOT)).replace("\\", "/")
+        return rows
+    return parse_markdown_plan(path)
 
 
 def arc_chapter_plans(arc: Dict[str, Any]) -> Dict[int, Dict[str, Any]]:
@@ -201,17 +217,18 @@ def compile_plan(start: int, end: int) -> Dict[str, Any]:
     arc = _read_json(ARC_FILE, {})
     threads_doc = _read_json(THREAD_FILE, {})
     volume = _read_json(VOLUME_FILE, {})
-    markdown_rows = parse_markdown_plan(plan_file)
+    source_rows = parse_plan_source(plan_file)
     arc_rows = arc_chapter_plans(arc)
 
     errors: List[Dict[str, Any]] = []
     warnings: List[Dict[str, Any]] = []
     chapters: Dict[int, Dict[str, Any]] = {}
     duplicate_titles: Dict[str, List[int]] = {}
+    duplicate_semantic_titles: Dict[str, List[int]] = {}
 
     for chapter in range(start, end + 1):
         row = dict(arc_rows.get(chapter, {}))
-        row.update(markdown_rows.get(chapter, {}))
+        row.update(source_rows.get(chapter, {}))
         if not row:
             errors.append({"category": "missing_chapter_plan", "chapter": chapter, "message": "没有章节粗纲"})
             continue
@@ -226,6 +243,10 @@ def compile_plan(start: int, end: int) -> Dict[str, Any]:
         title = str(row.get("title", "")).strip()
         if title:
             duplicate_titles.setdefault(title, []).append(chapter)
+            # 允许不同文件编码/导出格式使用 ·、- 或其他非字母数字分隔符，
+            # 但只要末尾是四位章节号，就必须比较去编号后的语义标题。
+            semantic_title = re.sub(r"[^0-9A-Za-z\u4e00-\u9fff]\d{4}$", "", title).strip()
+            duplicate_semantic_titles.setdefault(semantic_title, []).append(chapter)
         text = chapter_text(row)
         for ref in chapter_references(text):
             if ref > 2000:
@@ -247,10 +268,17 @@ def compile_plan(start: int, end: int) -> Dict[str, Any]:
 
     for title, chapter_numbers in duplicate_titles.items():
         if len(chapter_numbers) > 1:
-            warnings.append({
+            errors.append({
                 "category": "duplicate_title",
                 "chapters": chapter_numbers,
-                "message": f"章节标题重复：{title}",
+                "message": f"章节标题重复，必须扩充差异化：{title}",
+            })
+    for title, chapter_numbers in duplicate_semantic_titles.items():
+        if title and len(chapter_numbers) > 1:
+            errors.append({
+                "category": "duplicate_semantic_title",
+                "chapters": chapter_numbers,
+                "message": f"去掉章节号后标题仍重复，必须增加事件/动作/结果差异：{title}",
             })
 
     threads = [item for item in threads_doc.get("threads", []) if isinstance(item, dict)]

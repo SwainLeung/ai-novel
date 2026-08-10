@@ -116,17 +116,19 @@ hook
 
 ## 五、当前项目的落地方式
 
-本项目已将 `ch101–200` 作为一个完整规划块编译为：
+本项目已将全书 `ch1–2000` 作为完整规划范围编译为：
 
+- `build/pages/full-book-chapter-plan.json`
 - `build/pages/story-plan-manifest.json`
 - `build/memory/longterm/foreshadowing-ledger.json`
 
 编译和校验：
 
 ```powershell
-python build/scripts/compile_story_plan.py --start 101 --end 200 --write
+python build/scripts/generate_full_story_outline.py
+python build/scripts/compile_story_plan.py --start 1 --end 2000 --write
 ```
 
-续写脚本会在写作前自动检查对应的 100 章规划块。缺少章节粗纲、伏笔顺序错误或风险表达时，写作直接停止。
+续写脚本会在写作前自动检查对应规划范围。缺少章节粗纲、重复标题、伏笔顺序错误或风险表达时，写作直接停止。
 
-注意：当前作品的 1–2000 章只有卷级/篇级骨架，不能称为“2000 章逐章粗纲已完成”。如果未来要一次性锁定全书，必须让 `--start 1 --end 2000` 通过后才允许全书级批量写作；在此之前按 100 章规划块推进更可靠。
+当前全书已通过 1–2000 章覆盖和标题唯一性校验；未来若改动卷纲、伏笔或章节表，必须重新生成并重新编译，不能继续使用旧 manifest。
