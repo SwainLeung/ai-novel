@@ -1,0 +1,64 @@
+{
+  "schema_version": "v1.0.0",
+  "status": "draft",
+  "scope": {
+    "start": 1,
+    "end": 100,
+    "chapter_count": 100
+  },
+  "book_contract": {
+    "reader_promise": "",
+    "genre": "",
+    "pov": "",
+    "tone": "",
+    "forbidden_shortcuts": [],
+    "human_texture": []
+  },
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "",
+      "type": "",
+      "core": "",
+      "character_choice": "",
+      "causal_result": "",
+      "scene_beats": [],
+      "thread_obligations": [],
+      "future_reveal_boundaries": [],
+      "hook": ""
+    }
+  ],
+  "foreshadowing_ledger": [
+    {
+      "id": "thread_001",
+      "name": "",
+      "setup": [],
+      "progress": [],
+      "mislead": "",
+      "reveal": null,
+      "payoff": null,
+      "closure": null,
+      "cost": ""
+    }
+  ],
+  "continuity_ledger": {
+    "timeline": [],
+    "character_states": [],
+    "knowledge_boundaries": [],
+    "resources": [],
+    "causal_chains": []
+  },
+  "risk_rules": [
+    "no_unmotivated_turn",
+    "no_free_power_up",
+    "no_early_reveal",
+    "no_empty_setup",
+    "no_unpaid_promise"
+  ],
+  "validation": {
+    "error_count": 0,
+    "warning_count": 0,
+    "errors": [],
+    "warnings": []
+  }
+}

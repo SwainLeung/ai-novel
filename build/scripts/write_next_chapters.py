@@ -23,9 +23,14 @@ from chapter_length_policy import (
     MIN_CHINESE_CHARS,
     count_cn_chars,
 )
+from compile_story_plan import (
+    LEDGER_FILE,
+    MANIFEST_FILE,
+    compile_plan,
+)
 
 
-ROOT = Path(r"D:\AI novel")
+ROOT = Path(os.environ.get("NOVEL_PROJECT_ROOT", r"D:\AI novel")).resolve()
 CHAPTERS_DIR = ROOT / "build" / "content" / "chapters"
 PLAN_FILE = ROOT / "docs" / "arcs" / "arc-1" / "part2-ch101-200-plan.md"
 SOUL_FILE = ROOT / "novel.SOUL.md"
@@ -35,6 +40,7 @@ BASE_URL = os.environ.get("AGNES_BASE_URL", "https://apihub.agnes-ai.com/v1").rs
 MODEL = os.environ.get("AGNES_MODEL", "agnes-2.0-flash")
 SOFT_MAX_CHINESE_CHARS = 4200
 HARD_MAX_CHINESE_CHARS = 5000
+PLAN_BLOCK_SIZE = 100
 
 
 def load_env_file(path: Path) -> None:
@@ -79,19 +85,74 @@ def latest_complete_chapter() -> tuple[int, str]:
     return max(candidates, key=lambda item: item[0])
 
 
-def parse_plan() -> dict[int, dict[str, str]]:
+def _write_plan_artifacts(manifest: dict) -> None:
+    MANIFEST_FILE.parent.mkdir(parents=True, exist_ok=True)
+    MANIFEST_FILE.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    LEDGER_FILE.parent.mkdir(parents=True, exist_ok=True)
+    LEDGER_FILE.write_text(
+        json.dumps({
+            "schema_version": "v1.0.0",
+            "scope": manifest["scope"],
+            "generated_at": manifest["generated_at"],
+            "source_hash": manifest["source_hash"],
+            "threads": manifest["foreshadowing_ledger"],
+            "validation": manifest["validation"],
+        }, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
+def ensure_planning_manifest(chapter_start: int, chapter_end: int) -> dict:
+    """写作前锁定完整规划块，并拒绝使用过期或不完整的粗纲。"""
+    block_start = ((chapter_start - 1) // PLAN_BLOCK_SIZE) * PLAN_BLOCK_SIZE + 1
+    block_end = ((chapter_end - 1) // PLAN_BLOCK_SIZE + 1) * PLAN_BLOCK_SIZE
+    existing = None
+    if MANIFEST_FILE.exists():
+        try:
+            existing = json.loads(MANIFEST_FILE.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            existing = None
+
+    if existing:
+        scope = existing.get("scope", {})
+        covers_range = (
+            int(scope.get("start", 0)) <= chapter_start
+            and int(scope.get("end", 0)) >= chapter_end
+        )
+        if covers_range:
+            block_start = int(scope["start"])
+            block_end = int(scope["end"])
+
+    manifest = compile_plan(block_start, block_end)
+    if manifest.get("status") != "ready":
+        validation = manifest.get("validation", {})
+        raise RuntimeError(
+            f"写作前规划门禁失败：scope={block_start}-{block_end}, "
+            f"errors={validation.get('error_count', 0)}；请先修复粗纲和伏笔账本"
+        )
+    if (
+        not existing
+        or existing.get("source_hash") != manifest.get("source_hash")
+        or existing.get("scope") != manifest.get("scope")
+    ):
+        _write_plan_artifacts(manifest)
+    return manifest
+
+
+def parse_plan(manifest: dict) -> dict[int, dict[str, str]]:
     rows: dict[int, dict[str, str]] = {}
-    pattern = re.compile(r"^\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*([^|]+?)\s*\|\s*$")
-    for line in PLAN_FILE.read_text(encoding="utf-8").splitlines():
-        match = pattern.match(line)
-        if not match:
-            continue
-        chapter = int(match.group(1))
+    for item in manifest.get("chapters", []):
+        chapter = int(item["chapter"])
         rows[chapter] = {
-            "title": match.group(2).strip(),
-            "type": match.group(3).strip(),
-            "core": match.group(4).strip(),
-            "hook": match.group(5).strip(),
+            "title": str(item.get("title", "")).strip(),
+            "type": str(item.get("type", "")).strip(),
+            "core": str(item.get("core", "")).strip(),
+            "hook": str(item.get("hook", "")).strip(),
+            "thread_obligations": item.get("thread_obligations", []),
+            "future_reveal_boundaries": item.get("future_reveal_boundaries", []),
         }
     return rows
 
@@ -154,6 +215,8 @@ def clean_model_body(output: str) -> str:
 
 
 def build_prompt(chapter: int, plan: dict[str, str], previous_body: str, context: str, recent_titles: list[str]) -> list[dict[str, str]]:
+    thread_obligations = json.dumps(plan.get("thread_obligations", []), ensure_ascii=False)
+    future_boundaries = json.dumps(plan.get("future_reveal_boundaries", []), ensure_ascii=False)
     recent = "、".join(recent_titles[-4:]) or "无"
     system = f"""你是《长生纪》的正式网络小说作者，不是提纲生成器。
 只输出可直接发表的中文章节正文，不输出标题、元数据、解释、写作分析或自检结果。
@@ -179,6 +242,8 @@ def build_prompt(chapter: int, plan: dict[str, str], previous_body: str, context
 前面最近的章节标题：{recent}
 
 从上一章结尾自然开始，写出完整章节正文。"""
+    system += f"\n\n本章伏笔触碰要求：{thread_obligations}\n未来揭示边界：{future_boundaries}"
+    user += f"\n\n本章伏笔触碰要求：{thread_obligations}\n未来揭示边界：{future_boundaries}"
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
@@ -308,7 +373,11 @@ def main() -> int:
     count = args.count
     explicit_start = args.start
     latest_number, previous_body = latest_complete_chapter()
-    plans = parse_plan()
+    start = explicit_start or latest_number + 1
+    planning_start = args.repair_start if args.repair_existing else start
+    planning_end = args.repair_end if args.repair_existing else start + count - 1
+    planning_manifest = ensure_planning_manifest(planning_start, planning_end)
+    plans = parse_plan(planning_manifest)
     context = load_story_context()
     if args.repair_existing:
         repair_existing(args.repair_start, args.repair_end, plans, context)

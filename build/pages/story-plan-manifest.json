@@ -1,0 +1,6604 @@
+{
+  "schema_version": "v1.0.0",
+  "status": "ready",
+  "scope": {
+    "start": 101,
+    "end": 200,
+    "chapter_count": 100
+  },
+  "generated_at": "2026-08-10T11:32:20",
+  "source_hash": "a926fe37c71f52279c5704cc35375d1733a87ed40349c5166243f2d5fd2eae71",
+  "sources": [
+    "docs/arcs/arc-1/part2-ch101-200-plan.md",
+    "build/pages/arc-outline.json",
+    "build/pages/plot-threads.json",
+    "build/pages/volume-outline.json"
+  ],
+  "chapters": [
+    {
+      "chapter": 101,
+      "title": "送货员的第二天",
+      "type": "潜入",
+      "core": "安保测试启动，季爽摸大楼结构；测试主管闲聊提及\"上次那个送货员死在半路\"",
+      "hook": "死在半路的送货员，编号是 JX 开头",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 102,
+      "title": "档案室",
+      "type": "潜入",
+      "core": "第一次接近档案室，门禁权限不足；发现门口清洁车有外人动过的痕迹",
+      "hook": "清洁车把手下，粘着一粒干了的药粉",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 103,
+      "title": "编号货物",
+      "type": "调查",
+      "core": "测试期接触外包商与经销商，听到\"编号货物\"顺口溜；经销商名单出现熟悉的名字",
+      "hook": "名单上的名字：安和堂供货记录里的一个",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 104,
+      "title": "蚯蚓的行情",
+      "type": "调查",
+      "core": "外环黑市有人高价打听\"蚯蚓\"；信号问季爽要不要接\"查蚯蚓\"的单",
+      "hook": "出价：三倍市场价，先付一半",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 105,
+      "title": "自己查自己",
+      "type": "转折",
+      "core": "季爽接下\"查蚯蚓\"的单，反向摸底买家",
+      "hook": "定金打款的账户，注册在荣光塔名下",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 106,
+      "title": "蚯蚓的传说",
+      "type": "调查",
+      "core": "查到一个代号\"蚯蚓\"的传说：十年前第一次出现，炸过一座楼",
+      "hook": "十年前？他\"入行\"也是十年前",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 107,
+      "title": "测试后门",
+      "type": "潜入",
+      "core": "安保测试中故意留后门（合规漏洞），换取档案室临时权限",
+      "hook": "权限有效窗口：明天夜里两点到三点",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 108,
+      "title": "档案室之夜",
+      "type": "调查",
+      "core": "夜班潜入档案室，翻到实验记录：JX 编号溯源成功",
+      "hook": "记录里有一页被撕掉，日期是十年前",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 109,
+      "title": "撕页",
+      "type": "调查",
+      "core": "追撕页来源：内部人员借阅记录里，最后一个借的人查无此人",
+      "hook": "借阅人签名栏，是空白的",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 110,
+      "title": "清洁工十七号",
+      "type": "调查",
+      "core": "公会基层的清洁工十七号在中环出现，季爽跟踪",
+      "hook": "十七号进了万和堂后门",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 111,
+      "title": "温岐山的警告",
+      "type": "冲突",
+      "core": "温岐山警告季爽别再查档案室",
+      "hook": "温岐山：\"你查的东西，十年前有人查过。他死了。\"",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 112,
+      "title": "十年前的事故",
+      "type": "调查",
+      "core": "查荣光塔十年前\"事故\"：对外是煤气泄漏",
+      "hook": "事故善后名单里，有\"送货员\"这个岗位",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 113,
+      "title": "事故档案",
+      "type": "调查",
+      "core": "老账本查事故档案：名单被清，只剩一页",
+      "hook": "老账本：\"这起事故，我收过尸。\"",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 114,
+      "title": "收尸记录",
+      "type": "调查",
+      "core": "老账本翻出当年收尸记录：一具无名男尸，胸口有齿轮十字印记",
+      "hook": "和旧徽章一模一样的记号",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 115,
+      "title": "两次记号",
+      "type": "调查",
+      "core": "旧徽章与收尸记录对上：十年前就有人带这个记号死",
+      "hook": "记号出现两次，间隔十年",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 116,
+      "title": "代号串线",
+      "type": "冲突",
+      "core": "外环圈子\"蚯蚓\"越传越广，有人把\"蚯蚓\"和\"炸当铺的烟花\"连起来",
+      "hook": "两代号被串成一个人",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 117,
+      "title": "买你的脸",
+      "type": "冲突",
+      "core": "信号警告季爽收手；\"有人出价买你的脸\"",
+      "hook": "出价人：给他发测试单的那家安保公司",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 118,
+      "title": "局中局",
+      "type": "转折",
+      "core": "季爽意识到：荣光塔测试单=钓\"蚯蚓\"的饵，他决定将计就计",
+      "hook": "他要把\"蚯蚓\"死在测试大楼里",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 119,
+      "title": "蚯蚓之死（计划）",
+      "type": "转折",
+      "core": "设计假死：用马甲在测试大楼\"死亡\"，主动利用死亡机制",
+      "hook": "他需要一具像\"蚯蚓\"的尸体",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 120,
+      "title": "替罪羊",
+      "type": "调查",
+      "core": "物色替罪羊：被荣光塔开除的外包工，手里有大楼图纸",
+      "hook": "图纸上标着地下三层：实验体存放区",
+      "section": "阶段 A：风声初起 · 荣光塔潜入与代号流传（ch101-120）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 121,
+      "title": "图纸",
+      "type": "调查",
+      "core": "从替罪羊手里拿到图纸：地下三层未公开层",
+      "hook": "图纸角落标注：实验体存放区（0874 段）",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 122,
+      "title": "地下三层",
+      "type": "潜入",
+      "core": "借送货通道进地下三层，见到编号人存放区",
+      "hook": "0017 出现在玻璃墙后面",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 123,
+      "title": "0017",
+      "type": "调查",
+      "core": "0017 隔着玻璃看季爽，嘴唇动了动",
+      "hook": "0017 无声地喊了一个词：蚯蚓",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 124,
+      "title": "谁喊我",
+      "type": "调查",
+      "core": "查 0017 来历：荣光塔实验体，五年前清退",
+      "hook": "0017 档案里有一行：经手人，守",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 125,
+      "title": "守字",
+      "type": "调查",
+      "core": "\"守\"字与旧徽章\"第七队·守\"、ch99 来信落款对上：同一人",
+      "hook": "守字贯穿：徽章、来信、档案",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 126,
+      "title": "转正",
+      "type": "转折",
+      "core": "安保测试期满，荣光塔想留\"送货员\"转正",
+      "hook": "转正考察：外派押送一批\"设备\"",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 127,
+      "title": "押送",
+      "type": "潜入",
+      "core": "押送途中发现箱子里是活人（实验体转移）",
+      "hook": "目的地：中环某实验室，收货人留名\"守\"",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 128,
+      "title": "中环实验室",
+      "type": "调查",
+      "core": "摸清中环实验室，发现实验体转移规律",
+      "hook": "转移清单上出现 0874",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 129,
+      "title": "0874",
+      "type": "调查",
+      "core": "0874 与拓片编号对上；查 0874 档案：十年前登记，状态\"存活\"",
+      "hook": "十年前=季爽\"入行\"年份",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 130,
+      "title": "两线交叉",
+      "type": "调查",
+      "core": "0874 与\"从业十年\"同一年、同一机构",
+      "hook": "实验体 0874 可能还活着",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 131,
+      "title": "温岐山再访",
+      "type": "冲突",
+      "core": "温岐山警告季爽\"离 0874 远点\"",
+      "hook": "温岐山认识 0874",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 132,
+      "title": "温岐山的过去",
+      "type": "调查",
+      "core": "查温岐山：荣光塔前研究员，事故后辞职开医馆",
+      "hook": "辞职时间=事故时间",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 133,
+      "title": "事故真相（一层）",
+      "type": "调查",
+      "core": "拼出：十年前事故=实验体逃逸+清场",
+      "hook": "事故中有\"研究人员死亡名单\"",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 134,
+      "title": "死亡名单",
+      "type": "调查",
+      "core": "名单上一个名字被划掉又恢复",
+      "hook": "恢复的笔迹，和档案室撕页一致",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 135,
+      "title": "笔迹",
+      "type": "调查",
+      "core": "比对：撕页=名单恢复笔迹，同一支笔",
+      "hook": "同一人两次动手改档案",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 136,
+      "title": "数据管理员",
+      "type": "调查",
+      "core": "追档案修改人：内部\"数据管理员\"，从不出现在监控里",
+      "hook": "管理员的名字查无此人",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 137,
+      "title": "抹除模式",
+      "type": "调查",
+      "core": "发现\"抹除\"手法相同：机构被抹、人被抹、档案被抹",
+      "hook": "同一个手法，同一批人",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 138,
+      "title": "对手画像",
+      "type": "调查",
+      "core": "给对手画像：能抹机构抹人改档案=组织级能力",
+      "hook": "烬城有这样的组织吗",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 139,
+      "title": "殡葬公司",
+      "type": "调查",
+      "core": "信号情报：烬城有家殡葬公司接特殊活（毁尸灭迹）",
+      "hook": "公司名里有个\"安\"字",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 140,
+      "title": "安和堂",
+      "type": "调查",
+      "core": "查安和堂：老医院，倒闭三十年，档案被清",
+      "hook": "安和堂旧址=现在的荣光塔地块",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 141,
+      "title": "地块更迭",
+      "type": "调查",
+      "core": "荣光塔建在安和堂旧址上",
+      "hook": "旧徽章=安和堂的章？",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 142,
+      "title": "徽章印证",
+      "type": "调查",
+      "core": "拿旧徽章与安和堂旧档案比对：纹样吻合",
+      "hook": "安和堂=被抹掉的机构",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 143,
+      "title": "暗格",
+      "type": "调查",
+      "core": "徽章背面发现暗格：一枚碎片",
+      "hook": "碎片上刻着半个\"棋\"字",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 144,
+      "title": "半个棋字",
+      "type": "调查",
+      "core": "查\"棋\"：烬城没有这个组织",
+      "hook": "碎片=某种信物的一半",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 145,
+      "title": "经销商曝光",
+      "type": "冲突",
+      "core": "荣光塔下级经销商倒卖编号货物被曝光（借刀，thread_009 节点）",
+      "hook": "曝光后经销商\"意外死亡\"",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 146,
+      "title": "曝光余波",
+      "type": "调查",
+      "core": "经销商之死=灭口；查他的上家",
+      "hook": "上家账户，指向殡葬公司",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 147,
+      "title": "两枚徽章",
+      "type": "调查",
+      "core": "经销商遗物里也有一枚旧徽章",
+      "hook": "和季爽那枚同款，编号不同",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 148,
+      "title": "第二暗格",
+      "type": "调查",
+      "core": "第二枚徽章暗格里也有一枚碎片",
+      "hook": "两碎片拼起来：半个棋字+半个未知字",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 149,
+      "title": "碎片拼合",
+      "type": "调查",
+      "core": "碎片不能完全拼合：还缺第三枚",
+      "hook": "缺的那枚，可能在一个死人身上",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 150,
+      "title": "护送单",
+      "type": "转折",
+      "core": "信号给新单：护送一个箱子，雇主匿名，指定\"非蚯蚓不可\"",
+      "hook": "箱子和 JX 箱同款",
+      "section": "阶段 B：复杂单升级 · 图纸、0017 与第一块碎片（ch121-150）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "milestones": [
+            "first_hint"
+          ],
+          "expected_twist": "四阵营追不死，而'不死'的答案（棋手组织的伪不死技术）就藏在最隐秘的阵营里。四阵营大乱斗被主角引爆，成为终局舞台。"
+        }
+      ],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 151,
+      "title": "接单",
+      "type": "转折",
+      "core": "季爽权衡后接单（需钱买新马甲周期）",
+      "hook": "雇主预付的定金，和十年前第一单同款硬币",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 152,
+      "title": "启程",
+      "type": "行动",
+      "core": "护送出城：中环→外环→废土边缘",
+      "hook": "有人跟踪",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 153,
+      "title": "反跟踪",
+      "type": "行动",
+      "core": "甩掉跟踪者：对方是殡葬公司的\"收尸人\"",
+      "hook": "殡葬公司为什么跟踪护送队",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 154,
+      "title": "第一夜",
+      "type": "悬疑",
+      "core": "废土营地扎营；雇主来电：箱子里是\"他儿子\"",
+      "hook": "雇主的声音在发抖",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 155,
+      "title": "开箱",
+      "type": "悬疑",
+      "core": "季爽破例开箱：编号人，0874",
+      "hook": "0874 睁开眼：\"蚯蚓，你终于来了。\"",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 156,
+      "title": "认识我",
+      "type": "悬疑",
+      "core": "0874 认识蚯蚓：十年前\"送货员\"送过他",
+      "hook": "十年前第一单=送 0874",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 157,
+      "title": "排练过的记忆",
+      "type": "调查",
+      "core": "\"第一次接单\"记忆被激活：确实送过一只箱子",
+      "hook": "记忆过于清晰，像排练过的（thread_010 呼应）",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 158,
+      "title": "任务失败",
+      "type": "冲突",
+      "core": "护送队被伏击：雇主线人出卖",
+      "hook": "雇主电话里被灭口，死前喊\"带他走\"",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 159,
+      "title": "灭口现场",
+      "type": "调查",
+      "core": "赶到雇主家：雇主已死，遗物里有一枚旧徽章",
+      "hook": "和季爽那枚同款",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 160,
+      "title": "第三枚徽章",
+      "type": "调查",
+      "core": "比对：同源不同编号；暗格里也有碎片",
+      "hook": "第三碎片：拼合后\"棋\"字完整",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 161,
+      "title": "雇主来历",
+      "type": "调查",
+      "core": "雇主=普通商人，十年前在荣光塔供职",
+      "hook": "雇主=当年送 0874 的经手人之一",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 162,
+      "title": "灭口执行者",
+      "type": "调查",
+      "core": "查灭口执行：殡葬公司收尸记录",
+      "hook": "记录里雇主\"死于意外\"",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 163,
+      "title": "0874 的请求",
+      "type": "冲突",
+      "core": "0874 求季爽带他走；季爽拒绝（不圣母）但留追踪器",
+      "hook": "0874：\"你会回来的。\"",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 164,
+      "title": "追兵",
+      "type": "冲突",
+      "core": "追杀者追上：认识\"蚯蚓\"代号，描述他的长相",
+      "hook": "长相描述=三年前已废弃的马甲",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 165,
+      "title": "三年前的脸",
+      "type": "悬疑",
+      "core": "对方认识他废弃的马甲",
+      "hook": "那个马甲\"死\"的时候，有人收了尸",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 166,
+      "title": "收尸线索",
+      "type": "调查",
+      "core": "老账本查三年前收尸记录：无名男尸，齿轮十字",
+      "hook": "又是齿轮十字",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 167,
+      "title": "线头汇总",
+      "type": "调查",
+      "core": "齿轮十字=安和堂=旧徽章=0874=十年前事故，一条线",
+      "hook": "线头指向一个名字：棋手",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 168,
+      "title": "假死计划",
+      "type": "转折",
+      "core": "设计主动假死：用废弃马甲\"死\"一次，利用死亡机制撤离",
+      "hook": "尸体要像\"蚯蚓\"，且被正确的人看到",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 169,
+      "title": "布局",
+      "type": "行动",
+      "core": "布置假死现场：爆炸、尸体、目击者",
+      "hook": "目击者：追杀者本人",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 170,
+      "title": "假死执行",
+      "type": "行动",
+      "core": "引爆，意识回传基地",
+      "hook": "苏醒后第一件事：确认对方是否相信",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 171,
+      "title": "观察",
+      "type": "调查",
+      "core": "以新身份回现场：追杀者确认\"蚯蚓已死\"",
+      "hook": "追杀者对着尸体说：\"可惜了。\"",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 172,
+      "title": "反跟踪",
+      "type": "行动",
+      "core": "追杀者回去复命，季爽反跟踪",
+      "hook": "追杀者的老板=荣光塔某高层",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 173,
+      "title": "高层",
+      "type": "调查",
+      "core": "查高层：与安和堂有渊源的一位",
+      "hook": "高层办公室挂着安和堂的老照片",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 174,
+      "title": "接近高层",
+      "type": "潜入",
+      "core": "以新身份（荣光塔外包商）接近高层",
+      "hook": "高层接电话：\"0874 还活着？\"",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 175,
+      "title": "0874 下落",
+      "type": "调查",
+      "core": "0874 被高层的人带走（灭口转移）",
+      "hook": "季爽出手：不是救，是抢情报",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 176,
+      "title": "坐标",
+      "type": "调查",
+      "core": "0874 死前留下一个坐标",
+      "hook": "坐标指向废土：安和堂旧院址",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 177,
+      "title": "废墟",
+      "type": "调查",
+      "core": "探废墟：地下有完整废弃实验室",
+      "hook": "实验台上有一个名牌：季爽",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 178,
+      "title": "名牌",
+      "type": "悬疑",
+      "core": "名牌=孤儿院名牌；季爽震惊：他的名字出现在这里",
+      "hook": "这里是他\"出生\"的地方",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 179,
+      "title": "实验档案",
+      "type": "悬疑",
+      "core": "废墟档案室：季爽的档案：实验体编号 0874",
+      "hook": "0874=季爽",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 180,
+      "title": "我是 0874",
+      "type": "转折",
+      "core": "拼出：他=0874；\"从业十年\"=实验期",
+      "hook": "记忆是植入的（thread_002/010 收束）",
+      "section": "阶段 C：护送任务 · 雇主灭口与遗物（ch151-180）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 181,
+      "title": "存在感稀释的真相",
+      "type": "悬疑",
+      "core": "档案记载：存在感稀释=植入的防逃脱开关",
+      "hook": "他以为的异能是枷锁（thread_008）",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 182,
+      "title": "棋手之名",
+      "type": "悬疑",
+      "core": "废墟墙壁刻字：一局棋，一个人：棋手",
+      "hook": "棋手=组织=他的制造者",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 183,
+      "title": "追杀再临",
+      "type": "冲突",
+      "core": "追杀者追到废墟（有人泄密）",
+      "hook": "追杀者：\"老板交代，尸体要完整。\"",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 184,
+      "title": "废土逃亡",
+      "type": "行动",
+      "core": "用存在感稀释+装备脱身",
+      "hook": "追杀者中有人认识他的战斗习惯",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 185,
+      "title": "战斗习惯",
+      "type": "悬疑",
+      "core": "认识战斗习惯=认识\"蚯蚓\"很久",
+      "hook": "内鬼=基地的人？",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 186,
+      "title": "基地疑云",
+      "type": "冲突",
+      "core": "回基地试探守墓人",
+      "hook": "守墓人说了句：\"你又回来了。\"（ch1 呼应）",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 187,
+      "title": "监控盲区",
+      "type": "调查",
+      "core": "检查基地：发现监控盲区",
+      "hook": "盲区=守墓人的房间",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 188,
+      "title": "守墓人房间",
+      "type": "悬疑",
+      "core": "潜入守墓人房间：一柜子齿轮十字徽章",
+      "hook": "全是一个机构的",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 189,
+      "title": "对质",
+      "type": "冲突",
+      "core": "与守墓人对质；守墓人承认认识蚯蚓，否认棋手",
+      "hook": "守墓人：\"棋手不是我。我只是棋子。\"",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 190,
+      "title": "棋子与棋手",
+      "type": "悬疑",
+      "core": "季爽重新评估：守墓人也是棋子？棋手在更上层",
+      "hook": "棋手能指挥守墓人",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 191,
+      "title": "棋手的饵",
+      "type": "转折",
+      "core": "意识到：荣光塔测试单/护送单/假死，全是棋手布的局",
+      "hook": "每一步都被算到",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 192,
+      "title": "破局思路",
+      "type": "转折",
+      "core": "季爽决定：不逃，反入局；利用不死身把棋手的棋走乱",
+      "hook": "他要让棋手输一局",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 193,
+      "title": "反向布局",
+      "type": "行动",
+      "core": "设局：把荣光塔高层、殡葬公司、公会引到同一张网",
+      "hook": "三方火并前夜",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 194,
+      "title": "收网",
+      "type": "冲突",
+      "core": "三方冲突爆发；季爽借刀清算追杀者",
+      "hook": "追杀者死前说：\"你跑不掉的，棋手认得你。\"",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 195,
+      "title": "卷末高潮",
+      "type": "高潮",
+      "core": "季爽完成清算；确认棋手存在；第一次真正感到寒意",
+      "hook": "有人认识真身，从十年前（climax）",
+      "section": "阶段 D：被追杀 · 真相与恐惧（ch181-195，climax=195）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 196,
+      "title": "死人身上的记号",
+      "type": "调查",
+      "core": "老账本：\"这个记号，我只在一种地方见过：死人身上。\"",
+      "hook": "死人=安和堂实验体",
+      "section": "阶段 E：卷末收束 · 查无此机构与棋手之名（ch196-200）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 197,
+      "title": "查无此机构",
+      "type": "调查",
+      "core": "所有档案：安和堂查无此机构，像被整段抠掉",
+      "hook": "与旧徽章机构同一手法",
+      "section": "阶段 E：卷末收束 · 查无此机构与棋手之名（ch196-200）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 198,
+      "title": "碎片信物",
+      "type": "调查",
+      "core": "三枚碎片拼合：完整\"棋\"字信物",
+      "hook": "信物背面：0874（季爽编号）",
+      "section": "阶段 E：卷末收束 · 查无此机构与棋手之名（ch196-200）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 199,
+      "title": "棋手传说",
+      "type": "调查",
+      "core": "信号带来情报：烬城暗面有传说\"棋手\"，没人见过",
+      "hook": "传说三十年前就存在",
+      "section": "阶段 E：卷末收束 · 查无此机构与棋手之名（ch196-200）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    },
+    {
+      "chapter": 200,
+      "title": "卷末钩子",
+      "type": "收束",
+      "core": "季爽决定反查棋手；他被人看见了，而那人看见的是\"蚯蚓\"；蚯蚓下面还有一层：0874",
+      "hook": "钩子立住：棋手。以及守墓人那句话：\"第八百七十四次了，还差得远。\"",
+      "section": "阶段 E：卷末收束 · 查无此机构与棋手之名（ch196-200）",
+      "source": "docs/arcs/arc-1/part2-ch101-200-plan.md",
+      "thread_obligations": [],
+      "future_reveal_boundaries": [
+        {
+          "thread_id": "thread_001",
+          "thread_name": "守墓人三转（全书最大反转）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_002",
+          "thread_name": "记忆编辑（组织在借磨损删记忆）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_003",
+          "thread_name": "基地真相（牢笼被设计成家的样子）",
+          "revelation_chapter": 900
+        },
+        {
+          "thread_id": "thread_004",
+          "thread_name": "意识空白期的数据流（死亡即收割）",
+          "revelation_chapter": 1000
+        },
+        {
+          "thread_id": "thread_005",
+          "thread_name": "真名'季爽'（全书唯一的真相）",
+          "revelation_chapter": 1150
+        },
+        {
+          "thread_id": "thread_006",
+          "thread_name": "'还差得远'（874次与完美体）",
+          "revelation_chapter": 1450
+        },
+        {
+          "thread_id": "thread_007",
+          "thread_name": "873次对账（记忆里的任务数=组织的死亡数）",
+          "revelation_chapter": 950
+        },
+        {
+          "thread_id": "thread_008",
+          "thread_name": "存在感稀释（最废异能→王座级雏形）",
+          "revelation_chapter": 1500
+        },
+        {
+          "thread_id": "thread_009",
+          "thread_name": "四阵营追不死（明面上的角逐）",
+          "revelation_chapter": 1300
+        },
+        {
+          "thread_id": "thread_010",
+          "thread_name": "独狼生涯的起源（我是谁）",
+          "revelation_chapter": 1150
+        }
+      ]
+    }
+  ],
+  "foreshadowing_ledger": [
+    {
+      "id": "thread_001",
+      "name": "守墓人三转（全书最大反转）",
+      "importance": 10,
+      "status": "hinted",
+      "milestones": [
+        {
+          "kind": "first_hint",
+          "chapter": 1
+        },
+        {
+          "kind": "development",
+          "chapter": 300
+        },
+        {
+          "kind": "development",
+          "chapter": 600
+        },
+        {
+          "kind": "development",
+          "chapter": 1300
+        },
+        {
+          "kind": "revelation",
+          "chapter": 1500
+        },
+        {
+          "kind": "closure",
+          "chapter": 1800
+        }
+      ],
+      "planned_touch_chapters": [],
+      "description": "守墓人三转：一转人畜无害的基地NPC（ch001埋）；二转卷3-4谋害暴露、被主角按住囚禁；三转卷7-9终极反转——棋手组织只是守墓人手里的一层壳，他才是最终BOSS，比主角更早的不死者，主角是他实验的延续。被囚的'守墓人'只是他的一层皮。",
+      "expected_twist": "主角用马甲骗世界，守墓人用马甲骗主角。主角以为是'实验体反杀制造者'，实际是'两代不死者的传承与厮杀'。"
+    },
+    {
+      "id": "thread_002",
+      "name": "记忆编辑（组织在借磨损删记忆）",
+      "importance": 9,
+      "status": "hinted",
+      "milestones": [
+        {
+          "kind": "first_hint",
+          "chapter": 5
+        },
+        {
+          "kind": "development",
+          "chapter": 400
+        },
+        {
+          "kind": "development",
+          "chapter": 800
+        },
+        {
+          "kind": "revelation",
+          "chapter": 950
+        },
+        {
+          "kind": "closure",
+          "chapter": 1200
+        }
+      ],
+      "planned_touch_chapters": [
+        180
+      ],
+      "description": "每次马甲死亡有精神磨损，早期丢失任务细节。主角发现丢失的记忆里有重要线索——组织在借'磨损'删他的记忆。孤儿院细节对不上是记忆编辑的实锤。",
+      "expected_twist": "主角的独狼生涯起源记忆是植入的。他的'从业十年'是组织的安排。"
+    },
+    {
+      "id": "thread_003",
+      "name": "基地真相（牢笼被设计成家的样子）",
+      "importance": 9,
+      "status": "hinted",
+      "milestones": [
+        {
+          "kind": "first_hint",
+          "chapter": 1
+        },
+        {
+          "kind": "development",
+          "chapter": 300
+        },
+        {
+          "kind": "development",
+          "chapter": 700
+        },
+        {
+          "kind": "revelation",
+          "chapter": 900
+        },
+        {
+          "kind": "closure",
+          "chapter": 1500
+        }
+      ],
+      "planned_touch_chapters": [],
+      "description": "主角以为是靠自己攒下的秘密地下掩体——实为棋手组织的实验设施。基地是牢笼，守墓人是狱卒，主角却以为那是唯一的家。",
+      "expected_twist": "'独狼'是牢笼的设计。主角从第一天起就不是自由的，而他认为的自由正是最大的不自由。"
+    },
+    {
+      "id": "thread_004",
+      "name": "意识空白期的数据流（死亡即收割）",
+      "importance": 8,
+      "status": "hinted",
+      "milestones": [
+        {
+          "kind": "first_hint",
+          "chapter": 10
+        },
+        {
+          "kind": "development",
+          "chapter": 400
+        },
+        {
+          "kind": "development",
+          "chapter": 700
+        },
+        {
+          "kind": "revelation",
+          "chapter": 1000
+        },
+        {
+          "kind": "closure",
+          "chapter": 1600
+        }
+      ],
+      "planned_touch_chapters": [],
+      "description": "死亡瞬间有意识空白，空白里有画面闪影（数据流、眼睛）。真相：每次死亡，数据从大脑被抽走——有人在用他的死亡研究可控不死。",
+      "expected_twist": "死亡不是结束，是传输。主角的'不死'是实验的持续运行。"
+    },
+    {
+      "id": "thread_005",
+      "name": "真名'季爽'（全书唯一的真相）",
+      "importance": 8,
+      "status": "hinted",
+      "milestones": [
+        {
+          "kind": "first_hint",
+          "chapter": 1
+        },
+        {
+          "kind": "development",
+          "chapter": 600
+        },
+        {
+          "kind": "development",
+          "chapter": 900
+        },
+        {
+          "kind": "revelation",
+          "chapter": 1150
+        },
+        {
+          "kind": "closure",
+          "chapter": 2000
+        }
+      ],
+      "planned_touch_chapters": [
+        101,
+        104,
+        105,
+        110,
+        111,
+        117,
+        118,
+        123,
+        129,
+        131,
+        147,
+        151,
+        155,
+        159,
+        163,
+        172,
+        175,
+        177,
+        178,
+        179,
+        190,
+        192,
+        194,
+        195,
+        198,
+        200
+      ],
+      "description": "主角对外只有代号没有名字。'季爽'是孤儿院名牌上的名字——但孤儿院是组织安排的。真名指向守墓人失去的儿子：主角是他造的'另一个自己'。",
+      "expected_twist": "结局真名揭晓——'季爽。爽是痛快的爽。'主角第一次以真名站在阳光下，完成自我定义。"
+    },
+    {
+      "id": "thread_006",
+      "name": "'还差得远'（874次与完美体）",
+      "importance": 7,
+      "status": "hinted",
+      "milestones": [
+        {
+          "kind": "first_hint",
+          "chapter": 1
+        },
+        {
+          "kind": "development",
+          "chapter": 400
+        },
+        {
+          "kind": "revelation",
+          "chapter": 1450
+        },
+        {
+          "kind": "closure",
+          "chapter": 1500
+        }
+      ],
+      "planned_touch_chapters": [
+        200
+      ],
+      "description": "守墓人ch001台词：'第八百七十四次了，还差得远。'——差得远什么？真相：指主角离'完美体'差得远。守墓人的终极形态需要主角的死亡数据作为燃料。",
+      "expected_twist": "'完美体'=守墓人。主角的每次死亡都是他意识传输完善度提升的燃料。"
+    },
+    {
+      "id": "thread_007",
+      "name": "873次对账（记忆里的任务数=组织的死亡数）",
+      "importance": 7,
+      "status": "hinted",
+      "milestones": [
+        {
+          "kind": "first_hint",
+          "chapter": 50
+        },
+        {
+          "kind": "development",
+          "chapter": 900
+        },
+        {
+          "kind": "revelation",
+          "chapter": 950
+        },
+        {
+          "kind": "closure",
+          "chapter": 1000
+        }
+      ],
+      "planned_touch_chapters": [],
+      "description": "主角记忆里的任务是'任务脱身'，组织记录里是'实验体死亡'。对账873次——数字一致，意义完全不同。",
+      "expected_twist": "主角的'任务失败'全是'实验数据'。他引以为傲的独狼生涯，是一场持续十年的实验。"
+    },
+    {
+      "id": "thread_008",
+      "name": "存在感稀释（最废异能→王座级雏形）",
+      "importance": 8,
+      "status": "hinted",
+      "milestones": [
+        {
+          "kind": "first_hint",
+          "chapter": 2
+        },
+        {
+          "kind": "development",
+          "chapter": 600
+        },
+        {
+          "kind": "development",
+          "chapter": 900
+        },
+        {
+          "kind": "revelation",
+          "chapter": 1500
+        },
+        {
+          "kind": "closure",
+          "chapter": 1900
+        }
+      ],
+      "planned_touch_chapters": [
+        181,
+        184
+      ],
+      "description": "D级特异系'存在感稀释'：让存在在他人感知中变淡。看似最废，实为完美伪装的核心组合。真相：是组织植入的防逃脱开关，同时也是王座级雏形。",
+      "expected_twist": "终极形态：把自己从意识层面'稀释'掉——让夺舍者找不到目标。主角用它破解守墓人的夺舍。"
+    },
+    {
+      "id": "thread_009",
+      "name": "四阵营追不死（明面上的角逐）",
+      "importance": 7,
+      "status": "hinted",
+      "milestones": [
+        {
+          "kind": "first_hint",
+          "chapter": 150
+        },
+        {
+          "kind": "development",
+          "chapter": 400
+        },
+        {
+          "kind": "development",
+          "chapter": 800
+        },
+        {
+          "kind": "development",
+          "chapter": 1200
+        },
+        {
+          "kind": "revelation",
+          "chapter": 1300
+        },
+        {
+          "kind": "closure",
+          "chapter": 1900
+        }
+      ],
+      "planned_touch_chapters": [
+        145
+      ],
+      "description": "末世30年，首批觉醒者衰老，'不死'成为顶层唯一的话题。荣光塔卖永生血清、教会收圣骸、军团造不死士兵、公会垄断信息——四条线全指向不死。",
+      "expected_twist": "四阵营追不死，而'不死'的答案（棋手组织的伪不死技术）就藏在最隐秘的阵营里。四阵营大乱斗被主角引爆，成为终局舞台。"
+    },
+    {
+      "id": "thread_010",
+      "name": "独狼生涯的起源（我是谁）",
+      "importance": 8,
+      "status": "hinted",
+      "milestones": [
+        {
+          "kind": "first_hint",
+          "chapter": 30
+        },
+        {
+          "kind": "development",
+          "chapter": 900
+        },
+        {
+          "kind": "revelation",
+          "chapter": 1150
+        },
+        {
+          "kind": "closure",
+          "chapter": 2000
+        }
+      ],
+      "planned_touch_chapters": [
+        157
+      ],
+      "description": "主角以为自己是从业十年的老练独狼，一步步从底层打拼出来。真相：独狼生涯是植入的记忆，'从业十年'是组织的安排。",
+      "expected_twist": "主角不是'成为'独狼的——他是被'制造'成独狼的。结局他烧掉一切，第一次自己定义自己是谁。"
+    }
+  ],
+  "validation": {
+    "error_count": 0,
+    "warning_count": 1,
+    "errors": [],
+    "warnings": [
+      {
+        "category": "duplicate_title",
+        "chapters": [
+          153,
+          172
+        ],
+        "message": "章节标题重复：反跟踪"
+      }
+    ]
+  },
+  "planning_contract": {
+    "must_have_before_writing": [
+      "title",
+      "type",
+      "core",
+      "hook"
+    ],
+    "must_preserve": [
+      "character_state",
+      "causal_chain",
+      "thread_touches",
+      "future_reveal_boundary"
+    ],
+    "blocking_policy": "任何章节缺少粗纲、伏笔顺序错误或高风险规划表达时停止写作"
+  }
+}
