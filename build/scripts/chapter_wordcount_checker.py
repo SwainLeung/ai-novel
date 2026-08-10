@@ -14,19 +14,19 @@ def count_words(text, include_punctuation=False):
         return 0
     
     # Remove Markdown markers
-    cleaned = re.sub(r'\s*#[^\\n]*', '', text)
-    cleaned = re.sub(r'\[(.*?)\\]\(.*?\\)', r'\1', cleaned)
-    cleaned = re.sub(r'\\*(.*?)\\*', r'\1', cleaned)
-    cleaned = re.sub(r'\\*\\*(.*?)\\*\\*', r'\1', cleaned)
+    cleaned = re.sub(r'\s*#[^\n]*', '', text)
+    cleaned = re.sub(r'\[(.*?)\]\(.*?\)', r'\1', cleaned)
+    cleaned = re.sub(r'\*(.*?)\*', r'\1', cleaned)
+    cleaned = re.sub(r'\*\*(.*?)\*\*', r'\1', cleaned)
     cleaned = re.sub(r'~~(.*?)~~', r'\1', cleaned)
-    cleaned = re.sub(r'(.*?)`', r'\1', cleaned)
+    cleaned = re.sub(r'`(.*?)`', r'\1', cleaned)
     
     # Count Chinese characters
-    chinese_chars = re.findall(r'[\\u4e00-\\u9fff]', cleaned)
+    chinese_chars = re.findall(r'[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]', cleaned)
     result = len(chinese_chars)
     
     if include_punctuation:
-        punctuation = re.findall(r'[\\，。！？；:"'（）《》…·]', cleaned)
+        punctuation = re.findall(r"[，。！？；：\"'（）《》…·]", cleaned)
         result += len(punctuation)
     
     return result
@@ -58,7 +58,7 @@ def extract_text_from_md(file_path):
     return main_content
 
 
-def check_single_file(file_path, min_words=3000):
+def check_single_file(file_path, min_words=2000):
     """检查单个文件的字数"""
     path = Path(file_path)
     
@@ -96,7 +96,7 @@ def check_single_file(file_path, min_words=3000):
         }
 
 
-def check_directory(directory, pattern='第*.md', min_words=3000):
+def check_directory(directory, pattern='第*.md', min_words=2000):
     """检查目录下所有符合模式的章节文件"""
     dir_path = Path(directory)
     
@@ -114,7 +114,7 @@ def check_directory(directory, pattern='第*.md', min_words=3000):
     return results
 
 
-def print_report(results, min_words=3000):
+def print_report(results, min_words=2000):
     """打印检查报告"""
     if not results:
         print('没有找到章节文件')
@@ -168,13 +168,13 @@ def main():
             return
         
         directory = sys.argv[2]
-        min_words = int(sys.argv[3]) if len(sys.argv) > 3 else 3000
+        min_words = int(sys.argv[3]) if len(sys.argv) > 3 else 2000
         
         results = check_directory(directory, min_words=min_words)
         print_report(results, min_words)
     else:
         file_path = sys.argv[1]
-        min_words = int(sys.argv[2]) if len(sys.argv) > 3 else 3000
+        min_words = int(sys.argv[2]) if len(sys.argv) > 2 else 2000
         
         result = check_single_file(file_path, min_words)
         print_report([result], min_words)

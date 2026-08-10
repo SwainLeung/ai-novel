@@ -16,6 +16,14 @@ writing_workbench.py — 写作工作台
 import json, os, re, sys, textwrap, urllib.request, urllib.error
 from pathlib import Path
 from datetime import datetime
+from chapter_length_policy import (
+    MAX_RECOVERY_ROUNDS,
+    MIN_CHINESE_CHARS,
+    count_cn_chars,
+    extract_body,
+    replace_body,
+    target_from_plan,
+)
 sys.stdout.reconfigure(encoding='utf-8')
 
 # ==================== 路径 ====================
@@ -122,6 +130,24 @@ def get_writing_specs():
     specs.append("  • 每章正文：2000-4000字（含标点）")
     specs.append("  • 目标字数：2500字/章")
     specs.append("  • 最低阈值：2000字（不足自动扩展）")
+
+    # 粗纲级人类质感合同：让章节生成继承“人类思路/可控缺陷/梗边界”，
+    # 但不把规则退化成固定关键词检查。
+    human_texture = load_json(ARC_OUTLINE).get('_meta', {}).get('human_texture_contract', {})
+    if human_texture:
+        specs.append("\n【人类质感合同】")
+        if human_texture.get('viewpoint_bias'):
+            specs.append(f"  • 视角偏差：{human_texture['viewpoint_bias']}")
+        for item in human_texture.get('human_reasoning', []):
+            specs.append(f"  • 人类思路：{item}")
+        for item in human_texture.get('controlled_imperfections', []):
+            specs.append(f"  • 可控不完美：{item}")
+        if human_texture.get('required_human_beat'):
+            specs.append(f"  • 必须出现：{human_texture['required_human_beat']}")
+        if human_texture.get('meme_policy'):
+            specs.append(f"  • 梗边界：{human_texture['meme_policy']}")
+        for item in human_texture.get('avoid', []):
+            specs.append(f"  • 禁止：{item}")
     
     # 结构规范
     specs.append("\n【结构规范】")
@@ -261,12 +287,61 @@ hooks_for_next:{plan.get('hooks_for_next', '')}
     # 提取并保存
     nwd_content = extract_nwd_from_response(response, chapter_num)
     if nwd_content:
+        nwd_content = ensure_minimum_length(chapter_num, nwd_content, plan_info)
         save_chapter(chapter_num, nwd_content)
-        print(f"  ✓ ch{chapter_num:03d}.nwd 已保存")
+        final_count = count_cn_chars(extract_body(nwd_content))
+        if final_count >= MIN_CHINESE_CHARS:
+            print(f"  ✓ ch{chapter_num:03d}.nwd 已保存（{final_count} 个中文字符，长度达标）")
+        else:
+            print(f"  ⚠ ch{chapter_num:03d}.nwd 已保存为未完成草稿（{final_count} 个中文字符，仍低于 {MIN_CHINESE_CHARS}）")
         
         # 自动运行质量检查
         run_quality_check(chapter_num)
     return nwd_content
+
+
+def ensure_minimum_length(chapter_num, nwd_content, plan_info):
+    """生成后按正文尾部续写，直到达标或恢复轮次耗尽。"""
+    body = extract_body(nwd_content)
+    target = target_from_plan((plan_info or {}).get('plan', {}))
+    current = count_cn_chars(body)
+    if current >= MIN_CHINESE_CHARS:
+        return nwd_content
+
+    if not LLM_API_KEY:
+        print(f"  ⚠ ch{chapter_num:03d} 缺少 API Key，无法自动补写；保留未完成草稿")
+        return nwd_content
+
+    for round_no in range(1, MAX_RECOVERY_ROUNDS + 1):
+        missing = max(MIN_CHINESE_CHARS - current, target - current)
+        tail = body[-1600:]
+        prompt = f"""当前第{chapter_num}章正文只有 {current} 个中文字符，最低要求为 {MIN_CHINESE_CHARS} 个，目标约 {target} 个。
+请从下面的正文结尾继续写，不要重启章节、不要复述前文、不要写总结，不要输出标题或元数据。
+只补充有效的剧情场景：动作、对话、阻力、选择、结果和新的章末压力，至少补足 {missing} 个中文字符。
+
+当前正文结尾：
+{tail}
+"""
+        appendix = call_llm([
+            {"role": "system", "content": "你是负责章节长度修复的网络小说编辑，只能续写有效剧情。"},
+            {"role": "user", "content": prompt},
+        ], max_tokens=8000, temperature=0.75)
+        if appendix.startswith("[ERROR") or appendix.startswith("[HTTP"):
+            print(f"  ⚠ ch{chapter_num:03d} 第{round_no}轮补写失败：{appendix}")
+            break
+        appendix_body = extract_body(appendix) if '[Body]' in appendix else appendix.strip()
+        appendix_body = re.sub(r'^\[Title\].*?(?=\n\[Body\]|$)', '', appendix_body, flags=re.S).strip()
+        added = count_cn_chars(appendix_body)
+        if not appendix_body or added == 0:
+            print(f"  ⚠ ch{chapter_num:03d} 第{round_no}轮未返回有效续写")
+            break
+        body = f"{body.rstrip()}\n\n{appendix_body}".strip()
+        current = count_cn_chars(body)
+        print(f"  ↻ ch{chapter_num:03d} 长度恢复第{round_no}轮：{current} 个中文字符")
+        if current >= MIN_CHINESE_CHARS:
+            break
+
+    return replace_body(nwd_content, body)
 
 def extract_nwd_from_response(response, chapter_num):
     """从 LLM 回复中提取或构建 .nwd 内容"""
@@ -278,7 +353,6 @@ def extract_nwd_from_response(response, chapter_num):
         # 清理多余的前置内容
         return content
     # 没有标记，构建一个
-    cn_chars = len(re.findall(r'[\u4e00-\u9fff]', response))
     return f"""[Title]
 第{chapter_num}章
 
@@ -340,7 +414,7 @@ def generate_review(chapter_num):
         return "章节不存在"
     
     body = chapter['body']
-    cn_chars = len(re.findall(r'[\u4e00-\u9fff]', body))
+    cn_chars = count_cn_chars(body)
     paragraphs = body.split('\n\n')
     dialog_chars = sum(len(m) for m in re.findall(r'"[^"]*"', body))
     dialog_pct = (dialog_chars / max(len(body), 1)) * 100
@@ -434,7 +508,7 @@ def get_chapter_status(chapter_num):
         'plan_match': plan_info is not None,
     }
     if chapter and chapter['body']:
-        status['word_count'] = len(re.findall(r'[\u4e00-\u9fff]', chapter['body']))
+        status['word_count'] = count_cn_chars(chapter['body'])
     return status
 
 def show_dashboard():
@@ -504,7 +578,7 @@ def cmd_chapter_info(chapter_num):
     if chapter:
         print(f"\n【已写内容】")
         print(f"  状态: {chapter['status']}")
-        cn = len(re.findall(r'[\u4e00-\u9fff]', chapter['body']))
+        cn = count_cn_chars(chapter['body'])
         print(f"  字数: {cn}")
         print(f"  前200字: {chapter['body'][:200]}...")
     else:

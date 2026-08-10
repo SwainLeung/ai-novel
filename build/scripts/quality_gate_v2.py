@@ -25,6 +25,7 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 
 from nwd_utils import count_cn_chars, iter_chapter_files, parse_chapter_range
+from chapter_length_policy import MIN_CHINESE_CHARS
 
 try:
     from anti_ai_review_gate import evaluate_text as evaluate_anti_ai_gate
@@ -183,7 +184,7 @@ def calculate_score(cn_chars, basic_issues, extra_issues):
     """计算质量分数 (0-100)"""
     score = 100
     # 字数扣分
-    if cn_chars < 2000:
+    if cn_chars < MIN_CHINESE_CHARS:
         score -= 30
     elif cn_chars < 2500:
         score -= 10
@@ -202,8 +203,8 @@ def calculate_score(cn_chars, basic_issues, extra_issues):
 
 def check_word_count(cn_chars):
     """字数检查"""
-    if cn_chars < 2000:
-        return False, f"字数不足: {cn_chars} < 2000"
+    if cn_chars < MIN_CHINESE_CHARS:
+        return False, f"字数不足: {cn_chars} < {MIN_CHINESE_CHARS}"
     if cn_chars > 5000:
         return False, f"字数超限: {cn_chars} > 5000"
     return True, f"字数合规: {cn_chars}"
@@ -223,7 +224,7 @@ def process_chapter_with_quality(filepath, auto_repair=False):
     basic_issues = []
     if not word_ok:
         basic_issues.append({
-            "level": "ERROR" if cn_chars < 2000 else "WARNING",
+            "level": "ERROR" if cn_chars < MIN_CHINESE_CHARS else "WARNING",
             "category": "word_count",
             "message": word_msg,
             "auto_fixable": False,
@@ -358,7 +359,7 @@ def main():
     for f in nwd_files:
         report = process_chapter_with_quality(f, auto_repair=args.fix)
         ch = report['chapter']
-        passed = "PASS" if report['score'] >= 70 else "FAIL"
+        passed = "PASS" if report['passed'] and report['score'] >= 70 else "FAIL"
         issues = len(report['issues'])
         gate = report.get('anti_ai_review_gate', {})
         gate_text = f" | Gate:{gate.get('level', 'N/A')}" if gate else ""
