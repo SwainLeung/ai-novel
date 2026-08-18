@@ -101,12 +101,22 @@
 - `quality_gate_v2.py`：章节质量门禁，已接入 DeepSeek API / 本地 `dry_run` 风格检测；
 - `deepseek_style_integration.py`：风格与 Anti-AI 检查；
 - `anti_ai_review_gate.py`：将风格规则、结构统计和黄金法则合并为一般 / 优秀 / 高级内部评审 Gate；
+- `chapter_quality_guard.py`：生成前置守卫与可审计修复，统一处理字数、开头钩子、模板表达和重复段落/句子；
+- `repair_chapters.py`：按质量报告批量修复硬阻断项，先备份再写回，并生成修复审计报告；
 - `golden_rules.py`：展示而非讲述、冲突驱动、悬念钩子三条黄金法则；
 - `consistency_service.py`：设定、角色、剧情逻辑和伏笔四维一致性检查；
 - `check_consistency.py`：一致性检查入口；
 - `build/output/stats/`：章节质量报告。
 
 质量层的结论应分为“通过、带警告通过、需要返工、阻断定稿”四类，不应只看一个总分。
+
+### 写作准入与升级闭环（2026-08-11）
+
+质量维度必须在生成前进入提示词，生成后再由同一份门禁执行验收。统一准入合同包含：剧情变化、人物选择与代价、前 500 字具体钩子、人类质感/句式节奏、2000–3000 中文字符交付完整性；超过上限时优先按上下篇拆分冗余细节。
+
+门禁不再把 `needs_human_review` 当成解决方案。每份报告都输出 `ai_actions`、`human_escalation_reasons`、A/B/C `human_options` 和 `execution_route`：系统预检 → AI 按 P0/P1 修复 → 同门禁复评 → 人工选择边界 → AI 执行并复评。
+
+人工只在 AI 达到尝试上限仍未达标、继续整章重写可能损失人物声音/事实，或问题涉及创作意图、视角、章节边界时升级。人工必须选择局部定向修改、锁定意图锚点后 AI 重写、拆解重排/拆章之一，不能只点击“通过”。
 
 ### 2.7 记忆与同步层：让下一章知道上一章发生过什么
 
@@ -321,6 +331,7 @@ flowchart LR
 | 数字章节排序与范围导出 | 已实现 | `nwd_utils.py`、`export_pipeline.py` |
 | 章节质量门禁 | 已实现 | `quality_gate_v2.py`，含本地风格检测和可选 DeepSeek |
 | Anti-AI 内部评审 Gate | 已实现 | `anti_ai_review_gate.py`，输出一般 / 优秀 / 高级及阻断/复审决策 |
+| 章节质量守卫 | 已实现 | `chapter_quality_guard.py` 已接入生成、优化、定稿前置检查；`repair_chapters.py` 支持现有章节定向修复 |
 | AI-Nova 风格桥接 | 已实现 | `skills/novel-writing-pipeline/ai_nova_integration/` |
 | Constitution 规则层 | 已实现 | `build/rules/constitution.json` 和迁移工具 |
 | 角色/时间线/伏笔一致性检查 | 已实现基础版本 | 当前以规则和启发式检查为主 |
@@ -348,6 +359,12 @@ python build\scripts\workflow_pipeline.py --step6 21
 
 # 运行质量门禁
 python build\scripts\quality_gate_v2.py --chapters 21-25
+
+# 批量修复硬阻断、字数失败和前30章开头钩子
+python build\scripts\repair_chapters.py --chapters 1-300 --first-hooks 30
+
+# 定稿前只读预检
+python build\scripts\workflow_pipeline.py --preflight 21
 
 # 导出指定章节
 python build\scripts\export_pipeline.py txt --chapters 21-25 --output build\output\exports\txt_range_test

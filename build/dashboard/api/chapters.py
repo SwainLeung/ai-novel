@@ -4,6 +4,7 @@ import sys
 from pathlib import Path
 from fastapi import APIRouter, HTTPException
 from noveldb import NovelDB
+from hitl import HITLStore
 from schemas import *
 
 SCRIPTS_DIR = Path(__file__).resolve().parents[2] / 'scripts'
@@ -13,6 +14,7 @@ from anti_ai_review_gate import evaluate_text
 
 router = APIRouter(prefix='/api/chapter')
 db = NovelDB()
+hitl_store = HITLStore(db)
 
 @router.get('/{ch}/full', response_model=ChapterFull)
 def get_chapter_full(ch: int):
@@ -72,12 +74,43 @@ def get_chapter_versions(ch: int):
     """版本历史"""
     return {'chapter': ch, 'versions': db.get_versions(ch)}
 
+@router.get('/{ch}/version/{version_id}')
+def get_chapter_version(ch: int, version_id: str):
+    """读取指定版本正文，供差异编辑器选择 AI 草稿/人工手稿。"""
+    versions = db.get_versions(ch)
+    if not any(item.get('version_id') == version_id for item in versions):
+        raise HTTPException(404, '版本不存在或不属于该章节')
+    version_dir = db.context.versions_dir if getattr(db, 'context', None) else db.base / 'output' / 'versions'
+    path = version_dir / f'{version_id}.nwd'
+    if not path.exists():
+        raise HTTPException(404, '版本正文不存在')
+    return {'chapter': ch, 'version_id': version_id, 'content': path.read_text(encoding='utf-8')}
+
 @router.post('/{ch}/save', response_model=ChapterSaveResponse)
 def save_chapter(ch: int, req: ChapterSaveRequest):
     """保存章节"""
-    db.save_chapter(ch, req.content, req.label)
+    version_id = db.save_chapter(ch, req.content, req.label)
     cn = len(re.findall(r'[\u4e00-\u9fff]', req.content))
-    return ChapterSaveResponse(chapter=ch, cn_chars=cn, ok=True)
+    hitl_store.record_chapter_snapshot(ch, cn)
+    if not hitl_store.markers(ch):
+        highlights = db.get_highlights(ch).get('highlights', [])
+        if highlights:
+            hitl_store.save_markers(
+                ch,
+                [
+                    {
+                        'start': item.get('start'),
+                        'end': item.get('end'),
+                        'label': item.get('label', 'AI标记'),
+                        'text': item.get('word', ''),
+                        'level': item.get('level', 'medium'),
+                        'color': item.get('color', ''),
+                    }
+                    for item in highlights
+                ],
+                source='ai_highlight',
+            )
+    return ChapterSaveResponse(chapter=ch, version_id=version_id, cn_chars=cn, ok=True)
 
 @router.post('/{ch}/publish-version')
 def publish_chapter_version(ch: int, data: dict):

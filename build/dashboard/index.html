@@ -53,6 +53,16 @@ body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;backgr
 .editor-textarea{width:100%;min-height:350px;padding:12px;background:#0a0a14;color:#c8d6e5;border:none;font-family:'Consolas',monospace;font-size:12px;line-height:1.6;resize:vertical;tab-size:2}
 .editor-textarea:focus{outline:none;background:#0d0d1a}
 .editor-preview{padding:14px;background:#0a0a14;min-height:350px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-y:auto}
+.diff-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px;background:#111;border-bottom:1px solid var(--border);font-size:11px}
+.diff-toolbar select{background:#222;color:var(--text);border:1px solid var(--border);border-radius:4px;padding:4px;max-width:220px;font-size:11px}
+.diff-legend{display:flex;gap:6px;flex-wrap:wrap;padding:6px 8px;background:#0d0d1a;border-bottom:1px solid var(--border);font-size:10px;color:var(--text-dim)}
+.diff-legend span{padding:2px 5px;border-radius:3px}.diff-legend .del{background:#612e43;color:#ff9bad}.diff-legend .add{background:#254f3d;color:#96f4bd}.diff-legend .rep{background:#594a24;color:#ffe29a}
+.diff-stats{padding:6px 8px;background:#15152a;color:var(--text-dim);font-size:11px}
+.diff-split{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px;background:#080810;min-height:350px}
+.diff-column{min-width:0;border:1px solid var(--border);border-radius:5px;overflow:hidden}.diff-column h4{padding:6px 8px;background:#15152a;font-size:11px;color:var(--text-dim)}
+.diff-body{padding:10px;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.8;min-height:310px;color:#d5dfed}
+.diff-equal{color:inherit}.diff-delete{background:rgba(255,68,102,.25);color:#ff9bad;text-decoration:line-through;text-decoration-thickness:1px}.diff-insert{background:rgba(0,255,136,.2);color:#96f4bd}.diff-replace{background:rgba(255,170,68,.23);color:#ffe29a;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.diff-unified{padding:10px;background:#080810;white-space:pre-wrap;word-break:break-word;font-size:13px;line-height:1.8;min-height:250px}.diff-unified .diff-delete{display:block}.diff-unified .diff-insert{display:block}.diff-unified .diff-replace{display:block}
 .impulse-panel{background:var(--card);border-radius:6px;padding:10px;margin-top:8px;border:1px solid var(--border);font-size:11px}
 
 /* World/Settings */
@@ -91,6 +101,7 @@ pre{background:#111;padding:8px;border-radius:4px;font-size:11px;line-height:1.4
   <div><h1>📖 苟在异界长生久视 <span class="subtitle" style="font-size:10px">不杀人·诛心·时间跳跃·弄拙成巧</span></h1></div>
   <div class="nav">
     <a class="active" onclick="switchPage('dashboard')">📊 进度</a>
+    <a onclick="switchPage('hitl')">🧭 HITL</a>
     <a onclick="switchPage('editor')">✍️ 编辑</a>
     <a onclick="switchPage('world')">🌍 设定</a>
     <a onclick="switchPage('threads')">🔗 伏笔</a>
@@ -99,6 +110,36 @@ pre{background:#111;padding:8px;border-radius:4px;font-size:11px;line-height:1.4
 
 <!-- 📊 进度 -->
 <div class="page active" id="page-dashboard"><div class="summary" id="summaryCards"></div><div id="unsyncedBar"></div><div id="volumesContainer"></div></div>
+
+<!-- 🧭 Human in the loop -->
+<div class="page" id="page-hitl">
+  <div class="summary" id="hitlSummary"></div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:10px;align-items:start">
+    <div>
+      <div class="settings-card" style="margin-bottom:10px">
+        <h3>全书节奏矩阵 · 每卷10篇 × 每篇20章</h3>
+        <div id="hitlBookGrid" class="loading"><div class="spinner"></div></div>
+      </div>
+      <div class="settings-card">
+        <h3 id="hitlPartTitle">选择一个章节查看人工协同状态</h3>
+        <div id="hitlChapterPanel" style="font-size:12px;color:var(--text-dim)">点击矩阵中的章节槽位，查看 AI 标记、人工反馈和多维建议。</div>
+      </div>
+    </div>
+    <div class="settings-card">
+      <h3>全局变量 / 事实回写</h3>
+      <div id="hitlVariables" style="font-size:11px;color:var(--text-dim)">加载中…</div>
+      <div style="margin-top:8px;display:flex;gap:4px">
+        <input id="hitlVarName" placeholder="变量名" style="flex:1;background:#222;border:1px solid var(--border);border-radius:4px;padding:4px;color:var(--text);font-size:11px">
+        <input id="hitlVarValue" placeholder="当前值" style="flex:1;background:#222;border:1px solid var(--border);border-radius:4px;padding:4px;color:var(--text);font-size:11px">
+        <button class="btn btn-primary btn-sm" onclick="saveHitlVariable()">写入</button>
+      </div>
+      <div style="margin-top:12px;border-top:1px solid var(--border);padding-top:8px">
+        <div style="font-size:11px;color:var(--text-dim);margin-bottom:4px">建议维度</div>
+        <div id="hitlDimensions" style="display:flex;gap:4px;flex-wrap:wrap"></div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <!-- ✍️ 编辑 -->
 <div class="page" id="page-editor">
@@ -122,6 +163,7 @@ pre{background:#111;padding:8px;border-radius:4px;font-size:11px;line-height:1.4
     <div class="editor-tabs">
       <div class="editor-tab active" onclick="switchEditorTab('write',this)">✍️ 编辑</div>
       <div class="editor-tab" onclick="switchEditorTab('preview',this)">👁 预览</div>
+      <div class="editor-tab" onclick="switchEditorTab('diff',this)">🌓 差异</div>
       <div class="editor-tab" onclick="switchEditorTab('zhuque',this)">🔍 朱雀</div>
       <div class="editor-tab" onclick="switchEditorTab('versions',this)">📦 版本</div>
     </div>
@@ -147,6 +189,23 @@ pre{background:#111;padding:8px;border-radius:4px;font-size:11px;line-height:1.4
       <div id="zhuqueStats" style="margin-top:6px;font-size:11px;color:var(--text-dim)"></div>
     </div>
     <div class="hidden" id="editorVersions" style="padding:10px;background:#0a0a14;min-height:200px;font-size:12px"></div>
+    <div class="hidden" id="editorDiff">
+      <div class="diff-toolbar">
+        <span style="color:var(--accent);font-weight:600">AI 草稿</span>
+        <select id="diffAiVersion"><option value="">选择 AI/初稿版本</option></select>
+        <span style="color:var(--text-dim)">vs</span>
+        <select id="diffHumanVersion"><option value="__current__">当前人工手稿</option></select>
+        <button class="btn btn-primary btn-sm" onclick="runChapterDiff()">生成差异</button>
+        <button class="btn btn-sm" style="background:#444;color:#fff" onclick="loadLastChapterDiff()">读取上次差异</button>
+      </div>
+      <div class="diff-legend"><span class="del">AI 独有 / 被人工删除：红色中划线</span><span class="add">人工新增：绿色高亮</span><span class="rep">替换内容：橙色标记</span></div>
+      <div id="diffStats" class="diff-stats">选择版本后生成差异。</div>
+      <div class="diff-split">
+        <div class="diff-column"><h4>AI 生成草稿（旧文）</h4><div id="diffAiBody" class="diff-body">尚未生成差异</div></div>
+        <div class="diff-column"><h4>人工手稿（新文）</h4><div id="diffHumanBody" class="diff-body">尚未生成差异</div></div>
+      </div>
+      <details style="margin:0 8px 8px"><summary style="cursor:pointer;color:var(--text-dim);font-size:11px">统一变更流</summary><div id="diffUnifiedBody" class="diff-unified"></div></details>
+    </div>
     <div id="charPanel" style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap"></div>
     <div id="reviewPanel" style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px"></div>
     <div id="impulsePanel"></div>
@@ -172,8 +231,9 @@ function switchPage(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))
   document.querySelectorAll('.nav a').forEach(a=>a.classList.remove('active'))
   $(`page-${name}`).classList.add('active')
-  ;[...document.querySelectorAll('.nav a')].find(a=>a.textContent.includes({dashboard:'进度',editor:'编辑',world:'设定',threads:'伏笔',publish:'发布'}[name]))?.classList.add('active')
+  ;[...document.querySelectorAll('.nav a')].find(a=>a.textContent.includes({dashboard:'进度',hitl:'HITL',editor:'编辑',world:'设定',threads:'伏笔',publish:'发布'}[name]))?.classList.add('active')
   if(name==='dashboard')loadDashboard()
+  if(name==='hitl')loadHitlDashboard()
   if(name==='editor'){loadTree()}
   if(name==='world')loadWorld()
   if(name==='threads')loadThreads()
@@ -259,6 +319,70 @@ async function loadDashboard(){
 }
 async function syncAll(){const r=await api('/api/sync-all','POST');toast(`同步${r.synced}章`);loadDashboard()}
 
+// ===== HUMAN IN THE LOOP =====
+function hitlEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function hitlBoxClass(c){
+  if(!c.exists)return 'background:#222;color:#666;border-color:#333'
+  if(c.human_status==='needs_action')return 'background:var(--error);color:#fff;border-color:var(--error)'
+  if(c.ai_marker_count>0)return 'background:var(--warn);color:#111;border-color:var(--warn)'
+  if(c.budget_status==='under'||c.budget_status==='over')return 'background:#7a3d54;color:#fff;border-color:#b05a79'
+  if(c.status==='final')return 'background:var(--final);color:#001b0e;border-color:var(--final)'
+  return 'background:#315d9c;color:#fff;border-color:#4d8ce8'
+}
+async function loadHitlDashboard(){
+  try{
+    const d=await api('/api/hitl/dashboard')
+    const t=d.totals||{}
+    $('hitlSummary').innerHTML=`
+      <div class="summary-card"><div class="num green">${t.planned||0}</div><div class="label">规划槽位</div></div>
+      <div class="summary-card"><div class="num blue">${t.written||0}</div><div class="label">已有正文</div></div>
+      <div class="summary-card"><div class="num orange">${t.ok||0}</div><div class="label">字数合规（2K–3K）</div></div>
+      <div class="summary-card"><div class="num pink">${t.blocked||0}</div><div class="label">等待人工/返修</div></div>
+      <div class="summary-card"><div class="num" style="color:#bb88ff">${d.open_feedback||0}</div><div class="label">未闭环反馈</div></div>`
+    $('hitlDimensions').innerHTML=(d.library_dimensions||[]).map(x=>`<span class="tag review">${hitlEsc(x)}</span>`).join('')
+    let html=''
+    for(const v of d.volumes||[]){
+      html+=`<div style="margin-bottom:12px;border:1px solid var(--border);border-radius:6px;overflow:hidden">
+        <div style="padding:6px 8px;background:#15152a;color:var(--accent);font-weight:600;font-size:12px">${hitlEsc(v.title)} <span style="color:var(--text-dim);font-weight:400">ch${v.chapter_range[0]}–${v.chapter_range[1]}${v.overflow_chapters?' · 溢出'+v.overflow_chapters+'章':''}</span></div>`
+      for(const p of v.parts||[]){
+        html+=`<div style="display:flex;align-items:center;gap:5px;padding:4px 6px;border-top:1px solid rgba(255,255,255,.04)">
+          <div style="width:108px;flex-shrink:0;font-size:10px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${hitlEsc(p.display_title)}">${hitlEsc(p.display_title)}</div>
+          <div style="display:grid;grid-template-columns:repeat(20,minmax(13px,1fr));gap:2px;flex:1">`
+        for(const c of p.chapters||[]){
+          html+=`<button title="ch${c.chapter} · ${c.cn_chars||0}字 · ${c.budget_status} · ${c.human_status}" onclick="openHitlChapter(${c.chapter})" style="${hitlBoxClass(c)};border:1px solid;border-radius:2px;min-height:18px;padding:0;font-size:8px;cursor:pointer">${String(c.chapter).padStart(3,'0').slice(-2)}</button>`
+        }
+        html+=`</div><div style="width:74px;text-align:right;font-size:10px;color:var(--text-dim)">${p.written}/${p.planned} · ${p.blocked||0}待办</div></div>`
+      }
+      html+='</div>'
+    }
+    $('hitlBookGrid').innerHTML=html||'<div class="loading">暂无卷纲</div>'
+    $('hitlVariables').innerHTML=(d.global_variables||[]).slice(0,18).map(v=>`<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)"><span style="color:var(--accent)">${hitlEsc(v.name)}</span> = ${hitlEsc(v.value)}<div style="font-size:9px;color:var(--text-dim)">${hitlEsc(v.scope||'book')} · ${hitlEsc(v.source||'')}</div></div>`).join('')||'尚无变量；人工反馈中的事实变更会回写这里。'
+  }catch(e){$('hitlBookGrid').innerHTML='<div style="color:var(--error);padding:10px">HITL dashboard 加载失败</div>'}
+}
+async function openHitlChapter(ch){
+  const [m,f,s]=await Promise.all([api(`/api/hitl/chapters/${ch}/markers`),api(`/api/hitl/chapters/${ch}/feedback`),api(`/api/hitl/chapters/${ch}/suggestions`)]).catch(()=>[{}, {}, {}])
+  const markers=m.markers||[], feedback=f.feedback||[], suggestions=s.suggestions||[]
+  $('hitlPartTitle').textContent=`ch${String(ch).padStart(3,'0')} · 人工协同工作台`
+  let h=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><span class="tag ${markers.length?'review':'final'}">AI 标记 ${markers.length}</span><span class="tag ${feedback.length?'review':'none'}">人工反馈 ${feedback.length}</span><button class="btn btn-primary btn-sm" onclick="goEditor(${ch})">打开编辑器</button></div>`
+  if(markers.length){h+='<div style="margin-bottom:8px"><div style="color:var(--warn);font-weight:600;margin-bottom:4px">AI 标记（需人工判断）</div>'+markers.slice(0,8).map(x=>`<div style="padding:4px;border-left:3px solid var(--warn);background:rgba(255,170,68,.08);margin:3px 0"><b>${hitlEsc(x.label||x.type||'标记')}</b>：${hitlEsc(x.text||x.evidence||x.note||'')}</div>`).join('')+'</div>'}
+  h+='<div style="color:var(--accent);font-weight:600;margin-bottom:4px">多维写作库建议</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">'
+  h+=suggestions.map(x=>`<div style="padding:6px;background:#15152a;border:1px solid var(--border);border-radius:4px"><div style="color:var(--accent);font-size:10px">${hitlEsc(x.dimension)} · ${hitlEsc(x.reason)}</div><div style="font-weight:600;margin:2px 0">${hitlEsc(x.title)}</div><div style="font-size:10px;color:var(--text-dim);line-height:1.5">${hitlEsc(x.prompt)}</div></div>`).join('')+'</div>'
+  h+=`<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border)"><textarea id="hitlFeedbackNote" placeholder="人工决定：保留、局部改写、锁定意图后重写、拆章/上下篇迁移…" style="width:100%;min-height:54px;background:#0a0a14;color:var(--text);border:1px solid var(--border);border-radius:4px;padding:6px;font-size:11px"></textarea><div style="display:flex;gap:4px;margin-top:4px"><button class="btn btn-save btn-sm" onclick="submitHitlFeedback(${ch},'revise')">记录并让AI定向修正</button><button class="btn btn-sm" style="background:#444;color:#fff" onclick="submitHitlFeedback(${ch},'accept')">记录人工确认</button></div></div>`
+  if(feedback.length)h+=`<div style="margin-top:8px;color:var(--text-dim);font-size:10px">最近反馈：${hitlEsc(feedback[feedback.length-1].note||feedback[feedback.length-1].decision)}</div>`
+  $('hitlChapterPanel').innerHTML=h
+}
+async function submitHitlFeedback(ch,decision){
+  const note=$('hitlFeedbackNote')?.value||''
+  const r=await api(`/api/hitl/chapters/${ch}/feedback`,'POST',{decision,note,marker_ids:[],dimensions:[],next_action:decision==='accept'?'sync_variables':'ai_reconcile'})
+  if(r&&r.feedback_id){toast('人工反馈已记录，可回放并继续修正');openHitlChapter(ch);loadHitlDashboard()}
+}
+async function saveHitlVariable(){
+  const name=$('hitlVarName').value.trim(),value=$('hitlVarValue').value.trim()
+  if(!name){toast('请输入变量名');return}
+  const r=await api('/api/hitl/variables','POST',{variables:[{name,value,scope:'book',note:'Dashboard人工写入'}]})
+  if(r&&r.variables){$('hitlVarName').value='';$('hitlVarValue').value='';toast('全局变量已回写');loadHitlDashboard()}
+}
+
 // ===== STATUS CYCLE =====
 async function cycleStatus(){
   if(!_ch){toast('请选章节');return}
@@ -334,14 +458,16 @@ async function loadEditor(ch){
   loadCharacters(ch)
   loadImpulse(ch)
   loadZhuque()
+  loadDiffVersions()
 }
 function switchEditorTab(name,el){
   document.querySelectorAll('.editor-tab').forEach(t=>t.classList.remove('active'))
   el.classList.add('active')
-  ;['editorContent','editorPreview','editorZhuque','editorVersions'].forEach(id=>$(id).classList.add('hidden'))
+  ;['editorContent','editorPreview','editorZhuque','editorVersions','editorDiff'].forEach(id=>$(id).classList.add('hidden'))
   if(name==='write')$('editorContent').classList.remove('hidden')
   if(name==='preview'){$('editorPreview').classList.remove('hidden');previewChapter()}
   if(name==='versions'){$('editorVersions').classList.remove('hidden');loadVersions()}
+  if(name==='diff'){$('editorDiff').classList.remove('hidden');loadDiffVersions();loadLastChapterDiff()}
   if(name==='zhuque'){$('editorZhuque').classList.remove('hidden');loadZhuque()}
 }
 function previewChapter(){
@@ -409,6 +535,70 @@ async function loadVersions(){
       <span style="color:var(--publish)">${pub}</span><span style="color:var(--accent)">${cur}</span>
     </div>`
   }$('editorVersions').innerHTML=h
+}
+
+// ===== AI 草稿 vs 人工手稿差异编辑器 =====
+function diffEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderDiffSegments(segments){
+  return (segments||[]).map(x=>{
+    const type=x.type||'equal'
+    if(type==='replace')return `<span class="diff-replace">${diffEsc(x.text||'')}</span>`
+    return `<span class="diff-${type}">${diffEsc(x.text||'')}</span>`
+  }).join('')||'<span style="color:var(--text-dim)">无差异</span>'
+}
+function renderUnifiedDiff(segments){
+  return (segments||[]).map(x=>{
+    if(x.type==='replace')return `<span class="diff-delete">− ${diffEsc(x.old||'')}</span><span class="diff-insert">＋ ${diffEsc(x.new||'')}</span>`
+    if(x.type==='delete')return `<span class="diff-delete">− ${diffEsc(x.text||'')}</span>`
+    if(x.type==='insert')return `<span class="diff-insert">＋ ${diffEsc(x.text||'')}</span>`
+    return `<span class="diff-equal">  ${diffEsc(x.text||'')}</span>`
+  }).join('')||'<span style="color:var(--text-dim)">无差异</span>'
+}
+function renderChapterDiff(d){
+  if(!d||!d.stats){$('diffStats').textContent='暂无差异记录';return}
+  const s=d.stats||{}
+  $('diffStats').innerHTML=`AI ${s.ai_chars||0}字 · 人工 ${s.human_chars||0}字 · 新增 <span style="color:var(--accent)">${s.additions||0}</span> · 删除 <span style="color:var(--error)">${s.deletions||0}</span> · 替换 <span style="color:var(--warn)">${s.changes||0}</span> · 对比编号 ${diffEsc(d.comparison_id||'未保存')}`
+  $('diffAiBody').innerHTML=renderDiffSegments(d.ai_segments)
+  $('diffHumanBody').innerHTML=renderDiffSegments(d.human_segments)
+  $('diffUnifiedBody').innerHTML=renderUnifiedDiff(d.unified_segments)
+}
+async function loadDiffVersions(){
+  const c=_ch;if(!c)return
+  try{
+    const d=await api(`/api/chapter/${c}/versions`), versions=d.versions||[]
+    const ai=$('diffAiVersion'), human=$('diffHumanVersion')
+    const oldAi=ai.value,oldHuman=human.value
+    ai.innerHTML='<option value="">选择 AI/初稿版本</option>'
+    human.innerHTML='<option value="__current__">当前人工手稿（编辑器内容）</option>'
+    for(const v of versions){
+      const label=v.label||v.version_id
+      const opt=`<option value="${diffEsc(v.version_id)}">${diffEsc(label)} · ${diffEsc(v.timestamp||'')} · ${v.cn_chars||0}字</option>`
+      ai.innerHTML+=opt
+      human.innerHTML+=opt
+    }
+    const preferred=versions.filter(v=>/(ai|初稿|生成|draft|自动)/i.test(v.label||''))
+    ai.value=versions.some(v=>v.version_id===oldAi)?oldAi:(preferred[preferred.length-1]?.version_id||versions[0]?.version_id||'')
+    human.value=oldHuman==='__current__'||versions.some(v=>v.version_id===oldHuman)?oldHuman:'__current__'
+  }catch(e){$('diffStats').textContent='版本列表加载失败'}
+}
+async function fetchVersionContent(ch,vid){
+  const r=await api(`/api/hitl/chapters/${ch}/version-content/${encodeURIComponent(vid)}`)
+  return r.content||''
+}
+async function runChapterDiff(){
+  const c=_ch;if(!c){toast('请先选择章节');return}
+  const aiVersion=$('diffAiVersion').value,humanVersion=$('diffHumanVersion').value
+  if(!aiVersion){toast('请选择 AI 草稿版本');return}
+  const aiContent=await fetchVersionContent(c,aiVersion)
+  let humanContent=$('editorContent').value||''
+  if(humanVersion&&humanVersion!=='__current__')humanContent=await fetchVersionContent(c,humanVersion)
+  const r=await api(`/api/hitl/chapters/${c}/compare`,'POST',{ai_version_id:aiVersion,human_version_id:humanVersion,ai_content:aiContent,human_content:humanContent,label:'AI草稿 vs 人工手稿'})
+  if(r&&r.comparison_id){renderChapterDiff(r);toast('差异已生成并保存')}
+  else toast(r?.detail||r?.error||'差异生成失败')
+}
+async function loadLastChapterDiff(){
+  const c=_ch;if(!c)return
+  try{const r=await api(`/api/hitl/chapters/${c}/comparison`);if(r.comparison)renderChapterDiff(r.comparison)}catch(e){}
 }
 async function loadImpulse(ch){
   try{

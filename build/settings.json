@@ -8,7 +8,7 @@
     "temp_dir": "D:\\AI novel\\temp",
     "manifest_expires_days": 7,
     "chapter_word_min": 2000,
-    "chapter_word_max": 4000,
+    "chapter_word_max": 3000,
     "daily_update_target": 4000,
     "target_platforms": ["番茄小说", "起点中文网", "七猫小说", "纵横中文网"]
   }

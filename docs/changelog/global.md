@@ -2,6 +2,67 @@
 
 > 历史记录（下）属于旧项目《苟在异界长生久视》：2026-08-07 已全部清退素材与中间状态（commit 665ad18），仅保留历史文本备查。
 
+## 2026-08-18 — HITL 差异编辑器与全书节奏 Dashboard
+
+### 变更
+
+- 新增 Human-in-the-loop 全书 Dashboard：按每卷 10 篇、每篇 20 章建立可追踪的节奏矩阵，展示正文存在性、2000–3000 中文字符预算、AI 标记和人工待办。
+- 新增 AI 草稿/人工手稿差异编辑器：AI 独有内容使用红色中划线，人工新增使用绿色高亮，替换内容使用橙色标记，并提供统一变更流和新增/删除/替换统计。
+- 新增版本正文读取与差异保存接口：差异记录包含来源版本、比较编号、片段级变更和统计，并写入 `build/workspace/hitl/` 事件日志。
+- 章节保存时自动记录字数预算状态；人工反馈、AI 标记、全局变量和差异记录进入同一 HITL 状态层。
+- 核心章节生成/质量守卫口径统一为 2000–3000 中文字符；超长内容优先按上下篇拆分或迁移冗余细节。
+- 启动脚本改为显式启动 `server.py --project-id legacy-current`，避免默认进入空工作区。
+
+### 验证
+
+- `build/scripts/test_hitl.py`：5 项通过。
+- 项目隔离、manifest、admission contract 回归测试通过。
+- FastAPI HITL 接口、版本差异接口和前端 JavaScript 解析测试通过。
+
+## 2026-08-12 — Checklist、348-500 验收与文档状态同步
+
+### 变更
+
+- `348-500` 正文验收完成：153/153 个逻辑章节存在，缺章、字数失败和开头钩子失败均为 0。
+- entity-state manifest 与实体契约验收完成：实体契约错误为 0，人物纹理、连续性快照和状态回写证据已纳入最终验收。
+- variation 高危规则完成闭环：连续复用超过 3 章直接删除原选择并重选，`348-500` 最终 `warnings=0`。
+- 人工复审 DOCX 完成可读性验收：308 份生成，损坏 0；`needs_human_review` 仍表示待人工处理，不等同于自动定稿。
+- README 与 TODO checklist 已同步到 2026-08-12 状态；历史 19 个高风险分集与当前验收范围的 5 个高风险分集分开记录，避免混淆。
+
+### 证据
+
+- `build/output/evaluations/final_checklist_validation_2026-08-12.json`
+- `build/output/evaluations/checklist_status_2026-08-12.json`
+- `build/output/trials/entity_v1_348_500/variation_repairs_348-500.json`
+
+## 2026-08-12 — 多作品文件架构与命名规范
+
+### 变更
+
+- 新项目统一使用 `project-v2`：`projects/<project_id>/` 隔离正文、设定、记忆、工作流、导出物和人工复审文档。
+- 新正文统一使用 `chapter-0001.nwd`、`chapter-0001a.nwd`、`chapter-0001b.nwd`；质量报告、人工复审和上下文清单分别使用 `.quality.json`、`.human-review.docx`、`.context.json` 后缀。
+- 项目级文件使用 `<project_id>__<artifact>` 前缀，版本与比较文件使用章节主键，文件脱离目录后仍可追溯项目归属。
+- `legacy-current` 保留为旧根目录兼容上下文，`workspace-default` 保留为安全空工作区；未登记的 `alpha-novel`、`beta-novel` 目录只做审计提示，不自动删除、迁移或注册。
+- 新增项目结构审计与命名回归测试，并让 NovelDB、工作流版本快照兼容 canonical/legacy 两种章节名。
+
+## 2026-08-10 — 前 300 章写作与全链路测试完成
+
+### 变更
+
+- 补齐 `ch214-ch300` 正文，前 300 个逻辑章节现已全部落盘。
+- 超长章节支持模型拆分与自然段边界保底拆分，使用 `a/b` 集次保持逻辑章号连续。
+- 章节生成支持 `--end` 断点目标、最终短稿恢复、紧急整章生成和模型调用重试；失败时拒绝覆盖已有正文。
+- 一致性检查接入新版世界地点表，普通“地/门/楼”等词片段不再被批量误报为地点。
+- 质量门禁区分 `needs_human_review` 与 `blocked`，局部人工复审不再伪装成全局硬失败。
+- 前 300 个逻辑章节的 TXT、DOCX、HTML、EPUB 导出完成；EPUB 文件名保留上下集后缀，避免重复条目。
+
+### 验证
+
+- 大纲约束评估：300/300 个逻辑章节识别成功，无缺章。
+- 质量门禁：前 300 章完成真实运行，平均质量分约 70，人工复审与阻断项已写入报告。
+- 跨章一致性：扫描 300 个逻辑章节，WARNING 为 0。
+- 导出管线：TXT、DOCX、HTML、EPUB 全部生成成功。
+
 ## 2026-08-09 — 第一篇收尾 ch066-100（100/100 章落盘，全 PASS）
 
 ### 变更
@@ -307,3 +368,42 @@
 - 默认 Dashboard 和 FastAPI 后端增加 `/api/world-model`、`/api/chapter/{ch}/context-manifest`、`/api/chapter/{ch}/postcheck`。
 - `docs/system/workflow-overview.mmd` 和 `docs/system/workflow.md` 将 World Model 上下文装配纳入主流程。
 - `docs/system/workflow.md` 从 `v1.4.0` 迭代到 `v1.5.0`。
+## 2026-08-10 — 章节质量守卫接入与前300章定向修复
+
+- 新增 `build/scripts/chapter_quality_guard.py`，统一生成前置检查和可审计修复：字数恢复/压缩、开头钩子、模板表达、重复段落与句子处理。
+- 新增 `build/scripts/repair_chapters.py`，支持按质量报告筛选目标，自动备份、并发修复和输出 JSON 审计记录。
+- `write_next_chapters.py`、`writing_workbench.py`、`workflow_pipeline.py` 已接入守卫；Step 6 在硬阻断、字数失败或风格门禁失败时拒绝定稿。
+- 改进开头钩子检测，减少对动作型、异常型开场的误报。
+- 前 300 个逻辑章节（308 个分集）完成定向修复后复评：`BLOCKED=0`、字数失败 `0`、缺钩子 `1`，平均质量分 `83.8`，平均自然度 `72.3`，平均风险分 `20.5`。
+- 所有分集仍保留 `needs_human_review`，自动化只负责降低硬风险，不替代人工定稿。
+
+## 2026-08-11 — 第二轮高风险章节修复与交付复评
+
+- 仅针对上一轮报告中风险分 `>25` 的 29 个分集执行定向修复，低风险分集未重复处理；过程保留逐批备份、审计 JSON 和运行日志。
+- `ch260/ch272b` 的初始阻断已解除；复评后 `ch273a` 曾因压缩中间稿超长短暂阻断，随后压回 4733 字并解除阻断；最终 `BLOCKED=0`、字数失败 `0`。
+- 308 个分集复评：平均风险分 `12.5`，平均自然度 `77.7`，平均质量分 `88.2`，`AI_APPROVED=257/308`，风险分仍超过 25 的分集 `19` 个。
+- 重新导出前 300 个逻辑章节的 TXT、DOCX、HTML、EPUB：300 个逻辑章节、308 个分集；拆分集次保持可追踪且无缺失。
+- 全量一致性检查扫描 300 个逻辑章节，`WARNING=0`；脚本编译检查通过。旧版 `quality_assess.py` 仍缺少 `build/workspace/tension_map.json`，列为后续测试债务。
+
+## 2026-08-11 — 写作准入前置与人工升级方案化
+
+- `chapter_quality_guard.py` 新增统一写作准入合同：剧情变化、人物选择与代价、前500字钩子、人类质感/节奏、交付完整性在生成提示词中前置约束。
+- 质量报告新增 `remediation_plan`：记录 AI 修复动作、尝试上限、未解决问题、人工升级原因、A/B/C 可选方案和 5 步执行路线。
+- `writing_workbench.py`、`write_next_chapters.py` 共享准入合同；`workflow_pipeline.py` 的 Step 6 在 AI 未批准时返回升级原因与方案，不再只返回“请人工复审”。
+- 新增 `build/scripts/test_admission_contracts.py`，覆盖准入合同、AI优先修复、人工升级和 AI_APPROVED 不升级四个核心行为。
+- 人工参与被定义为边界决策：当 AI 多轮失败、风险过高可能损失声音/事实，或问题涉及创作意图/章节边界时才升级；人工必须先选择局部修改、意图锚点重写或结构重排方案。
+
+## 2026-08-11 — 受控随机临场模块与可转译梗库
+
+- 新增 `build/scripts/story_variation_engine.py`：锁定 `core`、`character_choice`、`causal_result`、伏笔义务和未来揭示边界，只随机章节入口、压力、误判、社交摩擦、情绪反应、梗转译和结尾落点。
+- `generate_full_story_outline.py` 为新粗纲写入 `variation_contract`；`writing_workbench.py` 与 `write_next_chapters.py` 在正文提示词中读取同一合同，避免粗纲被逐项播报成平铺直叙。
+- 新增 `build/dict/meme_bank.json`：梗按情绪功能、转译方式、来源年份和状态管理；每章最多一个梗位，必须角色化/世界化，不得把热搜标签当旁白。
+- 随机模块使用 seed 记录，既能临场发挥，也能在需要时复现某次生成路线。
+
+## 2026-08-11 — 粗纲 novel 实体论契约接入
+
+- 新增 `build/scripts/entity_outline_contract.py`，统一时间锚点、地点状态、稳定实体引用、实体/关系变化、事件影响和信息可见性字段。
+- `compile_story_plan.py` 升级为 `v1.1.0`：新粗纲的状态前后值、因果映射、时间顺序和未来揭示边界错误会阻断；旧粗纲以 `legacy_inferred` 兼容运行并保留审计警告。
+- `world_model_adapter.py` 新增章节计划上下文投影；`writing_workbench.py` 与 `write_next_chapters.py` 将允许变化实体、不可提前揭示信息和后续承接义务写入 prompt。
+- 新增 `build/scripts/test_entity_outline_contract.py`，覆盖角色成长、关系变化、时间线、隐藏信息、因果映射和旧粗纲兼容性。
+- 全量验证：`ch1-2000` 编译 `ready/errors=0`；实体论测试 6/6；全部脚本编译通过。旧粗纲仍需人工确认推断出的成长与关系是否符合作者意图，人工仅在 AI 回填/编译/抽样仍失败时升级。

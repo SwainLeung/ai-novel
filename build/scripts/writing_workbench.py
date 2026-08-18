@@ -24,19 +24,51 @@ from chapter_length_policy import (
     replace_body,
     target_from_plan,
 )
+from chapter_quality_guard import (
+    build_admission_contract,
+    build_remediation_plan,
+    format_admission_contract,
+    repair_body as guard_repair_body,
+)
+from story_variation_engine import build_variation_contract, format_variation_contract
+from world_model_adapter import build_plan_context
+from project_context import resolve_context
 sys.stdout.reconfigure(encoding='utf-8')
 
 # ==================== 路径 ====================
 
-BASE_DIR = Path(__file__).parent.parent
-CHAPTERS_DIR = BASE_DIR / "content" / "chapters"
-ARC_OUTLINE = BASE_DIR / "pages" / "arc-outline.json"
-FRAMING = BASE_DIR / "pages" / "framing.json"
-CHARACTERS = BASE_DIR / "dict" / "characters.json"
-PLOT_THREADS = BASE_DIR / "pages" / "plot-threads.json"
-MEMORY_BANK = BASE_DIR / "workspace" / "memory_bank.json"
-SOUL_FILE = BASE_DIR.parent / "novel.SOUL.md"
-OUTPUT_STATS = BASE_DIR / "output" / "stats"
+CONTEXT = resolve_context()
+BASE_DIR = CONTEXT.project_root / "build" if CONTEXT.layout == "legacy-root" else CONTEXT.project_root
+CHAPTERS_DIR = CONTEXT.chapters_dir
+ARC_OUTLINE = CONTEXT.arc_file
+FRAMING = CONTEXT.framing_file
+CHARACTERS = CONTEXT.characters_file
+PLOT_THREADS = CONTEXT.thread_file
+MEMORY_BANK = CONTEXT.memory_bank_file
+SOUL_FILE = CONTEXT.soul_file
+OUTPUT_STATS = CONTEXT.stats_dir
+
+
+def configure_context(project_id=None, project_root=None):
+    global CONTEXT, BASE_DIR, CHAPTERS_DIR, ARC_OUTLINE, FRAMING
+    global CHARACTERS, PLOT_THREADS, MEMORY_BANK, SOUL_FILE, OUTPUT_STATS
+    CONTEXT = resolve_context(project_id, project_root=project_root)
+    os.environ["NOVEL_PROJECT_ID"] = CONTEXT.project_id
+    os.environ["NOVEL_PROJECT_ROOT"] = str(CONTEXT.project_root)
+    BASE_DIR = CONTEXT.project_root / "build" if CONTEXT.layout == "legacy-root" else CONTEXT.project_root
+    CHAPTERS_DIR = CONTEXT.chapters_dir
+    ARC_OUTLINE = CONTEXT.arc_file
+    FRAMING = CONTEXT.framing_file
+    CHARACTERS = CONTEXT.characters_file
+    PLOT_THREADS = CONTEXT.thread_file
+    MEMORY_BANK = CONTEXT.memory_bank_file
+    SOUL_FILE = CONTEXT.soul_file
+    OUTPUT_STATS = CONTEXT.stats_dir
+    try:
+        import world_model_adapter
+        world_model_adapter.configure_context(project_id, project_root)
+    except ImportError:
+        pass
 
 # ==================== API 配置 ====================
 
@@ -127,8 +159,8 @@ def get_writing_specs():
     
     # 字数规范
     specs.append("【字数规范】")
-    specs.append("  • 每章正文：2000-4000字（含标点）")
-    specs.append("  • 目标字数：2500字/章")
+    specs.append("  • 每章正文：2000-3000中文字符（正文口径）")
+    specs.append("  • 目标字数：2500中文字符/章")
     specs.append("  • 最低阈值：2000字（不足自动扩展）")
 
     # 粗纲级人类质感合同：让章节生成继承“人类思路/可控缺陷/梗边界”，
@@ -187,7 +219,7 @@ def get_chapter_specs(chapter_num, plan_info):
     specs.append(f"  章节号: ch{chapter_num:03d}")
     specs.append(f"  建议标题: {plan.get('title_suggestion', '待定')}")
     specs.append(f"  剧情类型: {plan.get('plot_type', '未指定')}")
-    specs.append(f"  字数目标: {plan.get('word_target', '2000-4000')}")
+    specs.append(f"  字数目标: {plan.get('word_target', '2000-3000')}")
     specs.append(f"  张力目标: {plan.get('tension_target', 5)}/10")
     
     if plan.get('required_characters'):
@@ -196,6 +228,37 @@ def get_chapter_specs(chapter_num, plan_info):
         specs.append(f"\n  场景地点: {', '.join(plan['required_locations'])}")
     
     specs.append(f"\n  章末钩子: {plan.get('hooks_for_next', '（需设计）')}")
+
+    specs.append("\n" + format_admission_contract(build_admission_contract(plan, target_risk=25)))
+    specs.append("\n" + format_variation_contract(build_variation_contract(chapter_num, plan)))
+    entity_row = {
+        "chapter": chapter_num,
+        "title": plan.get("title", plan.get("title_suggestion", "")),
+        "type": plan.get("type", plan.get("plot_type", "")),
+        "core": plan.get("core", "；".join(
+            str(scene.get("content_hint", ""))
+            for scene in plan.get("scenes", [])
+            if isinstance(scene, dict)
+        )),
+        "hook": plan.get("hook", plan.get("hooks_for_next", "")),
+        "character_choice": plan.get("character_choice", ""),
+        "causal_result": plan.get("causal_result", ""),
+        "location": plan.get("location", ""),
+        "required_characters": plan.get("required_characters", []),
+        "entity_refs": plan.get("entity_refs", {}),
+        "entity_changes": plan.get("entity_changes", []),
+        "relation_changes": plan.get("relation_changes", []),
+        "event_impacts": plan.get("event_impacts", []),
+        "entity_visibility": plan.get("entity_visibility", []),
+        "invariant_texture": plan.get("invariant_texture", []),
+        "texture_obligations": plan.get("texture_obligations", []),
+        "continuity_snapshot": plan.get("continuity_snapshot", {}),
+        "state_registry_write": plan.get("state_registry_write", {}),
+        "future_reveal_boundaries": plan.get("future_reveal_boundaries", []),
+        "state_delta": plan.get("state_delta", ""),
+    }
+    specs.append("\n【本章实体论边界】")
+    specs.append(json.dumps(build_plan_context(chapter_num, entity_row), ensure_ascii=False, indent=2))
     
     if plan.get('foreshadowing_to_plant'):
         specs.append(f"\n  需埋下伏笔:")
@@ -257,6 +320,10 @@ def ai_write_chapter(chapter_num, plan_info):
 
 {prev_summary}
 
+本章必须让至少一个实体发生可验证变化。先写清状态前值，再通过动作、对话、物件、关系或信息可见性写出状态后值；不得提前揭示实体论上下文中的隐藏信息或未来揭示答案。
+本章还必须保留人物稳定纹理：至少一个角色锚点要通过微动作、措辞、感官细节或关系仪式显形；状态可变，性格底色和行为签名不得无因消失。
+本章必须承接 continuity_snapshot 的真实前值，并为下一章留下 state_registry_write；不得每章把人物状态重新归零。
+
 输出格式:
 [Title]
 第X章 标题
@@ -264,7 +331,7 @@ def ai_write_chapter(chapter_num, plan_info):
 [ChapterMeta]
 chapter_number:{chapter_num}
 volume:{plan_info['stage']}
-word_count_target:{plan.get('word_target', '2000-4000')}
+word_count_target:{plan.get('word_target', '2000-3000')}
 tension_target:{plan.get('tension_target', 5)}
 status:draft
 hooks_for_next:{plan.get('hooks_for_next', '')}
@@ -275,7 +342,7 @@ hooks_for_next:{plan.get('hooks_for_next', '')}
 
     messages = [
         {"role": "system", "content": system_prompt},
-        {"role": "user", "content": f"请生成第{chapter_num}章的正文章节，包含标题、元数据和正文。字数2000-4000字。"}
+        {"role": "user", "content": f"请生成第{chapter_num}章的正文章节，包含标题、元数据和正文。正文控制在2000-3000个中文字符。"}
     ]
     
     print(f"  AI 生成中 (max_tokens=16000)...")
@@ -288,8 +355,38 @@ hooks_for_next:{plan.get('hooks_for_next', '')}
     nwd_content = extract_nwd_from_response(response, chapter_num)
     if nwd_content:
         nwd_content = ensure_minimum_length(chapter_num, nwd_content, plan_info)
+        guarded_body, guard_actions, guard_assessment = guard_repair_body(
+            chapter_num,
+            extract_body(nwd_content),
+            plan,
+            call_llm,
+            force_hook=True,
+            force_persona=True,
+            target_risk=25,
+            max_rounds=2,
+        )
+        if guard_actions:
+            print(f"  质量守卫修复：{', '.join(guard_actions)}")
+        nwd_content = replace_body(nwd_content, guarded_body)
         save_chapter(chapter_num, nwd_content)
         final_count = count_cn_chars(extract_body(nwd_content))
+        guard_gate = guard_assessment.get('anti_ai_gate') or {}
+        if final_count < MIN_CHINESE_CHARS or not guard_assessment.get('has_opening_hook') or guard_gate.get('gate') == 'BLOCKED':
+            remediation = build_remediation_plan(
+                extract_body(nwd_content),
+                guard_gate,
+                [],
+                target_risk=25,
+                ai_attempts_completed=len(guard_actions),
+            )
+            print(
+                f"  ✗ ch{chapter_num:03d}.nwd 未进入后续流程："
+                f"字数={final_count}，开头钩子={guard_assessment.get('has_opening_hook')}，"
+                f"Anti-AI={guard_gate.get('gate', 'N/A')}"
+            )
+            print(f"  升级原因：{'；'.join(remediation['human_escalation_reasons']) or '需要继续AI修复'}")
+            print("  可选方案：" + " / ".join(option['label'] for option in remediation['human_options']))
+            return None
         if final_count >= MIN_CHINESE_CHARS:
             print(f"  ✓ ch{chapter_num:03d}.nwd 已保存（{final_count} 个中文字符，长度达标）")
         else:
@@ -358,7 +455,7 @@ def extract_nwd_from_response(response, chapter_num):
 
 [ChapterMeta]
 chapter_number:{chapter_num}
-word_count_target:2000-4000
+word_count_target:2000-3000
 tension_target:5
 status:draft
 
@@ -436,8 +533,8 @@ def generate_review(chapter_num):
         review.append(f"  ✅ 达标 (≥2000)")
     else:
         review.append(f"  ❌ 不足 ({cn_chars} < 2000)")
-    if cn_chars > 5000:
-        review.append(f"  ⚠️ 超长 ({cn_chars} > 5000)")
+    if cn_chars > 3000:
+        review.append(f"  ⚠️ 超长 ({cn_chars} > 3000)")
     
     # 对话密度
     review.append(f"\n【对话密度】")
@@ -658,7 +755,10 @@ def main():
     parser.add_argument("--dashboard", "-d", action="store_true", help="全局进度看板")
     parser.add_argument("--list", "-l", type=str, nargs='?', const="1-10", help="列出章节规划 (默认1-10)")
     parser.add_argument("--info", "-i", action="store_true", help="显示章节详情")
+    parser.add_argument("--project-id")
+    parser.add_argument("--project-root", type=Path)
     args = parser.parse_args()
+    configure_context(args.project_id, args.project_root)
     
     if args.dashboard:
         cmd_dashboard()

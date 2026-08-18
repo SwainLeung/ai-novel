@@ -7,4 +7,4 @@ Write-Host "`n  正在启动写作仪表盘..." -ForegroundColor Green
 Write-Host "  http://127.0.0.1:8765`n" -ForegroundColor Cyan
 
 Start-Process "http://127.0.0.1:8765"
-python "$PSScriptRoot\dashboard_server.py"
+python "$PSScriptRoot\server.py" --project-id legacy-current

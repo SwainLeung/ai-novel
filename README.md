@@ -7,8 +7,12 @@ soul: D:\AI novel\novel.SOUL.md
 # AI Novel — 网络小说创作管线
 
 **项目：** 《这具身份又死了，完成任务的我依旧在基地重生》  
-**状态：** 🆕 大纲体系已建立（2026-08-07 从零重建）| 正文未开始  
-**最新更新：** 2026-08-07
+**状态：** 前 300 个逻辑章节完成质量复评；`348-500` 试运行正文、实体状态契约、variation 和 DOCX 复审包已完成验收
+**最新更新：** 2026-08-18
+
+第二轮高风险修复基线为平均风险 12.5、平均自然度 77.7、平均质量分 88.2，`AI_APPROVED 257/308`，`BLOCKED=0`。当前 `348-500` 验收范围包含 153 个逻辑章节：缺章 0、字数失败 0、开头钩子失败 0、实体契约错误 0、variation 高危警告 0；最终验收记录为 308 份 DOCX、损坏 0，风险分高于 25 的分集为 5 个。仍保留人工复审责任，不将 `needs_human_review` 自动改写为定稿。
+
+粗纲与正文生成还支持受控随机临场模块：主线因果锁定，入口、压力、误判、社交摩擦、情绪反应、结尾形态和梗转译方式可变；梗素材位于 `build/dict/meme_bank.json`，按语境、时效和转译规则管理。
 
 ---
 
@@ -23,7 +27,7 @@ soul: D:\AI novel\novel.SOUL.md
 | **金手指** | 不死身（马甲克隆体：伪装身份死亡，本体回归基地） |
 | **题材** | 都市异能 · 末世谍战 · 马甲流 · 苟道 |
 | **暗线** | 不死不是天赋，是实验——每次死亡都有数据从大脑被抽走 |
-| **总规划** | 2000章 · 10卷 · 20篇（每篇100章） |
+| **总规划** | 2000章 · 10卷 · 每卷10篇 · 每篇20章 |
 | **核心反转** | 守墓人三转：基地NPC→谋害者→最终BOSS（主角用马甲骗世界，守墓人用马甲骗主角） |
 | **人设红线** | 冷血 · 单身 · 不圣母 · 不CP |
 
@@ -32,9 +36,13 @@ soul: D:\AI novel\novel.SOUL.md
 ### 📊 Dashboard 写作工作台
 - **URL:** `http://127.0.0.1:8765`
 - 以 卷(Volume)→篇(Part)→章(Chapter) 三级结构展示
+- HITL 全书矩阵：每卷 10 篇、每篇 20 章，显示字数预算、AI 标记和人工待办
 - 进度追踪 / 在线编辑 / 世界观管理 / 伏笔追踪 / 审核面板
+- `🌓 差异` 编辑器：AI 草稿与人工手稿并排对照，新增高亮、删除中划线、替换变色
+- 差异统计、版本来源、人工反馈和全局变量写回 `build/workspace/hitl/`
 - 每章审核：爽点检测 · 钩子检测 · 节奏分析 · 综合评分
 - Anti-AI 内部评审 Gate：一般 / 优秀 / 高级分级，支持阻断、人工复审和高级复审出口
+- 章节质量守卫：生成后自动检查字数、开头钩子、模板表达和重复段落；Step 6 遇阻断不得定稿
 
 ### 🗄️ NovelDB 数据模型
 - 统一 JSON 文件的 CRUD 接口（`build/dashboard/noveldb.py`）
@@ -108,9 +116,35 @@ D:\AI novel\
 ```powershell
 # 启动 Dashboard
 cd D:\AI novel\build\dashboard
-python server.py
+python server.py --project-id legacy-current
 # 浏览器打开 http://127.0.0.1:8765
 ```
+
+HITL 相关 API 位于 `/api/hitl/`，详细接口和工作流见 [`docs/system/hitl-writing-loop.md`](docs/system/hitl-writing-loop.md)。新项目启动时将 `legacy-current` 替换为已注册的 `project_id`。
+
+## 多作品项目规范
+
+新小说必须先注册独立的 `project_id`，不要把新内容写入旧根目录：
+
+```powershell
+python build\scripts\project_manager.py init alpha-novel --name "Alpha" --title "Alpha" --genre "都市悬疑" --theme "身份与代价"
+python build\scripts\project_manager.py audit alpha-novel
+python build\scripts\write_next_chapters.py --project-id alpha-novel --start 1 --end 3
+```
+
+新项目使用 `projects/<project_id>/` 隔离正文、世界观、记忆、质量报告、人工复审 DOCX、版本和导出物；正文与报告采用 `chapter-0001` canonical 命名，并在正文元数据中写入 `project_id`。`legacy-current` 仅兼容旧根目录，`workspace-default` 是无显式项目时的安全空工作区。
+
+使用 `python build\scripts\project_structure.py audit-all` 检查所有已登记项目。未登记的 `projects/` 子目录会报告为孤立目录，系统不会自动删除或归属它们。完整规则见 [`docs/system/multi-project-architecture.md`](docs/system/multi-project-architecture.md)。
+
+## 当前交付验收
+
+`348-500` 的最终验收证据位于：
+
+- `build/output/evaluations/final_checklist_validation_2026-08-12.json`
+- `build/output/evaluations/checklist_status_2026-08-12.json`
+- `build/output/trials/entity_v1_348_500/variation_repairs_348-500.json`
+
+当前已确认：153/153 逻辑章节存在，实体契约错误为 0，字数和开头钩子检查全通过，variation 检查为 `pass`，DOCX 验收 308 份且损坏 0。剩余工作集中在人工复审和高风险分集的后续 AI/人工处理，不等同于自动定稿。
 
 ## Agent Git 工作流
 
@@ -135,14 +169,16 @@ python server.py
 | SOUL（创作灵魂） | `novel.SOUL.md` |
 | 项目记忆 | `.hermes/novel.MEMORY.md` |
 | Dashboard | `build/dashboard/` |
-| 世界观 | `build/dict/world.json` |
-| 角色设定 | `build/dict/characters.json` |
-| 卷→篇→章大纲 | `build/pages/arc-outline.json` |
-| 卷级大纲 | `build/pages/volume-outline.json` |
-| 伏笔网 | `build/pages/plot-threads.json` |
-| 宏观架构 | `build/pages/macro-architecture.json` |
-| 框架 | `build/pages/framing.json` |
+| 新项目配置 | `projects/<project_id>/config/` |
+| 新项目世界观/角色 | `projects/<project_id>/world/` |
+| 新项目规划 | `projects/<project_id>/planning/` |
+| 新项目正文 | `projects/<project_id>/content/chapters/chapter-0001.nwd` |
+| 新项目质量报告 | `projects/<project_id>/output/stats/<project_id>/` |
+| 新项目人工复审 | `projects/<project_id>/drafts/human-review/<project_id>/` |
+| 旧项目兼容数据 | `build/`（仅 `legacy-current`） |
 | 分卷文档 | `docs/arcs/arc-{1..10}/README.md` |
 | 变更记录 | `docs/changelog/global.md` |
 | Workflow 总览 | `docs/system/workflow.md` |
 | Anti-AI 评审 Gate | `docs/system/anti-ai-review-gate.md` |
+| 章节质量守卫 | `build/scripts/chapter_quality_guard.py` |
+| 批量修复入口 | `build/scripts/repair_chapters.py` |

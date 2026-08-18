@@ -14,16 +14,49 @@ from pathlib import Path
 from datetime import datetime
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = BASE_DIR / "scripts"
+if str(SCRIPTS_DIR) not in __import__('sys').path:
+    __import__('sys').path.insert(0, str(SCRIPTS_DIR))
+from project_context import resolve_context
+from nwd_utils import iter_chapter_files, parse_chapter_filename
 
 class NovelDB:
     """统一数据访问层"""
 
-    def __init__(self, base_dir=None):
-        self.base = Path(base_dir) if base_dir else BASE_DIR
+    def __init__(self, base_dir=None, project_id=None, project_root=None):
+        if base_dir:
+            self.base = Path(base_dir)
+            self.context = None
+            self.project_id = project_id or "legacy-base"
+        else:
+            context = resolve_context(project_id, project_root=project_root)
+            self.project_id = context.project_id
+            self.context = context
+            self.base = context.project_root / "build" if context.layout == "legacy-root" else context.project_root
         self._cache = {}  # in-memory cache {path: (data, mtime)}
         self._init_paths()
 
     def _init_paths(self):
+        if self.context is not None:
+            c = self.context
+            self.CHAPTERS = c.chapters_dir
+            self.OUTPUT_STATS = c.stats_dir
+            self.OUTPUT_DIR = c.output_dir
+            self.SCRIPTS = c.scripts_dir
+            self._files = {
+                'world': c.world_file,
+                'characters': c.characters_file,
+                'framing': c.framing_file,
+                'arc_outline': c.arc_file,
+                'macro_arch': c.pages_dir / (f"{c.project_id}__macro-architecture.json" if c.canonical_naming else "macro-architecture.json"),
+                'plot_threads': c.thread_file,
+                'volume_outline': c.volume_file,
+                'settings': c.settings_file,
+                'published': c.published_file,
+                'sync_tracker': c.sync_tracker_file,
+                'memory_bank': c.memory_bank_file,
+            }
+            return
         b = self.base
         self.CHAPTERS = b / "content" / "chapters"
         self.OUTPUT_STATS = b / "output" / "stats"
@@ -112,7 +145,7 @@ class NovelDB:
 
     def get_chapter(self, chapter_num):
         """读取单章 .nwd 文件"""
-        path = self.CHAPTERS / f"ch{chapter_num:03d}.nwd"
+        path = self.context.existing_chapter_file(chapter_num) if self.context else self.CHAPTERS / f"ch{chapter_num:03d}.nwd"
         if not path.exists():
             return None
         raw = path.read_text(encoding='utf-8')
@@ -121,14 +154,15 @@ class NovelDB:
 
     def save_chapter(self, chapter_num, content, label=''):
         """保存单章（自动建版本快照）"""
-        path = self.CHAPTERS / f"ch{chapter_num:03d}.nwd"
+        path = self.context.chapter_file(chapter_num) if self.context else self.CHAPTERS / f"ch{chapter_num:03d}.nwd"
         path.parent.mkdir(parents=True, exist_ok=True)
         # 版本备份
+        version_id = ''
         if path.exists():
-            self._save_version(chapter_num, path.read_text(encoding='utf-8'), label or f'v{datetime.now():%Y%m%d%H%M%S}')
+            version_id = self._save_version(chapter_num, path.read_text(encoding='utf-8'), label or f'v{datetime.now():%Y%m%d%H%M%S}')
         path.write_text(content, encoding='utf-8')
         self._mark_synced(chapter_num)
-        return True
+        return version_id
 
     def get_chapter_list(self, start=1, end=2000):
         """获取章节摘要列表"""
@@ -264,7 +298,7 @@ class NovelDB:
 
         skill_checks = []
         # 字数达标
-        skill_checks.append({'id': 'word_count', 'label': '字数达标(2000-4000)', 'pass_': 2000 <= cn <= 4000})
+        skill_checks.append({'id': 'word_count', 'label': '字数达标(2000-3000)', 'pass_': 2000 <= cn <= 3000})
         # 对话率达标
         skill_checks.append({'id': 'dialog', 'label': '对话占比≥15%', 'pass_': dialog_pct >= 15})
         # 章末钩子
@@ -413,9 +447,14 @@ class NovelDB:
 
     def _save_version(self, chapter_num, content, label):
         """保存版本快照"""
-        vdir = self.base / "output" / "versions"
+        vdir = self.context.versions_dir if self.context else self.base / "output" / "versions"
         vdir.mkdir(parents=True, exist_ok=True)
-        vid = f"ch{chapter_num:03d}_{datetime.now():%Y%m%d%H%M%S}"
+        if self.context:
+            vid = self.context.version_file(
+                chapter_num, "dashboard", datetime.now().strftime("%Y%m%d%H%M%S")
+            ).stem
+        else:
+            vid = f"ch{chapter_num:03d}_{datetime.now():%Y%m%d%H%M%S}"
         (vdir / f"{vid}.nwd").write_text(content, encoding='utf-8')
         # Save version metadata
         vmeta = self._read_json('version_meta', {})
@@ -452,7 +491,7 @@ class NovelDB:
 
     def _mark_synced(self, chapter_num):
         tracker = self._read_json('sync_tracker', {})
-        p = self.CHAPTERS / f"ch{chapter_num:03d}.nwd"
+        p = self.context.existing_chapter_file(chapter_num) if self.context else self.CHAPTERS / f"ch{chapter_num:03d}.nwd"
         if p.exists():
             tracker[str(chapter_num)] = p.stat().st_mtime
             self._write_json('sync_tracker', tracker)
@@ -460,8 +499,11 @@ class NovelDB:
     def get_unsynced(self):
         tracker = self._read_json('sync_tracker', {})
         unsynced = []
-        for nwd in sorted(self.CHAPTERS.glob('ch*.nwd')):
-            ch = int(nwd.stem.replace('ch', ''))
+        for nwd in iter_chapter_files(self.CHAPTERS):
+            parsed = parse_chapter_filename(nwd)
+            if not parsed:
+                continue
+            ch = parsed[0]
             if nwd.stat().st_mtime > tracker.get(str(ch), 0):
                 unsynced.append(ch)
         return unsynced

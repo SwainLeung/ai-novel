@@ -8,6 +8,7 @@ import re
 
 MIN_CHINESE_CHARS = 2000
 DEFAULT_TARGET_CHINESE_CHARS = 2500
+MAX_CHINESE_CHARS = 3000
 MAX_RECOVERY_ROUNDS = 3
 
 
@@ -36,4 +37,3 @@ def target_from_plan(plan):
         if numbers:
             return max(sum(numbers) // len(numbers), MIN_CHINESE_CHARS)
     return DEFAULT_TARGET_CHINESE_CHARS
-
