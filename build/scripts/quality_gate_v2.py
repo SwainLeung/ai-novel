@@ -25,7 +25,15 @@ from pathlib import Path
 sys.stdout.reconfigure(encoding='utf-8')
 
 from nwd_utils import count_cn_chars, iter_chapter_files, parse_chapter_range
+from project_context import resolve_context
+from project_naming import chapter_key, parse_chapter_filename
 from chapter_length_policy import MIN_CHINESE_CHARS
+from chapter_quality_guard import (
+    build_admission_contract,
+    build_persona_review,
+    build_remediation_plan,
+    opening_hook_score,
+)
 
 try:
     from anti_ai_review_gate import evaluate_text as evaluate_anti_ai_gate
@@ -46,9 +54,29 @@ except ImportError:
 # 保留原始 quality_gate.py 的全部逻辑
 # 以下是增强部分
 
-BASE_DIR = Path(__file__).parent.parent
-CHAPTERS_DIR = BASE_DIR / "content" / "chapters"
-OUTPUT_STATS = BASE_DIR / "output" / "stats"
+CONTEXT = resolve_context()
+BASE_DIR = CONTEXT.project_root / "build" if CONTEXT.layout == "legacy-root" else CONTEXT.project_root
+CHAPTERS_DIR = CONTEXT.chapters_dir
+OUTPUT_STATS = CONTEXT.stats_dir
+
+
+def configure_context(project_id=None, project_root=None):
+    global CONTEXT, BASE_DIR, CHAPTERS_DIR, OUTPUT_STATS
+    CONTEXT = resolve_context(project_id, project_root=project_root)
+    os.environ["NOVEL_PROJECT_ID"] = CONTEXT.project_id
+    os.environ["NOVEL_PROJECT_ROOT"] = str(CONTEXT.project_root)
+    BASE_DIR = CONTEXT.project_root / "build" if CONTEXT.layout == "legacy-root" else CONTEXT.project_root
+    CHAPTERS_DIR = CONTEXT.chapters_dir
+    OUTPUT_STATS = CONTEXT.stats_dir
+
+
+def _report_path(chapter_num, report_key=None):
+    episode = ""
+    if report_key:
+        parsed = parse_chapter_filename(report_key + ".nwd")
+        if parsed:
+            episode = parsed[1]
+    return CONTEXT.quality_file(chapter_num, episode)
 
 ADDITIONAL_STANDARDS = {
     "dialog_percent_min": 15,      # 对话占比至少 15%
@@ -82,7 +110,9 @@ HOOK_PATTERNS = [
 
 
 def detect_chapter_hook(body):
-    """检测本章是否有钩子开场"""
+    """检测本章是否有具体钩子开场，兼容动作/异常型开头。"""
+    if opening_hook_score(body) >= 1:
+        return True, "structural_hook"
     first_500 = body[:500]
     for pat in HOOK_PATTERNS:
         if re.search(pat, first_500):
@@ -228,7 +258,7 @@ def evaluate_style_consistency(extra_issues, anti_ai_gate):
     }
 
 
-def generate_quality_report(chapter_num, cn_chars, basic_issues, extra_issues, anti_ai_gate=None):
+def generate_quality_report(chapter_num, cn_chars, basic_issues, extra_issues, anti_ai_gate=None, report_key=None, body=None):
     """生成质量报告并保存"""
     word_ok, word_message = check_word_count(cn_chars)
     word_count_gate = {
@@ -239,19 +269,50 @@ def generate_quality_report(chapter_num, cn_chars, basic_issues, extra_issues, a
         'message': word_message,
     }
     style_gate = evaluate_style_consistency(extra_issues, anti_ai_gate)
+    issues = basic_issues + extra_issues
+    persona_review = build_persona_review(body or '', anti_ai_gate or {}, issues)
+    remediation_plan = build_remediation_plan(
+        body or '',
+        anti_ai_gate or {},
+        issues,
+        persona_review,
+        target_risk=25,
+    )
+    if not word_count_gate['passed'] or style_gate['status'] == 'FAIL':
+        workflow_status = 'blocked'
+    elif persona_review.get('approved'):
+        # HUMAN_REVIEW is now an executable AI-persona approval layer. Keep
+        # the original evidence in the report, but expose the approval state
+        # explicitly so downstream workflow code need not wait on a human.
+        if style_gate['status'] == 'HUMAN_REVIEW':
+            style_gate['status'] = 'AI_APPROVED'
+            style_gate['passed'] = True
+        workflow_status = 'ready'
+    elif style_gate['status'] == 'HUMAN_REVIEW':
+        workflow_status = 'needs_human_review'
+    else:
+        workflow_status = 'ready'
     report = {
+        'project_id': CONTEXT.project_id,
+        'project_title': CONTEXT.title,
         'chapter': chapter_num,
+        'chapter_key': chapter_key(chapter_num),
         'word_count': cn_chars,
         'word_count_gate': word_count_gate,
         'style_consistency_gate': style_gate,
-        'passed': word_count_gate['passed'] and style_gate['passed'],
-        'issues': basic_issues + extra_issues,
+        'passed': word_count_gate['passed'] and style_gate['passed'] and persona_review.get('approved', False),
+        'workflow_status': workflow_status,
+        'workflow_blocking': workflow_status == 'blocked',
+        'issues': issues,
         'score': calculate_score(cn_chars, basic_issues, extra_issues),
+        'ai_persona_review': persona_review,
+        'admission_contract': build_admission_contract(target_risk=25),
+        'remediation_plan': remediation_plan,
     }
     if anti_ai_gate is not None:
         report['anti_ai_review_gate'] = anti_ai_gate
     OUTPUT_STATS.mkdir(parents=True, exist_ok=True)
-    with open(OUTPUT_STATS / f"ch{chapter_num:03d}_quality.json", 'w', encoding='utf-8') as f:
+    with open(_report_path(chapter_num, report_key), 'w', encoding='utf-8') as f:
         json.dump(report, f, ensure_ascii=False, indent=2)
     return report
 
@@ -375,7 +436,15 @@ def process_chapter_with_quality(filepath, auto_repair=False):
         fix_count = 0
 
     # 生成报告
-    report = generate_quality_report(ch_num, cn_chars, basic_issues, extra_issues, anti_ai_gate)
+    report = generate_quality_report(
+        ch_num,
+        cn_chars,
+        basic_issues,
+        extra_issues,
+        anti_ai_gate,
+        report_key=Path(filepath).stem,
+        body=body,
+    )
     return report
 
 
@@ -417,7 +486,10 @@ def main():
     parser.add_argument("--chapters", type=str, help="章节范围，如 1-5")
     parser.add_argument("--fix", action="store_true", help="自动修复可修复项")
     parser.add_argument("--report", action="store_true", help="生成详细质量报告")
+    parser.add_argument("--project-id")
+    parser.add_argument("--project-root", type=Path)
     args = parser.parse_args()
+    configure_context(args.project_id, args.project_root)
 
     # 扫描章节
     nwd_files = iter_chapter_files(CHAPTERS_DIR)
@@ -435,13 +507,23 @@ def main():
     for f in nwd_files:
         report = process_chapter_with_quality(f, auto_repair=args.fix)
         ch = report['chapter']
-        passed = "PASS" if report['passed'] else "FAIL"
+        if report.get('workflow_status') == 'needs_human_review':
+            passed = "REVIEW"
+        elif report.get('workflow_status') == 'blocked':
+            passed = "FAIL"
+        else:
+            passed = "PASS"
         issues = len(report['issues'])
         gate = report.get('anti_ai_review_gate', {})
         gate_text = f" | Gate:{gate.get('level', 'N/A')}" if gate else ""
         style_gate = report.get('style_consistency_gate', {})
         style_text = f" | Style:{style_gate.get('status', 'N/A')}"
         print(f"  ch{ch:03d} | {report['word_count']:>5}字 | 得分{report['score']:>3} | {passed} | 问题{issues}{gate_text}{style_text}")
+        remediation = report.get('remediation_plan', {})
+        if remediation.get('status') == 'HUMAN_REQUIRED':
+            reasons = '；'.join(remediation.get('human_escalation_reasons', [])) or '自动修复未达准入'
+            options = ' / '.join(item.get('label', item.get('id', '方案')) for item in remediation.get('human_options', []))
+            print(f"    升级包：{reasons}；方案：{options}")
         total_score += report['score']
 
     avg = total_score / max(len(nwd_files), 1)

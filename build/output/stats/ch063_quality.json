@@ -1,0 +1,246 @@
+{
+  "chapter": 63,
+  "chapter_key": "ch063",
+  "word_count": 2005,
+  "word_count_gate": {
+    "passed": true,
+    "count": 2005,
+    "min": 2000,
+    "max": 5000,
+    "message": "字数合规: 2005"
+  },
+  "style_consistency_gate": {
+    "passed": true,
+    "status": "AI_APPROVED",
+    "blocking_issues": [],
+    "review_warnings": [
+      {
+        "level": "INFO",
+        "category": "style_style_expression",
+        "message": "[句式重复率过高] 连续句式过于整齐，容易显得机械"
+      }
+    ],
+    "anti_ai_gate": "HUMAN_REVIEW",
+    "risk_score": 10
+  },
+  "passed": true,
+  "workflow_status": "ready",
+  "workflow_blocking": false,
+  "issues": [
+    {
+      "level": "INFO",
+      "category": "style_style_expression",
+      "message": "[句式重复率过高] 连续句式过于整齐，容易显得机械",
+      "suggestion": "拉开句式长度和起句方式，打散结构",
+      "auto_fixable": false
+    }
+  ],
+  "score": 87,
+  "ai_persona_review": {
+    "version": "persona-v1",
+    "decision": "AI_APPROVED",
+    "approved": true,
+    "target_risk": 25,
+    "dimensions": {
+      "risk_control": {
+        "score": 90,
+        "evidence": "risk_score=10，目标≤25"
+      },
+      "naturalness": {
+        "score": 78,
+        "evidence": "naturalness_score=78"
+      },
+      "sentence_rhythm": {
+        "score": 60,
+        "evidence": "structure_score=60，重复句比例=0.20，二字片段多样性=0.66"
+      },
+      "human_texture": {
+        "score": 74,
+        "evidence": "以重复率、片段多样性和句式波动作为代理信号"
+      },
+      "serial_hook": {
+        "score": 90,
+        "evidence": "前500字存在异常/阻力/选择型开场信号"
+      },
+      "scene_dialogue": {
+        "score": 80,
+        "evidence": "对白估算占比=26.3%"
+      },
+      "delivery_integrity": {
+        "score": 100,
+        "evidence": "中文字符=2005，要求 2000-5000"
+      }
+    },
+    "corrections": [
+      {
+        "priority": "P0",
+        "dimension": "sentence_rhythm",
+        "problem": "重复句比例 0.20",
+        "action": "删除复制段落/句子，保留必要的角色口头禅，重新安排长短句和段落落点。"
+      }
+    ],
+    "priority": "P0",
+    "note": "AI拟人化审批是内部编辑闭环，不代表外部平台检测或作者身份结论。"
+  },
+  "admission_contract": {
+    "version": "admission-v1",
+    "purpose": "在产出前约束章节，减少事后返工",
+    "dimensions": [
+      {
+        "id": "plot_change",
+        "requirement": "本章必须产生可见的信息、关系、资源、风险或选择变化",
+        "evidence": "动作/对话/物件/现场后果之一，不得只复述大纲"
+      },
+      {
+        "id": "character_agency",
+        "requirement": "主角至少做出一次选择，并承担可见代价或后果",
+        "evidence": "犹豫、误判、嘴硬、答非所问或习惯性动作必须改变现场"
+      },
+      {
+        "id": "serial_hook",
+        "requirement": "前500字出现具体异常、阻力、危险、证据变化或选择",
+        "evidence": "开场不能只做环境铺陈"
+      },
+      {
+        "id": "human_texture",
+        "requirement": "避免整齐句式、抽象总结和模板连接词",
+        "evidence": "长短句和段落有变化，信息通过现场反应承载"
+      },
+      {
+        "id": "delivery_integrity",
+        "requirement": "正文中文字符在 2000-5000 范围内",
+        "evidence": "不得用摘要、重复或空泛升华凑字数"
+      }
+    ],
+    "targets": {
+      "title": "",
+      "core": "",
+      "hook": "",
+      "target_risk": 25,
+      "target_word_range": [
+        2000,
+        5000
+      ]
+    },
+    "admission_rule": "任何P0维度失败，先进入AI修复，不得直接交给人工或标记定稿。"
+  },
+  "remediation_plan": {
+    "version": "remediation-v1",
+    "status": "AI_APPROVED",
+    "ai_attempts_completed": 0,
+    "ai_first_rule": "先按AI方案执行并复评；只有自动修复失败、风险过高或需要创作意图选择时才升级人工。",
+    "unresolved_problems": [
+      "重复句比例 0.20"
+    ],
+    "ai_actions": [
+      {
+        "id": "ai_recheck_only",
+        "label": "只做一次确定性复检",
+        "trigger": "未发现可安全自动修复的硬问题",
+        "steps": [
+          "保留原稿",
+          "复跑质量门禁",
+          "不自动改写正文"
+        ],
+        "max_attempts": 1
+      }
+    ],
+    "human_required": false,
+    "human_escalation_reasons": [
+      "问题涉及叙事意图、视角或角色声音，规则替换无法可靠判断"
+    ],
+    "human_options": [
+      {
+        "id": "targeted_edit",
+        "label": "方案A：局部定向修改（推荐）",
+        "when": "核心事件和人物声音基本成立，只剩少量P0/P1问题",
+        "steps": [
+          "选择要保留的段落/事实",
+          "按纠正清单只改开头、重复句、模板表达或结尾压力",
+          "重新跑质量门禁并保留前后版本"
+        ],
+        "tradeoff": "改动最小，风险最低；可能无法解决深层结构问题。"
+      },
+      {
+        "id": "author_intent_lock",
+        "label": "方案B：先锁定创作意图，再让AI重写",
+        "when": "AI多轮改写损伤了人物声音、事实边界或叙事意图",
+        "steps": [
+          "人工填写必须保留的3-5个事实/语气锚点",
+          "AI按锚点重写整章",
+          "人工只确认锚点兑现与否，再跑门禁"
+        ],
+        "tradeoff": "能解决声音和意图问题；需要一次明确的人工输入。"
+      },
+      {
+        "id": "structural_rebuild",
+        "label": "方案C：拆解重排或拆章",
+        "when": "超长、重复、事件过多或因果顺序混乱",
+        "steps": [
+          "标出核心事件、必要证据和章末压力",
+          "决定压缩、拆成上下集或重排场景",
+          "AI按新结构重写，系统检查章节号和跨章承接"
+        ],
+        "tradeoff": "最可能解决结构问题；改动面最大，需要人工确认章节边界。"
+      }
+    ],
+    "execution_route": [
+      {
+        "step": 1,
+        "owner": "system",
+        "action": "保存原稿快照并生成准入报告",
+        "exit": "问题分类完成"
+      },
+      {
+        "step": 2,
+        "owner": "AI",
+        "action": "按P0→P1顺序执行ai_actions",
+        "exit": "达到准入或达到自动尝试上限"
+      },
+      {
+        "step": 3,
+        "owner": "system",
+        "action": "使用同一质量门禁复评并记录前后差异",
+        "exit": "AI_APPROVED 或生成升级包"
+      },
+      {
+        "step": 4,
+        "owner": "human",
+        "action": "仅在human_required=true时从human_options选择A/B/C",
+        "exit": "选择方案并确认保留边界"
+      },
+      {
+        "step": 5,
+        "owner": "AI+system",
+        "action": "执行选定方案、复评、保留审计",
+        "exit": "通过准入或明确延期原因"
+      }
+    ]
+  },
+  "anti_ai_review_gate": {
+    "gate": "HUMAN_REVIEW",
+    "level": "优秀",
+    "risk_score": 10,
+    "naturalness_score": 78,
+    "golden_compliance": 0.67,
+    "high_severity_violations": 0,
+    "critical_violations": 0,
+    "structure": {
+      "sentence_count": 158,
+      "paragraph_count": 62,
+      "sentence_length_mean": 14.82,
+      "sentence_length_cv": 0.921,
+      "bigram_diversity": 0.661,
+      "duplicate_sentence_ratio": 0.203,
+      "structure_score": 60
+    },
+    "evidence": [
+      "风格风险分=10/100，违规=1，高危=0，严重=0",
+      "命中规则：句式重复率过高",
+      "重复句比例偏高（0.20）",
+      "黄金法则合规率=0.67，命中：展示而非讲述"
+    ],
+    "next_action": "进入人工复审；重点确认语气、细节和本章钩子。",
+    "config_version": "v1.1.0"
+  }
+}

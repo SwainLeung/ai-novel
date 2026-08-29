@@ -16,6 +16,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List
 
+import compile_story_plan
 from compile_story_plan import (
     ARC_FILE,
     PLAN_CANDIDATES,
@@ -25,9 +26,27 @@ from compile_story_plan import (
     find_plan_file,
     parse_markdown_plan,
 )
+from story_variation_engine import build_variation_contract, validate_variation_distribution
+from entity_outline_contract import (
+    apply_state_continuity_contract,
+    build_explicit_entity_contract,
+)
+from world_model_adapter import load_model
 
 
 OUTPUT_FILE = ROOT / "build" / "pages" / "full-book-chapter-plan.json"
+
+
+def configure_context(project_id=None, project_root=None):
+    global ARC_FILE, PLAN_CANDIDATES, ROOT, THREAD_FILE, OUTPUT_FILE
+    compile_story_plan.configure_context(project_id, project_root)
+    os.environ["NOVEL_PROJECT_ID"] = compile_story_plan.CONTEXT.project_id
+    os.environ["NOVEL_PROJECT_ROOT"] = str(compile_story_plan.CONTEXT.project_root)
+    ARC_FILE = compile_story_plan.ARC_FILE
+    PLAN_CANDIDATES = compile_story_plan.PLAN_CANDIDATES
+    ROOT = compile_story_plan.ROOT
+    THREAD_FILE = compile_story_plan.THREAD_FILE
+    OUTPUT_FILE = compile_story_plan.FULL_PLAN_FILE
 
 
 PHASES = [
@@ -209,7 +228,28 @@ def thread_milestones() -> Dict[int, List[Dict[str, str]]]:
     return output
 
 
-def build_generated_chapter(chapter: int, part: Dict[str, Any], existing: Dict[str, Any], milestones: Dict[int, List[Dict[str, str]]]) -> Dict[str, Any]:
+def future_reveal_boundaries(chapter: int) -> List[Dict[str, Any]]:
+    boundaries = []
+    for thread in read_json(THREAD_FILE).get("threads", []):
+        reveal = thread.get("revelation_chapter")
+        if reveal is not None and int(reveal) > chapter:
+            boundaries.append({
+                "thread_id": thread.get("id", ""),
+                "thread_name": thread.get("name", ""),
+                "revelation_chapter": int(reveal),
+            })
+    return boundaries
+
+
+def texture_characters_for_chapter(chapter: int, seed: int) -> List[str]:
+    support_pool = ["信号", "老账本", "裁缝", "屠夫", "守墓人"]
+    return ["季爽", support_pool[(chapter + seed) % len(support_pool)]]
+
+
+def build_generated_chapter(chapter: int, part: Dict[str, Any], existing: Dict[str, Any],
+                            milestones: Dict[int, List[Dict[str, str]]],
+                            model: Dict[str, Any],
+                            state_registry: Dict[str, Dict[str, Any]]) -> Dict[str, Any]:
     start, end = [int(value) for value in part["chapter_range"]]
     relative = chapter - start
     phase = phase_for(relative)
@@ -245,7 +285,7 @@ def build_generated_chapter(chapter: int, part: Dict[str, Any], existing: Dict[s
         {"scene": 2, "type": "选择", "content_hint": f"主角在{obstacle}下做出选择：{choice}。"},
         {"scene": 3, "type": "结果/钩子", "content_hint": f"结果是{result}；章末留下具体压力：{hook}。"},
     ]
-    return {
+    row = {
         "chapter": chapter,
         "title": title,
         "type": plot_type,
@@ -267,21 +307,40 @@ def build_generated_chapter(chapter: int, part: Dict[str, Any], existing: Dict[s
         "key_tropes": part.get("key_tropes", []),
         "climax_chapter": part.get("climax_chapter"),
         "main_conflict": part.get("main_conflict", ""),
+        "required_characters": texture_characters_for_chapter(chapter, seed),
         "thread_obligations": milestones.get(chapter, []),
         "planning_flags": ["requires_causal_result", "requires_unique_title", "do_not_reveal_future_answer"],
+        "variation_contract": build_variation_contract(
+            chapter,
+            {"title": title, "core": core, "character_choice": choice, "hook": hook},
+            seed=seed,
+        ),
         "source": "generated_from_volume_part_skeleton" if not existing else "merged_existing_outline",
     }
+    row["future_reveal_boundaries"] = future_reveal_boundaries(chapter)
+    row.update(build_explicit_entity_contract(row, model))
+    apply_state_continuity_contract(row, state_registry)
+    return row
 
 
 def generate() -> Dict[str, Any]:
     parts = part_contexts()
     existing = existing_rows()
     milestones = thread_milestones()
+    model = load_model()
+    state_registry: Dict[str, Dict[str, Any]] = {}
     chapters: List[Dict[str, Any]] = []
     for part in parts:
         start, end = [int(value) for value in part["chapter_range"]]
         for chapter in range(start, end + 1):
-            chapters.append(build_generated_chapter(chapter, part, existing.get(chapter, {}), milestones))
+            chapters.append(build_generated_chapter(
+                chapter,
+                part,
+                existing.get(chapter, {}),
+                milestones,
+                model,
+                state_registry,
+            ))
 
     titles: Dict[str, List[int]] = {}
     core_values: Dict[str, List[int]] = {}
@@ -291,18 +350,24 @@ def generate() -> Dict[str, Any]:
         core_values.setdefault(core_key, []).append(item["chapter"])
     duplicate_titles = {title: numbers for title, numbers in titles.items() if len(numbers) > 1}
     duplicate_cores = {core: numbers for core, numbers in core_values.items() if len(numbers) > 1}
+    variation_validation = validate_variation_distribution(chapters)
     if duplicate_titles:
         raise RuntimeError(f"生成器仍有重复标题：{list(duplicate_titles.items())[:3]}")
 
     return {
-        "schema_version": "v1.0.0",
+        "schema_version": "v1.2.0",
         "status": "ready" if len(chapters) == 2000 and not duplicate_cores else "needs_review",
         "scope": {"start": 1, "end": 2000, "chapter_count": len(chapters)},
         "generated_at": datetime.now().isoformat(timespec="seconds"),
         "strategy": {
             "block_size": 100,
             "title_rule": "主题·阶段·动作·结果·四位章节号",
-            "chapter_contract": ["core", "character_choice", "causal_result", "scenes", "hook"],
+            "chapter_contract": [
+                "core", "character_choice", "causal_result", "scenes", "hook",
+                "temporal_anchor", "entity_refs", "entity_changes",
+                "relation_changes", "event_impacts", "entity_visibility",
+                "invariant_texture", "texture_obligations", "continuity_snapshot",
+            ],
             "generated_missing_ranges": ["11-100", "201-2000"],
             "existing_ranges_merged": ["1-10", "101-200"],
         },
@@ -312,6 +377,7 @@ def generate() -> Dict[str, Any]:
             "duplicate_core_count": len(duplicate_cores),
             "duplicate_title_examples": duplicate_titles,
             "duplicate_core_examples": {key[:100]: value for key, value in list(duplicate_cores.items())[:10]},
+            "variation_contract": variation_validation,
         },
         "chapters": chapters,
     }
@@ -319,9 +385,14 @@ def generate() -> Dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="补齐并验证 1-2000 章全书粗纲")
-    parser.add_argument("--output", type=Path, default=OUTPUT_FILE)
+    parser.add_argument("--output", type=Path, default=None)
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--project-id")
+    parser.add_argument("--project-root", type=Path)
     args = parser.parse_args()
+    configure_context(args.project_id, args.project_root)
+    if args.output is None:
+        args.output = OUTPUT_FILE
     result = generate()
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

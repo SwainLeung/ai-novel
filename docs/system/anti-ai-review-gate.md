@@ -120,6 +120,32 @@ python build\scripts\quality_gate_v2.py --chapters 21-25
 
 发布接口也在后端重复校验，不能只依赖前端按钮。默认后端为 `build/dashboard/dashboard_server.py`，FastAPI 路由同步提供 `/api/chapter/{ch}/review-gate`。
 
+## 7.1 生成前置守卫与批量修复
+
+`build/scripts/chapter_quality_guard.py` 是生成、优化和批量修复共用的前置层：
+
+- 字数不足时只从当前结尾补写有效剧情；超长时先压缩，必要时再进入人工处理；
+- 前 500 字检查具体异常、阻力、选择或信息变化，不再只依赖少量固定关键词；
+- 对极端重复段落/句子执行窄范围去重，短对白最多保留两次；
+- 对已知禁止表达执行有限、可审计替换；复杂语义问题仍交给 LLM 重写或人工复审；
+- 每次批量修复先写入 `build/output/repair/backups/`，并在 `build/output/repair/repair_*.json` 保存动作和前后评估。
+
+### 准入合同与人工升级包
+
+`build_admission_contract()` 将风险控制、自然度、句式节奏、人类质感、连载钩子和交付完整性放进生成提示词；它是产出前的准入约束，不是事后评分标签。
+
+当 AI 修复仍未通过时，报告中的 `remediation_plan` 必须回答：AI 下一步具体改什么、最多尝试几轮；哪些问题无法安全靠规则替换解决；人工可选哪种方案及其代价；选择后按什么顺序重新生成、复评和留档。
+
+默认人工方案为：A 局部定向修改；B 先锁定创作意图锚点，再让 AI 重写；C 拆解重排或拆章。人工负责选择修改边界、确认事实/声音锚点和接受代价，不负责凭感觉“通读后通过”。
+
+批量入口：
+
+```powershell
+python build\scripts\repair_chapters.py --chapters 1-300 --first-hooks 30
+```
+
+Step 1、Step 4 和 Step 6 共用该守卫。Step 6 会在质量报告为 `blocked`、字数不合格或风格门禁失败时拒绝标记 `final`。
+
 ## 8. 与主流程的关系
 
 ```mermaid

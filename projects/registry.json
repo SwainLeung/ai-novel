@@ -1,0 +1,22 @@
+{
+  "schema_version": "project-registry-v1",
+  "description": "多小说项目注册表；管线必须通过 project_id 解析作品上下文。",
+  "projects": {
+    "legacy-current": {
+      "project_id": "legacy-current",
+      "display_name": "迁移兼容作品（旧根目录）",
+      "root": ".",
+      "layout": "legacy-root",
+      "status": "compatibility",
+      "note": "仅用于兼容既有资料；新作品不得写入此上下文。"
+    },
+    "workspace-default": {
+      "project_id": "workspace-default",
+      "display_name": "未配置作品工作区",
+      "root": "projects/_workspace",
+      "layout": "project-v2",
+      "status": "unconfigured",
+      "note": "无显式 project_id 时的安全空上下文；正式写作必须选择具体作品。"
+    }
+  }
+}

@@ -17,15 +17,23 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Tuple
 
+from entity_outline_contract import ensure_entity_contract, validate_entity_contract
+from manifest_contract import (
+    MANIFEST_SCHEMA_VERSION,
+    build_manifest_contract,
+)
+from project_context import resolve_context
 
-ROOT = Path(os.environ.get("NOVEL_PROJECT_ROOT", str(Path(__file__).resolve().parents[2]))).resolve()
+
+CONTEXT = resolve_context()
+ROOT = CONTEXT.project_root
 BUILD_DIR = ROOT / "build"
-ARC_FILE = BUILD_DIR / "pages" / "arc-outline.json"
-THREAD_FILE = BUILD_DIR / "pages" / "plot-threads.json"
-VOLUME_FILE = BUILD_DIR / "pages" / "volume-outline.json"
-MANIFEST_FILE = BUILD_DIR / "pages" / "story-plan-manifest.json"
-LEDGER_FILE = BUILD_DIR / "memory" / "longterm" / "foreshadowing-ledger.json"
-FULL_PLAN_FILE = BUILD_DIR / "pages" / "full-book-chapter-plan.json"
+ARC_FILE = CONTEXT.arc_file
+THREAD_FILE = CONTEXT.thread_file
+VOLUME_FILE = CONTEXT.volume_file
+MANIFEST_FILE = Path(os.environ.get("STORY_PLAN_MANIFEST_FILE", str(CONTEXT.manifest_file)))
+LEDGER_FILE = Path(os.environ.get("STORY_PLAN_LEDGER_FILE", str(CONTEXT.ledger_file)))
+FULL_PLAN_FILE = CONTEXT.full_plan_file
 
 PLAN_CANDIDATES = (
     FULL_PLAN_FILE,
@@ -49,6 +57,37 @@ def _read_json(path: Path, default: Any) -> Any:
     if not path.exists():
         return default
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def configure_context(project_id: str | None = None, project_root: str | Path | None = None) -> None:
+    """Rebind module paths after CLI project selection."""
+    global CONTEXT, ROOT, BUILD_DIR, ARC_FILE, THREAD_FILE, VOLUME_FILE
+    global MANIFEST_FILE, LEDGER_FILE, FULL_PLAN_FILE, PLAN_CANDIDATES
+    CONTEXT = resolve_context(project_id, project_root=project_root)
+    os.environ["NOVEL_PROJECT_ID"] = CONTEXT.project_id
+    os.environ["NOVEL_PROJECT_ROOT"] = str(CONTEXT.project_root)
+    ROOT = CONTEXT.project_root
+    BUILD_DIR = ROOT / "build"
+    ARC_FILE = CONTEXT.arc_file
+    THREAD_FILE = CONTEXT.thread_file
+    VOLUME_FILE = CONTEXT.volume_file
+    MANIFEST_FILE = Path(os.environ.get("STORY_PLAN_MANIFEST_FILE", str(CONTEXT.manifest_file)))
+    LEDGER_FILE = Path(os.environ.get("STORY_PLAN_LEDGER_FILE", str(CONTEXT.ledger_file)))
+    FULL_PLAN_FILE = CONTEXT.full_plan_file
+    PLAN_CANDIDATES = (
+        FULL_PLAN_FILE,
+        ROOT / "docs" / "story-plan.md",
+        ROOT / "docs" / "arcs" / "arc-1" / "chapter-plan.md",
+        ROOT / "docs" / "arcs" / "arc-1" / "part2-ch101-200-plan.md",
+        ROOT / "build" / "pages" / "chapter-plan.md",
+        ROOT / "drafts" / "chapter-plan.md",
+        ROOT / "drafts" / "part2-ch101-200-plan.md",
+    )
+    try:
+        import world_model_adapter
+        world_model_adapter.configure_context(project_id, project_root)
+    except ImportError:
+        pass
 
 
 def _write_json(path: Path, data: Any) -> None:
@@ -214,9 +253,22 @@ def compile_plan(start: int, end: int) -> Dict[str, Any]:
         raise ValueError("start 不能大于 end")
 
     plan_file = find_plan_file()
+    source_document = _read_json(plan_file, {}) if plan_file.suffix.lower() == ".json" else {}
+    source_targets = {}
+    if isinstance(source_document, dict):
+        source_targets = {
+            key: source_document.get(key)
+            for key in ("trial_range", "trial_contract")
+            if source_document.get(key) is not None
+        }
     arc = _read_json(ARC_FILE, {})
     threads_doc = _read_json(THREAD_FILE, {})
     volume = _read_json(VOLUME_FILE, {})
+    try:
+        from world_model_adapter import load_model
+        world_model = load_model()
+    except (ImportError, OSError, ValueError):
+        world_model = {}
     source_rows = parse_plan_source(plan_file)
     arc_rows = arc_chapter_plans(arc)
 
@@ -321,6 +373,16 @@ def compile_plan(start: int, end: int) -> Dict[str, Any]:
                 for item in thread["milestones"]
             )
         ]
+        normalized = ensure_entity_contract(row, world_model)
+        row.clear()
+        row.update(normalized)
+        entity_validation = validate_entity_contract(
+            row,
+            world_model,
+            explicit=row.get("state_delta") == "explicit",
+        )
+        errors.extend(entity_validation["errors"])
+        warnings.extend(entity_validation["warnings"])
 
     if not chapters:
         errors.append({"category": "empty_plan", "message": "规划范围内没有可用章节"})
@@ -328,7 +390,8 @@ def compile_plan(start: int, end: int) -> Dict[str, Any]:
     source_paths = [plan_file, ARC_FILE, THREAD_FILE, VOLUME_FILE]
     source_paths = [path for path in source_paths if path.exists()]
     manifest = {
-        "schema_version": "v1.0.0",
+        **build_manifest_contract(source_targets),
+        "schema_version": MANIFEST_SCHEMA_VERSION,
         "status": "ready" if not errors else "blocked",
         "scope": {"start": start, "end": end, "chapter_count": end - start + 1},
         "generated_at": datetime.now().isoformat(timespec="seconds"),
@@ -343,9 +406,22 @@ def compile_plan(start: int, end: int) -> Dict[str, Any]:
             "warnings": warnings,
         },
         "planning_contract": {
-            "must_have_before_writing": ["title", "type", "core", "hook"],
-            "must_preserve": ["character_state", "causal_chain", "thread_touches", "future_reveal_boundary"],
+            "must_have_before_writing": [
+                "title", "type", "core", "hook", "temporal_anchor",
+                "entity_refs", "entity_changes", "event_impacts",
+            ],
+            "must_preserve": [
+                "character_state", "causal_chain", "thread_touches",
+                "future_reveal_boundary", "entity_state_before_after",
+                "relation_changes", "entity_visibility",
+            ],
             "blocking_policy": "任何章节缺少粗纲、伏笔顺序错误或高风险规划表达时停止写作",
+            "entity_ontology_policy": (
+                "新粗纲必须显式提供实体状态变化；旧粗纲可 legacy_inferred 兼容运行，"
+                "但不得把推断字段标记为已确认 canon。"
+            ),
+            "manifest_paradigm": "entity_state_graph",
+            "manifest_schema": MANIFEST_SCHEMA_VERSION,
         },
     }
     return manifest
@@ -357,7 +433,10 @@ def main() -> int:
     parser.add_argument("--end", type=int, default=200)
     parser.add_argument("--write", action="store_true", help="写入 story-plan-manifest.json 与伏笔账本")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--project-id")
+    parser.add_argument("--project-root", type=Path)
     args = parser.parse_args()
+    configure_context(args.project_id, args.project_root)
 
     manifest = compile_plan(args.start, args.end)
     if args.write:

@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-08-11T00:08:20.415534",
+  "scope": "38",
+  "first_hooks": 0,
+  "all_hooks": false,
+  "target_count": 1,
+  "changed_count": 1,
+  "error_count": 0,
+  "backup_dir": "D:\\AI novel\\build\\output\\repair\\backups\\20260811_000813",
+  "results": [
+    {
+      "chapter_key": "ch038",
+      "reasons": [
+        "workflow_blocked",
+        "word_count"
+      ],
+      "changed": true,
+      "actions": [
+        "length_recovery:1816->2362"
+      ],
+      "before": {
+        "word_count": 1816,
+        "has_opening_hook": true,
+        "opening_hook_score": 4,
+        "template_hits": [],
+        "word_ok": false,
+        "length_issue": "short",
+        "anti_ai_gate": {
+          "gate": "GENERAL_REVIEW",
+          "level": "一般",
+          "risk_score": 0,
+          "naturalness_score": 84,
+          "golden_compliance": 0.33,
+          "high_severity_violations": 0,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 115,
+            "paragraph_count": 26,
+            "sentence_length_mean": 18.1,
+            "sentence_length_cv": 0.612,
+            "bigram_diversity": 0.652,
+            "duplicate_sentence_ratio": 0.052,
+            "structure_score": 81
+          },
+          "evidence": [
+            "风格风险分=0/100，违规=0，高危=0，严重=0",
+            "黄金法则合规率=0.33，命中：冲突驱动剧情、展示而非讲述"
+          ],
+          "next_action": "允许继续内部流程，但必须完成一轮人工润色和复评。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "after": {
+        "word_count": 2362,
+        "has_opening_hook": true,
+        "opening_hook_score": 4,
+        "template_hits": [],
+        "word_ok": true,
+        "length_issue": null,
+        "anti_ai_gate": {
+          "gate": "GENERAL_REVIEW",
+          "level": "一般",
+          "risk_score": 0,
+          "naturalness_score": 83,
+          "golden_compliance": 0.33,
+          "high_severity_violations": 0,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 170,
+            "paragraph_count": 46,
+            "sentence_length_mean": 16.02,
+            "sentence_length_cv": 0.662,
+            "bigram_diversity": 0.628,
+            "duplicate_sentence_ratio": 0.088,
+            "structure_score": 77
+          },
+          "evidence": [
+            "风格风险分=0/100，违规=0，高危=0，严重=0",
+            "黄金法则合规率=0.33，命中：冲突驱动剧情、展示而非讲述"
+          ],
+          "next_action": "允许继续内部流程，但必须完成一轮人工润色和复评。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "backup": "D:\\AI novel\\build\\output\\repair\\backups\\20260811_000813\\ch038.nwd"
+    }
+  ]
+}

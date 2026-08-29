@@ -29,6 +29,11 @@ import re
 import shutil
 from datetime import datetime
 
+# Keep CLI diagnostics usable on Windows consoles that default to GBK.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(SCRIPT_DIR)  # D:\AI novel\build
 PROJECT_DIR = os.path.dirname(BASE_DIR)  # D:\AI novel
@@ -43,12 +48,18 @@ CHAPTERS_DIR = os.path.join(BUILD_DIR, "content", "chapters")
 SESSIONS_DIR = os.path.join(BUILD_DIR, "workspace", "sessions")
 
 
-def load_json(path):
+def load_json(path, default=None):
+    """Load a JSON artifact, optionally bootstrapping an absent workspace file."""
+    if not os.path.exists(path):
+        if default is not None:
+            return default
+        raise FileNotFoundError(path)
     with open(path, 'r', encoding='utf-8') as f:
         return json.load(f)
 
 
 def save_json(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
 
@@ -60,6 +71,29 @@ def get_volume_for_chapter(chapter_num, volume_data):
         if ch_range[0] <= chapter_num <= ch_range[1]:
             return vol
     return None
+
+
+def volume_main_plot(volume):
+    """Return a stable summary across legacy and current volume schemas."""
+    if volume.get("main_plot"):
+        return str(volume["main_plot"])
+    core_events = volume.get("core_events", [])
+    if isinstance(core_events, list):
+        return "；".join(str(item) for item in core_events)
+    return str(volume.get("theme") or volume.get("volume_hook") or "")
+
+
+def volume_power_progression(volume):
+    return str(volume.get("power_progression") or volume.get("power_beat") or "")
+
+
+def volume_location(volume):
+    locations = volume.get("new_locations") or volume.get("locations") or []
+    if isinstance(locations, str):
+        return locations
+    if locations:
+        return str(locations[0])
+    return "烬城"
 
 
 def generate_storyboard(chapter_num, volume, memory_bank, tension_map):
@@ -166,12 +200,13 @@ description:{storyboard['description']}
             nwd_content += f"  Scene {i}: [{scene['type']}] {scene['suggestion']} (优先级:{scene['priority']})\n"
         nwd_content += "\n"
 
-    nwd_content += f"[PowerState]\n主角当前境界: {volume.get('power_progression', '').split('→')[0].strip()}\n"
+    nwd_content += f"[PowerState]\n主角当前境界: {volume_power_progression(volume).split('→')[0].strip()}\n"
 
-    nwd_content += f"[Location]\n主要场景: {volume.get('new_locations', ['苍云城'])[0] if volume.get('new_locations') else '苍云城'}\n"
+    nwd_content += f"[Location]\n主要场景: {volume_location(volume)}\n"
 
-    nwd_content += f"[Notes]\n卷纲提示: {volume.get('pacing_notes', '')}\n"
-    nwd_content += f"本卷主线: {volume.get('main_plot', '')}\n"
+    pacing_notes = volume.get("pacing_notes") or volume.get("theme") or ""
+    nwd_content += f"[Notes]\n卷纲提示: {pacing_notes}\n"
+    nwd_content += f"本卷主线: {volume_main_plot(volume)}\n"
 
     return title, nwd_content
 
@@ -235,9 +270,9 @@ def main():
     volume_data = load_json(VOLUME_FILE)
     characters_data = load_json(CHARACTERS_FILE)
     world_data = load_json(WORLD_FILE)
-    memory_bank = load_json(MEMORY_BANK)
-    arc_matrix = load_json(ARC_MATRIX)
-    tension_map = load_json(TENSION_MAP)
+    memory_bank = load_json(MEMORY_BANK, {"plot_timeline": [], "writing_stats": {}})
+    arc_matrix = load_json(ARC_MATRIX, {"_meta": {"source": "generate_chapter"}})
+    tension_map = load_json(TENSION_MAP, {})
 
     # 找到对应卷
     volume = get_volume_for_chapter(chapter_num, volume_data)
@@ -247,7 +282,7 @@ def main():
 
     print(f"卷: 第{volume['volume_number']}卷 — {volume['title']}")
     print(f"章节范围: {volume['chapter_range'][0]}-{volume['chapter_range'][1]}")
-    print(f"本卷主线: {volume['main_plot'][:60]}...\n")
+    print(f"本卷主线: {volume_main_plot(volume)[:60]}...\n")
 
     # 生成分镜
     storyboard = generate_storyboard(chapter_num, volume, memory_bank, tension_map)

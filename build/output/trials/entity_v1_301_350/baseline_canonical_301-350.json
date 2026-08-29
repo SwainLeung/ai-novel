@@ -1,0 +1,2705 @@
+{
+  "source": "build/pages/full-book-chapter-plan.json",
+  "chapters": [
+    {
+      "chapter": 301,
+      "title": "记忆缺口·余波承接·把上一阶段留下的异常·主角获得一件会影响后·0301",
+      "type": "调查",
+      "core": "本篇主冲突围绕记忆缺口展开；本章处于余波承接阶段，主角把上一阶段留下的异常拆成两条可验证的线，却遇到知情人只肯说半句。他选择放弃眼前的快收益，追查更危险的旧记录，因此主角获得一件会影响后续行动的实物；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "放弃眼前的快收益，追查更危险的旧记录",
+      "causal_result": "主角获得一件会影响后续行动的实物；后续必须处理：下一份任务主动点名了这个异常。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地记忆缺口带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在知情人只肯说半句下做出选择：放弃眼前的快收益，追查更危险的旧记录。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角获得一件会影响后续行动的实物；章末留下具体压力：下一份任务主动点名了这个异常。"
+        }
+      ],
+      "hook": "下一份任务主动点名了这个异常",
+      "word_target": "2200-3000",
+      "tension_target": 6,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 1,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 302,
+      "title": "基地异常·余波承接·接住一个表面普通却带·主角获得一件会影响后·0302",
+      "type": "调查",
+      "core": "本篇主冲突围绕基地异常展开；本章处于余波承接阶段，主角接住一个表面普通却带有旧标记的任务，却遇到证据被提前清理。他选择放弃眼前的快收益，追查更危险的旧记录，因此主角获得一件会影响后续行动的实物；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "放弃眼前的快收益，追查更危险的旧记录",
+      "causal_result": "主角获得一件会影响后续行动的实物；后续必须处理：记录末尾出现不属于当年的人名。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地基地异常带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在证据被提前清理下做出选择：放弃眼前的快收益，追查更危险的旧记录。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角获得一件会影响后续行动的实物；章末留下具体压力：记录末尾出现不属于当年的人名。"
+        }
+      ],
+      "hook": "记录末尾出现不属于当年的人名",
+      "word_target": "2200-3000",
+      "tension_target": 7,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 2,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 303,
+      "title": "监控拍到狱卒·余波承接·回访旧地点并核对一条·主线从传闻变成可追踪·0303",
+      "type": "调查",
+      "core": "本篇主冲突围绕监控拍到狱卒展开；本章处于余波承接阶段，主角回访旧地点并核对一条被忽略的记录，却遇到证据被提前清理。他选择故意暴露一个假线索观察谁会接手，因此主线从传闻变成可追踪对象；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "故意暴露一个假线索观察谁会接手",
+      "causal_result": "主线从传闻变成可追踪对象；后续必须处理：下一份任务主动点名了这个异常。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地监控拍到狱卒带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在证据被提前清理下做出选择：故意暴露一个假线索观察谁会接手。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主线从传闻变成可追踪对象；章末留下具体压力：下一份任务主动点名了这个异常。"
+        }
+      ],
+      "hook": "下一份任务主动点名了这个异常",
+      "word_target": "2200-3000",
+      "tension_target": 8,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 3,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 304,
+      "title": "前哨站渗透·余波承接·把上一阶段留下的异常·主线从传闻变成可追踪·0304",
+      "type": "调查",
+      "core": "本篇主冲突围绕前哨站渗透展开；本章处于余波承接阶段，主角把上一阶段留下的异常拆成两条可验证的线，却遇到证据被提前清理。他选择故意暴露一个假线索观察谁会接手，因此主线从传闻变成可追踪对象；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "故意暴露一个假线索观察谁会接手",
+      "causal_result": "主线从传闻变成可追踪对象；后续必须处理：记录末尾出现不属于当年的人名。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地前哨站渗透带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在证据被提前清理下做出选择：故意暴露一个假线索观察谁会接手。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主线从传闻变成可追踪对象；章末留下具体压力：记录末尾出现不属于当年的人名。"
+        }
+      ],
+      "hook": "记录末尾出现不属于当年的人名",
+      "word_target": "2200-3000",
+      "tension_target": 9,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 4,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 305,
+      "title": "记忆缺口·余波承接·接住一个表面普通却带·旧事件和当前任务第一·0305",
+      "type": "调查",
+      "core": "本篇主冲突围绕记忆缺口展开；本章处于余波承接阶段，主角接住一个表面普通却带有旧标记的任务，却遇到两份记录的时间对不上。他选择故意暴露一个假线索观察谁会接手，因此旧事件和当前任务第一次发生重叠；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "故意暴露一个假线索观察谁会接手",
+      "causal_result": "旧事件和当前任务第一次发生重叠；后续必须处理：下一份任务主动点名了这个异常。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地记忆缺口带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在两份记录的时间对不上下做出选择：故意暴露一个假线索观察谁会接手。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是旧事件和当前任务第一次发生重叠；章末留下具体压力：下一份任务主动点名了这个异常。"
+        }
+      ],
+      "hook": "下一份任务主动点名了这个异常",
+      "word_target": "2200-3000",
+      "tension_target": 6,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 5,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 306,
+      "title": "基地异常·余波承接·回访旧地点并核对一条·主角获得一件会影响后·0306",
+      "type": "调查",
+      "core": "本篇主冲突围绕基地异常展开；本章处于余波承接阶段，主角回访旧地点并核对一条被忽略的记录，却遇到两份记录的时间对不上。他选择先保留退路，再拿小证据换大信息，因此主角获得一件会影响后续行动的实物；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "先保留退路，再拿小证据换大信息",
+      "causal_result": "主角获得一件会影响后续行动的实物；后续必须处理：记录末尾出现不属于当年的人名。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地基地异常带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在两份记录的时间对不上下做出选择：先保留退路，再拿小证据换大信息。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角获得一件会影响后续行动的实物；章末留下具体压力：记录末尾出现不属于当年的人名。"
+        }
+      ],
+      "hook": "记录末尾出现不属于当年的人名",
+      "word_target": "2200-3000",
+      "tension_target": 7,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 6,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 307,
+      "title": "监控拍到狱卒·余波承接·把上一阶段留下的异常·主角获得一件会影响后·0307",
+      "type": "调查",
+      "core": "本篇主冲突围绕监控拍到狱卒展开；本章处于余波承接阶段，主角把上一阶段留下的异常拆成两条可验证的线，却遇到两份记录的时间对不上。他选择先保留退路，再拿小证据换大信息，因此主角获得一件会影响后续行动的实物；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "先保留退路，再拿小证据换大信息",
+      "causal_result": "主角获得一件会影响后续行动的实物；后续必须处理：下一份任务主动点名了这个异常。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地监控拍到狱卒带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在两份记录的时间对不上下做出选择：先保留退路，再拿小证据换大信息。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角获得一件会影响后续行动的实物；章末留下具体压力：下一份任务主动点名了这个异常。"
+        }
+      ],
+      "hook": "下一份任务主动点名了这个异常",
+      "word_target": "2200-3000",
+      "tension_target": 8,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 7,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 308,
+      "title": "前哨站渗透·余波承接·接住一个表面普通却带·主线从传闻变成可追踪·0308",
+      "type": "调查",
+      "core": "本篇主冲突围绕前哨站渗透展开；本章处于余波承接阶段，主角接住一个表面普通却带有旧标记的任务，却遇到知情人只肯说半句。他选择放弃眼前的快收益，追查更危险的旧记录，因此主线从传闻变成可追踪对象；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "放弃眼前的快收益，追查更危险的旧记录",
+      "causal_result": "主线从传闻变成可追踪对象；后续必须处理：记录末尾出现不属于当年的人名。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地前哨站渗透带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在知情人只肯说半句下做出选择：放弃眼前的快收益，追查更危险的旧记录。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主线从传闻变成可追踪对象；章末留下具体压力：记录末尾出现不属于当年的人名。"
+        }
+      ],
+      "hook": "记录末尾出现不属于当年的人名",
+      "word_target": "2200-3000",
+      "tension_target": 9,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 8,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 309,
+      "title": "记忆缺口·余波承接·回访旧地点并核对一条·主线从传闻变成可追踪·0309",
+      "type": "调查",
+      "core": "本篇主冲突围绕记忆缺口展开；本章处于余波承接阶段，主角回访旧地点并核对一条被忽略的记录，却遇到知情人只肯说半句。他选择放弃眼前的快收益，追查更危险的旧记录，因此主线从传闻变成可追踪对象；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "放弃眼前的快收益，追查更危险的旧记录",
+      "causal_result": "主线从传闻变成可追踪对象；后续必须处理：下一份任务主动点名了这个异常。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地记忆缺口带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在知情人只肯说半句下做出选择：放弃眼前的快收益，追查更危险的旧记录。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主线从传闻变成可追踪对象；章末留下具体压力：下一份任务主动点名了这个异常。"
+        }
+      ],
+      "hook": "下一份任务主动点名了这个异常",
+      "word_target": "2200-3000",
+      "tension_target": 6,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 9,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 310,
+      "title": "基地异常·余波承接·把上一阶段留下的异常·旧事件和当前任务第一·0310",
+      "type": "调查",
+      "core": "本篇主冲突围绕基地异常展开；本章处于余波承接阶段，主角把上一阶段留下的异常拆成两条可验证的线，却遇到知情人只肯说半句。他选择放弃眼前的快收益，追查更危险的旧记录，因此旧事件和当前任务第一次发生重叠；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "放弃眼前的快收益，追查更危险的旧记录",
+      "causal_result": "旧事件和当前任务第一次发生重叠；后续必须处理：记录末尾出现不属于当年的人名。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地基地异常带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在知情人只肯说半句下做出选择：放弃眼前的快收益，追查更危险的旧记录。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是旧事件和当前任务第一次发生重叠；章末留下具体压力：记录末尾出现不属于当年的人名。"
+        }
+      ],
+      "hook": "记录末尾出现不属于当年的人名",
+      "word_target": "2200-3000",
+      "tension_target": 7,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 10,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 311,
+      "title": "监控拍到狱卒·身份试探·把一件危险物品伪装成·一个新身份开始反过来·0311",
+      "type": "伪装潜入",
+      "core": "本篇主冲突围绕监控拍到狱卒展开；本章处于身份试探阶段，主角把一件危险物品伪装成日常货物带入现场，却遇到目标临时更换了验身流程。他选择把目击者纳入假戏而不是直接灭口，因此一个新身份开始反过来影响主线；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "把目击者纳入假戏而不是直接灭口",
+      "causal_result": "一个新身份开始反过来影响主线；后续必须处理：目标把下一步行动改成了针对他的测试。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地监控拍到狱卒带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在目标临时更换了验身流程下做出选择：把目击者纳入假戏而不是直接灭口。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是一个新身份开始反过来影响主线；章末留下具体压力：目标把下一步行动改成了针对他的测试。"
+        }
+      ],
+      "hook": "目标把下一步行动改成了针对他的测试",
+      "word_target": "2200-3000",
+      "tension_target": 8,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 11,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 312,
+      "title": "前哨站渗透·身份试探·用对方的流程反查对方·主角看见了计划外的内·0312",
+      "type": "伪装潜入",
+      "core": "本篇主冲突围绕前哨站渗透展开；本章处于身份试探阶段，主角用对方的流程反查对方的盲区，却遇到目标临时更换了验身流程。他选择把目击者纳入假戏而不是直接灭口，因此主角看见了计划外的内部关系；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "把目击者纳入假戏而不是直接灭口",
+      "causal_result": "主角看见了计划外的内部关系；后续必须处理：验身记录里多出一条提前完成的签名。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地前哨站渗透带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在目标临时更换了验身流程下做出选择：把目击者纳入假戏而不是直接灭口。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角看见了计划外的内部关系；章末留下具体压力：验身记录里多出一条提前完成的签名。"
+        }
+      ],
+      "hook": "验身记录里多出一条提前完成的签名",
+      "word_target": "2200-3000",
+      "tension_target": 9,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 12,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 313,
+      "title": "记忆缺口·身份试探·换一个低存在感身份进·伪装获得短暂可信度·0313",
+      "type": "伪装潜入",
+      "core": "本篇主冲突围绕记忆缺口展开；本章处于身份试探阶段，主角换一个低存在感身份进入目标区域，却遇到目标临时更换了验身流程。他选择保住身份，不急着拿走全部证据，因此伪装获得短暂可信度，但留下可追溯痕迹；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "保住身份，不急着拿走全部证据",
+      "causal_result": "伪装获得短暂可信度，但留下可追溯痕迹；后续必须处理：有人用同样的口令叫出了他的旧代号。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地记忆缺口带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在目标临时更换了验身流程下做出选择：保住身份，不急着拿走全部证据。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是伪装获得短暂可信度，但留下可追溯痕迹；章末留下具体压力：有人用同样的口令叫出了他的旧代号。"
+        }
+      ],
+      "hook": "有人用同样的口令叫出了他的旧代号",
+      "word_target": "2200-3000",
+      "tension_target": 6,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 13,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 314,
+      "title": "基地异常·身份试探·把一件危险物品伪装成·伪装获得短暂可信度·0314",
+      "type": "伪装潜入",
+      "core": "本篇主冲突围绕基地异常展开；本章处于身份试探阶段，主角把一件危险物品伪装成日常货物带入现场，却遇到现场出现一个不在计划内的目击者。他选择保住身份，不急着拿走全部证据，因此伪装获得短暂可信度，但留下可追溯痕迹；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "保住身份，不急着拿走全部证据",
+      "causal_result": "伪装获得短暂可信度，但留下可追溯痕迹；后续必须处理：验身记录里多出一条提前完成的签名。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地基地异常带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在现场出现一个不在计划内的目击者下做出选择：保住身份，不急着拿走全部证据。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是伪装获得短暂可信度，但留下可追溯痕迹；章末留下具体压力：验身记录里多出一条提前完成的签名。"
+        }
+      ],
+      "hook": "验身记录里多出一条提前完成的签名",
+      "word_target": "2200-3000",
+      "tension_target": 7,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 14,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 315,
+      "title": "监控拍到狱卒·身份试探·用对方的流程反查对方·一个新身份开始反过来·0315",
+      "type": "伪装潜入",
+      "core": "本篇主冲突围绕监控拍到狱卒展开；本章处于身份试探阶段，主角用对方的流程反查对方的盲区，却遇到现场出现一个不在计划内的目击者。他选择保住身份，不急着拿走全部证据，因此一个新身份开始反过来影响主线；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "保住身份，不急着拿走全部证据",
+      "causal_result": "一个新身份开始反过来影响主线；后续必须处理：有人用同样的口令叫出了他的旧代号。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地监控拍到狱卒带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在现场出现一个不在计划内的目击者下做出选择：保住身份，不急着拿走全部证据。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是一个新身份开始反过来影响主线；章末留下具体压力：有人用同样的口令叫出了他的旧代号。"
+        }
+      ],
+      "hook": "有人用同样的口令叫出了他的旧代号",
+      "word_target": "2200-3000",
+      "tension_target": 8,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 15,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 316,
+      "title": "前哨站渗透·身份试探·换一个低存在感身份进·一个新身份开始反过来·0316",
+      "type": "伪装潜入",
+      "core": "本篇主冲突围绕前哨站渗透展开；本章处于身份试探阶段，主角换一个低存在感身份进入目标区域，却遇到现场出现一个不在计划内的目击者。他选择主动留下可控破绽换取更深权限，因此一个新身份开始反过来影响主线；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "主动留下可控破绽换取更深权限",
+      "causal_result": "一个新身份开始反过来影响主线；后续必须处理：验身记录里多出一条提前完成的签名。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地前哨站渗透带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在现场出现一个不在计划内的目击者下做出选择：主动留下可控破绽换取更深权限。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是一个新身份开始反过来影响主线；章末留下具体压力：验身记录里多出一条提前完成的签名。"
+        }
+      ],
+      "hook": "验身记录里多出一条提前完成的签名",
+      "word_target": "2200-3000",
+      "tension_target": 9,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 16,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 317,
+      "title": "记忆缺口·身份试探·把一件危险物品伪装成·主角看见了计划外的内·0317",
+      "type": "伪装潜入",
+      "core": "本篇主冲突围绕记忆缺口展开；本章处于身份试探阶段，主角把一件危险物品伪装成日常货物带入现场，却遇到同一身份已经被别人用过。他选择主动留下可控破绽换取更深权限，因此主角看见了计划外的内部关系；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "主动留下可控破绽换取更深权限",
+      "causal_result": "主角看见了计划外的内部关系；后续必须处理：有人用同样的口令叫出了他的旧代号。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地记忆缺口带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在同一身份已经被别人用过下做出选择：主动留下可控破绽换取更深权限。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角看见了计划外的内部关系；章末留下具体压力：有人用同样的口令叫出了他的旧代号。"
+        }
+      ],
+      "hook": "有人用同样的口令叫出了他的旧代号",
+      "word_target": "2200-3000",
+      "tension_target": 6,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 17,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 318,
+      "title": "基地异常·身份试探·用对方的流程反查对方·主角看见了计划外的内·0318",
+      "type": "伪装潜入",
+      "core": "本篇主冲突围绕基地异常展开；本章处于身份试探阶段，主角用对方的流程反查对方的盲区，却遇到同一身份已经被别人用过。他选择把目击者纳入假戏而不是直接灭口，因此主角看见了计划外的内部关系；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "把目击者纳入假戏而不是直接灭口",
+      "causal_result": "主角看见了计划外的内部关系；后续必须处理：验身记录里多出一条提前完成的签名。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地基地异常带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在同一身份已经被别人用过下做出选择：把目击者纳入假戏而不是直接灭口。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角看见了计划外的内部关系；章末留下具体压力：验身记录里多出一条提前完成的签名。"
+        }
+      ],
+      "hook": "验身记录里多出一条提前完成的签名",
+      "word_target": "2200-3000",
+      "tension_target": 7,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 18,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 319,
+      "title": "监控拍到狱卒·身份试探·换一个低存在感身份进·伪装获得短暂可信度·0319",
+      "type": "伪装潜入",
+      "core": "本篇主冲突围绕监控拍到狱卒展开；本章处于身份试探阶段，主角换一个低存在感身份进入目标区域，却遇到同一身份已经被别人用过。他选择把目击者纳入假戏而不是直接灭口，因此伪装获得短暂可信度，但留下可追溯痕迹；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "把目击者纳入假戏而不是直接灭口",
+      "causal_result": "伪装获得短暂可信度，但留下可追溯痕迹；后续必须处理：有人用同样的口令叫出了他的旧代号。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地监控拍到狱卒带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在同一身份已经被别人用过下做出选择：把目击者纳入假戏而不是直接灭口。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是伪装获得短暂可信度，但留下可追溯痕迹；章末留下具体压力：有人用同样的口令叫出了他的旧代号。"
+        }
+      ],
+      "hook": "有人用同样的口令叫出了他的旧代号",
+      "word_target": "2200-3000",
+      "tension_target": 8,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 19,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 320,
+      "title": "前哨站渗透·身份试探·把一件危险物品伪装成·一个新身份开始反过来·0320",
+      "type": "伪装潜入",
+      "core": "本篇主冲突围绕前哨站渗透展开；本章处于身份试探阶段，主角把一件危险物品伪装成日常货物带入现场，却遇到目标临时更换了验身流程。他选择把目击者纳入假戏而不是直接灭口，因此一个新身份开始反过来影响主线；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "把目击者纳入假戏而不是直接灭口",
+      "causal_result": "一个新身份开始反过来影响主线；后续必须处理：验身记录里多出一条提前完成的签名。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地前哨站渗透带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在目标临时更换了验身流程下做出选择：把目击者纳入假戏而不是直接灭口。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是一个新身份开始反过来影响主线；章末留下具体压力：验身记录里多出一条提前完成的签名。"
+        }
+      ],
+      "hook": "验身记录里多出一条提前完成的签名",
+      "word_target": "2200-3000",
+      "tension_target": 9,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 20,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 321,
+      "title": "记忆缺口·交易换证·把两方都不愿承认的旧·主角的资源边界被迫公·0321",
+      "type": "交易",
+      "core": "本篇主冲突围绕记忆缺口展开；本章处于交易换证阶段，主角把两方都不愿承认的旧账摆上桌，却遇到交易条件里藏着身份绑定。他选择接受不完整情报，但把验证成本留在自己手里，因此主角的资源边界被迫公开一角；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "接受不完整情报，但把验证成本留在自己手里",
+      "causal_result": "主角的资源边界被迫公开一角；后续必须处理：收据上的签名与十年前的死者一致。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地记忆缺口带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在交易条件里藏着身份绑定下做出选择：接受不完整情报，但把验证成本留在自己手里。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角的资源边界被迫公开一角；章末留下具体压力：收据上的签名与十年前的死者一致。"
+        }
+      ],
+      "hook": "收据上的签名与十年前的死者一致",
+      "word_target": "2200-3000",
+      "tension_target": 6,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 21,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 322,
+      "title": "基地异常·交易换证·拿一项有限资源换取被·确认某个阵营正在利用·0322",
+      "type": "交易",
+      "core": "本篇主冲突围绕基地异常展开；本章处于交易换证阶段，主角拿一项有限资源换取被封存的情报，却遇到交易条件里藏着身份绑定。他选择接受不完整情报，但把验证成本留在自己手里，因此确认某个阵营正在利用旧线索钓人；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "接受不完整情报，但把验证成本留在自己手里",
+      "causal_result": "确认某个阵营正在利用旧线索钓人；后续必须处理：对方说出了他从未对外使用的称呼。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地基地异常带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在交易条件里藏着身份绑定下做出选择：接受不完整情报，但把验证成本留在自己手里。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是确认某个阵营正在利用旧线索钓人；章末留下具体压力：对方说出了他从未对外使用的称呼。"
+        }
+      ],
+      "hook": "对方说出了他从未对外使用的称呼",
+      "word_target": "2200-3000",
+      "tension_target": 7,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 22,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 323,
+      "title": "监控拍到狱卒·交易换证·用一次看似亏本的交易·确认某个阵营正在利用·0323",
+      "type": "交易",
+      "core": "本篇主冲突围绕监控拍到狱卒展开；本章处于交易换证阶段，主角用一次看似亏本的交易试探幕后买家，却遇到第三方突然抬价并改变了现场规则。他选择拒绝最便宜的答案，换取可复核的证据，因此确认某个阵营正在利用旧线索钓人；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "拒绝最便宜的答案，换取可复核的证据",
+      "causal_result": "确认某个阵营正在利用旧线索钓人；后续必须处理：收据上的签名与十年前的死者一致。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地监控拍到狱卒带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在第三方突然抬价并改变了现场规则下做出选择：拒绝最便宜的答案，换取可复核的证据。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是确认某个阵营正在利用旧线索钓人；章末留下具体压力：收据上的签名与十年前的死者一致。"
+        }
+      ],
+      "hook": "收据上的签名与十年前的死者一致",
+      "word_target": "2200-3000",
+      "tension_target": 8,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 23,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 324,
+      "title": "前哨站渗透·交易换证·把两方都不愿承认的旧·得到线索·0324",
+      "type": "交易",
+      "core": "本篇主冲突围绕前哨站渗透展开；本章处于交易换证阶段，主角把两方都不愿承认的旧账摆上桌，却遇到第三方突然抬价并改变了现场规则。他选择拒绝最便宜的答案，换取可复核的证据，因此得到线索，同时背上一笔必须偿还的代价；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "拒绝最便宜的答案，换取可复核的证据",
+      "causal_result": "得到线索，同时背上一笔必须偿还的代价；后续必须处理：下一次交易地点被改到了他的安全屋附近。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地前哨站渗透带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在第三方突然抬价并改变了现场规则下做出选择：拒绝最便宜的答案，换取可复核的证据。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是得到线索，同时背上一笔必须偿还的代价；章末留下具体压力：下一次交易地点被改到了他的安全屋附近。"
+        }
+      ],
+      "hook": "下一次交易地点被改到了他的安全屋附近",
+      "word_target": "2200-3000",
+      "tension_target": 9,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 24,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 325,
+      "title": "记忆缺口·交易换证·拿一项有限资源换取被·得到线索·0325",
+      "type": "交易",
+      "core": "本篇主冲突围绕记忆缺口展开；本章处于交易换证阶段，主角拿一项有限资源换取被封存的情报，却遇到第三方突然抬价并改变了现场规则。他选择拒绝最便宜的答案，换取可复核的证据，因此得到线索，同时背上一笔必须偿还的代价；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "拒绝最便宜的答案，换取可复核的证据",
+      "causal_result": "得到线索，同时背上一笔必须偿还的代价；后续必须处理：收据上的签名与十年前的死者一致。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地记忆缺口带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在第三方突然抬价并改变了现场规则下做出选择：拒绝最便宜的答案，换取可复核的证据。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是得到线索，同时背上一笔必须偿还的代价；章末留下具体压力：收据上的签名与十年前的死者一致。"
+        }
+      ],
+      "hook": "收据上的签名与十年前的死者一致",
+      "word_target": "2200-3000",
+      "tension_target": 6,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 25,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 326,
+      "title": "基地异常·交易换证·用一次看似亏本的交易·主角的资源边界被迫公·0326",
+      "type": "交易",
+      "core": "本篇主冲突围绕基地异常展开；本章处于交易换证阶段，主角用一次看似亏本的交易试探幕后买家，却遇到对方只提供真假各半的证据。他选择让交易失败得足够像意外，因此主角的资源边界被迫公开一角；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "让交易失败得足够像意外",
+      "causal_result": "主角的资源边界被迫公开一角；后续必须处理：下一次交易地点被改到了他的安全屋附近。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地基地异常带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在对方只提供真假各半的证据下做出选择：让交易失败得足够像意外。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角的资源边界被迫公开一角；章末留下具体压力：下一次交易地点被改到了他的安全屋附近。"
+        }
+      ],
+      "hook": "下一次交易地点被改到了他的安全屋附近",
+      "word_target": "2200-3000",
+      "tension_target": 7,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 26,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 327,
+      "title": "监控拍到狱卒·交易换证·把两方都不愿承认的旧·确认某个阵营正在利用·0327",
+      "type": "交易",
+      "core": "本篇主冲突围绕监控拍到狱卒展开；本章处于交易换证阶段，主角把两方都不愿承认的旧账摆上桌，却遇到对方只提供真假各半的证据。他选择让交易失败得足够像意外，因此确认某个阵营正在利用旧线索钓人；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "让交易失败得足够像意外",
+      "causal_result": "确认某个阵营正在利用旧线索钓人；后续必须处理：收据上的签名与十年前的死者一致。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地监控拍到狱卒带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在对方只提供真假各半的证据下做出选择：让交易失败得足够像意外。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是确认某个阵营正在利用旧线索钓人；章末留下具体压力：收据上的签名与十年前的死者一致。"
+        }
+      ],
+      "hook": "收据上的签名与十年前的死者一致",
+      "word_target": "2200-3000",
+      "tension_target": 8,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 27,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 328,
+      "title": "前哨站渗透·交易换证·拿一项有限资源换取被·确认某个阵营正在利用·0328",
+      "type": "交易",
+      "core": "本篇主冲突围绕前哨站渗透展开；本章处于交易换证阶段，主角拿一项有限资源换取被封存的情报，却遇到对方只提供真假各半的证据。他选择接受不完整情报，但把验证成本留在自己手里，因此确认某个阵营正在利用旧线索钓人；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "接受不完整情报，但把验证成本留在自己手里",
+      "causal_result": "确认某个阵营正在利用旧线索钓人；后续必须处理：下一次交易地点被改到了他的安全屋附近。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地前哨站渗透带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在对方只提供真假各半的证据下做出选择：接受不完整情报，但把验证成本留在自己手里。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是确认某个阵营正在利用旧线索钓人；章末留下具体压力：下一次交易地点被改到了他的安全屋附近。"
+        }
+      ],
+      "hook": "下一次交易地点被改到了他的安全屋附近",
+      "word_target": "2200-3000",
+      "tension_target": 9,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 28,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 329,
+      "title": "记忆缺口·交易换证·用一次看似亏本的交易·得到线索·0329",
+      "type": "交易",
+      "core": "本篇主冲突围绕记忆缺口展开；本章处于交易换证阶段，主角用一次看似亏本的交易试探幕后买家，却遇到交易条件里藏着身份绑定。他选择接受不完整情报，但把验证成本留在自己手里，因此得到线索，同时背上一笔必须偿还的代价；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "接受不完整情报，但把验证成本留在自己手里",
+      "causal_result": "得到线索，同时背上一笔必须偿还的代价；后续必须处理：收据上的签名与十年前的死者一致。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地记忆缺口带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在交易条件里藏着身份绑定下做出选择：接受不完整情报，但把验证成本留在自己手里。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是得到线索，同时背上一笔必须偿还的代价；章末留下具体压力：收据上的签名与十年前的死者一致。"
+        }
+      ],
+      "hook": "收据上的签名与十年前的死者一致",
+      "word_target": "2200-3000",
+      "tension_target": 6,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 29,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 330,
+      "title": "基地异常·交易换证·把两方都不愿承认的旧·得到线索·0330",
+      "type": "交易",
+      "core": "本篇主冲突围绕基地异常展开；本章处于交易换证阶段，主角把两方都不愿承认的旧账摆上桌，却遇到交易条件里藏着身份绑定。他选择接受不完整情报，但把验证成本留在自己手里，因此得到线索，同时背上一笔必须偿还的代价；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "接受不完整情报，但把验证成本留在自己手里",
+      "causal_result": "得到线索，同时背上一笔必须偿还的代价；后续必须处理：下一次交易地点被改到了他的安全屋附近。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地基地异常带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在交易条件里藏着身份绑定下做出选择：接受不完整情报，但把验证成本留在自己手里。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是得到线索，同时背上一笔必须偿还的代价；章末留下具体压力：下一次交易地点被改到了他的安全屋附近。"
+        }
+      ],
+      "hook": "下一次交易地点被改到了他的安全屋附近",
+      "word_target": "2200-3000",
+      "tension_target": 7,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 30,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 331,
+      "title": "监控拍到狱卒·关系错位·让一个临时盟友替自己·个人问题被升级成阵营·0331",
+      "type": "人物冲突",
+      "core": "本篇主冲突围绕监控拍到狱卒展开；本章处于关系错位阶段，主角让一个临时盟友替自己做出错误选择，却遇到盟友知道的事实比主角更多。他选择承认自己也可能记错，换取一次坦白，因此个人问题被升级成阵营问题；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "承认自己也可能记错，换取一次坦白",
+      "causal_result": "个人问题被升级成阵营问题；后续必须处理：盟友临走前留下了主角自己的字迹。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地监控拍到狱卒带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在盟友知道的事实比主角更多下做出选择：承认自己也可能记错，换取一次坦白。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是个人问题被升级成阵营问题；章末留下具体压力：盟友临走前留下了主角自己的字迹。"
+        }
+      ],
+      "hook": "盟友临走前留下了主角自己的字迹",
+      "word_target": "2200-3000",
+      "tension_target": 8,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 31,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 332,
+      "title": "前哨站渗透·关系错位·把本该私下解决的分歧·个人问题被升级成阵营·0332",
+      "type": "人物冲突",
+      "core": "本篇主冲突围绕前哨站渗透展开；本章处于关系错位阶段，主角把本该私下解决的分歧推到公开场合，却遇到对方的善意本身带着任务目的。他选择承认自己也可能记错，换取一次坦白，因此个人问题被升级成阵营问题；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "承认自己也可能记错，换取一次坦白",
+      "causal_result": "个人问题被升级成阵营问题；后续必须处理：下一章必须在信任和行动速度间二选一。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地前哨站渗透带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在对方的善意本身带着任务目的下做出选择：承认自己也可能记错，换取一次坦白。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是个人问题被升级成阵营问题；章末留下具体压力：下一章必须在信任和行动速度间二选一。"
+        }
+      ],
+      "hook": "下一章必须在信任和行动速度间二选一",
+      "word_target": "2200-3000",
+      "tension_target": 9,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 32,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 333,
+      "title": "记忆缺口·关系错位·核对同伴口中的旧记忆·主角获得一个不可靠但·0333",
+      "type": "人物冲突",
+      "core": "本篇主冲突围绕记忆缺口展开；本章处于关系错位阶段，主角核对同伴口中的旧记忆，却遇到对方的善意本身带着任务目的。他选择切断关系，但保留可回头的证据，因此主角获得一个不可靠但关键的证人；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "切断关系，但保留可回头的证据",
+      "causal_result": "主角获得一个不可靠但关键的证人；后续必须处理：盟友临走前留下了主角自己的字迹。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地记忆缺口带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在对方的善意本身带着任务目的下做出选择：切断关系，但保留可回头的证据。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角获得一个不可靠但关键的证人；章末留下具体压力：盟友临走前留下了主角自己的字迹。"
+        }
+      ],
+      "hook": "盟友临走前留下了主角自己的字迹",
+      "word_target": "2200-3000",
+      "tension_target": 6,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 33,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 334,
+      "title": "基地异常·关系错位·让一个临时盟友替自己·关系没有立刻破裂·0334",
+      "type": "人物冲突",
+      "core": "本篇主冲突围绕基地异常展开；本章处于关系错位阶段，主角让一个临时盟友替自己做出错误选择，却遇到对方的善意本身带着任务目的。他选择切断关系，但保留可回头的证据，因此关系没有立刻破裂，却产生了不可逆的裂缝；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "切断关系，但保留可回头的证据",
+      "causal_result": "关系没有立刻破裂，却产生了不可逆的裂缝；后续必须处理：下一章必须在信任和行动速度间二选一。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地基地异常带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在对方的善意本身带着任务目的下做出选择：切断关系，但保留可回头的证据。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是关系没有立刻破裂，却产生了不可逆的裂缝；章末留下具体压力：下一章必须在信任和行动速度间二选一。"
+        }
+      ],
+      "hook": "下一章必须在信任和行动速度间二选一",
+      "word_target": "2200-3000",
+      "tension_target": 7,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 34,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 335,
+      "title": "监控拍到狱卒·关系错位·把本该私下解决的分歧·关系没有立刻破裂·0335",
+      "type": "人物冲突",
+      "core": "本篇主冲突围绕监控拍到狱卒展开；本章处于关系错位阶段，主角把本该私下解决的分歧推到公开场合，却遇到一段记忆出现两个互相冲突的版本。他选择切断关系，但保留可回头的证据，因此关系没有立刻破裂，却产生了不可逆的裂缝；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "切断关系，但保留可回头的证据",
+      "causal_result": "关系没有立刻破裂，却产生了不可逆的裂缝；后续必须处理：同一个人被两种称呼同时追捕。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地监控拍到狱卒带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在一段记忆出现两个互相冲突的版本下做出选择：切断关系，但保留可回头的证据。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是关系没有立刻破裂，却产生了不可逆的裂缝；章末留下具体压力：同一个人被两种称呼同时追捕。"
+        }
+      ],
+      "hook": "同一个人被两种称呼同时追捕",
+      "word_target": "2200-3000",
+      "tension_target": 8,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 35,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 336,
+      "title": "前哨站渗透·关系错位·核对同伴口中的旧记忆·个人问题被升级成阵营·0336",
+      "type": "人物冲突",
+      "core": "本篇主冲突围绕前哨站渗透展开；本章处于关系错位阶段，主角核对同伴口中的旧记忆，却遇到一段记忆出现两个互相冲突的版本。他选择不揭穿对方，先观察他会保护什么，因此个人问题被升级成阵营问题；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "不揭穿对方，先观察他会保护什么",
+      "causal_result": "个人问题被升级成阵营问题；后续必须处理：下一章必须在信任和行动速度间二选一。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地前哨站渗透带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在一段记忆出现两个互相冲突的版本下做出选择：不揭穿对方，先观察他会保护什么。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是个人问题被升级成阵营问题；章末留下具体压力：下一章必须在信任和行动速度间二选一。"
+        }
+      ],
+      "hook": "下一章必须在信任和行动速度间二选一",
+      "word_target": "2200-3000",
+      "tension_target": 9,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 36,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 337,
+      "title": "记忆缺口·关系错位·让一个临时盟友替自己·个人问题被升级成阵营·0337",
+      "type": "人物冲突",
+      "core": "本篇主冲突围绕记忆缺口展开；本章处于关系错位阶段，主角让一个临时盟友替自己做出错误选择，却遇到一段记忆出现两个互相冲突的版本。他选择不揭穿对方，先观察他会保护什么，因此个人问题被升级成阵营问题；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "不揭穿对方，先观察他会保护什么",
+      "causal_result": "个人问题被升级成阵营问题；后续必须处理：同一个人被两种称呼同时追捕。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地记忆缺口带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在一段记忆出现两个互相冲突的版本下做出选择：不揭穿对方，先观察他会保护什么。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是个人问题被升级成阵营问题；章末留下具体压力：同一个人被两种称呼同时追捕。"
+        }
+      ],
+      "hook": "同一个人被两种称呼同时追捕",
+      "word_target": "2200-3000",
+      "tension_target": 6,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 37,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 338,
+      "title": "基地异常·关系错位·把本该私下解决的分歧·主角获得一个不可靠但·0338",
+      "type": "人物冲突",
+      "core": "本篇主冲突围绕基地异常展开；本章处于关系错位阶段，主角把本该私下解决的分歧推到公开场合，却遇到盟友知道的事实比主角更多。他选择承认自己也可能记错，换取一次坦白，因此主角获得一个不可靠但关键的证人；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "承认自己也可能记错，换取一次坦白",
+      "causal_result": "主角获得一个不可靠但关键的证人；后续必须处理：下一章必须在信任和行动速度间二选一。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地基地异常带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在盟友知道的事实比主角更多下做出选择：承认自己也可能记错，换取一次坦白。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角获得一个不可靠但关键的证人；章末留下具体压力：下一章必须在信任和行动速度间二选一。"
+        }
+      ],
+      "hook": "下一章必须在信任和行动速度间二选一",
+      "word_target": "2200-3000",
+      "tension_target": 7,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 38,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 339,
+      "title": "监控拍到狱卒·关系错位·核对同伴口中的旧记忆·主角获得一个不可靠但·0339",
+      "type": "人物冲突",
+      "core": "本篇主冲突围绕监控拍到狱卒展开；本章处于关系错位阶段，主角核对同伴口中的旧记忆，却遇到盟友知道的事实比主角更多。他选择承认自己也可能记错，换取一次坦白，因此主角获得一个不可靠但关键的证人；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "承认自己也可能记错，换取一次坦白",
+      "causal_result": "主角获得一个不可靠但关键的证人；后续必须处理：同一个人被两种称呼同时追捕。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地监控拍到狱卒带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在盟友知道的事实比主角更多下做出选择：承认自己也可能记错，换取一次坦白。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角获得一个不可靠但关键的证人；章末留下具体压力：同一个人被两种称呼同时追捕。"
+        }
+      ],
+      "hook": "同一个人被两种称呼同时追捕",
+      "word_target": "2200-3000",
+      "tension_target": 8,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 39,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 340,
+      "title": "前哨站渗透·关系错位·让一个临时盟友替自己·关系没有立刻破裂·0340",
+      "type": "人物冲突",
+      "core": "本篇主冲突围绕前哨站渗透展开；本章处于关系错位阶段，主角让一个临时盟友替自己做出错误选择，却遇到盟友知道的事实比主角更多。他选择承认自己也可能记错，换取一次坦白，因此关系没有立刻破裂，却产生了不可逆的裂缝；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "承认自己也可能记错，换取一次坦白",
+      "causal_result": "关系没有立刻破裂，却产生了不可逆的裂缝；后续必须处理：下一章必须在信任和行动速度间二选一。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地前哨站渗透带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在盟友知道的事实比主角更多下做出选择：承认自己也可能记错，换取一次坦白。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是关系没有立刻破裂，却产生了不可逆的裂缝；章末留下具体压力：下一章必须在信任和行动速度间二选一。"
+        }
+      ],
+      "hook": "下一章必须在信任和行动速度间二选一",
+      "word_target": "2200-3000",
+      "tension_target": 9,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 40,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 341,
+      "title": "记忆缺口·反制设局·利用一条旧规矩反过来·两条敌对线索被迫在同·0341",
+      "type": "冲突",
+      "core": "本篇主冲突围绕记忆缺口展开；本章处于反制设局阶段，主角利用一条旧规矩反过来锁死执行者，却遇到真正的幕后人没有出现在现场。他选择把自己的真实意图再往后藏一层，因此两条敌对线索被迫在同一事件上留下指纹；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "把自己的真实意图再往后藏一层",
+      "causal_result": "两条敌对线索被迫在同一事件上留下指纹；后续必须处理：有人提前替他完成了撤退。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地记忆缺口带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在真正的幕后人没有出现在现场下做出选择：把自己的真实意图再往后藏一层。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是两条敌对线索被迫在同一事件上留下指纹；章末留下具体压力：有人提前替他完成了撤退。"
+        }
+      ],
+      "hook": "有人提前替他完成了撤退",
+      "word_target": "2200-3000",
+      "tension_target": 6,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 41,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 342,
+      "title": "基地异常·反制设局·把两支互不信任的队伍·两条敌对线索被迫在同·0342",
+      "type": "冲突",
+      "core": "本篇主冲突围绕基地异常展开；本章处于反制设局阶段，主角把两支互不信任的队伍引到同一条证据线上，却遇到真正的幕后人没有出现在现场。他选择把自己的真实意图再往后藏一层，因此两条敌对线索被迫在同一事件上留下指纹；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "把自己的真实意图再往后藏一层",
+      "causal_result": "两条敌对线索被迫在同一事件上留下指纹；后续必须处理：敌人临死前喊出的称呼指向更早的章节。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地基地异常带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在真正的幕后人没有出现在现场下做出选择：把自己的真实意图再往后藏一层。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是两条敌对线索被迫在同一事件上留下指纹；章末留下具体压力：敌人临死前喊出的称呼指向更早的章节。"
+        }
+      ],
+      "hook": "敌人临死前喊出的称呼指向更早的章节",
+      "word_target": "2200-3000",
+      "tension_target": 7,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 42,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 343,
+      "title": "监控拍到狱卒·反制设局·故意让敌人以为自己走·主角赢下现场·0343",
+      "type": "冲突",
+      "core": "本篇主冲突围绕监控拍到狱卒展开；本章处于反制设局阶段，主角故意让敌人以为自己走进了陷阱，却遇到真正的幕后人没有出现在现场。他选择舍弃预设战果，先保住能继续追查的人和证据，因此主角赢下现场，但失去一项长期资源；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "舍弃预设战果，先保住能继续追查的人和证据",
+      "causal_result": "主角赢下现场，但失去一项长期资源；后续必须处理：有人提前替他完成了撤退。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地监控拍到狱卒带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在真正的幕后人没有出现在现场下做出选择：舍弃预设战果，先保住能继续追查的人和证据。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角赢下现场，但失去一项长期资源；章末留下具体压力：有人提前替他完成了撤退。"
+        }
+      ],
+      "hook": "有人提前替他完成了撤退",
+      "word_target": "2200-3000",
+      "tension_target": 8,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 43,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 344,
+      "title": "前哨站渗透·反制设局·利用一条旧规矩反过来·主角赢下现场·0344",
+      "type": "冲突",
+      "core": "本篇主冲突围绕前哨站渗透展开；本章处于反制设局阶段，主角利用一条旧规矩反过来锁死执行者，却遇到计划中唯一的安全出口被提前封死。他选择舍弃预设战果，先保住能继续追查的人和证据，因此主角赢下现场，但失去一项长期资源；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "舍弃预设战果，先保住能继续追查的人和证据",
+      "causal_result": "主角赢下现场，但失去一项长期资源；后续必须处理：敌人临死前喊出的称呼指向更早的章节。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地前哨站渗透带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在计划中唯一的安全出口被提前封死下做出选择：舍弃预设战果，先保住能继续追查的人和证据。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角赢下现场，但失去一项长期资源；章末留下具体压力：敌人临死前喊出的称呼指向更早的章节。"
+        }
+      ],
+      "hook": "敌人临死前喊出的称呼指向更早的章节",
+      "word_target": "2200-3000",
+      "tension_target": 9,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 44,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 345,
+      "title": "记忆缺口·反制设局·把两支互不信任的队伍·敌人受损却没有暴露全·0345",
+      "type": "冲突",
+      "core": "本篇主冲突围绕记忆缺口展开；本章处于反制设局阶段，主角把两支互不信任的队伍引到同一条证据线上，却遇到计划中唯一的安全出口被提前封死。他选择舍弃预设战果，先保住能继续追查的人和证据，因此敌人受损却没有暴露全部底牌；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "舍弃预设战果，先保住能继续追查的人和证据",
+      "causal_result": "敌人受损却没有暴露全部底牌；后续必须处理：有人提前替他完成了撤退。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地记忆缺口带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在计划中唯一的安全出口被提前封死下做出选择：舍弃预设战果，先保住能继续追查的人和证据。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是敌人受损却没有暴露全部底牌；章末留下具体压力：有人提前替他完成了撤退。"
+        }
+      ],
+      "hook": "有人提前替他完成了撤退",
+      "word_target": "2200-3000",
+      "tension_target": 6,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 45,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 346,
+      "title": "基地异常·反制设局·故意让敌人以为自己走·敌人受损却没有暴露全·0346",
+      "type": "冲突",
+      "core": "本篇主冲突围绕基地异常展开；本章处于反制设局阶段，主角故意让敌人以为自己走进了陷阱，却遇到计划中唯一的安全出口被提前封死。他选择用一具马甲承担损失，保留核心目的，因此敌人受损却没有暴露全部底牌；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "用一具马甲承担损失，保留核心目的",
+      "causal_result": "敌人受损却没有暴露全部底牌；后续必须处理：现场留下的不是敌人的标记，而是主角的旧标记。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地基地异常带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在计划中唯一的安全出口被提前封死下做出选择：用一具马甲承担损失，保留核心目的。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是敌人受损却没有暴露全部底牌；章末留下具体压力：现场留下的不是敌人的标记，而是主角的旧标记。"
+        }
+      ],
+      "hook": "现场留下的不是敌人的标记，而是主角的旧标记",
+      "word_target": "2200-3000",
+      "tension_target": 7,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 46,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 347,
+      "title": "监控拍到狱卒·反制设局·利用一条旧规矩反过来·两条敌对线索被迫在同·0347",
+      "type": "冲突",
+      "core": "本篇主冲突围绕监控拍到狱卒展开；本章处于反制设局阶段，主角利用一条旧规矩反过来锁死执行者，却遇到敌人的应变比预估更快。他选择用一具马甲承担损失，保留核心目的，因此两条敌对线索被迫在同一事件上留下指纹；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "用一具马甲承担损失，保留核心目的",
+      "causal_result": "两条敌对线索被迫在同一事件上留下指纹；后续必须处理：有人提前替他完成了撤退。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地监控拍到狱卒带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在敌人的应变比预估更快下做出选择：用一具马甲承担损失，保留核心目的。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是两条敌对线索被迫在同一事件上留下指纹；章末留下具体压力：有人提前替他完成了撤退。"
+        }
+      ],
+      "hook": "有人提前替他完成了撤退",
+      "word_target": "2200-3000",
+      "tension_target": 8,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 47,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 348,
+      "title": "前哨站渗透·反制设局·把两支互不信任的队伍·主角赢下现场·0348",
+      "type": "冲突",
+      "core": "本篇主冲突围绕前哨站渗透展开；本章处于反制设局阶段，主角把两支互不信任的队伍引到同一条证据线上，却遇到敌人的应变比预估更快。他选择把自己的真实意图再往后藏一层，因此主角赢下现场，但失去一项长期资源；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "把自己的真实意图再往后藏一层",
+      "causal_result": "主角赢下现场，但失去一项长期资源；后续必须处理：现场留下的不是敌人的标记，而是主角的旧标记。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地前哨站渗透带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在敌人的应变比预估更快下做出选择：把自己的真实意图再往后藏一层。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角赢下现场，但失去一项长期资源；章末留下具体压力：现场留下的不是敌人的标记，而是主角的旧标记。"
+        }
+      ],
+      "hook": "现场留下的不是敌人的标记，而是主角的旧标记",
+      "word_target": "2200-3000",
+      "tension_target": 9,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 48,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 349,
+      "title": "记忆缺口·反制设局·故意让敌人以为自己走·主角赢下现场·0349",
+      "type": "冲突",
+      "core": "本篇主冲突围绕记忆缺口展开；本章处于反制设局阶段，主角故意让敌人以为自己走进了陷阱，却遇到敌人的应变比预估更快。他选择把自己的真实意图再往后藏一层，因此主角赢下现场，但失去一项长期资源；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "把自己的真实意图再往后藏一层",
+      "causal_result": "主角赢下现场，但失去一项长期资源；后续必须处理：有人提前替他完成了撤退。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地记忆缺口带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在敌人的应变比预估更快下做出选择：把自己的真实意图再往后藏一层。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是主角赢下现场，但失去一项长期资源；章末留下具体压力：有人提前替他完成了撤退。"
+        }
+      ],
+      "hook": "有人提前替他完成了撤退",
+      "word_target": "2200-3000",
+      "tension_target": 6,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 49,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    },
+    {
+      "chapter": 350,
+      "title": "基地异常·反制设局·利用一条旧规矩反过来·敌人受损却没有暴露全·0350",
+      "type": "冲突",
+      "core": "本篇主冲突围绕基地异常展开；本章处于反制设局阶段，主角利用一条旧规矩反过来锁死执行者，却遇到真正的幕后人没有出现在现场。他选择把自己的真实意图再往后藏一层，因此敌人受损却没有暴露全部底牌；这一步把第四篇：圣骸与死兵从局部问题推进到下一层。",
+      "character_choice": "把自己的真实意图再往后藏一层",
+      "causal_result": "敌人受损却没有暴露全部底牌；后续必须处理：现场留下的不是敌人的标记，而是主角的旧标记。",
+      "scenes": [
+        {
+          "scene": 1,
+          "type": "承接",
+          "content_hint": "从上一章的实际后果切入，落地基地异常带来的新限制。"
+        },
+        {
+          "scene": 2,
+          "type": "选择",
+          "content_hint": "主角在真正的幕后人没有出现在现场下做出选择：把自己的真实意图再往后藏一层。"
+        },
+        {
+          "scene": 3,
+          "type": "结果/钩子",
+          "content_hint": "结果是敌人受损却没有暴露全部底牌；章末留下具体压力：现场留下的不是敌人的标记，而是主角的旧标记。"
+        }
+      ],
+      "hook": "现场留下的不是敌人的标记，而是主角的旧标记",
+      "word_target": "2200-3000",
+      "tension_target": 7,
+      "volume_number": 2,
+      "volume_title": "第二卷：风声",
+      "part_number": 4,
+      "part_title": "第四篇：圣骸与死兵",
+      "chapter_in_part": 50,
+      "part_range": [
+        301,
+        400
+      ],
+      "location": "烬城→城外废土边缘",
+      "power_span": "D级",
+      "key_tropes": [
+        "前哨站渗透",
+        "记忆缺口",
+        "基地异常",
+        "监控拍到狱卒"
+      ],
+      "climax_chapter": 395,
+      "main_conflict": "灰烬军团前哨站调查（不死士兵传闻）；主角记录到记忆缺口——丢的正好是与徽章相关的部分（第一次警觉：记忆在被人动）；基地休眠舱被动过，装监控拍到守墓人在舱前记录数据。卷末钩子立住。",
+      "thread_obligations": [],
+      "planning_flags": [
+        "requires_causal_result",
+        "requires_unique_title",
+        "do_not_reveal_future_answer"
+      ],
+      "source": "generated_from_volume_part_skeleton"
+    }
+  ]
+}

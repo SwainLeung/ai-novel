@@ -21,6 +21,13 @@ import subprocess
 import re
 from datetime import datetime
 
+# Windows PowerShell commonly exposes a GBK-backed stream.  The integration
+# test reports checkmarks and Chinese diagnostics, so make its own terminal
+# output UTF-8 capable instead of failing before the real test result prints.
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(SCRIPT_DIR)
 PROJECT_DIR = os.path.dirname(BASE_DIR)
@@ -259,6 +266,8 @@ def run_pipeline(num_chapters=5):
             cwd=BASE_DIR,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=30
         )
         if result.returncode == 0:
@@ -292,6 +301,8 @@ def run_pipeline(num_chapters=5):
             cwd=BASE_DIR,
             capture_output=True,
             text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=30
         )
         # 只报告有问题的章节
@@ -313,6 +324,8 @@ def run_pipeline(num_chapters=5):
         cwd=BASE_DIR,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=60
     )
     print(result.stdout)
@@ -327,6 +340,8 @@ def run_pipeline(num_chapters=5):
         cwd=BASE_DIR,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=60
     )
     print(result.stdout)

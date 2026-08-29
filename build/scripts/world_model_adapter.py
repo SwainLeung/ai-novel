@@ -18,13 +18,31 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 
+from entity_outline_contract import build_plan_context as build_entity_plan_context
+from project_context import resolve_context
 
+
+CONTEXT = resolve_context()
 SCRIPT_DIR = Path(__file__).resolve().parent
-BUILD_DIR = SCRIPT_DIR.parent
-PROJECT_ROOT = BUILD_DIR.parent
-MODEL_DIR = BUILD_DIR / "world_model"
-MODEL_PATH = MODEL_DIR / "world_model.json"
-MANIFEST_DIR = BUILD_DIR / "workspace" / "context_manifests"
+PROJECT_ROOT = CONTEXT.project_root
+BUILD_DIR = CONTEXT.project_root / "build" if CONTEXT.layout == "legacy-root" else CONTEXT.project_root
+MODEL_PATH = CONTEXT.world_model_file
+MANIFEST_DIR = CONTEXT.context_manifests_dir
+
+
+def configure_context(project_id=None, project_root=None):
+    global CONTEXT, PROJECT_ROOT, BUILD_DIR, MODEL_PATH, MANIFEST_DIR
+    CONTEXT = resolve_context(project_id, project_root=project_root)
+    os.environ["NOVEL_PROJECT_ID"] = CONTEXT.project_id
+    os.environ["NOVEL_PROJECT_ROOT"] = str(CONTEXT.project_root)
+    PROJECT_ROOT = CONTEXT.project_root
+    BUILD_DIR = CONTEXT.project_root / "build" if CONTEXT.layout == "legacy-root" else CONTEXT.project_root
+    MODEL_PATH = CONTEXT.world_model_file
+    MANIFEST_DIR = CONTEXT.context_manifests_dir
+
+
+def current_context():
+    return CONTEXT
 
 
 def _read_json(path: Path, default: Any) -> Any:
@@ -92,8 +110,9 @@ def _previous_state(existing: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
     return {item.get("id"): item for item in items if item.get("id")}
 
 
-def normalize_project(project_root: Path = PROJECT_ROOT, existing: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+def normalize_project(project_root: Optional[Path] = None, existing: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """从现有项目数据构建统一模型，并保留已有人工状态。"""
+    project_root = project_root or CONTEXT.project_root
     existing = existing or {}
     state = _previous_state(existing)
     model = _new_model()
@@ -132,11 +151,11 @@ def normalize_project(project_root: Path = PROJECT_ROOT, existing: Optional[Dict
             "source": source,
         })
 
-    world_path = project_root / "build" / "dict" / "world.json"
-    chars_path = project_root / "build" / "dict" / "characters.json"
-    threads_path = project_root / "build" / "pages" / "plot-threads.json"
-    timeline_path = project_root / "build" / "canon" / "events" / "timeline.json"
-    foreshadow_path = project_root / "build" / "memory" / "longterm" / "foreshadowing.json"
+    world_path = CONTEXT.world_file
+    chars_path = CONTEXT.characters_file
+    threads_path = CONTEXT.thread_file
+    timeline_path = project_root / "build" / "canon" / "events" / "timeline.json" if CONTEXT.layout == "legacy-root" else project_root / "canon" / "events" / "timeline.json"
+    foreshadow_path = CONTEXT.memory_dir / "longterm" / "foreshadowing.json"
 
     world = _read_json(world_path, {})
     characters = _read_json(chars_path, {})
@@ -182,6 +201,32 @@ def normalize_project(project_root: Path = PROJECT_ROOT, existing: Optional[Dict
                            attributes={**character, "role_group": role}, source="build/dict/characters.json")
             character_ids[character["name"]] = cid or ""
 
+    for character in _as_list(characters.get("key_characters")):
+        if not isinstance(character, dict) or not character.get("name"):
+            continue
+        cid = add_item(
+            "entities",
+            "character",
+            character["name"],
+            character.get("personality", character.get("role", "")),
+            aliases=[character.get("codename", "")],
+            attributes=character,
+            source="build/dict/characters.json",
+        )
+        character_ids[character["name"]] = cid or ""
+
+    for representative in _as_list(characters.get("faction_representatives")):
+        if not isinstance(representative, dict) or not representative.get("name"):
+            continue
+        add_item(
+            "entities",
+            "character",
+            representative["name"],
+            representative.get("personality", representative.get("role", "")),
+            attributes=representative,
+            source="build/dict/characters.json",
+        )
+
     thread_ids: Dict[str, str] = {}
     for thread in threads:
         if not isinstance(thread, dict):
@@ -218,13 +263,15 @@ def normalize_project(project_root: Path = PROJECT_ROOT, existing: Optional[Dict
     return model
 
 
-def load_model(path: Path = MODEL_PATH) -> Dict[str, Any]:
+def load_model(path: Optional[Path] = None) -> Dict[str, Any]:
+    path = path or MODEL_PATH
     if path.exists():
         return _read_json(path, normalize_project())
     return normalize_project()
 
 
-def sync_model(path: Path = MODEL_PATH) -> Dict[str, Any]:
+def sync_model(path: Optional[Path] = None) -> Dict[str, Any]:
+    path = path or MODEL_PATH
     existing = _read_json(path, {}) if path.exists() else {}
     model = normalize_project(existing=existing)
     _write_json(path, model)
@@ -232,7 +279,8 @@ def sync_model(path: Path = MODEL_PATH) -> Dict[str, Any]:
 
 
 def update_state(item_id: str, status: Optional[str] = None, visibility: Optional[str] = None,
-                 path: Path = MODEL_PATH) -> Dict[str, Any]:
+                 path: Optional[Path] = None) -> Dict[str, Any]:
+    path = path or MODEL_PATH
     model = load_model(path)
     allowed_status = {"draft", "confirmed", "rejected"}
     allowed_visibility = {"active", "reference", "hidden"}
@@ -258,7 +306,7 @@ def _terms(item: Dict[str, Any]) -> List[str]:
 def build_context_manifest(chapter: int, body: Optional[str] = None, model: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     model = model or load_model()
     if body is None:
-        chapter_path = BUILD_DIR / "content" / "chapters" / f"ch{chapter:03d}.nwd"
+        chapter_path = CONTEXT.chapters_dir / f"ch{chapter:03d}.nwd"
         body = _extract_body(chapter_path.read_text(encoding="utf-8")) if chapter_path.exists() else ""
     text = body.lower()
     writer_context: List[Dict[str, Any]] = []
@@ -298,10 +346,20 @@ def build_context_manifest(chapter: int, body: Optional[str] = None, model: Opti
     }
 
 
-def write_context_manifest(chapter: int, path: Path = MODEL_PATH) -> Dict[str, Any]:
+def build_plan_context(chapter: int, plan: Dict[str, Any],
+                       model: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """把章节粗纲的实体边界投影到 World Model，而不是只按正文关键词检索。"""
+    model = model or load_model()
+    row = dict(plan or {})
+    row["chapter"] = chapter
+    return build_entity_plan_context(row, model)
+
+
+def write_context_manifest(chapter: int, path: Optional[Path] = None) -> Dict[str, Any]:
+    path = path or MODEL_PATH
     model = load_model(path)
     manifest = build_context_manifest(chapter, model=model)
-    output = MANIFEST_DIR / f"ch{chapter:03d}_context.json"
+    output = CONTEXT.context_manifest_file(chapter)
     _write_json(output, manifest)
     return manifest
 
@@ -314,7 +372,11 @@ def main() -> None:
     parser.add_argument("--status", choices=["draft", "confirmed", "rejected"])
     parser.add_argument("--visibility", choices=["active", "reference", "hidden"])
     parser.add_argument("--json", action="store_true", help="输出 JSON")
+    parser.add_argument("--project-id")
+    parser.add_argument("--project-root", type=Path)
     args = parser.parse_args()
+
+    configure_context(args.project_id, args.project_root)
 
     if args.sync:
         result = sync_model()

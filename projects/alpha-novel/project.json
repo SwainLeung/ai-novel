@@ -1,0 +1,39 @@
+{
+  "schema_version": "project-profile-v1",
+  "project_id": "alpha-novel",
+  "title": "Alpha Title",
+  "display_name": "Alpha",
+  "genre": "都市悬疑",
+  "theme": "身份与代价",
+  "style_profile": {
+    "voice": "",
+    "pacing": "",
+    "sentence_texture": "",
+    "dialogue_ratio": "",
+    "taboos": [],
+    "signature_motifs": []
+  },
+  "pipeline_contract": {
+    "canon_fields": [
+      "core",
+      "character_choice",
+      "causal_result",
+      "thread_obligations"
+    ],
+    "style_fields": [
+      "voice",
+      "pacing",
+      "sentence_texture",
+      "dialogue_ratio",
+      "taboos"
+    ],
+    "output_fields": [
+      "chapters",
+      "plans",
+      "memory",
+      "reviews",
+      "exports",
+      "drafts"
+    ]
+  }
+}

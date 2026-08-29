@@ -1,0 +1,95 @@
+{
+  "version": "name-registry-v1",
+  "schema_version": "1.0.0",
+  "policy": {
+    "canonical_name_layers": ["canonical", "codename", "title", "alias", "slang", "phonetic_candidate"],
+    "entity_classes": ["protagonist", "supporting_character", "faction", "force", "location", "event"],
+    "one_active_canonical_name_per_entity": true,
+    "active_name_must_be_unique_across_entities": true,
+    "candidate_never_enters_canon_automatically": true,
+    "retirement_is_soft_delete": true,
+    "canonical_retirement_requires_replacement": true
+  },
+  "entities": [
+    {
+      "entity_id": "character_b1f4c6f9013b",
+      "entity_key": "character:季爽",
+      "entity_type": "character",
+      "entity_class": "protagonist",
+      "source": "build/dict/characters.json",
+      "status": "active",
+      "names": [
+        {"name_id":"name_character_b1f4c6f9013b_canonical","value":"季爽","layer":"canonical","status":"active","visibility":"public","source":"characters.json","registered_at":"2026-08-07"},
+        {"name_id":"name_character_b1f4c6f9013b_codename","value":"蚯蚓","layer":"codename","status":"active","visibility":"public","source":"characters.json","registered_at":"2026-08-07"},
+        {"name_id":"name_character_b1f4c6f9013b_designation","value":"一号实验体","layer":"title","status":"candidate","visibility":"hidden_until_reveal","source":"plot_canon","registered_at":"2026-08-28"}
+      ]
+    },
+    {
+      "entity_id": "character_81030a0be3aa",
+      "entity_key": "character:守墓人",
+      "entity_type": "character",
+      "entity_class": "supporting_character",
+      "source": "build/dict/characters.json",
+      "status": "active",
+      "names": [{"name_id":"name_character_81030a0be3aa_canonical","value":"守墓人","layer":"canonical","status":"active","visibility":"public","source":"characters.json","registered_at":"2026-08-07"}]
+    },
+    {
+      "entity_id": "character_5717c45eee85",
+      "entity_key": "character:屠夫",
+      "entity_type": "character",
+      "entity_class": "supporting_character",
+      "source": "build/dict/characters.json",
+      "status": "active",
+      "names": [{"name_id":"name_character_5717c45eee85_canonical","value":"屠夫","layer":"canonical","status":"active","visibility":"public","source":"characters.json","registered_at":"2026-08-07"}]
+    },
+    {
+      "entity_id": "character_a9e6c3b0bff6",
+      "entity_key": "character:老账本",
+      "entity_type": "character",
+      "entity_class": "supporting_character",
+      "source": "build/dict/characters.json",
+      "status": "active",
+      "names": [{"name_id":"name_character_a9e6c3b0bff6_canonical","value":"老账本","layer":"canonical","status":"active","visibility":"public","source":"characters.json","registered_at":"2026-08-07"}]
+    },
+    {
+      "entity_id": "character_f1aa903822b1",
+      "entity_key": "character:裁缝",
+      "entity_type": "character",
+      "entity_class": "supporting_character",
+      "source": "build/dict/characters.json",
+      "status": "active",
+      "names": [{"name_id":"name_character_f1aa903822b1_canonical","value":"裁缝","layer":"canonical","status":"active","visibility":"public","source":"characters.json","registered_at":"2026-08-07"}]
+    },
+    {
+      "entity_id": "character_549e9dbbbe69",
+      "entity_key": "character:信号",
+      "entity_type": "character",
+      "entity_class": "supporting_character",
+      "source": "build/dict/characters.json",
+      "status": "active",
+      "names": [{"name_id":"name_character_549e9dbbbe69_canonical","value":"信号","layer":"canonical","status":"active","visibility":"public","source":"characters.json","registered_at":"2026-08-07"}]
+    },
+    {
+      "entity_id": "character_88db467a138c",
+      "entity_key": "character:执棋者",
+      "entity_type": "character",
+      "entity_class": "supporting_character",
+      "source": "build/dict/characters.json",
+      "status": "active",
+      "names": [{"name_id":"name_character_88db467a138c_canonical","value":"执棋者","layer":"canonical","status":"active","visibility":"public","source":"characters.json","registered_at":"2026-08-07"}]
+    },
+    {"entity_id":"faction_9f338d520599","entity_key":"faction:荣光塔","entity_type":"faction","entity_class":"faction","source":"build/dict/world.json","status":"active","names":[{"name_id":"name_faction_9f338d520599_canonical","value":"荣光塔","layer":"canonical","status":"active","visibility":"public","source":"world.json","registered_at":"2026-08-07"}]},
+    {"entity_id":"faction_e5a9e5614c2b","entity_key":"faction:黎明教会","entity_type":"faction","entity_class":"faction","source":"build/dict/world.json","status":"active","names":[{"name_id":"name_faction_e5a9e5614c2b_canonical","value":"黎明教会","layer":"canonical","status":"active","visibility":"public","source":"world.json","registered_at":"2026-08-07"}]},
+    {"entity_id":"faction_d682aeaad604","entity_key":"faction:灰烬军团","entity_type":"faction","entity_class":"faction","source":"build/dict/world.json","status":"active","names":[{"name_id":"name_faction_d682aeaad604_canonical","value":"灰烬军团","layer":"canonical","status":"active","visibility":"public","source":"world.json","registered_at":"2026-08-07"}]},
+    {"entity_id":"faction_a392e2557e72","entity_key":"faction:守夜人公会","entity_type":"faction","entity_class":"faction","source":"build/dict/world.json","status":"active","names":[{"name_id":"name_faction_a392e2557e72_canonical","value":"守夜人公会","layer":"canonical","status":"active","visibility":"public","source":"world.json","registered_at":"2026-08-07"}]},
+    {"entity_id":"force_67076e5bab65","entity_key":"force:棋手组织","entity_type":"force","entity_class":"force","source":"build/dict/world.json","status":"active","names":[{"name_id":"name_force_67076e5bab65_canonical","value":"棋手组织","layer":"canonical","status":"active","visibility":"public","source":"world.json","registered_at":"2026-08-07"}]},
+    {"entity_id":"location_4c91bc22f9ce","entity_key":"location:烬城","entity_type":"location","entity_class":"location","source":"build/dict/world.json","status":"active","names":[{"name_id":"name_location_4c91bc22f9ce_canonical","value":"烬城","layer":"canonical","status":"active","visibility":"public","source":"world.json","registered_at":"2026-08-07"}]},
+    {"entity_id":"location_6b10799ed84c","entity_key":"location:基地","entity_type":"location","entity_class":"location","source":"build/dict/world.json","status":"active","names":[{"name_id":"name_location_6b10799ed84c_canonical","value":"基地","layer":"canonical","status":"active","visibility":"public","source":"world.json","registered_at":"2026-08-07"}]},
+    {"entity_id":"location_6dabdefb523c","entity_key":"location:殡葬公司","entity_type":"location","entity_class":"location","source":"build/dict/world.json","status":"active","names":[{"name_id":"name_location_6dabdefb523c_canonical","value":"殡葬公司","layer":"canonical","status":"active","visibility":"public","source":"world.json","registered_at":"2026-08-07"}]},
+    {"entity_id":"location_fc5add254be1","entity_key":"location:棋手组织主设施","entity_type":"location","entity_class":"location","source":"build/dict/world.json","status":"active","names":[{"name_id":"name_location_fc5add254be1_canonical","value":"棋手组织主设施","layer":"canonical","status":"active","visibility":"public","source":"world.json","registered_at":"2026-08-07"}]},
+    {"entity_id":"event_潮汐事件","entity_key":"event:潮汐事件","entity_type":"event","entity_class":"event","source":"build/dict/world.json","status":"active","names":[{"name_id":"name_event_tide_canonical","value":"潮汐事件","layer":"canonical","status":"active","visibility":"public","source":"world.json","registered_at":"2026-08-07"}]},
+    {"entity_id":"event_堡垒化","entity_key":"event:堡垒化","entity_type":"event","entity_class":"event","source":"build/dict/world.json","status":"active","names":[{"name_id":"name_event_fortress_canonical","value":"堡垒化","layer":"canonical","status":"active","visibility":"public","source":"world.json","registered_at":"2026-08-07"}]},
+    {"entity_id":"event_完美体计划","entity_key":"event:完美体计划","entity_type":"event","entity_class":"event","source":"build/dict/world.json","status":"active","names":[{"name_id":"name_event_perfectbody_canonical","value":"完美体计划","layer":"canonical","status":"active","visibility":"public","source":"world.json","registered_at":"2026-08-07"}]}
+  ],
+  "audit_log": []
+}

@@ -1,0 +1,111 @@
+{
+  "prose_scope": [
+    348,
+    500
+  ],
+  "present_count": 153,
+  "missing": [],
+  "word_failures": [],
+  "hook_failures": [],
+  "all_word_ok": true,
+  "all_opening_hooks": true,
+  "entity_contract_errors": 0,
+  "variation": {
+    "status": "pass",
+    "chapter_count": 153,
+    "max_consecutive_allowed": 3,
+    "min_distinct_expected": 2,
+    "errors": [],
+    "warnings": [],
+    "dimensions": {
+      "entry": {
+        "counts": {
+          "late_arrival": 53,
+          "mid_action": 49,
+          "object_anomaly": 51
+        },
+        "distinct_count": 3,
+        "max_consecutive": 3,
+        "max_consecutive_value": "mid_action",
+        "max_consecutive_range": [
+          366,
+          368
+        ]
+      },
+      "pressure": {
+        "counts": {
+          "protocol_shift": 43,
+          "resource_shortage": 58,
+          "wrong_witness": 52
+        },
+        "distinct_count": 3,
+        "max_consecutive": 3,
+        "max_consecutive_value": "protocol_shift",
+        "max_consecutive_range": [
+          348,
+          350
+        ]
+      },
+      "human_reaction": {
+        "counts": {
+          "controlled_misread": 54,
+          "defensive_joke": 52,
+          "habit_backfire": 47
+        },
+        "distinct_count": 3,
+        "max_consecutive": 3,
+        "max_consecutive_value": "habit_backfire",
+        "max_consecutive_range": [
+          361,
+          363
+        ]
+      },
+      "social_friction": {
+        "counts": {
+          "bad_timing": 54,
+          "credit_misfire": 49,
+          "polite_threat": 50
+        },
+        "distinct_count": 3,
+        "max_consecutive": 3,
+        "max_consecutive_value": "polite_threat",
+        "max_consecutive_range": [
+          350,
+          352
+        ]
+      },
+      "meme_transform": {
+        "counts": {
+          "meme_as_evidence": 49,
+          "misuse_then_reclaim": 48,
+          "world_slang": 56
+        },
+        "distinct_count": 3,
+        "max_consecutive": 3,
+        "max_consecutive_value": "meme_as_evidence",
+        "max_consecutive_range": [
+          352,
+          354
+        ]
+      },
+      "ending": {
+        "counts": {
+          "partial_win": 45,
+          "practical_pressure": 50,
+          "social_aftershock": 58
+        },
+        "distinct_count": 3,
+        "max_consecutive": 3,
+        "max_consecutive_value": "social_aftershock",
+        "max_consecutive_range": [
+          349,
+          351
+        ]
+      }
+    }
+  },
+  "docx_count": 308,
+  "docx_broken_count": 0,
+  "docx_broken": [],
+  "risk_over_25": 5
+}

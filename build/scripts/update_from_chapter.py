@@ -20,18 +20,39 @@ from datetime import datetime
 from pathlib import Path
 from copy import deepcopy
 
+from project_context import resolve_context
+from meme_continuity import suggest_meme_usage_candidates
+
 sys.stdout.reconfigure(encoding='utf-8')
 
 # ==================== 路径配置 ====================
 
-BASE_DIR = Path(__file__).parent.parent.parent  # D:\AI novel
-CHAPTERS_DIR = BASE_DIR / "build" / "content" / "chapters"
-MEMORY_BANK = BASE_DIR / "build" / "workspace" / "memory_bank.json"
-CHARACTERS_FILE = BASE_DIR / "build" / "dict" / "characters.json"
-PLOT_THREADS = BASE_DIR / "build" / "pages" / "plot-threads.json"
-ARC_OUTLINE = BASE_DIR / "build" / "pages" / "arc-outline.json"
-CANON_DIR = BASE_DIR / "build" / "canon"
-OUTPUT_STATS = BASE_DIR / "build" / "output" / "stats"
+CONTEXT = resolve_context()
+BASE_DIR = CONTEXT.project_root
+CHAPTERS_DIR = CONTEXT.chapters_dir
+MEMORY_BANK = CONTEXT.memory_bank_file
+CHARACTERS_FILE = CONTEXT.characters_file
+PLOT_THREADS = CONTEXT.thread_file
+ARC_OUTLINE = CONTEXT.arc_file
+CANON_DIR = CONTEXT.project_root / "canon"
+OUTPUT_STATS = CONTEXT.stats_dir
+
+
+def configure_context(project_id=None, project_root=None):
+    """Rebind all sync inputs/outputs to the selected novel project."""
+    global CONTEXT, BASE_DIR, CHAPTERS_DIR, MEMORY_BANK, CHARACTERS_FILE
+    global PLOT_THREADS, ARC_OUTLINE, CANON_DIR, OUTPUT_STATS
+    CONTEXT = resolve_context(project_id, project_root=project_root)
+    os.environ["NOVEL_PROJECT_ID"] = CONTEXT.project_id
+    os.environ["NOVEL_PROJECT_ROOT"] = str(CONTEXT.project_root)
+    BASE_DIR = CONTEXT.project_root
+    CHAPTERS_DIR = CONTEXT.chapters_dir
+    MEMORY_BANK = CONTEXT.memory_bank_file
+    CHARACTERS_FILE = CONTEXT.characters_file
+    PLOT_THREADS = CONTEXT.thread_file
+    ARC_OUTLINE = CONTEXT.arc_file
+    CANON_DIR = CONTEXT.project_root / "canon"
+    OUTPUT_STATS = CONTEXT.stats_dir
 
 # ==================== 中文模式匹配 ====================
 
@@ -415,6 +436,8 @@ def process_chapter(nwd_path, dry_run=False):
 
     # 质量统计
     stats = compute_quality_stats(chapter_num, chapter['body'], chapter['meta'])
+    meme_candidates = suggest_meme_usage_candidates(chapter_num, chapter['body'])
+    stats['meme_usage_candidates'] = meme_candidates
 
     # 变更报告
     changes = generate_change_report(chapter_num, mb_before, memory_bank)
@@ -439,6 +462,8 @@ def process_chapter(nwd_path, dry_run=False):
         OUTPUT_STATS.mkdir(parents=True, exist_ok=True)
         stats_file = OUTPUT_STATS / f"ch{chapter_num:03d}_stats.json"
         save_json(stats_file, stats)
+        candidate_file = OUTPUT_STATS / "meme-candidates" / f"ch{chapter_num:03d}.json"
+        save_json(candidate_file, meme_candidates)
         print(f"\n  ✓ 已写入 memory_bank / plot_threads / arc_outline")
     else:
         print(f"\n  (DRY RUN — 未写入文件)")
@@ -447,13 +472,14 @@ def process_chapter(nwd_path, dry_run=False):
         'chapter_num': chapter_num,
         'title': chapter['title'],
         'stats': stats,
+        'meme_usage_candidates': meme_candidates,
         'changes': changes,
     }
 
 
 def process_all():
     """处理所有已有章节"""
-    nwd_files = sorted(CHAPTERS_DIR.glob('ch*.nwd'))
+    nwd_files = sorted(list(CHAPTERS_DIR.glob('ch*.nwd')) + list(CHAPTERS_DIR.glob('chapter-*.nwd')))
     print(f"扫描到 {len(nwd_files)} 个章节文件")
     results = []
     for f in nwd_files:
@@ -470,7 +496,10 @@ def main():
     parser.add_argument("--all", action="store_true", help="扫描全部已有章节")
     parser.add_argument("--dry-run", action="store_true", help="预览不写入")
     parser.add_argument("--stats-only", action="store_true", help="仅输出统计，不更新")
+    parser.add_argument("--project-id")
+    parser.add_argument("--project-root", type=Path)
     args = parser.parse_args()
+    configure_context(args.project_id, args.project_root)
 
     if args.all:
         process_all()

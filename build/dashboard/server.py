@@ -3,7 +3,7 @@
 server.py 鈥?FastAPI 鍚庣锛堟浛浠ｆ棫鐨?dashboard_server.py锛?鍚姩: python server.py
 API鏂囨。: http://127.0.0.1:8765/docs
 """
-import sys, os
+import sys, os, subprocess
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -71,17 +71,28 @@ def project_current():
 def sync_all():
     """鍚屾鎵€鏈夋湭鍚屾绔犺妭"""
     unsynced = db.get_unsynced()
-    count = 0
-    for ch in unsynced:
-        db._mark_synced(ch)
-        count += 1
-    return {'ok': True, 'synced': count}
+    results = [sync_chapter(ch) for ch in unsynced]
+    succeeded = sum(1 for item in results if item.get('ok'))
+    return {'ok': succeeded == len(results), 'synced': succeeded, 'results': results}
 
 @app.post('/api/sync/{ch}')
 def sync_chapter(ch: int):
     """鍚屾鍗曠珷"""
+    path = CURRENT_CONTEXT.existing_chapter_file(ch)
+    if not path.exists():
+        return {'chapter': ch, 'ok': False, 'error': '章节不存在'}
+    result = subprocess.run(
+        [sys.executable, str(CURRENT_CONTEXT.scripts_dir / 'update_from_chapter.py'), str(path)],
+        capture_output=True, text=True, timeout=60, encoding='utf-8', errors='replace',
+        env={**os.environ, 'NOVEL_PROJECT_ID': CURRENT_CONTEXT.project_id,
+             'NOVEL_PROJECT_ROOT': str(CURRENT_CONTEXT.project_root)},
+    )
+    if result.returncode != 0:
+        return {'chapter': ch, 'ok': False,
+                'error': (result.stderr or result.stdout or '同步失败')[-1000:],
+                'returncode': result.returncode}
     db._mark_synced(ch)
-    return {'chapter': ch, 'ok': True}
+    return {'chapter': ch, 'ok': True, 'output': result.stdout[-500:], 'returncode': result.returncode}
 
 @app.get('/api/sync-status')
 def sync_status():

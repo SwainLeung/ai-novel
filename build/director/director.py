@@ -17,6 +17,7 @@ Step 5: Memory Bank 骨架
 """
 
 import json
+import hashlib
 import os
 import sys
 import re
@@ -184,9 +185,23 @@ def save_final_output(step_num, data):
 
 def save_checkpoint(step_num):
     """保存检查点"""
+    def digest(value: str) -> str:
+        return hashlib.sha256(value.encode('utf-8')).hexdigest()
+
+    step_output = OUTPUT_DIR / f"step-{step_num}.json"
+    prompt = load_prompt(step_num)
+    prior_inputs = load_step_input(step_num)
     checkpoint = {
+        "schema_version": "director-checkpoint-v2",
         "last_completed_step": step_num,
         "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
+        "project_id": os.environ.get("NOVEL_PROJECT_ID", "legacy-current"),
+        "project_root": str(BASE_DIR.resolve()),
+        "model": LLM_MODEL,
+        "prompt_sha256": digest(prompt),
+        "input_sha256": digest(prior_inputs),
+        "output_sha256": digest(step_output.read_text(encoding='utf-8') if step_output.exists() else ""),
+        "source_files": [str(path.resolve()) for path in sorted(PROMPTS_DIR.glob(f"{step_num:02d}-*.md"))],
     }
     with open(CHECKPOINT_FILE, 'w', encoding='utf-8') as f:
         json.dump(checkpoint, f, ensure_ascii=False, indent=2)
@@ -198,6 +213,49 @@ def load_checkpoint():
         with open(CHECKPOINT_FILE, 'r', encoding='utf-8') as f:
             return json.load(f).get("last_completed_step", 0)
     return 0
+
+
+def load_checkpoint_record():
+    if not CHECKPOINT_FILE.exists():
+        return {}
+    try:
+        with open(CHECKPOINT_FILE, 'r', encoding='utf-8') as f:
+            value = json.load(f)
+        return value if isinstance(value, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def checkpoint_matches_current(record):
+    """Reject silent resume when project, prompt or prior input changed."""
+    if not record:
+        return False, "检查点不存在或无法解析"
+    step_num = int(record.get("last_completed_step", 0) or 0)
+    if step_num < 1 or step_num >= 5:
+        return True, "无须校验或已完成全部步骤"
+
+    def digest(value: str) -> str:
+        return hashlib.sha256(value.encode('utf-8')).hexdigest()
+
+    expected_project = os.environ.get("NOVEL_PROJECT_ID", "legacy-current")
+    if record.get("project_id") != expected_project:
+        return False, "project_id 与当前上下文不一致"
+    if record.get("project_root") != str(BASE_DIR.resolve()):
+        return False, "project_root 与当前上下文不一致"
+    try:
+        prompt = load_prompt(step_num)
+        prior_inputs = load_step_input(step_num)
+    except (FileNotFoundError, OSError) as exc:
+        return False, f"检查点输入不可用：{exc}"
+    if record.get("prompt_sha256") != digest(prompt):
+        return False, "提示词已变化"
+    if record.get("input_sha256") != digest(prior_inputs):
+        return False, "上游输出已变化"
+    output_path = OUTPUT_DIR / f"step-{step_num}.json"
+    output_hash = digest(output_path.read_text(encoding='utf-8') if output_path.exists() else "")
+    if record.get("output_sha256") != output_hash:
+        return False, "检查点产物已变化或缺失"
+    return True, "检查点与当前输入一致"
 
 
 def run_step(step_num, dry_run=False, prompt_only=False):
@@ -311,12 +369,17 @@ def main():
 
     # 从检查点续跑
     if start_step == 1:
-        last = load_checkpoint()
+        checkpoint = load_checkpoint_record()
+        last = int(checkpoint.get("last_completed_step", 0) or 0)
         if last > 0 and not dry_run:
-            print(f"发现检查点：已完成 Step {last}")
-            proceed = input(f"是否从 Step {last + 1} 继续? (y/n): ").strip().lower()
-            if proceed == 'y':
-                start_step = last + 1
+            matches, reason = checkpoint_matches_current(checkpoint)
+            if not matches:
+                print(f"检查点未通过 provenance 校验：{reason}；将从 Step 1 开始。")
+            else:
+                print(f"发现有效检查点：已完成 Step {last}")
+                proceed = input(f"是否从 Step {last + 1} 继续? (y/n): ").strip().lower()
+                if proceed == 'y':
+                    start_step = last + 1
 
     print(f"\n{'#'*60}")
     print(f"# Director Agent — AI 统筹规划管线")

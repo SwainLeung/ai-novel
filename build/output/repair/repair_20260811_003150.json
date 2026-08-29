@@ -1,0 +1,765 @@
+{
+  "generated_at": "2026-08-11T00:35:14.391724",
+  "scope": "1-300",
+  "first_hooks": 30,
+  "all_hooks": false,
+  "target_count": 9,
+  "changed_count": 4,
+  "error_count": 0,
+  "backup_dir": "D:\\AI novel\\build\\output\\repair\\backups\\20260811_003150",
+  "results": [
+    {
+      "chapter_key": "ch050",
+      "reasons": [
+        "workflow_blocked",
+        "word_count"
+      ],
+      "changed": true,
+      "actions": [
+        "length_recovery_retry_empty",
+        "length_recovery_retry_empty",
+        "length_recovery_retry_empty",
+        "short_fallback_rewrite:746->2331"
+      ],
+      "before": {
+        "word_count": 746,
+        "has_opening_hook": true,
+        "opening_hook_score": 1,
+        "template_hits": [],
+        "word_ok": false,
+        "length_issue": "short",
+        "anti_ai_gate": {
+          "gate": "GENERAL_REVIEW",
+          "level": "一般",
+          "risk_score": 0,
+          "naturalness_score": 85,
+          "golden_compliance": 0.33,
+          "high_severity_violations": 0,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 52,
+            "paragraph_count": 10,
+            "sentence_length_mean": 17.21,
+            "sentence_length_cv": 0.642,
+            "bigram_diversity": 0.77,
+            "duplicate_sentence_ratio": 0.019,
+            "structure_score": 84
+          },
+          "evidence": [
+            "风格风险分=0/100，违规=0，高危=0，严重=0",
+            "黄金法则合规率=0.33，命中：冲突驱动剧情、展示而非讲述"
+          ],
+          "next_action": "允许继续内部流程，但必须完成一轮人工润色和复评。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "after": {
+        "word_count": 2331,
+        "has_opening_hook": true,
+        "opening_hook_score": 3,
+        "template_hits": [],
+        "word_ok": true,
+        "length_issue": null,
+        "anti_ai_gate": {
+          "gate": "HUMAN_REVIEW",
+          "level": "优秀",
+          "risk_score": 0,
+          "naturalness_score": 85,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 0,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 193,
+            "paragraph_count": 82,
+            "sentence_length_mean": 13.76,
+            "sentence_length_cv": 0.802,
+            "bigram_diversity": 0.621,
+            "duplicate_sentence_ratio": 0.15,
+            "structure_score": 67
+          },
+          "evidence": [
+            "风格风险分=0/100，违规=0，高危=0，严重=0",
+            "重复句比例偏高（0.15）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "进入人工复审；重点确认语气、细节和本章钩子。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "backup": "D:\\AI novel\\build\\output\\repair\\backups\\20260811_003150\\ch050.nwd"
+    },
+    {
+      "chapter_key": "ch141",
+      "reasons": [
+        "workflow_blocked",
+        "word_count"
+      ],
+      "changed": true,
+      "actions": [
+        "partial_compression:6310->5289",
+        "length_compression_retry",
+        "length_compression_retry"
+      ],
+      "before": {
+        "word_count": 6310,
+        "has_opening_hook": true,
+        "opening_hook_score": 3,
+        "template_hits": [],
+        "word_ok": false,
+        "length_issue": "long",
+        "anti_ai_gate": {
+          "gate": "GENERAL_REVIEW",
+          "level": "一般",
+          "risk_score": 10,
+          "naturalness_score": 70,
+          "golden_compliance": 0.33,
+          "high_severity_violations": 0,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 679,
+            "paragraph_count": 478,
+            "sentence_length_mean": 10.93,
+            "sentence_length_cv": 0.842,
+            "bigram_diversity": 0.351,
+            "duplicate_sentence_ratio": 0.333,
+            "structure_score": 51
+          },
+          "evidence": [
+            "风格风险分=10/100，违规=1，高危=0，严重=0",
+            "命中规则：句式重复率过高",
+            "二字片段多样性偏低（0.35）",
+            "重复句比例偏高（0.33）",
+            "黄金法则合规率=0.33，命中：冲突驱动剧情、展示而非讲述"
+          ],
+          "next_action": "允许继续内部流程，但必须完成一轮人工润色和复评。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "after": {
+        "word_count": 5289,
+        "has_opening_hook": true,
+        "opening_hook_score": 3,
+        "template_hits": [],
+        "word_ok": false,
+        "length_issue": "long",
+        "anti_ai_gate": {
+          "gate": "GENERAL_REVIEW",
+          "level": "一般",
+          "risk_score": 10,
+          "naturalness_score": 66,
+          "golden_compliance": 0.33,
+          "high_severity_violations": 0,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 730,
+            "paragraph_count": 392,
+            "sentence_length_mean": 9.08,
+            "sentence_length_cv": 0.982,
+            "bigram_diversity": 0.306,
+            "duplicate_sentence_ratio": 0.523,
+            "structure_score": 38
+          },
+          "evidence": [
+            "风格风险分=10/100，违规=1，高危=0，严重=0",
+            "命中规则：句式重复率过高",
+            "二字片段多样性偏低（0.31）",
+            "重复句比例偏高（0.52）",
+            "黄金法则合规率=0.33，命中：冲突驱动剧情、展示而非讲述"
+          ],
+          "next_action": "允许继续内部流程，但必须完成一轮人工润色和复评。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "backup": "D:\\AI novel\\build\\output\\repair\\backups\\20260811_003150\\ch141.nwd"
+    },
+    {
+      "chapter_key": "ch145",
+      "reasons": [
+        "workflow_blocked",
+        "word_count"
+      ],
+      "changed": true,
+      "actions": [
+        "length_compression_retry",
+        "length_compression:5346->2469"
+      ],
+      "before": {
+        "word_count": 5346,
+        "has_opening_hook": true,
+        "opening_hook_score": 4,
+        "template_hits": [],
+        "word_ok": false,
+        "length_issue": "long",
+        "anti_ai_gate": {
+          "gate": "GENERAL_REVIEW",
+          "level": "一般",
+          "risk_score": 40,
+          "naturalness_score": 47,
+          "golden_compliance": 0.33,
+          "high_severity_violations": 1,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 904,
+            "paragraph_count": 507,
+            "sentence_length_mean": 7.42,
+            "sentence_length_cv": 0.906,
+            "bigram_diversity": 0.134,
+            "duplicate_sentence_ratio": 0.841,
+            "structure_score": 29
+          },
+          "evidence": [
+            "风格风险分=40/100，违规=2，高危=1，严重=0",
+            "命中规则：高频模板词集中出现、句式重复率过高",
+            "二字片段多样性偏低（0.13）",
+            "重复句比例偏高（0.84）",
+            "黄金法则合规率=0.33，命中：冲突驱动剧情、展示而非讲述"
+          ],
+          "next_action": "允许继续内部流程，但必须完成一轮人工润色和复评。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "after": {
+        "word_count": 2469,
+        "has_opening_hook": true,
+        "opening_hook_score": 3,
+        "template_hits": [
+          "这意味着"
+        ],
+        "word_ok": true,
+        "length_issue": null,
+        "anti_ai_gate": {
+          "gate": "GENERAL_REVIEW",
+          "level": "一般",
+          "risk_score": 25,
+          "naturalness_score": 69,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 1,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 287,
+            "paragraph_count": 140,
+            "sentence_length_mean": 10.69,
+            "sentence_length_cv": 0.926,
+            "bigram_diversity": 0.661,
+            "duplicate_sentence_ratio": 0.213,
+            "structure_score": 59
+          },
+          "evidence": [
+            "风格风险分=25/100，违规=2，高危=1，严重=0",
+            "命中规则：禁止总结主题、句式重复率过高",
+            "重复句比例偏高（0.21）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "允许继续内部流程，但必须完成一轮人工润色和复评。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "backup": "D:\\AI novel\\build\\output\\repair\\backups\\20260811_003150\\ch145.nwd"
+    },
+    {
+      "chapter_key": "ch204",
+      "reasons": [
+        "workflow_blocked",
+        "anti_ai_blocked"
+      ],
+      "changed": false,
+      "actions": [
+        "editorial_rewrite_retry_empty",
+        "editorial_rewrite_retry_empty",
+        "editorial_rewrite_retry_empty"
+      ],
+      "before": {
+        "word_count": 4076,
+        "has_opening_hook": true,
+        "opening_hook_score": 4,
+        "template_hits": [
+          "这意味着"
+        ],
+        "word_ok": true,
+        "length_issue": null,
+        "anti_ai_gate": {
+          "gate": "BLOCKED",
+          "level": "一般",
+          "risk_score": 72,
+          "naturalness_score": 40,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 4,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 488,
+            "paragraph_count": 270,
+            "sentence_length_mean": 9.83,
+            "sentence_length_cv": 0.853,
+            "bigram_diversity": 0.404,
+            "duplicate_sentence_ratio": 0.49,
+            "structure_score": 49
+          },
+          "evidence": [
+            "风格风险分=72/100，违规=4，高危=4，严重=0",
+            "命中规则：禁止解释型心理描写、禁止总结主题、高频模板词集中出现",
+            "二字片段多样性偏低（0.40）",
+            "重复句比例偏高（0.49）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "返工：优先处理高危风格规则、结构重复或黄金法则违规，再重新评审。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "after": {
+        "word_count": 4076,
+        "has_opening_hook": true,
+        "opening_hook_score": 4,
+        "template_hits": [
+          "这意味着"
+        ],
+        "word_ok": true,
+        "length_issue": null,
+        "anti_ai_gate": {
+          "gate": "BLOCKED",
+          "level": "一般",
+          "risk_score": 72,
+          "naturalness_score": 40,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 4,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 488,
+            "paragraph_count": 270,
+            "sentence_length_mean": 9.83,
+            "sentence_length_cv": 0.853,
+            "bigram_diversity": 0.404,
+            "duplicate_sentence_ratio": 0.49,
+            "structure_score": 49
+          },
+          "evidence": [
+            "风格风险分=72/100，违规=4，高危=4，严重=0",
+            "命中规则：禁止解释型心理描写、禁止总结主题、高频模板词集中出现",
+            "二字片段多样性偏低（0.40）",
+            "重复句比例偏高（0.49）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "返工：优先处理高危风格规则、结构重复或黄金法则违规，再重新评审。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "backup": "D:\\AI novel\\build\\output\\repair\\backups\\20260811_003150\\ch204.nwd"
+    },
+    {
+      "chapter_key": "ch211",
+      "reasons": [
+        "workflow_blocked",
+        "anti_ai_blocked"
+      ],
+      "changed": false,
+      "actions": [
+        "editorial_rewrite_retry_empty",
+        "editorial_rewrite_retry_empty",
+        "editorial_rewrite_retry_empty"
+      ],
+      "before": {
+        "word_count": 4856,
+        "has_opening_hook": true,
+        "opening_hook_score": 3,
+        "template_hits": [],
+        "word_ok": true,
+        "length_issue": null,
+        "anti_ai_gate": {
+          "gate": "BLOCKED",
+          "level": "一般",
+          "risk_score": 82,
+          "naturalness_score": 39,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 4,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 445,
+            "paragraph_count": 192,
+            "sentence_length_mean": 12.2,
+            "sentence_length_cv": 0.809,
+            "bigram_diversity": 0.539,
+            "duplicate_sentence_ratio": 0.202,
+            "structure_score": 62
+          },
+          "evidence": [
+            "风格风险分=82/100，违规=6，高危=4，严重=0",
+            "命中规则：禁止解释型心理描写、禁止段尾升华、高频模板词集中出现、连续三段解释性叙事、句式重复率过高",
+            "重复句比例偏高（0.20）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "返工：优先处理高危风格规则、结构重复或黄金法则违规，再重新评审。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "after": {
+        "word_count": 4856,
+        "has_opening_hook": true,
+        "opening_hook_score": 3,
+        "template_hits": [],
+        "word_ok": true,
+        "length_issue": null,
+        "anti_ai_gate": {
+          "gate": "BLOCKED",
+          "level": "一般",
+          "risk_score": 82,
+          "naturalness_score": 39,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 4,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 445,
+            "paragraph_count": 192,
+            "sentence_length_mean": 12.2,
+            "sentence_length_cv": 0.809,
+            "bigram_diversity": 0.539,
+            "duplicate_sentence_ratio": 0.202,
+            "structure_score": 62
+          },
+          "evidence": [
+            "风格风险分=82/100，违规=6，高危=4，严重=0",
+            "命中规则：禁止解释型心理描写、禁止段尾升华、高频模板词集中出现、连续三段解释性叙事、句式重复率过高",
+            "重复句比例偏高（0.20）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "返工：优先处理高危风格规则、结构重复或黄金法则违规，再重新评审。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "backup": "D:\\AI novel\\build\\output\\repair\\backups\\20260811_003150\\ch211.nwd"
+    },
+    {
+      "chapter_key": "ch252b",
+      "reasons": [
+        "workflow_blocked",
+        "anti_ai_blocked"
+      ],
+      "changed": true,
+      "actions": [
+        "editorial_rewrite"
+      ],
+      "before": {
+        "word_count": 2569,
+        "has_opening_hook": true,
+        "opening_hook_score": 3,
+        "template_hits": [
+          "这意味着"
+        ],
+        "word_ok": true,
+        "length_issue": null,
+        "anti_ai_gate": {
+          "gate": "BLOCKED",
+          "level": "一般",
+          "risk_score": 75,
+          "naturalness_score": 40,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 5,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 295,
+            "paragraph_count": 112,
+            "sentence_length_mean": 9.92,
+            "sentence_length_cv": 0.863,
+            "bigram_diversity": 0.481,
+            "duplicate_sentence_ratio": 0.42,
+            "structure_score": 53
+          },
+          "evidence": [
+            "风格风险分=75/100，违规=5，高危=5，严重=0",
+            "命中规则：禁止解释型心理描写、禁止总结主题、连续三段解释性叙事",
+            "重复句比例偏高（0.42）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "返工：优先处理高危风格规则、结构重复或黄金法则违规，再重新评审。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "after": {
+        "word_count": 3558,
+        "has_opening_hook": true,
+        "opening_hook_score": 4,
+        "template_hits": [],
+        "word_ok": true,
+        "length_issue": null,
+        "anti_ai_gate": {
+          "gate": "GENERAL_REVIEW",
+          "level": "一般",
+          "risk_score": 49,
+          "naturalness_score": 54,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 2,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 393,
+            "paragraph_count": 151,
+            "sentence_length_mean": 10.33,
+            "sentence_length_cv": 0.885,
+            "bigram_diversity": 0.499,
+            "duplicate_sentence_ratio": 0.328,
+            "structure_score": 54
+          },
+          "evidence": [
+            "风格风险分=49/100，违规=4，高危=2，严重=0",
+            "命中规则：禁止解释型心理描写、高频模板词集中出现、句式重复率过高",
+            "重复句比例偏高（0.33）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "允许继续内部流程，但必须完成一轮人工润色和复评。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "backup": "D:\\AI novel\\build\\output\\repair\\backups\\20260811_003150\\ch252b.nwd"
+    },
+    {
+      "chapter_key": "ch260",
+      "reasons": [
+        "workflow_blocked",
+        "word_count",
+        "anti_ai_blocked"
+      ],
+      "changed": false,
+      "actions": [
+        "length_compression_retry",
+        "length_compression_retry",
+        "length_compression_retry"
+      ],
+      "before": {
+        "word_count": 6823,
+        "has_opening_hook": true,
+        "opening_hook_score": 3,
+        "template_hits": [],
+        "word_ok": false,
+        "length_issue": "long",
+        "anti_ai_gate": {
+          "gate": "BLOCKED",
+          "level": "一般",
+          "risk_score": 85,
+          "naturalness_score": 28,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 4,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 999,
+            "paragraph_count": 567,
+            "sentence_length_mean": 8.06,
+            "sentence_length_cv": 0.937,
+            "bigram_diversity": 0.229,
+            "duplicate_sentence_ratio": 0.789,
+            "structure_score": 32
+          },
+          "evidence": [
+            "风格风险分=85/100，违规=5，高危=4，严重=0",
+            "命中规则：禁止解释型心理描写、高频模板词集中出现、句式重复率过高",
+            "二字片段多样性偏低（0.23）",
+            "重复句比例偏高（0.79）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "返工：优先处理高危风格规则、结构重复或黄金法则违规，再重新评审。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "after": {
+        "word_count": 6823,
+        "has_opening_hook": true,
+        "opening_hook_score": 3,
+        "template_hits": [],
+        "word_ok": false,
+        "length_issue": "long",
+        "anti_ai_gate": {
+          "gate": "BLOCKED",
+          "level": "一般",
+          "risk_score": 85,
+          "naturalness_score": 28,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 4,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 999,
+            "paragraph_count": 567,
+            "sentence_length_mean": 8.06,
+            "sentence_length_cv": 0.937,
+            "bigram_diversity": 0.229,
+            "duplicate_sentence_ratio": 0.789,
+            "structure_score": 32
+          },
+          "evidence": [
+            "风格风险分=85/100，违规=5，高危=4，严重=0",
+            "命中规则：禁止解释型心理描写、高频模板词集中出现、句式重复率过高",
+            "二字片段多样性偏低（0.23）",
+            "重复句比例偏高（0.79）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "返工：优先处理高危风格规则、结构重复或黄金法则违规，再重新评审。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "backup": "D:\\AI novel\\build\\output\\repair\\backups\\20260811_003150\\ch260.nwd"
+    },
+    {
+      "chapter_key": "ch278",
+      "reasons": [
+        "workflow_blocked",
+        "anti_ai_blocked"
+      ],
+      "changed": false,
+      "actions": [
+        "editorial_rewrite",
+        "editorial_rewrite",
+        "editorial_rewrite"
+      ],
+      "before": {
+        "word_count": 2505,
+        "has_opening_hook": true,
+        "opening_hook_score": 4,
+        "template_hits": [],
+        "word_ok": true,
+        "length_issue": null,
+        "anti_ai_gate": {
+          "gate": "BLOCKED",
+          "level": "一般",
+          "risk_score": 100,
+          "naturalness_score": 25,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 5,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 332,
+            "paragraph_count": 163,
+            "sentence_length_mean": 9.25,
+            "sentence_length_cv": 0.974,
+            "bigram_diversity": 0.57,
+            "duplicate_sentence_ratio": 0.331,
+            "structure_score": 51
+          },
+          "evidence": [
+            "风格风险分=100/100，违规=6，高危=5，严重=0",
+            "命中规则：禁止段尾升华、禁止总结主题、高频模板词集中出现、连续三段解释性叙事、句式重复率过高",
+            "重复句比例偏高（0.33）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "返工：优先处理高危风格规则、结构重复或黄金法则违规，再重新评审。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "after": {
+        "word_count": 2505,
+        "has_opening_hook": true,
+        "opening_hook_score": 4,
+        "template_hits": [],
+        "word_ok": true,
+        "length_issue": null,
+        "anti_ai_gate": {
+          "gate": "BLOCKED",
+          "level": "一般",
+          "risk_score": 100,
+          "naturalness_score": 25,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 5,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 332,
+            "paragraph_count": 163,
+            "sentence_length_mean": 9.25,
+            "sentence_length_cv": 0.974,
+            "bigram_diversity": 0.57,
+            "duplicate_sentence_ratio": 0.331,
+            "structure_score": 51
+          },
+          "evidence": [
+            "风格风险分=100/100，违规=6，高危=5，严重=0",
+            "命中规则：禁止段尾升华、禁止总结主题、高频模板词集中出现、连续三段解释性叙事、句式重复率过高",
+            "重复句比例偏高（0.33）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "返工：优先处理高危风格规则、结构重复或黄金法则违规，再重新评审。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "backup": "D:\\AI novel\\build\\output\\repair\\backups\\20260811_003150\\ch278.nwd"
+    },
+    {
+      "chapter_key": "ch284",
+      "reasons": [
+        "workflow_blocked",
+        "anti_ai_blocked"
+      ],
+      "changed": false,
+      "actions": [
+        "editorial_rewrite",
+        "editorial_rewrite",
+        "editorial_rewrite"
+      ],
+      "before": {
+        "word_count": 3585,
+        "has_opening_hook": true,
+        "opening_hook_score": 3,
+        "template_hits": [
+          "这意味着"
+        ],
+        "word_ok": true,
+        "length_issue": null,
+        "anti_ai_gate": {
+          "gate": "BLOCKED",
+          "level": "一般",
+          "risk_score": 79,
+          "naturalness_score": 37,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 4,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 610,
+            "paragraph_count": 218,
+            "sentence_length_mean": 6.92,
+            "sentence_length_cv": 0.902,
+            "bigram_diversity": 0.528,
+            "duplicate_sentence_ratio": 0.387,
+            "structure_score": 52
+          },
+          "evidence": [
+            "风格风险分=79/100，违规=5，高危=4，严重=0",
+            "命中规则：禁止解释型心理描写、禁止段尾升华、禁止总结主题、高频模板词集中出现、句式重复率过高",
+            "重复句比例偏高（0.39）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "返工：优先处理高危风格规则、结构重复或黄金法则违规，再重新评审。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "after": {
+        "word_count": 3585,
+        "has_opening_hook": true,
+        "opening_hook_score": 3,
+        "template_hits": [
+          "这意味着"
+        ],
+        "word_ok": true,
+        "length_issue": null,
+        "anti_ai_gate": {
+          "gate": "BLOCKED",
+          "level": "一般",
+          "risk_score": 79,
+          "naturalness_score": 37,
+          "golden_compliance": 0.67,
+          "high_severity_violations": 4,
+          "critical_violations": 0,
+          "structure": {
+            "sentence_count": 610,
+            "paragraph_count": 218,
+            "sentence_length_mean": 6.92,
+            "sentence_length_cv": 0.902,
+            "bigram_diversity": 0.528,
+            "duplicate_sentence_ratio": 0.387,
+            "structure_score": 52
+          },
+          "evidence": [
+            "风格风险分=79/100，违规=5，高危=4，严重=0",
+            "命中规则：禁止解释型心理描写、禁止段尾升华、禁止总结主题、高频模板词集中出现、句式重复率过高",
+            "重复句比例偏高（0.39）",
+            "黄金法则合规率=0.67，命中：展示而非讲述"
+          ],
+          "next_action": "返工：优先处理高危风格规则、结构重复或黄金法则违规，再重新评审。",
+          "config_version": "v1.1.0"
+        }
+      },
+      "backup": "D:\\AI novel\\build\\output\\repair\\backups\\20260811_003150\\ch284.nwd"
+    }
+  ]
+}

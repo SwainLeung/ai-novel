@@ -28,31 +28,70 @@ import sys
 import re
 import zipfile
 import io
+import tempfile
 from datetime import datetime
 from pathlib import Path
+from xml.sax.saxutils import escape as xml_escape
 
 from nwd_utils import iter_chapter_files, parse_chapter_range
+SCRIPT_ROOT = Path(__file__).resolve().parent
+if str(SCRIPT_ROOT) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_ROOT))
+from project_context import resolve_context
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
-BASE_DIR = os.path.dirname(SCRIPT_DIR)
-PROJECT_DIR = os.path.dirname(BASE_DIR)
+CONTEXT = resolve_context()
+BASE_DIR = str(CONTEXT.project_root / "build") if CONTEXT.layout == "legacy-root" else str(CONTEXT.project_root)
+PROJECT_DIR = str(CONTEXT.project_root)
 
 # Paths
-CHAPTERS_DIR = os.path.join(BASE_DIR, "content", "chapters")
-VOLUME_FILE = os.path.join(BASE_DIR, "pages", "volume-outline.json")
-CHARACTERS_FILE = os.path.join(BASE_DIR, "dict", "characters.json")
-WORLD_FILE = os.path.join(BASE_DIR, "dict", "world.json")
-SETTINGS_FILE = os.path.join(BASE_DIR, "settings.json")
-TEMPLATE_FILE = os.path.join(BASE_DIR, "templates", "chapter.html")
+CHAPTERS_DIR = str(CONTEXT.chapters_dir)
+VOLUME_FILE = str(CONTEXT.volume_file)
+CHARACTERS_FILE = str(CONTEXT.characters_file)
+WORLD_FILE = str(CONTEXT.world_file)
+SETTINGS_FILE = str(CONTEXT.settings_file)
+TEMPLATE_FILE = str(CONTEXT.templates_dir / "chapter.html")
 
 # Output dirs
-EXPORT_DIR = os.path.join(BASE_DIR, "output", "exports")
-STATS_DIR = os.path.join(BASE_DIR, "output", "stats")
+EXPORT_DIR = str(CONTEXT.exports_dir)
+STATS_DIR = str(CONTEXT.stats_dir)
+
+
+def configure_context(project_id=None, project_root=None):
+    global CONTEXT, BASE_DIR, PROJECT_DIR, CHAPTERS_DIR, VOLUME_FILE
+    global CHARACTERS_FILE, WORLD_FILE, SETTINGS_FILE, TEMPLATE_FILE, EXPORT_DIR, STATS_DIR
+    CONTEXT = resolve_context(project_id, project_root=project_root)
+    BASE_DIR = str(CONTEXT.project_root / "build") if CONTEXT.layout == "legacy-root" else str(CONTEXT.project_root)
+    PROJECT_DIR = str(CONTEXT.project_root)
+    CHAPTERS_DIR = str(CONTEXT.chapters_dir)
+    VOLUME_FILE = str(CONTEXT.volume_file)
+    CHARACTERS_FILE = str(CONTEXT.characters_file)
+    WORLD_FILE = str(CONTEXT.world_file)
+    SETTINGS_FILE = str(CONTEXT.settings_file)
+    TEMPLATE_FILE = str(CONTEXT.templates_dir / "chapter.html")
+    EXPORT_DIR = str(CONTEXT.exports_dir)
+    STATS_DIR = str(CONTEXT.stats_dir)
+
+
+def project_metadata():
+    return {
+        "project_id": CONTEXT.project_id,
+        "title": CONTEXT.title,
+        "genre": CONTEXT.genre,
+        "theme": CONTEXT.profile.get("theme", ""),
+        "style_profile": CONTEXT.style_profile,
+    }
 
 
 def load_json(path):
+    if not os.path.exists(path):
+        return {}
     with open(path, 'r', encoding='utf-8') as f:
-        return json.load(f)
+        data = json.load(f)
+    if os.path.abspath(str(path)) == os.path.abspath(SETTINGS_FILE):
+        settings = data.setdefault('settings', {})
+        settings['project'] = CONTEXT.title
+    return data
 
 
 def load_chapter_nwd(filepath):
@@ -135,6 +174,19 @@ def get_available_chapters(chapters_range=None):
     return chapters
 
 
+def chapter_key(chapter):
+    """Return a unique export key, preserving a/b episode suffixes."""
+    filename = chapter.get('filename', '')
+    stem = Path(filename).stem
+    if re.fullmatch(r'ch\d+[ab]?', stem, re.IGNORECASE):
+        return stem.lower()
+    return f"ch{chapter.get('meta', {}).get('chapter_number', 0):03d}"
+
+
+def logical_chapter_count(chapters):
+    return len({chapter.get('meta', {}).get('chapter_number', 0) for chapter in chapters})
+
+
 def parse_nwd_body(meta):
     """从 nwd 元数据中提取正文内容（实际写作后这里是 AI 填充的正文）"""
     # 当前 nwd 格式中，正文尚未填充。
@@ -210,7 +262,8 @@ def export_txt(chapters, platform='fanqiao', output_dir=None, single=False):
     author = '作者'  # 可从项目设置中获取
 
     total_words = 0
-    total_chapters = len(chapters)
+    total_chapters = logical_chapter_count(chapters)
+    total_episodes = len(chapters)
 
     for i, chap in enumerate(chapters):
         meta = chap['meta']
@@ -232,7 +285,7 @@ def export_txt(chapters, platform='fanqiao', output_dir=None, single=False):
 
         if single:
             # 每章单独文件
-            out_path = os.path.join(output_dir, f'ch{chapter_num:03d}_{formatted_title}.txt')
+            out_path = os.path.join(output_dir, f'{chapter_key(chap)}_{formatted_title}.txt')
             with open(out_path, 'w', encoding='utf-8') as f:
                 f.write(f"{formatted_title}\n\n{formatted_text}\n")
             print(f"  [OK] {out_path}")
@@ -250,7 +303,8 @@ def export_txt(chapters, platform='fanqiao', output_dir=None, single=False):
             f.write(f"作者: {author}\n")
             f.write(f"平台适配: {config['name']}\n")
             f.write(f"导出时间: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
-            f.write(f"章节数: {total_chapters}\n")
+            f.write(f"逻辑章节数: {total_chapters}\n")
+            f.write(f"分集文件数: {total_episodes}\n")
             f.write(f"总字数: {total_words}\n")
             f.write("=" * 60 + "\n\n")
 
@@ -357,6 +411,88 @@ def export_docx(chapters, platform='qidian', output_dir=None):
     return out_path
 
 
+def _build_docx_bytes(chapters):
+    """Build a minimal valid DOCX package for the supplied chapter list."""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr('[Content_Types].xml', '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>''')
+        zf.writestr('_rels/.rels', '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>''')
+        zf.writestr('word/_rels/document.xml.rels', '''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>''')
+
+        doc_parts = [
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+            '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+            'xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" '
+            'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+            '<w:body>'
+        ]
+
+        for chap in chapters:
+            meta = chap['meta']
+            title = meta.get('title', f"第{meta.get('chapter_number', 0)}章")
+            body = parse_nwd_body(meta) or "（正文待填充）"
+            doc_parts.append(
+                '<w:p><w:pPr><w:jc w:val="center"/></w:pPr>'
+                f'<w:r><w:t xml:space="preserve">{xml_escape(title)}</w:t></w:r>'
+                '</w:p>'
+            )
+            doc_parts.append('<w:p><w:br/></w:p>')
+
+            for line in body.strip().splitlines():
+                line = line.strip()
+                if line:
+                    doc_parts.append(
+                        '<w:p><w:r><w:t xml:space="preserve">'
+                        f'    {xml_escape(line)}'
+                        '</w:t></w:r></w:p>'
+                    )
+            doc_parts.append('<w:p><w:br/></w:p>')
+
+        doc_parts.append('</w:body></w:document>')
+        zf.writestr('word/document.xml', '\n'.join(doc_parts))
+    return buf.getvalue()
+
+
+def export_docx_chapters(chapters, output_dir=None):
+    """Export each chapter or split episode as an individual DOCX file."""
+    if output_dir is None:
+        output_dir = os.path.join(EXPORT_DIR, 'docx')
+    os.makedirs(output_dir, exist_ok=True)
+
+    output_paths = []
+    for chap in chapters:
+        key = chapter_key(chap)
+        out_path = Path(output_dir) / f'{key}.docx'
+        payload = _build_docx_bytes([chap])
+        fd, temp_name = tempfile.mkstemp(
+            prefix=f'.{out_path.stem}.', suffix='.tmp', dir=str(out_path.parent)
+        )
+        try:
+            with os.fdopen(fd, 'wb') as handle:
+                handle.write(payload)
+            os.replace(temp_name, out_path)
+        except Exception:
+            try:
+                os.unlink(temp_name)
+            except OSError:
+                pass
+            raise
+        output_paths.append(str(out_path))
+
+    print(f"  [OK] single-chapter DOCX: {len(output_paths)} files -> {output_dir}")
+    return output_paths
+
+
 def export_html(chapters, platform='fanqiao', output_dir=None, single=False):
     """导出为 HTML 格式"""
     if output_dir is None:
@@ -390,7 +526,7 @@ def export_html(chapters, platform='fanqiao', output_dir=None, single=False):
             html = html.replace('{{PREV_LINK}}', f'上一章: {"第%d章" % (chapter_num-1) if chapter_num > 1 else "无"}')
             html = html.replace('{{NEXT_LINK}}', f'下一章: {"第%d章" % (chapter_num+1) if chapter_num < len(chapters) else "无"}')
             
-            out_path = os.path.join(output_dir, f'ch{chapter_num:03d}.html')
+            out_path = os.path.join(output_dir, f'{chapter_key(chap)}.html')
             with open(out_path, 'w', encoding='utf-8') as f:
                 f.write(html)
             print(f"  [OK] {out_path}")
@@ -415,7 +551,7 @@ def export_html(chapters, platform='fanqiao', output_dir=None, single=False):
             meta = chap['meta']
             cn = meta.get('chapter_number', 0)
             tl = meta.get('title', '')
-            nav_links += f'<a href="ch{cn:03d}.html">{tl}</a> | '
+            nav_links += f'<a href="{chapter_key(chap)}.html">{tl}</a> | '
 
         html = html_template.replace('{{CHAPTER_TITLE}}', f'《{project_name}》目录')
         html = html.replace('{{CHAPTER_CONTENT}}', all_content)
@@ -427,7 +563,7 @@ def export_html(chapters, platform='fanqiao', output_dir=None, single=False):
             f.write(html)
         print(f"  [OK] 合辑: {out_path}")
 
-    return total_words, len(chapters)
+    return total_words, logical_chapter_count(chapters)
 
 
 def export_epub(chapters, output_dir=None):
@@ -461,8 +597,9 @@ def export_epub(chapters, output_dir=None):
             meta = chap['meta']
             cn = meta.get('chapter_number', i + 1)
             tl = meta.get('title', f'第{cn}章')
-            chapter_items += f'    <item id="ch{cn}" href="ch{cn}.xhtml" media-type="application/xhtml+xml"/>\n'
-            spine_items += f'    <itemref idref="ch{cn}"/>\n'
+            key = chapter_key(chap)
+            chapter_items += f'    <item id="{key}" href="{key}.xhtml" media-type="application/xhtml+xml"/>\n'
+            spine_items += f'    <itemref idref="{key}"/>\n'
 
         opf_content = f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="uid" version="3.0">
@@ -494,7 +631,8 @@ p { text-indent: 2em; margin: 0.5em 0; }''')
             meta = chap['meta']
             cn = meta.get('chapter_number', 0)
             tl = meta.get('title', '')
-            nav_chapters += f'      <li><a href="ch{cn}.xhtml">{tl}</a></li>\n'
+            key = chapter_key(chap)
+            nav_chapters += f'      <li><a href="{key}.xhtml">{tl}</a></li>\n'
 
         zf.writestr('OEBPS/nav.xhtml', f'''<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
@@ -516,8 +654,9 @@ p { text-indent: 2em; margin: 0.5em 0; }''')
             title = meta.get('title', f'第{cn}章')
             body = parse_nwd_body(meta) or "（正文待填充）"
             paras = ''.join(f'<p>{p}</p>' for p in body.strip().split('\n') if p.strip())
+            key = chapter_key(chap)
             
-            zf.writestr(f'OEBPS/ch{cn:03d}.xhtml', f'''<?xml version="1.0" encoding="UTF-8"?>
+            zf.writestr(f'OEBPS/{key}.xhtml', f'''<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml">
 <head><title>{title}</title></head>
@@ -541,7 +680,8 @@ def generate_stats(chapters, output_dir=None):
     os.makedirs(output_dir, exist_ok=True)
 
     total_words = 0
-    total_chapters = len(chapters)
+    total_chapters = logical_chapter_count(chapters)
+    total_episodes = len(chapters)
     volumes = {}
 
     for chap in chapters:
@@ -565,6 +705,7 @@ def generate_stats(chapters, output_dir=None):
     report = {
         "generated_at": datetime.now().isoformat(),
         "total_chapters": total_chapters,
+        "total_episodes": total_episodes,
         "total_words": total_words,
         "average_words_per_chapter": avg_words,
         "volumes": volumes,
@@ -611,7 +752,10 @@ def main():
     parser.add_argument("--output", help="Override output directory for the selected format")
     parser.add_argument("--single", action="store_true", help="Write one file per chapter when supported")
     parser.add_argument("--stats", action="store_true", help="Generate export stats")
+    parser.add_argument("--project-id")
+    parser.add_argument("--project-root", type=Path)
     args = parser.parse_args()
+    configure_context(args.project_id, args.project_root)
 
     fmt = args.format.lower()
     platform = args.platform
@@ -624,7 +768,7 @@ def main():
         sys.exit(1)
 
     print(f"\n{'='*60}")
-    print(f"导出管线 — {len(chapters)} 章")
+    print(f"导出管线 — {logical_chapter_count(chapters)} 个逻辑章节 / {len(chapters)} 个分集文件")
     print(f"{'='*60}\n")
 
     for chap in chapters:
@@ -642,7 +786,10 @@ def main():
     if fmt in ('docx', 'all'):
         print("--- DOCX 导出 ---")
         output_dir = args.output if fmt == 'docx' and args.output else None
-        export_docx(chapters, platform=platform, output_dir=output_dir)
+        if single:
+            export_docx_chapters(chapters, output_dir=output_dir)
+        else:
+            export_docx(chapters, platform=platform, output_dir=output_dir)
         print()
 
     if fmt in ('html', 'all'):

@@ -1,0 +1,544 @@
+﻿检查 308 个章节
+
+  ch001 |  2055字 | 得分 84 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  ch002 |  2013字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch003 |  2108字 | 得分 84 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  ch004 |  2006字 | 得分 87 | REVIEW | 问题1 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch005 |  2002字 | 得分 77 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch006 |  2097字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch007 |  2017字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch008 |  2125字 | 得分 74 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch009 |  2026字 | 得分 77 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch010 |  2090字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch011 |  2416字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch012 |  2028字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch013 |  2134字 | 得分 84 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch014 |  2035字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch015 |  2174字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch016 |  2049字 | 得分 74 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  ch017 |  2055字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch018 |  2006字 | 得分 74 | REVIEW | 问题3 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch019 |  2107字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch020 |  2079字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch021 |  2321字 | 得分 77 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch022 |  2214字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch023 |  2009字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch024 |  2034字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch025 |  2139字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch026 |  2011字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch027 |  2105字 | 得分 77 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch028 |  2072字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch029 |  2086字 | 得分 74 | REVIEW | 问题3 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch030 |  2109字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch031 |  2105字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch032 |  2040字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch033 |  2083字 | 得分 80 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch034 |  2108字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch035 |  2148字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch036 |  2125字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch037 |  2084字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch038 |  2362字 | 得分 87 | REVIEW | 问题1 | Gate:一般 | Style:HUMAN_REVIEW
+  ch039 |  1392字 | 得分 47 | FAIL | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch040 |  1583字 | 得分 47 | FAIL | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch041 |  2260字 | 得分 87 | REVIEW | 问题1 | Gate:一般 | Style:HUMAN_REVIEW
+  ch042 |  2124字 | 得分 87 | REVIEW | 问题1 | Gate:一般 | Style:HUMAN_REVIEW
+  ch043 |  2363字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch044 |  2269字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch045 |  1113字 | 得分 47 | FAIL | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch046 |   992字 | 得分 44 | FAIL | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  ch047 |  2896字 | 得分100 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch048 |  1914字 | 得分 34 | FAIL | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch049 |  4501字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  ch050 |   746字 | 得分 44 | FAIL | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch051 |  2629字 | 得分 87 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch052 |  2233字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch053 |  2690字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch054 |  2530字 | 得分 90 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch055 |  2360字 | 得分 84 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch056 |  2116字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch057 |  2853字 | 得分 90 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch058 |  2400字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch059 |  2781字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch060 |   649字 | 得分 44 | FAIL | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  ch061 |   638字 | 得分 50 | FAIL | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch062 |  2753字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch063 |  2005字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch064 |   691字 | 得分 44 | FAIL | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch065 |   837字 | 得分 44 | FAIL | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=19)
+  ch066 |  3117字 | 得分 91 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  ch067 |  2479字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch068 |  2556字 | 得分100 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch069 |  2558字 | 得分100 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch070 |  2579字 | 得分 87 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch071 |  2025字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch072 |  2085字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch073 |  2124字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch074 |  2003字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch075 |  2276字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch076 |  2070字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch077 |  2029字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch078 |  2068字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch079 |  2275字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch080 |  2098字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch081 |  2083字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch082 |  2194字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch083 |  2065字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch084 |  2231字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch085 |  2216字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch086 |  2077字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch087 |  2312字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch088 |  2019字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch089 |  2233字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch090 |  2117字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch091 |  2116字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch092 |  2032字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch093 |  2056字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch094 |  2227字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch095 |  2070字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch096 |  2090字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch097 |  2118字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch098 |  2301字 | 得分 77 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch099 |  2203字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch100 |  2210字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch101 |  2026字 | 得分 90 | REVIEW | 问题0 | Gate:高级 | Style:HUMAN_REVIEW
+  ch102 |  2205字 | 得分 87 | REVIEW | 问题1 | Gate:一般 | Style:HUMAN_REVIEW
+  ch103 |  2049字 | 得分 90 | REVIEW | 问题0 | Gate:高级 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch104 |  2254字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch105 |  2682字 | 得分 90 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch106 |  2226字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch107 |  2181字 | 得分 80 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch108 |  2069字 | 得分 77 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch109 |  2366字 | 得分 84 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch110 |  2249字 | 得分 74 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=70)
+  ch111 |  2502字 | 得分 64 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch112 |  2889字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch113 |  2888字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch114 |  3782字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch115 |  2006字 | 得分 77 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch116 |  2139字 | 得分 51 | REVIEW | 问题6 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch117 |  4747字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch118 |  2861字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=55)
+  ch119 |  2936字 | 得分 61 | REVIEW | 问题6 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch120 |  2362字 | 得分 64 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch121 |  2247字 | 得分 74 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=40)
+  ch122 |  3830字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  ch123 |  4792字 | 得分100 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch124 |  2933字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch125 |  2603字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch126 |  3028字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch127 |  3581字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=22)
+  ch128 |  2467字 | 得分 84 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch129 |  2130字 | 得分 84 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch130 |  2585字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=34)
+  ch131 |  2382字 | 得分 74 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch132 |  3671字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=40)
+  ch133 |  4512字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=34)
+  ch134 |  4844字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch135 |  2306字 | 得分 84 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch136 |  4007字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch137 |  2429字 | 得分 84 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch138 |  2724字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch139 |  3521字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch140 |  3250字 | 得分 94 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch141 |  6310字 | 得分 64 | FAIL | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch142 |  4161字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=37)
+  ch143 |  4953字 | 得分 81 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=40)
+  ch144 |  4325字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=40)
+  ch145 |  5346字 | 得分 54 | FAIL | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch146 |  3120字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=55)
+  ch147 |  3721字 | 得分 64 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  ch148 |  2516字 | 得分100 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch149 |  2703字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch150 |  2926字 | 得分 87 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch151 |  2435字 | 得分 74 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch152 |  2670字 | 得分 94 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 5 个问题 (riskScore=70)
+  ch153 |  6072字 | 得分 24 | FAIL | 问题7 | Gate:一般 | Style:HUMAN_REVIEW
+  ch154 |  2655字 | 得分 97 | REVIEW | 问题1 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch155 |  3078字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch156 |  3895字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=22)
+  ch157 |  3589字 | 得分 91 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch158 |  2064字 | 得分 87 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch159 |  3706字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=70)
+  ch160 |  3231字 | 得分 64 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=55)
+  ch161 |  2094字 | 得分 54 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch162 |  2746字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch163 |  3429字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch164 |  2794字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=70)
+  ch165 |  3856字 | 得分 61 | REVIEW | 问题6 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=40)
+  ch166 |  3996字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch167 |  3731字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch168 |  2548字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch169 |  2805字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch170 |  2966字 | 得分 71 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch171 |  2899字 | 得分 87 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch172 |  2311字 | 得分 77 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 5 个问题 (riskScore=64)
+  ch173 |  4336字 | 得分 61 | REVIEW | 问题6 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch174 |  3610字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=40)
+  ch175 |  4788字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=22)
+  ch176 |  4004字 | 得分 94 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=9)
+  ch177 |  2951字 | 得分 94 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch178 |  3166字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=9)
+  ch179 |  3393字 | 得分 94 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch180 |  2297字 | 得分 84 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=28)
+  ch181 |  2410字 | 得分 74 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch182 |  2175字 | 得分 61 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=55)
+  ch183 |  4873字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch184 |  2138字 | 得分 77 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch185 |  3072字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=64)
+  ch186 |  3614字 | 得分 64 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch187 |  2586字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch188 |  2210字 | 得分 81 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=19)
+  ch189 |  2098字 | 得分 81 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch190 |  2591字 | 得分 87 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=19)
+  ch191 |  3019字 | 得分 94 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch192 |  3044字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=22)
+  ch193 |  2367字 | 得分 81 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 7 个问题 (riskScore=100)
+  ch194 |  6189字 | 得分  0 | FAIL | 问题9 | Gate:一般 | Style:FAIL
+  🎯 风格检测: 3 个问题 (riskScore=43)
+  ch195 |  2678字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=19)
+  ch196 |  2587字 | 得分 94 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch197 |  3005字 | 得分 87 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch198 |  3148字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch199 |  2984字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch200 |  2673字 | 得分 87 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=34)
+  ch201 |  2449字 | 得分 71 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch202 |  3052字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=43)
+  ch203 |  3294字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=72)
+  ch204 |  4076字 | 得分 40 | FAIL | 问题5 | Gate:一般 | Style:FAIL
+  🎯 风格检测: 3 个问题 (riskScore=37)
+  ch205 |  2578字 | 得分 81 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch206 |  3647字 | 得分 87 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch207 |  2672字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=30)
+  ch208 |  3614字 | 得分 77 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch209 |  2936字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=55)
+  ch210 |  4215字 | 得分 64 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 6 个问题 (riskScore=82)
+  ch211 |  4856字 | 得分 34 | FAIL | 问题7 | Gate:一般 | Style:FAIL
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch212 |  2963字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=49)
+  ch213 |  3993字 | 得分 71 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch214 |  2154字 | 得分 81 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch215 |  2980字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=19)
+  ch216 |  2677字 | 得分 91 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch217 |  2872字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch218 |  2031字 | 得分 74 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch219 |  3672字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch220 |  3165字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch221 |  3839字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch222 |  2035字 | 得分 64 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch223 |  2729字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch224 |  2820字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch225 |  2512字 | 得分 91 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch226 |  2165字 | 得分 84 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch227 |  4662字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=34)
+  ch228 |  3887字 | 得分 81 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch229 |  3297字 | 得分 87 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch230 |  3813字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch231 |  2446字 | 得分 64 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=43)
+  ch232 |  4812字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 5 个问题 (riskScore=67)
+  ch233 |  3409字 | 得分 61 | REVIEW | 问题6 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=28)
+  ch234 |  4916字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=55)
+  ch235 |  3840字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch236 |  2089字 | 得分 77 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch237 |  2840字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch238 |  2029字 | 得分 74 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  ch239 |  2305字 | 得分 87 | REVIEW | 问题1 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=37)
+  ch240 |  4096字 | 得分 81 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  ch241 |  2174字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch242 |  3165字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=37)
+  ch243 |  3952字 | 得分 81 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=55)
+  ch244 |  2908字 | 得分 64 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch245 |  4694字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=52)
+  ch246 |  3547字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=58)
+  ch247 |  4746字 | 得分 64 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=55)
+  ch248 |  4912字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=61)
+  ch249 |  4565字 | 得分 64 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch250 |  2565字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=55)
+  ch251 |  2416字 | 得分 54 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=55)
+  ch252 |  3870字 | 得分 64 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 5 个问题 (riskScore=75)
+  ch252 |  2569字 | 得分 30 | FAIL | 问题6 | Gate:一般 | Style:FAIL
+  🎯 风格检测: 4 个问题 (riskScore=60)
+  ch253 |  2484字 | 得分 47 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=55)
+  ch254 |  2772字 | 得分 64 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=45)
+  ch255 |  2425字 | 得分 54 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch256 |  2931字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch257 |  2839字 | 得分 87 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch258 |  2949字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=52)
+  ch258 |  2947字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=49)
+  ch259 |  3155字 | 得分 71 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 5 个问题 (riskScore=85)
+  ch260 |  6823字 | 得分  7 | FAIL | 问题7 | Gate:一般 | Style:FAIL
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch261 |  2482字 | 得分 84 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch262 |  2441字 | 得分 84 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch263 |  2774字 | 得分 71 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=19)
+  ch264 |  2861字 | 得分 94 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=37)
+  ch265 |  2922字 | 得分 81 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch266 |  2800字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch266 |  2812字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch267 |  2725字 | 得分 84 | REVIEW | 问题3 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch268 |  4799字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=40)
+  ch269 |  2394字 | 得分 64 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch270 |  4694字 | 得分 81 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch271 |  2664字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch271 |  2697字 | 得分 91 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=15)
+  ch272 |  2633字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=40)
+  ch272 |  2612字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=40)
+  ch273 |  2568字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=40)
+  ch273 |  2561字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=49)
+  ch274 |  2904字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=43)
+  ch275 |  3183字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 4 个问题 (riskScore=49)
+  ch276 |  2611字 | 得分 71 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=43)
+  ch276 |  2623字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=25)
+  ch277 |  2578字 | 得分 87 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 5 个问题 (riskScore=64)
+  ch277 |  2558字 | 得分 61 | REVIEW | 问题6 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 7 个问题 (riskScore=100)
+  ch278 |  5158字 | 得分  0 | FAIL | 问题9 | Gate:一般 | Style:FAIL
+  🎯 风格检测: 4 个问题 (riskScore=67)
+  ch279 |  4996字 | 得分 64 | REVIEW | 问题5 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=37)
+  ch280 |  3491字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=40)
+  ch281 |  4587字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=40)
+  ch282 |  4513字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=22)
+  ch283 |  3200字 | 得分 91 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 5 个问题 (riskScore=82)
+  ch284 |  3934字 | 得分 37 | FAIL | 问题6 | Gate:一般 | Style:FAIL
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch285 |  4484字 | 得分 94 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=40)
+  ch286 |  3665字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=31)
+  ch287 |  3708字 | 得分 84 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=37)
+  ch288 |  2109字 | 得分 74 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=40)
+  ch289 |  2382字 | 得分 74 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=55)
+  ch290 |  4896字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=27)
+  ch291 |  2640字 | 得分 87 | REVIEW | 问题2 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=22)
+  ch292 |  3377字 | 得分 91 | REVIEW | 问题3 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=43)
+  ch293 |  3539字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=37)
+  ch294 |  2270字 | 得分 71 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 1 个问题 (riskScore=10)
+  ch295 |  2622字 | 得分 97 | REVIEW | 问题1 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=22)
+  ch296 |  3746字 | 得分 94 | REVIEW | 问题2 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch297 |  2173字 | 得分 90 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  ch298 |  2571字 | 得分100 | REVIEW | 问题0 | Gate:优秀 | Style:HUMAN_REVIEW
+  🎯 风格检测: 3 个问题 (riskScore=55)
+  ch299 |  4663字 | 得分 74 | REVIEW | 问题4 | Gate:一般 | Style:HUMAN_REVIEW
+  🎯 风格检测: 2 个问题 (riskScore=22)
+  ch300 |  2593字 | 得分 91 | REVIEW | 问题3 | Gate:一般 | Style:HUMAN_REVIEW
+
+平均质量得分: 81/100
+总体评价: ✅ 质量优良

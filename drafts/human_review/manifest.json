@@ -1,0 +1,1545 @@
+{
+  "count": 308,
+  "files": [
+    {
+      "source": "ch001.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch001_human_review.docx",
+      "bytes": 6488
+    },
+    {
+      "source": "ch002.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch002_human_review.docx",
+      "bytes": 6184
+    },
+    {
+      "source": "ch003.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch003_human_review.docx",
+      "bytes": 6602
+    },
+    {
+      "source": "ch004.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch004_human_review.docx",
+      "bytes": 6258
+    },
+    {
+      "source": "ch005.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch005_human_review.docx",
+      "bytes": 6174
+    },
+    {
+      "source": "ch006.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch006_human_review.docx",
+      "bytes": 6248
+    },
+    {
+      "source": "ch007.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch007_human_review.docx",
+      "bytes": 5878
+    },
+    {
+      "source": "ch008.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch008_human_review.docx",
+      "bytes": 6575
+    },
+    {
+      "source": "ch009.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch009_human_review.docx",
+      "bytes": 6301
+    },
+    {
+      "source": "ch010.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch010_human_review.docx",
+      "bytes": 6165
+    },
+    {
+      "source": "ch011.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch011_human_review.docx",
+      "bytes": 6917
+    },
+    {
+      "source": "ch012.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch012_human_review.docx",
+      "bytes": 6094
+    },
+    {
+      "source": "ch013.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch013_human_review.docx",
+      "bytes": 6304
+    },
+    {
+      "source": "ch014.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch014_human_review.docx",
+      "bytes": 6114
+    },
+    {
+      "source": "ch015.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch015_human_review.docx",
+      "bytes": 5924
+    },
+    {
+      "source": "ch016.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch016_human_review.docx",
+      "bytes": 6459
+    },
+    {
+      "source": "ch017.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch017_human_review.docx",
+      "bytes": 6061
+    },
+    {
+      "source": "ch018.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch018_human_review.docx",
+      "bytes": 6184
+    },
+    {
+      "source": "ch019.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch019_human_review.docx",
+      "bytes": 5945
+    },
+    {
+      "source": "ch020.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch020_human_review.docx",
+      "bytes": 6105
+    },
+    {
+      "source": "ch021.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch021_human_review.docx",
+      "bytes": 6862
+    },
+    {
+      "source": "ch022.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch022_human_review.docx",
+      "bytes": 6277
+    },
+    {
+      "source": "ch023.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch023_human_review.docx",
+      "bytes": 6067
+    },
+    {
+      "source": "ch024.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch024_human_review.docx",
+      "bytes": 5890
+    },
+    {
+      "source": "ch025.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch025_human_review.docx",
+      "bytes": 6017
+    },
+    {
+      "source": "ch026.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch026_human_review.docx",
+      "bytes": 5912
+    },
+    {
+      "source": "ch027.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch027_human_review.docx",
+      "bytes": 6231
+    },
+    {
+      "source": "ch028.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch028_human_review.docx",
+      "bytes": 5830
+    },
+    {
+      "source": "ch029.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch029_human_review.docx",
+      "bytes": 6245
+    },
+    {
+      "source": "ch030.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch030_human_review.docx",
+      "bytes": 5988
+    },
+    {
+      "source": "ch031.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch031_human_review.docx",
+      "bytes": 6043
+    },
+    {
+      "source": "ch032.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch032_human_review.docx",
+      "bytes": 6046
+    },
+    {
+      "source": "ch033.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch033_human_review.docx",
+      "bytes": 6020
+    },
+    {
+      "source": "ch034.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch034_human_review.docx",
+      "bytes": 6146
+    },
+    {
+      "source": "ch035.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch035_human_review.docx",
+      "bytes": 6129
+    },
+    {
+      "source": "ch036.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch036_human_review.docx",
+      "bytes": 5961
+    },
+    {
+      "source": "ch037.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch037_human_review.docx",
+      "bytes": 5832
+    },
+    {
+      "source": "ch038.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch038_human_review.docx",
+      "bytes": 6471
+    },
+    {
+      "source": "ch039.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch039_human_review.docx",
+      "bytes": 6579
+    },
+    {
+      "source": "ch040.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch040_human_review.docx",
+      "bytes": 7500
+    },
+    {
+      "source": "ch041.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch041_human_review.docx",
+      "bytes": 6281
+    },
+    {
+      "source": "ch042.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch042_human_review.docx",
+      "bytes": 6396
+    },
+    {
+      "source": "ch043.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch043_human_review.docx",
+      "bytes": 6702
+    },
+    {
+      "source": "ch044.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch044_human_review.docx",
+      "bytes": 6283
+    },
+    {
+      "source": "ch045.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch045_human_review.docx",
+      "bytes": 7170
+    },
+    {
+      "source": "ch046.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch046_human_review.docx",
+      "bytes": 7207
+    },
+    {
+      "source": "ch047.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch047_human_review.docx",
+      "bytes": 7550
+    },
+    {
+      "source": "ch048.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch048_human_review.docx",
+      "bytes": 6725
+    },
+    {
+      "source": "ch049.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch049_human_review.docx",
+      "bytes": 9588
+    },
+    {
+      "source": "ch050.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch050_human_review.docx",
+      "bytes": 6290
+    },
+    {
+      "source": "ch051.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch051_human_review.docx",
+      "bytes": 7127
+    },
+    {
+      "source": "ch052.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch052_human_review.docx",
+      "bytes": 6559
+    },
+    {
+      "source": "ch053.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch053_human_review.docx",
+      "bytes": 7452
+    },
+    {
+      "source": "ch054.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch054_human_review.docx",
+      "bytes": 7358
+    },
+    {
+      "source": "ch055.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch055_human_review.docx",
+      "bytes": 6751
+    },
+    {
+      "source": "ch056.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch056_human_review.docx",
+      "bytes": 6529
+    },
+    {
+      "source": "ch057.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch057_human_review.docx",
+      "bytes": 7391
+    },
+    {
+      "source": "ch058.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch058_human_review.docx",
+      "bytes": 6854
+    },
+    {
+      "source": "ch059.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch059_human_review.docx",
+      "bytes": 7245
+    },
+    {
+      "source": "ch060.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch060_human_review.docx",
+      "bytes": 7782
+    },
+    {
+      "source": "ch061.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch061_human_review.docx",
+      "bytes": 6268
+    },
+    {
+      "source": "ch062.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch062_human_review.docx",
+      "bytes": 7345
+    },
+    {
+      "source": "ch063.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch063_human_review.docx",
+      "bytes": 6046
+    },
+    {
+      "source": "ch064.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch064_human_review.docx",
+      "bytes": 7650
+    },
+    {
+      "source": "ch065.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch065_human_review.docx",
+      "bytes": 7493
+    },
+    {
+      "source": "ch066.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch066_human_review.docx",
+      "bytes": 7567
+    },
+    {
+      "source": "ch067.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch067_human_review.docx",
+      "bytes": 6641
+    },
+    {
+      "source": "ch068.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch068_human_review.docx",
+      "bytes": 7014
+    },
+    {
+      "source": "ch069.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch069_human_review.docx",
+      "bytes": 6986
+    },
+    {
+      "source": "ch070.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch070_human_review.docx",
+      "bytes": 7046
+    },
+    {
+      "source": "ch071.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch071_human_review.docx",
+      "bytes": 6121
+    },
+    {
+      "source": "ch072.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch072_human_review.docx",
+      "bytes": 6342
+    },
+    {
+      "source": "ch073.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch073_human_review.docx",
+      "bytes": 6197
+    },
+    {
+      "source": "ch074.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch074_human_review.docx",
+      "bytes": 6005
+    },
+    {
+      "source": "ch075.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch075_human_review.docx",
+      "bytes": 6540
+    },
+    {
+      "source": "ch076.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch076_human_review.docx",
+      "bytes": 6181
+    },
+    {
+      "source": "ch077.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch077_human_review.docx",
+      "bytes": 6129
+    },
+    {
+      "source": "ch078.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch078_human_review.docx",
+      "bytes": 6168
+    },
+    {
+      "source": "ch079.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch079_human_review.docx",
+      "bytes": 6697
+    },
+    {
+      "source": "ch080.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch080_human_review.docx",
+      "bytes": 6133
+    },
+    {
+      "source": "ch081.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch081_human_review.docx",
+      "bytes": 6635
+    },
+    {
+      "source": "ch082.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch082_human_review.docx",
+      "bytes": 6047
+    },
+    {
+      "source": "ch083.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch083_human_review.docx",
+      "bytes": 6121
+    },
+    {
+      "source": "ch084.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch084_human_review.docx",
+      "bytes": 6497
+    },
+    {
+      "source": "ch085.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch085_human_review.docx",
+      "bytes": 6294
+    },
+    {
+      "source": "ch086.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch086_human_review.docx",
+      "bytes": 6140
+    },
+    {
+      "source": "ch087.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch087_human_review.docx",
+      "bytes": 6679
+    },
+    {
+      "source": "ch088.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch088_human_review.docx",
+      "bytes": 6229
+    },
+    {
+      "source": "ch089.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch089_human_review.docx",
+      "bytes": 6364
+    },
+    {
+      "source": "ch090.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch090_human_review.docx",
+      "bytes": 5986
+    },
+    {
+      "source": "ch091.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch091_human_review.docx",
+      "bytes": 5998
+    },
+    {
+      "source": "ch092.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch092_human_review.docx",
+      "bytes": 6068
+    },
+    {
+      "source": "ch093.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch093_human_review.docx",
+      "bytes": 6077
+    },
+    {
+      "source": "ch094.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch094_human_review.docx",
+      "bytes": 6042
+    },
+    {
+      "source": "ch095.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch095_human_review.docx",
+      "bytes": 5824
+    },
+    {
+      "source": "ch096.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch096_human_review.docx",
+      "bytes": 6253
+    },
+    {
+      "source": "ch097.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch097_human_review.docx",
+      "bytes": 6284
+    },
+    {
+      "source": "ch098.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch098_human_review.docx",
+      "bytes": 6349
+    },
+    {
+      "source": "ch099.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch099_human_review.docx",
+      "bytes": 6055
+    },
+    {
+      "source": "ch100.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch100_human_review.docx",
+      "bytes": 6377
+    },
+    {
+      "source": "ch101.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch101_human_review.docx",
+      "bytes": 6141
+    },
+    {
+      "source": "ch102.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch102_human_review.docx",
+      "bytes": 6546
+    },
+    {
+      "source": "ch103.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch103_human_review.docx",
+      "bytes": 6118
+    },
+    {
+      "source": "ch104.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch104_human_review.docx",
+      "bytes": 6578
+    },
+    {
+      "source": "ch105.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch105_human_review.docx",
+      "bytes": 7115
+    },
+    {
+      "source": "ch106.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch106_human_review.docx",
+      "bytes": 6340
+    },
+    {
+      "source": "ch107.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch107_human_review.docx",
+      "bytes": 6297
+    },
+    {
+      "source": "ch108.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch108_human_review.docx",
+      "bytes": 6350
+    },
+    {
+      "source": "ch109.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch109_human_review.docx",
+      "bytes": 6307
+    },
+    {
+      "source": "ch110.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch110_human_review.docx",
+      "bytes": 6941
+    },
+    {
+      "source": "ch111.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch111_human_review.docx",
+      "bytes": 7025
+    },
+    {
+      "source": "ch112.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch112_human_review.docx",
+      "bytes": 7687
+    },
+    {
+      "source": "ch113.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch113_human_review.docx",
+      "bytes": 7138
+    },
+    {
+      "source": "ch114.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch114_human_review.docx",
+      "bytes": 9385
+    },
+    {
+      "source": "ch115.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch115_human_review.docx",
+      "bytes": 6496
+    },
+    {
+      "source": "ch116.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch116_human_review.docx",
+      "bytes": 6852
+    },
+    {
+      "source": "ch117.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch117_human_review.docx",
+      "bytes": 10431
+    },
+    {
+      "source": "ch118.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch118_human_review.docx",
+      "bytes": 7705
+    },
+    {
+      "source": "ch119.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch119_human_review.docx",
+      "bytes": 7278
+    },
+    {
+      "source": "ch120.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch120_human_review.docx",
+      "bytes": 6356
+    },
+    {
+      "source": "ch121.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch121_human_review.docx",
+      "bytes": 6951
+    },
+    {
+      "source": "ch122.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch122_human_review.docx",
+      "bytes": 6435
+    },
+    {
+      "source": "ch123.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch123_human_review.docx",
+      "bytes": 6446
+    },
+    {
+      "source": "ch124.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch124_human_review.docx",
+      "bytes": 7926
+    },
+    {
+      "source": "ch125.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch125_human_review.docx",
+      "bytes": 7004
+    },
+    {
+      "source": "ch126.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch126_human_review.docx",
+      "bytes": 7276
+    },
+    {
+      "source": "ch127.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch127_human_review.docx",
+      "bytes": 6674
+    },
+    {
+      "source": "ch128.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch128_human_review.docx",
+      "bytes": 6989
+    },
+    {
+      "source": "ch129.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch129_human_review.docx",
+      "bytes": 6871
+    },
+    {
+      "source": "ch130.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch130_human_review.docx",
+      "bytes": 7532
+    },
+    {
+      "source": "ch131.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch131_human_review.docx",
+      "bytes": 6629
+    },
+    {
+      "source": "ch132.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch132_human_review.docx",
+      "bytes": 9234
+    },
+    {
+      "source": "ch133.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch133_human_review.docx",
+      "bytes": 8571
+    },
+    {
+      "source": "ch134.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch134_human_review.docx",
+      "bytes": 7602
+    },
+    {
+      "source": "ch135.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch135_human_review.docx",
+      "bytes": 6715
+    },
+    {
+      "source": "ch136.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch136_human_review.docx",
+      "bytes": 8378
+    },
+    {
+      "source": "ch137.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch137_human_review.docx",
+      "bytes": 5718
+    },
+    {
+      "source": "ch138.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch138_human_review.docx",
+      "bytes": 7373
+    },
+    {
+      "source": "ch139.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch139_human_review.docx",
+      "bytes": 8795
+    },
+    {
+      "source": "ch140.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch140_human_review.docx",
+      "bytes": 6803
+    },
+    {
+      "source": "ch141.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch141_human_review.docx",
+      "bytes": 8099
+    },
+    {
+      "source": "ch142.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch142_human_review.docx",
+      "bytes": 6095
+    },
+    {
+      "source": "ch143.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch143_human_review.docx",
+      "bytes": 8735
+    },
+    {
+      "source": "ch144.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch144_human_review.docx",
+      "bytes": 6232
+    },
+    {
+      "source": "ch145.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch145_human_review.docx",
+      "bytes": 7477
+    },
+    {
+      "source": "ch146.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch146_human_review.docx",
+      "bytes": 7889
+    },
+    {
+      "source": "ch147.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch147_human_review.docx",
+      "bytes": 8611
+    },
+    {
+      "source": "ch148.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch148_human_review.docx",
+      "bytes": 6888
+    },
+    {
+      "source": "ch149.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch149_human_review.docx",
+      "bytes": 7499
+    },
+    {
+      "source": "ch150.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch150_human_review.docx",
+      "bytes": 7554
+    },
+    {
+      "source": "ch151.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch151_human_review.docx",
+      "bytes": 7287
+    },
+    {
+      "source": "ch152.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch152_human_review.docx",
+      "bytes": 7370
+    },
+    {
+      "source": "ch153.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch153_human_review.docx",
+      "bytes": 9824
+    },
+    {
+      "source": "ch154.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch154_human_review.docx",
+      "bytes": 6220
+    },
+    {
+      "source": "ch155.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch155_human_review.docx",
+      "bytes": 8352
+    },
+    {
+      "source": "ch156.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch156_human_review.docx",
+      "bytes": 8480
+    },
+    {
+      "source": "ch157.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch157_human_review.docx",
+      "bytes": 8626
+    },
+    {
+      "source": "ch158.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch158_human_review.docx",
+      "bytes": 6644
+    },
+    {
+      "source": "ch159.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch159_human_review.docx",
+      "bytes": 9505
+    },
+    {
+      "source": "ch160.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch160_human_review.docx",
+      "bytes": 7303
+    },
+    {
+      "source": "ch161.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch161_human_review.docx",
+      "bytes": 6644
+    },
+    {
+      "source": "ch162.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch162_human_review.docx",
+      "bytes": 7861
+    },
+    {
+      "source": "ch163.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch163_human_review.docx",
+      "bytes": 8895
+    },
+    {
+      "source": "ch164.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch164_human_review.docx",
+      "bytes": 7857
+    },
+    {
+      "source": "ch165.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch165_human_review.docx",
+      "bytes": 8484
+    },
+    {
+      "source": "ch166.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch166_human_review.docx",
+      "bytes": 8157
+    },
+    {
+      "source": "ch167.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch167_human_review.docx",
+      "bytes": 9139
+    },
+    {
+      "source": "ch168.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch168_human_review.docx",
+      "bytes": 7193
+    },
+    {
+      "source": "ch169.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch169_human_review.docx",
+      "bytes": 7823
+    },
+    {
+      "source": "ch170.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch170_human_review.docx",
+      "bytes": 7804
+    },
+    {
+      "source": "ch171.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch171_human_review.docx",
+      "bytes": 8186
+    },
+    {
+      "source": "ch172.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch172_human_review.docx",
+      "bytes": 7086
+    },
+    {
+      "source": "ch173.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch173_human_review.docx",
+      "bytes": 9234
+    },
+    {
+      "source": "ch174.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch174_human_review.docx",
+      "bytes": 8995
+    },
+    {
+      "source": "ch175.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch175_human_review.docx",
+      "bytes": 6894
+    },
+    {
+      "source": "ch176.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch176_human_review.docx",
+      "bytes": 9315
+    },
+    {
+      "source": "ch177.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch177_human_review.docx",
+      "bytes": 8008
+    },
+    {
+      "source": "ch178.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch178_human_review.docx",
+      "bytes": 8276
+    },
+    {
+      "source": "ch179.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch179_human_review.docx",
+      "bytes": 8752
+    },
+    {
+      "source": "ch180.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch180_human_review.docx",
+      "bytes": 6632
+    },
+    {
+      "source": "ch181.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch181_human_review.docx",
+      "bytes": 7000
+    },
+    {
+      "source": "ch182.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch182_human_review.docx",
+      "bytes": 6856
+    },
+    {
+      "source": "ch183.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch183_human_review.docx",
+      "bytes": 6227
+    },
+    {
+      "source": "ch184.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch184_human_review.docx",
+      "bytes": 6627
+    },
+    {
+      "source": "ch185.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch185_human_review.docx",
+      "bytes": 7049
+    },
+    {
+      "source": "ch186.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch186_human_review.docx",
+      "bytes": 8379
+    },
+    {
+      "source": "ch187.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch187_human_review.docx",
+      "bytes": 6809
+    },
+    {
+      "source": "ch188.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch188_human_review.docx",
+      "bytes": 6896
+    },
+    {
+      "source": "ch189.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch189_human_review.docx",
+      "bytes": 6566
+    },
+    {
+      "source": "ch190.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch190_human_review.docx",
+      "bytes": 7394
+    },
+    {
+      "source": "ch191.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch191_human_review.docx",
+      "bytes": 8022
+    },
+    {
+      "source": "ch192.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch192_human_review.docx",
+      "bytes": 8254
+    },
+    {
+      "source": "ch193.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch193_human_review.docx",
+      "bytes": 7205
+    },
+    {
+      "source": "ch194.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch194_human_review.docx",
+      "bytes": 6381
+    },
+    {
+      "source": "ch195.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch195_human_review.docx",
+      "bytes": 7334
+    },
+    {
+      "source": "ch196.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch196_human_review.docx",
+      "bytes": 7216
+    },
+    {
+      "source": "ch197.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch197_human_review.docx",
+      "bytes": 8009
+    },
+    {
+      "source": "ch198.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch198_human_review.docx",
+      "bytes": 8281
+    },
+    {
+      "source": "ch199.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch199_human_review.docx",
+      "bytes": 7890
+    },
+    {
+      "source": "ch200.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch200_human_review.docx",
+      "bytes": 7265
+    },
+    {
+      "source": "ch201.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch201_human_review.docx",
+      "bytes": 7626
+    },
+    {
+      "source": "ch202.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch202_human_review.docx",
+      "bytes": 8133
+    },
+    {
+      "source": "ch203.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch203_human_review.docx",
+      "bytes": 7943
+    },
+    {
+      "source": "ch204.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch204_human_review.docx",
+      "bytes": 7414
+    },
+    {
+      "source": "ch205.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch205_human_review.docx",
+      "bytes": 7053
+    },
+    {
+      "source": "ch206.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch206_human_review.docx",
+      "bytes": 9154
+    },
+    {
+      "source": "ch207.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch207_human_review.docx",
+      "bytes": 7202
+    },
+    {
+      "source": "ch208.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch208_human_review.docx",
+      "bytes": 8714
+    },
+    {
+      "source": "ch209.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch209_human_review.docx",
+      "bytes": 7721
+    },
+    {
+      "source": "ch210.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch210_human_review.docx",
+      "bytes": 8417
+    },
+    {
+      "source": "ch211.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch211_human_review.docx",
+      "bytes": 10272
+    },
+    {
+      "source": "ch212.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch212_human_review.docx",
+      "bytes": 7814
+    },
+    {
+      "source": "ch213.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch213_human_review.docx",
+      "bytes": 7867
+    },
+    {
+      "source": "ch214.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch214_human_review.docx",
+      "bytes": 6990
+    },
+    {
+      "source": "ch215.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch215_human_review.docx",
+      "bytes": 7557
+    },
+    {
+      "source": "ch216.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch216_human_review.docx",
+      "bytes": 7455
+    },
+    {
+      "source": "ch217.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch217_human_review.docx",
+      "bytes": 7555
+    },
+    {
+      "source": "ch218.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch218_human_review.docx",
+      "bytes": 6473
+    },
+    {
+      "source": "ch219.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch219_human_review.docx",
+      "bytes": 8525
+    },
+    {
+      "source": "ch220.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch220_human_review.docx",
+      "bytes": 7360
+    },
+    {
+      "source": "ch221.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch221_human_review.docx",
+      "bytes": 9156
+    },
+    {
+      "source": "ch222.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch222_human_review.docx",
+      "bytes": 6092
+    },
+    {
+      "source": "ch223.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch223_human_review.docx",
+      "bytes": 7813
+    },
+    {
+      "source": "ch224.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch224_human_review.docx",
+      "bytes": 7179
+    },
+    {
+      "source": "ch225.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch225_human_review.docx",
+      "bytes": 6342
+    },
+    {
+      "source": "ch226.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch226_human_review.docx",
+      "bytes": 6644
+    },
+    {
+      "source": "ch227.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch227_human_review.docx",
+      "bytes": 6352
+    },
+    {
+      "source": "ch228.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch228_human_review.docx",
+      "bytes": 8387
+    },
+    {
+      "source": "ch229.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch229_human_review.docx",
+      "bytes": 8585
+    },
+    {
+      "source": "ch230.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch230_human_review.docx",
+      "bytes": 8696
+    },
+    {
+      "source": "ch231.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch231_human_review.docx",
+      "bytes": 6620
+    },
+    {
+      "source": "ch232.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch232_human_review.docx",
+      "bytes": 8843
+    },
+    {
+      "source": "ch233.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch233_human_review.docx",
+      "bytes": 8436
+    },
+    {
+      "source": "ch234.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch234_human_review.docx",
+      "bytes": 9464
+    },
+    {
+      "source": "ch235.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch235_human_review.docx",
+      "bytes": 6397
+    },
+    {
+      "source": "ch236.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch236_human_review.docx",
+      "bytes": 6786
+    },
+    {
+      "source": "ch237.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch237_human_review.docx",
+      "bytes": 7606
+    },
+    {
+      "source": "ch238.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch238_human_review.docx",
+      "bytes": 6692
+    },
+    {
+      "source": "ch239.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch239_human_review.docx",
+      "bytes": 7020
+    },
+    {
+      "source": "ch240.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch240_human_review.docx",
+      "bytes": 9568
+    },
+    {
+      "source": "ch241.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch241_human_review.docx",
+      "bytes": 6201
+    },
+    {
+      "source": "ch242.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch242_human_review.docx",
+      "bytes": 7848
+    },
+    {
+      "source": "ch243.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch243_human_review.docx",
+      "bytes": 8738
+    },
+    {
+      "source": "ch244.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch244_human_review.docx",
+      "bytes": 7430
+    },
+    {
+      "source": "ch245.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch245_human_review.docx",
+      "bytes": 9113
+    },
+    {
+      "source": "ch246.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch246_human_review.docx",
+      "bytes": 9015
+    },
+    {
+      "source": "ch247.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch247_human_review.docx",
+      "bytes": 9948
+    },
+    {
+      "source": "ch248.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch248_human_review.docx",
+      "bytes": 7872
+    },
+    {
+      "source": "ch249.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch249_human_review.docx",
+      "bytes": 9962
+    },
+    {
+      "source": "ch250.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch250_human_review.docx",
+      "bytes": 6777
+    },
+    {
+      "source": "ch251.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch251_human_review.docx",
+      "bytes": 6802
+    },
+    {
+      "source": "ch252a.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch252a_human_review.docx",
+      "bytes": 8410
+    },
+    {
+      "source": "ch252b.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch252b_human_review.docx",
+      "bytes": 7737
+    },
+    {
+      "source": "ch253.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch253_human_review.docx",
+      "bytes": 6631
+    },
+    {
+      "source": "ch254.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch254_human_review.docx",
+      "bytes": 7407
+    },
+    {
+      "source": "ch255.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch255_human_review.docx",
+      "bytes": 6673
+    },
+    {
+      "source": "ch256.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch256_human_review.docx",
+      "bytes": 8010
+    },
+    {
+      "source": "ch257.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch257_human_review.docx",
+      "bytes": 8052
+    },
+    {
+      "source": "ch258a.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch258a_human_review.docx",
+      "bytes": 8093
+    },
+    {
+      "source": "ch258b.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch258b_human_review.docx",
+      "bytes": 7048
+    },
+    {
+      "source": "ch259.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch259_human_review.docx",
+      "bytes": 7828
+    },
+    {
+      "source": "ch260.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch260_human_review.docx",
+      "bytes": 6754
+    },
+    {
+      "source": "ch261.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch261_human_review.docx",
+      "bytes": 7379
+    },
+    {
+      "source": "ch262.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch262_human_review.docx",
+      "bytes": 7065
+    },
+    {
+      "source": "ch263.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch263_human_review.docx",
+      "bytes": 6825
+    },
+    {
+      "source": "ch264.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch264_human_review.docx",
+      "bytes": 8029
+    },
+    {
+      "source": "ch265.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch265_human_review.docx",
+      "bytes": 7575
+    },
+    {
+      "source": "ch266a.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch266a_human_review.docx",
+      "bytes": 7555
+    },
+    {
+      "source": "ch266b.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch266b_human_review.docx",
+      "bytes": 6981
+    },
+    {
+      "source": "ch267.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch267_human_review.docx",
+      "bytes": 7304
+    },
+    {
+      "source": "ch268.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch268_human_review.docx",
+      "bytes": 7818
+    },
+    {
+      "source": "ch269.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch269_human_review.docx",
+      "bytes": 5910
+    },
+    {
+      "source": "ch270.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch270_human_review.docx",
+      "bytes": 7557
+    },
+    {
+      "source": "ch271a.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch271a_human_review.docx",
+      "bytes": 7124
+    },
+    {
+      "source": "ch271b.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch271b_human_review.docx",
+      "bytes": 4602
+    },
+    {
+      "source": "ch272a.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch272a_human_review.docx",
+      "bytes": 7169
+    },
+    {
+      "source": "ch272b.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch272b_human_review.docx",
+      "bytes": 7509
+    },
+    {
+      "source": "ch273a.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch273a_human_review.docx",
+      "bytes": 8614
+    },
+    {
+      "source": "ch273b.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch273b_human_review.docx",
+      "bytes": 7703
+    },
+    {
+      "source": "ch274.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch274_human_review.docx",
+      "bytes": 6660
+    },
+    {
+      "source": "ch275.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch275_human_review.docx",
+      "bytes": 7323
+    },
+    {
+      "source": "ch276a.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch276a_human_review.docx",
+      "bytes": 7003
+    },
+    {
+      "source": "ch276b.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch276b_human_review.docx",
+      "bytes": 5960
+    },
+    {
+      "source": "ch277a.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch277a_human_review.docx",
+      "bytes": 7577
+    },
+    {
+      "source": "ch277b.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch277b_human_review.docx",
+      "bytes": 6730
+    },
+    {
+      "source": "ch278.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch278_human_review.docx",
+      "bytes": 7167
+    },
+    {
+      "source": "ch279.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch279_human_review.docx",
+      "bytes": 7972
+    },
+    {
+      "source": "ch280.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch280_human_review.docx",
+      "bytes": 8298
+    },
+    {
+      "source": "ch281.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch281_human_review.docx",
+      "bytes": 6326
+    },
+    {
+      "source": "ch282.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch282_human_review.docx",
+      "bytes": 6860
+    },
+    {
+      "source": "ch283.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch283_human_review.docx",
+      "bytes": 8017
+    },
+    {
+      "source": "ch284.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch284_human_review.docx",
+      "bytes": 8081
+    },
+    {
+      "source": "ch285.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch285_human_review.docx",
+      "bytes": 7428
+    },
+    {
+      "source": "ch286.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch286_human_review.docx",
+      "bytes": 7994
+    },
+    {
+      "source": "ch287.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch287_human_review.docx",
+      "bytes": 8145
+    },
+    {
+      "source": "ch288.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch288_human_review.docx",
+      "bytes": 6711
+    },
+    {
+      "source": "ch289.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch289_human_review.docx",
+      "bytes": 7036
+    },
+    {
+      "source": "ch290.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch290_human_review.docx",
+      "bytes": 9622
+    },
+    {
+      "source": "ch291.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch291_human_review.docx",
+      "bytes": 8959
+    },
+    {
+      "source": "ch292.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch292_human_review.docx",
+      "bytes": 8788
+    },
+    {
+      "source": "ch293.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch293_human_review.docx",
+      "bytes": 8891
+    },
+    {
+      "source": "ch294.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch294_human_review.docx",
+      "bytes": 6897
+    },
+    {
+      "source": "ch295.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch295_human_review.docx",
+      "bytes": 7435
+    },
+    {
+      "source": "ch296.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch296_human_review.docx",
+      "bytes": 8830
+    },
+    {
+      "source": "ch297.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch297_human_review.docx",
+      "bytes": 6455
+    },
+    {
+      "source": "ch298.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch298_human_review.docx",
+      "bytes": 6898
+    },
+    {
+      "source": "ch299.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch299_human_review.docx",
+      "bytes": 8697
+    },
+    {
+      "source": "ch300.nwd",
+      "output": "D:\\AI novel\\drafts\\human_review\\ch300_human_review.docx",
+      "bytes": 7180
+    }
+  ]
+}

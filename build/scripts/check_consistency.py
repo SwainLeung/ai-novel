@@ -27,6 +27,7 @@ BASE_DIR = Path(__file__).parent.parent.parent
 CHAPTERS_DIR = BASE_DIR / "build" / "content" / "chapters"
 MEMORY_BANK = BASE_DIR / "build" / "workspace" / "memory_bank.json"
 CHARACTERS_FILE = BASE_DIR / "build" / "dict" / "characters.json"
+WORLD_FILE = BASE_DIR / "build" / "dict" / "world.json"
 CANON_DIR = BASE_DIR / "build" / "canon"
 ARC_OUTLINE = BASE_DIR / "build" / "pages" / "arc-outline.json"
 PLOT_THREADS = BASE_DIR / "build" / "pages" / "plot-threads.json"
@@ -118,6 +119,11 @@ def get_known_locations():
     for cinfo in mb.get('characters', {}).values():
         if cinfo.get('current_location'):
             locs.add(cinfo['current_location'])
+    # 当前 world.json 使用带 name 字段的地点记录列表。
+    world = load_json(WORLD_FILE)
+    for location in world.get('locations', []):
+        if isinstance(location, dict) and location.get('name'):
+            locs.add(str(location['name']))
     return locs
 
 
@@ -217,20 +223,26 @@ def check_timeline(chapter_num, body, plot_threads):
 def check_locations(body, known_locations):
     """4. 地点一致性"""
     issues = []
-    # 简单检测：地名后缀模式
-    loc_pattern = re.compile(r'[\u4e00-\u9fff]{2,10}(?:镇|城|宗|门|谷|山|林|洞|宫|殿|阁|楼|塔|府|境|域|海|原|泽|墓|地)')
-    found_locs = set(loc_pattern.findall(body))
+    # 只检查明确的地点语境和较强地点后缀，避免把“地/门/楼”等普通词片段
+    # 当成地点。权威设定中的地点直接通过名称匹配，不再重复报告。
+    found_locs = {name for name in known_locations if name and name in body}
+    context_pattern = re.compile(
+        r'(?:在|到|从|去|向|位于|来自|进入|离开|抵达|赶往|前往|地点是|坐标是)'
+        r'[^，。！？\n]{0,2}([\u4e00-\u9fff]{2,10}(?:城|镇|区|塔|基地|公墓|医院|废墟|遗址))'
+    )
+    found_locs.update(match.group(1) for match in context_pattern.finditer(body))
     unknown = found_locs - known_locations
-    # 过滤明显的通用词
-    common_words = {"时候", "地方", "那里", "这里", "在哪", "哪里", "下面", "前面", "后面", "上面"}
-    unknown = unknown - common_words
+    common_words = {
+        "时候", "地方", "那里", "这里", "在哪", "哪里", "下面", "前面", "后面", "上面",
+        "外面", "原地", "空地", "门口", "楼下", "楼上", "地面", "墓地",
+    }
+    unknown = {loc for loc in unknown if loc not in common_words and len(loc) >= 3}
     for loc in unknown:
-        if len(loc) >= 3:  # 至少3个字才报告
-            issues.append({
-                "level": "INFO", "category": "unknown_location",
-                "message": f"新地点 '{loc}' 出现在本章",
-                "suggestion": "如为固定场景，请加入 canon/locations/"
-            })
+        issues.append({
+            "level": "INFO", "category": "unknown_location",
+            "message": f"新地点 '{loc}' 出现在本章",
+            "suggestion": "如为固定场景，请加入世界设定地点表"
+        })
     return issues
 
 
@@ -312,6 +324,11 @@ def check_single_chapter(nwd_path, verbose=False):
         return None
 
     chapter = parse_nwd(path)
+    return check_parsed_chapter(chapter, path.name)
+
+
+def check_parsed_chapter(chapter, file_name):
+    """Run consistency checks for one logical chapter body."""
     chapter_num = int(chapter['meta'].get('chapter_number', 0))
     body = chapter['body']
 
@@ -335,21 +352,34 @@ def check_single_chapter(nwd_path, verbose=False):
     cn_chars = len(re.findall(r'[\u4e00-\u9fff]', body))
     stats = {'cn_word_count': cn_chars}
 
-    return generate_report(chapter_num, path.name, all_issues, mentions, stats)
+    return generate_report(chapter_num, file_name, all_issues, mentions, stats)
 
 
 def check_all():
     """检查全部已有章节"""
     nwd_files = sorted(CHAPTERS_DIR.glob('ch*.nwd'))
-    print(f"\n扫描到 {len(nwd_files)} 个章节")
+    grouped = {}
+    for path in nwd_files:
+        chapter = parse_nwd(path)
+        chapter_num = int(chapter['meta'].get('chapter_number', 0))
+        grouped.setdefault(chapter_num, []).append((path, chapter))
+    print(f"\n扫描到 {len(grouped)} 个逻辑章节（{len(nwd_files)} 个分集文件）")
     results = []
-    for f in nwd_files:
-        r = check_single_chapter(f)
+    for chapter_num in sorted(grouped):
+        parts = grouped[chapter_num]
+        if len(parts) == 1:
+            path, chapter = parts[0]
+            r = check_parsed_chapter(chapter, path.name)
+        else:
+            merged = dict(parts[0][1])
+            merged['body'] = '\n\n'.join(item[1]['body'] for item in parts)
+            file_name = '+'.join(item[0].name for item in parts)
+            r = check_parsed_chapter(merged, file_name)
         if r:
             results.append(r)
     # 汇总
     print(f"\n{'='*55}")
-    print(f"  汇总: 共检查 {len(results)} 章")
+    print(f"  汇总: 共检查 {len(results)} 个逻辑章节")
     total_issues = sum(len(r['issues']) for r in results)
     warnings = sum(r['severity_summary'].get('WARNING', 0) for r in results)
     print(f"  总问题: {total_issues} (含 WARNING: {warnings})")

@@ -2,6 +2,24 @@
 
 ## 架构总览
 
+当前新作品标准是 `project-v2`：通用脚本位于仓库级 `build/scripts` 和 `build/dashboard`，每部小说的数据、记忆、正文、报告、复审文档和导出物位于 `projects/<project_id>/` 的独立上下文中。所有脚本通过 `project_context.resolve_context()` 解析路径，不得在业务代码中重新拼接另一部作品的路径。
+
+### 新项目命名契约
+
+```text
+project_id: [a-z0-9][a-z0-9._-]{1,63}
+正文:       chapter-0001.nwd / chapter-0001a.nwd / chapter-0001b.nwd
+质量报告:   chapter-0001.quality.json
+人工复审:   chapter-0001.human-review.docx
+上下文清单: chapter-0001.context.json
+版本快照:   chapter-0001__optimized-<timestamp>.nwd
+项目文件:   <project_id>__world.json
+以下目录树是旧根目录 `legacy-current` 的兼容层；新作品不应继续向这里写入内容。
+
+```text
+
+旧根目录的 `ch001.nwd` 等命名只作为 `legacy-current` 的兼容格式。新项目可以兼容读取旧章节名，但写入必须使用 canonical 名称；正文元数据必须携带 `project_id`。
+
 ```
 D:\AI novel\
 ├── build/                  数据层

@@ -1,0 +1,108 @@
+{
+  "schema_version": "hitl-v1",
+  "config": {
+    "char_min": 2000,
+    "char_max": 3000,
+    "parts_per_volume": 10,
+    "chapters_per_part": 20,
+    "overflow_policy": "冗余细节优先移入上篇收束或下篇启动；不得靠超长单章消化。"
+  },
+  "global_variables": {},
+  "chapter_markers": {},
+  "chapter_feedback": {},
+  "chapter_suggestions": {
+    "1": [
+      {
+        "id": "structure-pressure",
+        "dimension": "结构",
+        "title": "检查本章是否发生了不可逆变化",
+        "when": [
+          "missing_change",
+          "low_tension",
+          "overflow_detail"
+        ],
+        "prompt": "本章结束时，人物关系、信息差、目标或风险至少改变一项；把纯解释移入上篇承接或下篇兑现。",
+        "actions": [
+          "补一个有代价的选择",
+          "把背景说明改成现场行动",
+          "将冗余细节移到上下篇的过渡节点"
+        ],
+        "tags": [
+          "节拍",
+          "章功能",
+          "上下篇"
+        ],
+        "reason": "missing_change",
+        "chapter": 1
+      },
+      {
+        "id": "character-choice",
+        "dimension": "人物",
+        "title": "把人物状态写成选择，而不是标签",
+        "when": [
+          "human_edit",
+          "flat_character",
+          "low_tension"
+        ],
+        "prompt": "让角色用一个具体动作承担代价，避免用‘他很冷静/很悲伤’直接总结。",
+        "actions": [
+          "标出角色本章目标",
+          "补一个拒绝或妥协",
+          "记录选择带来的后果"
+        ],
+        "tags": [
+          "动机",
+          "代价",
+          "人味"
+        ],
+        "reason": "常规创作校准",
+        "chapter": 1
+      },
+      {
+        "id": "conflict-escalation",
+        "dimension": "冲突",
+        "title": "增加一层阻力或限制",
+        "when": [
+          "low_tension",
+          "missing_change"
+        ],
+        "prompt": "不要只提高敌人的战力；优先增加时间、身份、资源、误判或关系上的限制。",
+        "actions": [
+          "增加一个时间窗口",
+          "让信息不完整但必须行动",
+          "让解决方案留下新债务"
+        ],
+        "tags": [
+          "冲突",
+          "限制",
+          "升级"
+        ],
+        "reason": "missing_change",
+        "chapter": 1
+      },
+      {
+        "id": "clue-ledger",
+        "dimension": "伏笔",
+        "title": "给线索一个可追踪的状态变化",
+        "when": [
+          "human_edit",
+          "missing_clue"
+        ],
+        "prompt": "本章的伏笔必须标记为新增、加深、误导、回收或转移，并记录下一次触发章节。",
+        "actions": [
+          "绑定剧情线 ID",
+          "写清读者知道/角色知道的差异",
+          "设置下一次回收窗口"
+        ],
+        "tags": [
+          "伏笔",
+          "信息差",
+          "回收"
+        ],
+        "reason": "常规创作校准",
+        "chapter": 1
+      }
+    ]
+  },
+  "updated_at": "2026-08-18T11:58:01.854088+00:00"
+}

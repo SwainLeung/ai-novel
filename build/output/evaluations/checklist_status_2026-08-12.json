@@ -1,0 +1,1567 @@
+{
+  "generated_at": "2026-08-12T19:12:39",
+  "project": "D:\\AI novel",
+  "quality_assess_report": "D:\\AI novel\\build\\output\\stats\\quality_report.json",
+  "trial": {
+    "scope": [
+      348,
+      500
+    ],
+    "chapter_count": 153,
+    "explicit_state_delta_count": 153,
+    "entity_change_floor_pass": true,
+    "event_impact_floor_pass": true,
+    "relation_or_visibility_ratio": 1.0,
+    "contract_error_count": 0,
+    "contract_errors": [],
+    "variation_validation": {
+      "status": "pass",
+      "chapter_count": 153,
+      "max_consecutive_allowed": 3,
+      "min_distinct_expected": 2,
+      "errors": [],
+      "warnings": [],
+      "dimensions": {
+        "entry": {
+          "counts": {
+            "late_arrival": 53,
+            "mid_action": 49,
+            "object_anomaly": 51
+          },
+          "distinct_count": 3,
+          "max_consecutive": 3,
+          "max_consecutive_value": "mid_action",
+          "max_consecutive_range": [
+            366,
+            368
+          ]
+        },
+        "pressure": {
+          "counts": {
+            "protocol_shift": 43,
+            "resource_shortage": 58,
+            "wrong_witness": 52
+          },
+          "distinct_count": 3,
+          "max_consecutive": 3,
+          "max_consecutive_value": "protocol_shift",
+          "max_consecutive_range": [
+            348,
+            350
+          ]
+        },
+        "human_reaction": {
+          "counts": {
+            "controlled_misread": 54,
+            "defensive_joke": 52,
+            "habit_backfire": 47
+          },
+          "distinct_count": 3,
+          "max_consecutive": 3,
+          "max_consecutive_value": "habit_backfire",
+          "max_consecutive_range": [
+            361,
+            363
+          ]
+        },
+        "social_friction": {
+          "counts": {
+            "bad_timing": 54,
+            "credit_misfire": 49,
+            "polite_threat": 50
+          },
+          "distinct_count": 3,
+          "max_consecutive": 3,
+          "max_consecutive_value": "polite_threat",
+          "max_consecutive_range": [
+            350,
+            352
+          ]
+        },
+        "meme_transform": {
+          "counts": {
+            "meme_as_evidence": 49,
+            "misuse_then_reclaim": 48,
+            "world_slang": 56
+          },
+          "distinct_count": 3,
+          "max_consecutive": 3,
+          "max_consecutive_value": "meme_as_evidence",
+          "max_consecutive_range": [
+            352,
+            354
+          ]
+        },
+        "ending": {
+          "counts": {
+            "partial_win": 45,
+            "practical_pressure": 50,
+            "social_aftershock": 58
+          },
+          "distinct_count": 3,
+          "max_consecutive": 3,
+          "max_consecutive_value": "social_aftershock",
+          "max_consecutive_range": [
+            349,
+            351
+          ]
+        }
+      }
+    }
+  },
+  "prose_348_500": {
+    "range": [
+      348,
+      500
+    ],
+    "present_count": 153,
+    "missing": [],
+    "rows": [
+      {
+        "chapter": 348,
+        "word_count": 2389,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "GENERAL_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 85
+      },
+      {
+        "chapter": 349,
+        "word_count": 4575,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "GENERAL_REVIEW",
+        "risk_score": 10,
+        "naturalness_score": 75
+      },
+      {
+        "chapter": 350,
+        "word_count": 2863,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "GENERAL_REVIEW",
+        "risk_score": 10,
+        "naturalness_score": 73
+      },
+      {
+        "chapter": 351,
+        "word_count": 2612,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 10,
+        "naturalness_score": 81
+      },
+      {
+        "chapter": 352,
+        "word_count": 2933,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 88
+      },
+      {
+        "chapter": 353,
+        "word_count": 4674,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 22,
+        "naturalness_score": 76
+      },
+      {
+        "chapter": 354,
+        "word_count": 3131,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 10,
+        "naturalness_score": 81
+      },
+      {
+        "chapter": 355,
+        "word_count": 2984,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "GENERAL_REVIEW",
+        "risk_score": 25,
+        "naturalness_score": 68
+      },
+      {
+        "chapter": 356,
+        "word_count": 2722,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 10,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 357,
+        "word_count": 3411,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "GENERAL_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 81
+      },
+      {
+        "chapter": 358,
+        "word_count": 2398,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 90
+      },
+      {
+        "chapter": 359,
+        "word_count": 2456,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 90
+      },
+      {
+        "chapter": 360,
+        "word_count": 2428,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 361,
+        "word_count": 2466,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 24,
+        "naturalness_score": 77
+      },
+      {
+        "chapter": 362,
+        "word_count": 2449,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 363,
+        "word_count": 2449,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 364,
+        "word_count": 2421,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 365,
+        "word_count": 2439,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 366,
+        "word_count": 2429,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 24,
+        "naturalness_score": 78
+      },
+      {
+        "chapter": 367,
+        "word_count": 2453,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 24,
+        "naturalness_score": 77
+      },
+      {
+        "chapter": 368,
+        "word_count": 2435,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 369,
+        "word_count": 2432,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 370,
+        "word_count": 2428,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 371,
+        "word_count": 2437,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 372,
+        "word_count": 2411,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 373,
+        "word_count": 2443,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 374,
+        "word_count": 2434,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 375,
+        "word_count": 2455,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 90
+      },
+      {
+        "chapter": 376,
+        "word_count": 2424,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 377,
+        "word_count": 2458,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 90
+      },
+      {
+        "chapter": 378,
+        "word_count": 2424,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 379,
+        "word_count": 2394,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 380,
+        "word_count": 2423,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 381,
+        "word_count": 2394,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 382,
+        "word_count": 2419,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 383,
+        "word_count": 2414,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 30,
+        "naturalness_score": 74
+      },
+      {
+        "chapter": 384,
+        "word_count": 2405,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 36,
+        "naturalness_score": 71
+      },
+      {
+        "chapter": 385,
+        "word_count": 2396,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "GENERAL_REVIEW",
+        "risk_score": 39,
+        "naturalness_score": 69
+      },
+      {
+        "chapter": 386,
+        "word_count": 2401,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 24,
+        "naturalness_score": 78
+      },
+      {
+        "chapter": 387,
+        "word_count": 2400,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 388,
+        "word_count": 2432,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 389,
+        "word_count": 2410,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 390,
+        "word_count": 2430,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 18,
+        "naturalness_score": 81
+      },
+      {
+        "chapter": 391,
+        "word_count": 2451,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 9,
+        "naturalness_score": 86
+      },
+      {
+        "chapter": 392,
+        "word_count": 2427,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 393,
+        "word_count": 2439,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 394,
+        "word_count": 2450,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 395,
+        "word_count": 2434,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 396,
+        "word_count": 2438,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 90
+      },
+      {
+        "chapter": 397,
+        "word_count": 2392,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 398,
+        "word_count": 2402,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 399,
+        "word_count": 2423,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 400,
+        "word_count": 2427,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 401,
+        "word_count": 2388,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 402,
+        "word_count": 2423,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 403,
+        "word_count": 2402,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 404,
+        "word_count": 2409,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 405,
+        "word_count": 2402,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 406,
+        "word_count": 2399,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 407,
+        "word_count": 2414,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 408,
+        "word_count": 2427,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 409,
+        "word_count": 2414,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 410,
+        "word_count": 2403,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 411,
+        "word_count": 2414,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 412,
+        "word_count": 2410,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 413,
+        "word_count": 2436,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 414,
+        "word_count": 2413,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 415,
+        "word_count": 2426,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 416,
+        "word_count": 2445,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 417,
+        "word_count": 2435,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 418,
+        "word_count": 2422,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 419,
+        "word_count": 2427,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 420,
+        "word_count": 2431,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 421,
+        "word_count": 2426,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 422,
+        "word_count": 2441,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 423,
+        "word_count": 2402,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 424,
+        "word_count": 2408,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 425,
+        "word_count": 2432,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 426,
+        "word_count": 2445,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 427,
+        "word_count": 2465,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 428,
+        "word_count": 2445,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 429,
+        "word_count": 2429,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 430,
+        "word_count": 2407,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 431,
+        "word_count": 2434,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 432,
+        "word_count": 2428,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 433,
+        "word_count": 2421,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 434,
+        "word_count": 2406,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 435,
+        "word_count": 2435,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 436,
+        "word_count": 2418,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 437,
+        "word_count": 2458,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 90
+      },
+      {
+        "chapter": 438,
+        "word_count": 2405,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 439,
+        "word_count": 2408,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 440,
+        "word_count": 2417,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 441,
+        "word_count": 2431,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 442,
+        "word_count": 2424,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 443,
+        "word_count": 2425,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 90
+      },
+      {
+        "chapter": 444,
+        "word_count": 2406,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 445,
+        "word_count": 2426,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 446,
+        "word_count": 2398,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 447,
+        "word_count": 2435,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 448,
+        "word_count": 2426,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 449,
+        "word_count": 2458,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 450,
+        "word_count": 2425,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 451,
+        "word_count": 2425,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 452,
+        "word_count": 2401,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 453,
+        "word_count": 2415,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 454,
+        "word_count": 2439,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 455,
+        "word_count": 2450,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 456,
+        "word_count": 2450,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 90
+      },
+      {
+        "chapter": 457,
+        "word_count": 2431,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 458,
+        "word_count": 2432,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 459,
+        "word_count": 2419,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 460,
+        "word_count": 2444,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 461,
+        "word_count": 2432,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 462,
+        "word_count": 2431,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 463,
+        "word_count": 2443,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 24,
+        "naturalness_score": 77
+      },
+      {
+        "chapter": 464,
+        "word_count": 2455,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 24,
+        "naturalness_score": 77
+      },
+      {
+        "chapter": 465,
+        "word_count": 2436,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 466,
+        "word_count": 2428,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 467,
+        "word_count": 2445,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 468,
+        "word_count": 2450,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 24,
+        "naturalness_score": 77
+      },
+      {
+        "chapter": 469,
+        "word_count": 2450,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 9,
+        "naturalness_score": 86
+      },
+      {
+        "chapter": 470,
+        "word_count": 2448,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 471,
+        "word_count": 2435,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 472,
+        "word_count": 2461,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 473,
+        "word_count": 2428,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 474,
+        "word_count": 2441,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 475,
+        "word_count": 2423,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 476,
+        "word_count": 2433,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 477,
+        "word_count": 2411,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 478,
+        "word_count": 2451,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 479,
+        "word_count": 2436,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 90
+      },
+      {
+        "chapter": 480,
+        "word_count": 2447,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 481,
+        "word_count": 2423,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 27,
+        "naturalness_score": 76
+      },
+      {
+        "chapter": 482,
+        "word_count": 2403,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 36,
+        "naturalness_score": 71
+      },
+      {
+        "chapter": 483,
+        "word_count": 2405,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 9,
+        "naturalness_score": 86
+      },
+      {
+        "chapter": 484,
+        "word_count": 2403,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 485,
+        "word_count": 2412,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 486,
+        "word_count": 2404,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 487,
+        "word_count": 2400,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 488,
+        "word_count": 2427,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 18,
+        "naturalness_score": 81
+      },
+      {
+        "chapter": 489,
+        "word_count": 2429,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 18,
+        "naturalness_score": 81
+      },
+      {
+        "chapter": 490,
+        "word_count": 2401,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 24,
+        "naturalness_score": 78
+      },
+      {
+        "chapter": 491,
+        "word_count": 2409,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 492,
+        "word_count": 2447,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 493,
+        "word_count": 2444,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 494,
+        "word_count": 2431,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 495,
+        "word_count": 2429,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 496,
+        "word_count": 2411,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 497,
+        "word_count": 2433,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 82
+      },
+      {
+        "chapter": 498,
+        "word_count": 2416,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      },
+      {
+        "chapter": 499,
+        "word_count": 2405,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 15,
+        "naturalness_score": 83
+      },
+      {
+        "chapter": 500,
+        "word_count": 2410,
+        "word_ok": true,
+        "opening_hook": true,
+        "gate": "HUMAN_REVIEW",
+        "risk_score": 0,
+        "naturalness_score": 91
+      }
+    ],
+    "word_floor_pass": true,
+    "opening_hook_pass": true
+  },
+  "high_risk": {
+    "logical_target_count": 5,
+    "reports_with_upgrade_package": 5,
+    "ai_execution_completed_count": 0,
+    "rows": [
+      {
+        "chapter_key": "ch272b",
+        "report_exists": true,
+        "workflow_status": "needs_human_review",
+        "risk_score": 30,
+        "ai_actions_present": true,
+        "human_escalation_present": true,
+        "human_options_count": 3,
+        "execution_route_count": 5,
+        "ai_attempts_completed": 0
+      },
+      {
+        "chapter_key": "ch273a",
+        "report_exists": true,
+        "workflow_status": "needs_human_review",
+        "risk_score": 40,
+        "ai_actions_present": true,
+        "human_escalation_present": true,
+        "human_options_count": 3,
+        "execution_route_count": 5,
+        "ai_attempts_completed": 0
+      },
+      {
+        "chapter_key": "ch273b",
+        "report_exists": true,
+        "workflow_status": "needs_human_review",
+        "risk_score": 40,
+        "ai_actions_present": true,
+        "human_escalation_present": true,
+        "human_options_count": 3,
+        "execution_route_count": 5,
+        "ai_attempts_completed": 0
+      },
+      {
+        "chapter_key": "ch278",
+        "report_exists": true,
+        "workflow_status": "needs_human_review",
+        "risk_score": 45,
+        "ai_actions_present": true,
+        "human_escalation_present": true,
+        "human_options_count": 3,
+        "execution_route_count": 5,
+        "ai_attempts_completed": 0
+      },
+      {
+        "chapter_key": "ch280",
+        "report_exists": true,
+        "workflow_status": "needs_human_review",
+        "risk_score": 37,
+        "ai_actions_present": true,
+        "human_escalation_present": true,
+        "human_options_count": 3,
+        "execution_route_count": 5,
+        "ai_attempts_completed": 0
+      }
+    ]
+  },
+  "external_model_blockers": [
+    "Agnes API failed at ch348 with TLS UNEXPECTED_EOF_WHILE_READING; local deterministic fallback completed the missing range.",
+    "DeepSeek probe returned HTTP 401 Unauthorized; no further external retry is required for the completed range."
+  ]
+}

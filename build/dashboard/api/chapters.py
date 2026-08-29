@@ -120,10 +120,22 @@ def publish_chapter_version(ch: int, data: dict):
         raise HTTPException(400, 'version_id 必填')
     if not data.get('human_approved'):
         raise HTTPException(409, '需要人工审核确认后才能发布')
-    version_path = db.base / 'output' / 'versions' / f'{vid}.nwd'
-    gate = get_review_gate(ch, version_path.read_text(encoding='utf-8') if version_path.exists() else None)
+    version_dir = db.context.versions_dir if getattr(db, 'context', None) else db.base / 'output' / 'versions'
+    version_path = version_dir / f'{vid}.nwd'
+    if not version_path.exists():
+        raise HTTPException(404, '版本正文不存在或不属于当前项目')
+    gate = get_review_gate(ch, version_path.read_text(encoding='utf-8'))
     if gate.get('gate') in ('BLOCKED', 'GATE_ERROR'):
         raise HTTPException(409, detail={'message': 'Anti-AI Gate 阻断发布', 'review_gate': gate})
+    if str(SCRIPTS_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPTS_DIR))
+    from quality_gate_v2 import configure_context as configure_quality_context, process_chapter_with_quality
+    from workflow_pipeline import preflight_allows_finalize
+    configure_quality_context(db.project_id, db.context.project_root if getattr(db, 'context', None) else None)
+    report = process_chapter_with_quality(str(version_path), auto_repair=False)
+    allowed, reason = preflight_allows_finalize(report)
+    if not allowed:
+        raise HTTPException(409, detail={'message': '统一质量门禁未通过', 'reason': reason, 'quality_report': report})
     db.publish_chapter(ch, vid)
     return {'chapter': ch, 'published_version_id': vid, 'ok': True}
 
@@ -160,7 +172,9 @@ def set_chapter_status(ch: int, status: str = 'final'):
     cp = db.CHAPTERS / f"ch{ch:03d}.nwd"
     if not cp.exists():
         raise HTTPException(404, '文件不存在')
-    if status not in ('draft', 'review', 'final'):
+    if status == 'final':
+        raise HTTPException(409, '不能直接设置 final；请通过 publish-version 并提供人工审核确认')
+    if status not in ('draft', 'review'):
         raise HTTPException(400, '无效状态')
     import re as _re
     cp.write_text(_re.sub(r'status:\w+', f'status:{status}', cp.read_text(encoding='utf-8')), encoding='utf-8')

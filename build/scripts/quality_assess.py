@@ -19,6 +19,10 @@ import sys
 import re
 from datetime import datetime
 
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, 'reconfigure'):
+        _stream.reconfigure(encoding='utf-8', errors='replace')
+
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(SCRIPT_DIR)
 PROJECT_DIR = os.path.dirname(BASE_DIR)
@@ -66,8 +70,20 @@ PLATFORM_REQUIREMENTS = {
 
 
 def load_json(path):
-    with open(path, 'r', encoding='utf-8') as f:
+    with open(path, 'r', encoding='utf-8-sig') as f:
         return json.load(f)
+
+
+def load_json_or_default(path, default, label):
+    """Load legacy workspace data while making compatibility fallbacks visible."""
+    if not os.path.exists(path):
+        print(f"警告: 缺少{label} {path}，使用兼容默认值；本次结果不包含该维度的真实数据。")
+        return default, {"status": "fallback", "path": path, "reason": "missing"}
+    try:
+        return load_json(path), {"status": "loaded", "path": path}
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"警告: 无法读取{label} {path}（{exc}），使用兼容默认值。")
+        return default, {"status": "fallback", "path": path, "reason": str(exc)}
 
 
 def load_chapter_nwd(filepath):
@@ -117,8 +133,10 @@ def load_chapter_nwd(filepath):
     else:
         meta['title'] = f"第{meta.get('chapter_number', '?')}章"
 
-    # 正文 — 从 Title section 中提取标题行之后的内容
-    if 'Title' in meta:
+    # 正文优先读取当前格式的 Body section；兼容旧格式的 Title 内嵌正文。
+    if 'Body' in meta and meta['Body'].strip():
+        meta['body'] = meta['Body'].strip()
+    elif 'Title' in meta:
         title_content = meta['Title'].strip()
         lines = title_content.split('\n')
         if len(lines) > 1:
@@ -396,9 +414,11 @@ def main():
         print("错误: 没有找到章节文件。")
         sys.exit(1)
 
-    tension_map = load_json(TENSION_MAP)
-    arc_matrix = load_json(ARC_MATRIX)
-    memory_bank = load_json(MEMORY_BANK)
+    tension_map, tension_source = load_json_or_default(
+        TENSION_MAP, {"volume_1_target": {}}, "张力图"
+    )
+    arc_matrix, arc_source = load_json_or_default(ARC_MATRIX, {}, "人物弧线矩阵")
+    memory_bank, memory_source = load_json_or_default(MEMORY_BANK, {}, "记忆库")
 
     print(f"\n质量评估 — {len(chapters)} 章 | 平台: {PLATFORM_REQUIREMENTS[platform]['name']}")
 
@@ -413,7 +433,12 @@ def main():
             "timestamp": datetime.now().isoformat(),
             "chapters": len(chapters),
             "score": score,
-            "platform": platform
+            "platform": platform,
+            "compatibility_inputs": {
+                "tension_map": tension_source,
+                "arc_matrix": arc_source,
+                "memory_bank": memory_source,
+            },
         }, f, ensure_ascii=False, indent=2)
     print(f"\n报告已保存: {report_path}")
 

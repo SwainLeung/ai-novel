@@ -1,0 +1,218 @@
+{
+  "generated_at": "2026-08-12T11:41:48",
+  "repairs": [
+    {
+      "chapter": 369,
+      "dimension": "entry",
+      "from": "mid_action",
+      "to": "object_anomaly",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 418,
+      "dimension": "entry",
+      "from": "late_arrival",
+      "to": "mid_action",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 425,
+      "dimension": "entry",
+      "from": "object_anomaly",
+      "to": "mid_action",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 443,
+      "dimension": "entry",
+      "from": "mid_action",
+      "to": "object_anomaly",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 364,
+      "dimension": "pressure",
+      "from": "protocol_shift",
+      "to": "resource_shortage",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 386,
+      "dimension": "pressure",
+      "from": "resource_shortage",
+      "to": "wrong_witness",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 439,
+      "dimension": "pressure",
+      "from": "protocol_shift",
+      "to": "resource_shortage",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 406,
+      "dimension": "human_reaction",
+      "from": "defensive_joke",
+      "to": "controlled_misread",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 353,
+      "dimension": "social_friction",
+      "from": "polite_threat",
+      "to": "bad_timing",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 383,
+      "dimension": "social_friction",
+      "from": "credit_misfire",
+      "to": "bad_timing",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 392,
+      "dimension": "social_friction",
+      "from": "credit_misfire",
+      "to": "bad_timing",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 483,
+      "dimension": "social_friction",
+      "from": "bad_timing",
+      "to": "credit_misfire",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 402,
+      "dimension": "meme_transform",
+      "from": "misuse_then_reclaim",
+      "to": "world_slang",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 405,
+      "dimension": "meme_transform",
+      "from": "world_slang",
+      "to": "misuse_then_reclaim",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 352,
+      "dimension": "ending",
+      "from": "social_aftershock",
+      "to": "practical_pressure",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 446,
+      "dimension": "ending",
+      "from": "social_aftershock",
+      "to": "practical_pressure",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    },
+    {
+      "chapter": 494,
+      "dimension": "ending",
+      "from": "social_aftershock",
+      "to": "practical_pressure",
+      "reason": "连续复用超过3章，按高危规则直接改选"
+    }
+  ],
+  "validation": {
+    "status": "pass",
+    "chapter_count": 153,
+    "max_consecutive_allowed": 3,
+    "min_distinct_expected": 2,
+    "errors": [],
+    "warnings": [],
+    "dimensions": {
+      "entry": {
+        "counts": {
+          "late_arrival": 53,
+          "mid_action": 49,
+          "object_anomaly": 51
+        },
+        "distinct_count": 3,
+        "max_consecutive": 3,
+        "max_consecutive_value": "mid_action",
+        "max_consecutive_range": [
+          366,
+          368
+        ]
+      },
+      "pressure": {
+        "counts": {
+          "protocol_shift": 43,
+          "resource_shortage": 58,
+          "wrong_witness": 52
+        },
+        "distinct_count": 3,
+        "max_consecutive": 3,
+        "max_consecutive_value": "protocol_shift",
+        "max_consecutive_range": [
+          348,
+          350
+        ]
+      },
+      "human_reaction": {
+        "counts": {
+          "controlled_misread": 54,
+          "defensive_joke": 52,
+          "habit_backfire": 47
+        },
+        "distinct_count": 3,
+        "max_consecutive": 3,
+        "max_consecutive_value": "habit_backfire",
+        "max_consecutive_range": [
+          361,
+          363
+        ]
+      },
+      "social_friction": {
+        "counts": {
+          "bad_timing": 54,
+          "credit_misfire": 49,
+          "polite_threat": 50
+        },
+        "distinct_count": 3,
+        "max_consecutive": 3,
+        "max_consecutive_value": "polite_threat",
+        "max_consecutive_range": [
+          350,
+          352
+        ]
+      },
+      "meme_transform": {
+        "counts": {
+          "meme_as_evidence": 49,
+          "misuse_then_reclaim": 48,
+          "world_slang": 56
+        },
+        "distinct_count": 3,
+        "max_consecutive": 3,
+        "max_consecutive_value": "meme_as_evidence",
+        "max_consecutive_range": [
+          352,
+          354
+        ]
+      },
+      "ending": {
+        "counts": {
+          "partial_win": 45,
+          "practical_pressure": 50,
+          "social_aftershock": 58
+        },
+        "distinct_count": 3,
+        "max_consecutive": 3,
+        "max_consecutive_value": "social_aftershock",
+        "max_consecutive_range": [
+          349,
+          351
+        ]
+      }
+    }
+  }
+}

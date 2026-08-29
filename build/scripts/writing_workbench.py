@@ -254,6 +254,7 @@ def get_chapter_specs(chapter_num, plan_info):
         "texture_obligations": plan.get("texture_obligations", []),
         "continuity_snapshot": plan.get("continuity_snapshot", {}),
         "state_registry_write": plan.get("state_registry_write", {}),
+        "meme_continuity_state": plan.get("meme_continuity_state", {}),
         "future_reveal_boundaries": plan.get("future_reveal_boundaries", []),
         "state_delta": plan.get("state_delta", ""),
     }
@@ -582,7 +583,7 @@ def generate_review(chapter_num):
     
     review.append(f"\n{'='*55}")
     review.append("  审稿人意见:")
-    review.append("  [    ] 通过 (status=final)")
+    review.append("  [    ] 通过（使用 workflow_pipeline.py --step6 定稿）")
     review.append("  [    ] 需修改 (记录意见)")
     review.append("  [    ] 重写 (status=draft)")
     review.append(f"{'='*55}")
@@ -711,12 +712,15 @@ def cmd_set_status(chapter_num, new_status):
         print(f"章节文件不存在: {path}")
         return
     text = path.read_text(encoding='utf-8')
-    if new_status in ['draft', 'review', 'final']:
+    if new_status == 'final':
+        print("拒绝直接设置 final：请使用 workflow_pipeline.py --step6 经过统一质量门禁和回写")
+        return
+    if new_status in ['draft', 'review']:
         text = re.sub(r'status:\w+', f'status:{new_status}', text)
         path.write_text(text, encoding='utf-8')
         print(f"  ✓ ch{chapter_num:03d} 状态已更新为: {new_status}")
     else:
-        print(f"无效状态: {new_status} (可选: draft/review/final)")
+        print(f"无效状态: {new_status} (可选: draft/review；final 必须走 workflow_pipeline)")
 
 def cmd_list_chapters(range_str=None):
     """列出章节规划"""
@@ -751,7 +755,7 @@ def main():
     parser.add_argument("--chapter", "-c", type=int, help="章节号")
     parser.add_argument("--ai", "-a", action="store_true", help="AI 写该章节")
     parser.add_argument("--review", "-r", action="store_true", help="审稿")
-    parser.add_argument("--status", "-s", type=str, help="设置状态 (draft/review/final)")
+    parser.add_argument("--status", "-s", type=str, help="设置状态 (draft/review；final 必须走 workflow_pipeline)")
     parser.add_argument("--dashboard", "-d", action="store_true", help="全局进度看板")
     parser.add_argument("--list", "-l", type=str, nargs='?', const="1-10", help="列出章节规划 (默认1-10)")
     parser.add_argument("--info", "-i", action="store_true", help="显示章节详情")
@@ -782,7 +786,7 @@ def main():
         print(f"  python writing_workbench.py --chapter 1 --info    查看第1章详情")
         print(f"  python writing_workbench.py --chapter 1 --ai       AI写第1章")
         print(f"  python writing_workbench.py --chapter 1 --review   审稿第1章")
-        print(f"  python writing_workbench.py --chapter 1 --status final  标记为终稿")
+        print(f"  python workflow_pipeline.py --step6 1  经过统一门禁后定稿")
         print(f"  python writing_workbench.py --list 1-20            列出1-20章规划")
         print(f"  python writing_workbench.py --dashboard            全局进度")
 

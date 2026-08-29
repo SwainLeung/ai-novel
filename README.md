@@ -7,12 +7,14 @@ soul: D:\AI novel\novel.SOUL.md
 # AI Novel — 网络小说创作管线
 
 **项目：** 《这具身份又死了，完成任务的我依旧在基地重生》  
-**状态：** 前 300 个逻辑章节完成质量复评；`348-500` 试运行正文、实体状态契约、variation 和 DOCX 复审包已完成验收
-**最新更新：** 2026-08-18
+**状态：** 前 300 个逻辑章节完成质量复评；`348-500` 试运行正文、实体状态契约、variation 和 DOCX 复审包已完成验收；2026-08-28 已完成整体 Workflow 与执行弱点评估；2026-08-29 已完成文档同步与安全回归复核
+**最新更新：** 2026-08-29
 
 第二轮高风险修复基线为平均风险 12.5、平均自然度 77.7、平均质量分 88.2，`AI_APPROVED 257/308`，`BLOCKED=0`。当前 `348-500` 验收范围包含 153 个逻辑章节：缺章 0、字数失败 0、开头钩子失败 0、实体契约错误 0、variation 高危警告 0；最终验收记录为 308 份 DOCX、损坏 0，风险分高于 25 的分集为 5 个。仍保留人工复审责任，不将 `needs_human_review` 自动改写为定稿。
 
-粗纲与正文生成还支持受控随机临场模块：主线因果锁定，入口、压力、误判、社交摩擦、情绪反应、结尾形态和梗转译方式可变；梗素材位于 `build/dict/meme_bank.json`，按语境、时效和转译规则管理。
+2026-08-29 的安全回归复核覆盖 19 个已修改 Python 文件的编译，以及 17 项梗库、生命周期、候选隔离、跨项目隔离、项目路径和 HITL 合同测试，均通过。该轮不运行会改写既有正文或导出物的 `integration_test.py`，因此不将其替代为全链路作品验收。
+
+粗纲与正文生成还支持受控随机临场模块：主线因果锁定，入口、压力、误判、社交摩擦、情绪反应、结尾形态和梗转译方式可变；梗素材位于 `build/dict/meme_bank.json`，现按 20 个语义分类和独立戏剧效果轴管理，可区分喜剧、尴尬、强烈对比、情景冲突等用途，并结合结构化触发条件、玄幻/高武/系统题材标签、风险和转译规则筛选。`build/dict/meme_bindings.json` 支持人物绑定梗、设定自带梗、标签相近推荐和相似梗子候选池；`build/dict/phonetic_pun_bank.json` 提供人名、地名、事件名的谐音命名候选；`build/dict/name_registry.json` 统一管理主角、配角、阵营、势力和事件的正式名、代号、别名及注销历史。系统会跟踪角色跨章节的梗消费，把稳定的语义功能沉淀为暂定人物纹理，并从章节/篇/卷/角色四层检查密度、契合度和审核容忍度；候选不会自动进入正文 canon。
 
 ---
 
@@ -43,6 +45,10 @@ soul: D:\AI novel\novel.SOUL.md
 - 每章审核：爽点检测 · 钩子检测 · 节奏分析 · 综合评分
 - Anti-AI 内部评审 Gate：一般 / 优秀 / 高级分级，支持阻断、人工复审和高级复审出口
 - 章节质量守卫：生成后自动检查字数、开头钩子、模板表达和重复段落；Step 6 遇阻断不得定稿
+- 生命周期事件：章节状态、质量门禁、人工确认、同步、回写和定稿变化可写入项目级 JSONL 审计日志
+- 正文梗候选抽取：从正文证据预填 `meme_usage` 候选，但不自动绑定角色、不自动形成隐性标签或 canon
+- 导入线索抽象：`import_clues.py` 将来源片段、规范化线索和思路要素分层保存，支持可撤销的受控组合候选
+- 候选审核边界：`candidate_lifecycle.py` 统一接受、编辑、拒绝、隔离、撤销、替换和显式转正；默认保持 `not_canon`
 
 ### 🗄️ NovelDB 数据模型
 - 统一 JSON 文件的 CRUD 接口（`build/dashboard/noveldb.py`）
@@ -134,6 +140,8 @@ python build\scripts\write_next_chapters.py --project-id alpha-novel --start 1 -
 
 新项目使用 `projects/<project_id>/` 隔离正文、世界观、记忆、质量报告、人工复审 DOCX、版本和导出物；正文与报告采用 `chapter-0001` canonical 命名，并在正文元数据中写入 `project_id`。`legacy-current` 仅兼容旧根目录，`workspace-default` 是无显式项目时的安全空工作区。
 
+项目级梗库、梗绑定、谐音池和命名注册在 project-v2 下使用 `world/<project_id>__*.json`；旧作品才使用 `build/dict/*.json`。脚本必须通过 `project_id` 或 `NOVEL_PROJECT_ROOT` 选择上下文，不能依赖模块导入时的默认路径。
+
 使用 `python build\scripts\project_structure.py audit-all` 检查所有已登记项目。未登记的 `projects/` 子目录会报告为孤立目录，系统不会自动删除或归属它们。完整规则见 [`docs/system/multi-project-architecture.md`](docs/system/multi-project-architecture.md)。
 
 ## 当前交付验收
@@ -145,6 +153,73 @@ python build\scripts\write_next_chapters.py --project-id alpha-novel --start 1 -
 - `build/output/trials/entity_v1_348_500/variation_repairs_348-500.json`
 
 当前已确认：153/153 逻辑章节存在，实体契约错误为 0，字数和开头钩子检查全通过，variation 检查为 `pass`，DOCX 验收 308 份且损坏 0。剩余工作集中在人工复审和高风险分集的后续 AI/人工处理，不等同于自动定稿。
+
+### 2026-08-28 第一轮 P0 执行加固
+
+- 直接设置 `final` 的工作台和 Dashboard API 已拒绝；发布版本必须提供人工确认并通过统一质量门禁。
+- Dashboard 两套服务的同步都实际执行 `update_from_chapter.py`，检查返回码后才写入同步标记；保存草稿不再伪装成已同步。
+- 一站式发布改为“统一 preflight → 回写/同步 → 导出 → final”，同步或导出失败不会继续推进 final。
+- 梗连续性、梗审核、梗关联、命名注册和 variation 资产改为运行时解析项目路径，新增跨项目路径回归测试。
+- 仍待完成：把所有状态、回写、发布和导出收敛为真正的统一事务/事件状态机，并补齐完整 UI/API 端到端测试。
+
+### 2026-08-28 第二轮 P1 能力接线
+
+- 新增 `chapter_lifecycle.py`：统一生命周期枚举、`final/published` 转移条件和项目级 JSONL 事件记录。
+- Director checkpoint 升级为 `director-checkpoint-v2`，记录项目、提示词、上游输入、当前产物和模型的哈希/版本信息，恢复前拒绝过期输入。
+- `meme_continuity.py` 增加正文梗使用候选抽取；候选默认 `review_required`，必须经过 AI/人工确认后才能进入显式 `meme_usage`。
+- 新增 `idea_elements.py` 与 `import_clues.py`：导入内容先形成可追溯 clue，再抽象为可组合思路要素；组合结果保持 `candidate/not_canon/reversible`。
+- 仍待完成：将导入候选直接接入原生规划 manifest、卷章约束、查重和完整 UI/API 事务链。
+
+## 整体流程与推荐执行顺序（2026-08-28）
+
+系统当前由“原生创作主线”和“导入/接管可选线”组成，两条线最终都应汇入同一套作品上下文、规划合同、卷章约束、实体状态、质量报告和人工确认机制。导入线目前仍是建设中的可选入口，不能把“能读取文件”误认为“已完成导入到正文的闭环”。
+
+### 原生创作主线
+
+1. 注册并审计 `project_id`：`project_manager.py init` → `project_structure.py audit`。
+2. 建立 SOUL、世界观、角色、Constitution、卷/篇/章规划与伏笔账本。
+3. 使用 `compile_story_plan.py` 编译规划 manifest；manifest 必须为 `entity_state_graph v2.0.0` 且状态为 `ready`。
+4. 使用 `write_next_chapters.py` 或工作台生成草稿；生成前装配 World Model、实体状态、时间线、伏笔、variation 和梗/命名候选上下文。
+5. 人工在 Dashboard 或双栏编辑器修改并保存版本。
+6. 运行 `workflow_pipeline.py` 的对比、优化和定稿前检查；质量门禁、Anti-AI Gate 和人工审批共同决定是否可定稿。
+7. 定稿后回写 memory/canon/伏笔与工作流状态，最后用 `export_pipeline.py --chapters ...` 导出交付物。
+
+### Director 规划线
+
+`build/director/director.py` 当前是独立的 5 步规划生成器：书级框架 → 角色 → 弧线 → 线索 → Memory Bank。它有独立的 `_checkpoint.json`，现在会记录项目身份、来源/上游/产物哈希、schema、模型与提示词来源，并在续跑前校验一致性；但 Director 本体仍需继续 project-v2 化，不能仅凭输出文件存在就视为可写作。
+
+### 当前实际入口的边界
+
+| 入口 | 已验证作用 | 当前边界 |
+|---|---|---|
+| `build/director/director.py` | 规划阶段生成、带来源校验的 checkpoint 续跑 | 已记录来源和版本证明；仍未完全接入 project-v2 规划 manifest |
+| `build/scripts/write_next_chapters.py` | 受规划 manifest 约束的批量正文生产 | 主要面向连续写作；导入候选包尚未形成统一的规划接入口 |
+| `build/scripts/workflow_pipeline.py` | AI 初稿后的对比、优化、定稿前置检查 | Step 2/5 依赖人工界面；并非所有 Dashboard 发布动作都经过这条链 |
+| `build/dashboard/dashboard_server.py` | 编辑、同步、发布、导出状态展示 | 存在独立发布/状态接口，需与统一定稿状态机收敛 |
+| `build/scripts/export_pipeline.py` | TXT/DOCX/HTML/EPUB/统计导出 | 导出前的“必须是最终批准版本”应由统一状态机保证，而不是由调用者自觉保证 |
+
+## 系统盲点与执行弱点
+
+以下结论来自 2026-08-28 的代码、文档和回归测试核对；它们是风险记录，不代表这些问题已经修复。
+
+| 优先级 | 问题 | 影响 | 证据 |
+|---|---|---|---|
+| P0 | 存在多个定稿/发布入口：工作台可直接设置 `status:final`，Dashboard 状态接口也可直接写入 `final`；Dashboard 一站式发布没有复用 `workflow_pipeline.py` 的完整定稿前置检查 | 未经人工审批或完整一致性检查的正文可能进入发布状态 | [`writing_workbench.py`](build/scripts/writing_workbench.py#L708)、[`dashboard_server.py`](build/dashboard/dashboard_server.py#L704)、[`dashboard_server.py`](build/dashboard/dashboard_server.py#L243) |
+| P0 | 同步调用不严格检查子进程返回码，`sync_single_chapter` 在脚本失败后仍可能标记已同步；发布流程随后继续标记 final 和导出 | memory、伏笔、World Model 与正文产生静默漂移，且看板显示为已同步 | [`dashboard_server.py`](build/dashboard/dashboard_server.py#L225)、[`dashboard_server.py`](build/dashboard/dashboard_server.py#L275) |
+| P0 | 多作品上下文尚未贯穿梗连续性、梗审核和命名注册：部分模块在导入时固定 `D:\AI novel`，而批量写作模块是在导入这些模块后才解析项目上下文 | 新项目可能读取或写入旧作品的梗库、梗状态或命名注册表 | [`name_registry.py`](build/scripts/name_registry.py#L15)、[`meme_review.py`](build/scripts/meme_review.py#L12)、[`write_next_chapters.py`](build/scripts/write_next_chapters.py#L37) |
+| P1 | final 文件、workflow JSON、质量报告、published marker、sync tracker 分散保存，没有单一事务边界 | 部分步骤成功、后续步骤失败时，系统可能出现“看起来已定稿、实际未同步”的半完成状态 | [`workflow_pipeline.py`](build/scripts/workflow_pipeline.py#L344)、[`workflow_pipeline.py`](build/scripts/workflow_pipeline.py#L361) |
+| P1 | `meme_usage` 连续性依赖显式结构化事件；正文没有接入自动抽取时，梗消费和人物隐性标签会漏记 | 人物纹理、密度和持续消费审计可能低估真实使用量 | [`meme_continuity.py`](build/scripts/meme_continuity.py#L4)、[`meme_continuity.py`](build/scripts/meme_continuity.py#L64) |
+| P1 | 导入 → 线索 → 思路要素 → 组合实验目前主要停留在 TODO/设计层，尚未与原生规划合同形成同等可执行的入口 | 两条线不能证明真正共享同一数据合同，导入成果容易停留在临时文件或人工搬运 | [`TODO.md`](TODO.md#L63)、[`director/README.md`](build/director/README.md#L3) |
+| P1 | Director checkpoint 只有“最后完成步”，缺少输入来源、manifest 哈希、项目身份和提示词/模型版本 | 续跑可能复用过期或跨项目的中间产物 | [`director.py`](build/director/director.py#L185) |
+| P1 | 当前回归测试以 Python 单元/契约测试为主；HITL 有局部测试，但没有证明原生、导入、跨项目、API 发布失败和导出失败的端到端矩阵 | 单元测试全绿不能代表真实 UI → API → 文件 → 回写 → 导出链全绿 | [`test_hitl.py`](build/scripts/test_hitl.py)、[`integration_test.py`](build/scripts/integration_test.py) |
+| P2 | 旧脚本、legacy 文件名、项目版 canonical 文件名和大量生成产物并存 | 容易误读、误导入、误导出，也增加维护者选择错误入口的概率 | [`project_context.py`](build/scripts/project_context.py#L32)、[`project_structure.py`](build/scripts/project_structure.py#L15) |
+
+### 定稿前的安全原则
+
+- 只有统一状态机可以把章节从 `draft/review` 推进到 `final/published`；直接改元数据不能绕过门禁。
+- 同步、质量报告、人工审批、发布快照和导出必须按可重试、可审计、失败可恢复的顺序执行；任何关键子步骤失败都不能写入“成功”状态。
+- 所有候选梗、谐音名、导入思路要素和 AI 抽取结果默认保持 `candidate/review_required`，不能静默进入 canon。
+- “局部质量债务”可以记录并回收，但必须与 `blocked`、`needs_human_review`、`replan_required` 明确区分，不能用一个布尔值代替决策。
 
 ## Agent Git 工作流
 
@@ -175,6 +250,7 @@ python build\scripts\write_next_chapters.py --project-id alpha-novel --start 1 -
 | 新项目正文 | `projects/<project_id>/content/chapters/chapter-0001.nwd` |
 | 新项目质量报告 | `projects/<project_id>/output/stats/<project_id>/` |
 | 新项目人工复审 | `projects/<project_id>/drafts/human-review/<project_id>/` |
+| 导入线索候选包 | `projects/<project_id>/workspace/<project_id>__import-candidates.json` |
 | 旧项目兼容数据 | `build/`（仅 `legacy-current`） |
 | 分卷文档 | `docs/arcs/arc-{1..10}/README.md` |
 | 变更记录 | `docs/changelog/global.md` |
@@ -182,3 +258,4 @@ python build\scripts\write_next_chapters.py --project-id alpha-novel --start 1 -
 | Anti-AI 评审 Gate | `docs/system/anti-ai-review-gate.md` |
 | 章节质量守卫 | `build/scripts/chapter_quality_guard.py` |
 | 批量修复入口 | `build/scripts/repair_chapters.py` |
+| 导入线索入口 | `build/scripts/import_clues.py` |

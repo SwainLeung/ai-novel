@@ -232,59 +232,58 @@ def sync_single_chapter(chapter_num):
             env={**os.environ, 'Path': os.environ.get('Path',''),
                  'AGNES_API_KEY': os.environ.get('AGNES_API_KEY','')}
         )
+        if result.returncode != 0:
+            return {'chapter': chapter_num, 'ok': False,
+                    'error': (result.stderr or result.stdout or '同步脚本失败')[-1000:],
+                    'returncode': result.returncode}
         mark_synced(chapter_num)
         return {'chapter': chapter_num, 'ok': True,
-                'stdout': result.stdout[-500:], 'stderr': result.stderr[-500:]}
+                'stdout': result.stdout[-500:], 'stderr': result.stderr[-500:],
+                'returncode': result.returncode}
     except Exception as e:
         return {'chapter': chapter_num, 'ok': False, 'error': str(e)}
 
 # ==================== 发布管线 ====================
 
+def run_unified_preflight(chapter_num):
+    """Use the canonical workflow preflight instead of parsing console text."""
+    command = [sys.executable, str(SCRIPTS_DIR / 'workflow_pipeline.py'), '--preflight', str(chapter_num)]
+    project_id = os.environ.get('NOVEL_PROJECT_ID', '').strip()
+    project_root = os.environ.get('NOVEL_PROJECT_ROOT', '').strip()
+    if project_id:
+        command.extend(['--project-id', project_id])
+    if project_root:
+        command.extend(['--project-root', project_root])
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=150,
+                                encoding='utf-8', errors='replace',
+                                env={**os.environ, 'Path': os.environ.get('Path', '')})
+        if result.returncode != 0:
+            return {'ok': False, 'error': (result.stderr or result.stdout or '定稿前置检查失败')[-1000:]}
+        payload = json.loads(result.stdout)
+        return {'ok': bool(payload.get('allowed')), 'reason': payload.get('reason', ''),
+                'quality_report': payload.get('report', {})}
+    except (OSError, json.JSONDecodeError) as exc:
+        return {'ok': False, 'error': f'无法读取统一定稿前置检查结果：{exc}'}
+
 def publish_chapter(chapter_num):
-    """一站式发布：质量检查 → 同步联动 → 导出"""
+    """一站式发布：统一前置检查 → 同步联动 → 导出 → 标记 final"""
     steps = []
 
-    gate = get_review_gate(chapter_num)
-    gate_ok = gate.get('gate') not in ('BLOCKED', 'GATE_ERROR')
-    steps.append({
-        'step': 'anti_ai_review_gate',
-        'ok': gate_ok,
-        'level': gate.get('level', '一般'),
-        'gate': gate.get('gate', 'GATE_ERROR'),
-        'naturalness_score': gate.get('naturalness_score', 0),
-        'risk_score': gate.get('risk_score', 0),
-        'output': gate.get('next_action', ''),
-    })
-    if not gate_ok:
+    preflight = run_unified_preflight(chapter_num)
+    steps.append({'step': 'unified_finalize_preflight', 'ok': preflight.get('ok', False),
+                  'reason': preflight.get('reason', preflight.get('error', '')),
+                  'quality_report': preflight.get('quality_report', {})})
+    if not preflight.get('ok', False):
         return {'chapter': chapter_num, 'ok': False, 'steps': steps}
-    
-    # Step 1: 质量检查
-    try:
-        qg = subprocess.run(
-            [sys.executable, str(SCRIPTS_DIR / "quality_gate_v2.py"),
-             "--chapters", str(chapter_num)],
-            capture_output=True, text=True, timeout=30,
-            env={**os.environ, 'Path': os.environ.get('Path','')}
-        )
-        passed = 'PASS' in qg.stdout
-        steps.append({'step': 'quality_gate', 'ok': passed, 'output': qg.stdout[-200:]})
-    except Exception as e:
-        steps.append({'step': 'quality_gate', 'ok': False, 'error': str(e)})
-        return {'chapter': chapter_num, 'ok': False, 'steps': steps}
-    
-    # Step 2: 同步联动
+
+    # 关键联动失败时立即停止，不得继续发布。
     sync = sync_single_chapter(chapter_num)
     steps.append({'step': 'sync', 'ok': sync['ok'], 'output': sync.get('stdout','')})
-    
-    # Step 3: 标记为 final
-    ch_path = CHAPTERS_DIR / f"ch{chapter_num:03d}.nwd"
-    if ch_path.exists():
-        text = ch_path.read_text(encoding='utf-8')
-        text = re.sub(r'status:\w+', 'status:final', text)
-        ch_path.write_text(text, encoding='utf-8')
-        steps.append({'step': 'mark_final', 'ok': True})
-    
-    # Step 4: 导出
+    if not sync['ok']:
+        return {'chapter': chapter_num, 'ok': False, 'steps': steps}
+
+    # 导出成功后才改变工作文件的 final 状态。
     try:
         exp = subprocess.run(
             [sys.executable, str(SCRIPTS_DIR / "export_pipeline.py"), 'txt',
@@ -292,12 +291,27 @@ def publish_chapter(chapter_num):
             capture_output=True, text=True, timeout=30,
             env={**os.environ, 'Path': os.environ.get('Path','')}
         )
-        steps.append({'step': 'export', 'ok': exp.returncode == 0, 'output': exp.stdout[-200:]})
+        export_ok = exp.returncode == 0
+        steps.append({'step': 'export', 'ok': export_ok, 'output': exp.stdout[-200:], 'error': exp.stderr[-500:]})
+        if not export_ok:
+            return {'chapter': chapter_num, 'ok': False, 'steps': steps}
     except Exception as e:
         steps.append({'step': 'export', 'ok': False, 'error': str(e)})
-    
-    all_ok = all(s.get('ok', False) for s in steps)
-    return {'chapter': chapter_num, 'ok': all_ok, 'steps': steps}
+
+    ch_path = CHAPTERS_DIR / f"ch{chapter_num:03d}.nwd"
+    if not ch_path.exists():
+        steps.append({'step': 'mark_final', 'ok': False, 'error': '章节文件不存在'})
+        return {'chapter': chapter_num, 'ok': False, 'steps': steps}
+    try:
+        text = ch_path.read_text(encoding='utf-8')
+        text = re.sub(r'status:\w+', 'status:final', text)
+        ch_path.write_text(text, encoding='utf-8')
+        mark_synced(chapter_num)
+        steps.append({'step': 'mark_final', 'ok': True})
+    except OSError as exc:
+        steps.append({'step': 'mark_final', 'ok': False, 'error': str(exc)})
+        return {'chapter': chapter_num, 'ok': False, 'steps': steps}
+    return {'chapter': chapter_num, 'ok': True, 'steps': steps}
 
 # ==================== 线索/伏笔管理 ====================
 
@@ -486,7 +500,6 @@ def ai_write_chapter(chapter_num):
     path = CHAPTERS_DIR / f"ch{chapter_num:03d}.nwd"
     path.write_text(nwd.strip(),encoding='utf-8')
     cn = len(re.findall(r'[\u4e00-\u9fff]',nwd))
-    mark_synced(chapter_num)
     return {'chapter':chapter_num,'cn_chars':cn,'status':'draft','message':'生成完成'}
 
 # ==================== 版本管理 ====================
@@ -704,7 +717,8 @@ class DashboardHandler(BaseHTTPRequestHandler):
         elif path.startswith('/api/chapter/') and path.endswith('/status'):
             ch = int(path.split('/')[3])
             ns = params.get('status',['final'])[0]
-            if ns not in ['draft','review','final']: self._send_json({'error':'无效状态'},400); return
+            if ns == 'final': self._send_json({'error':'只能直接设置 draft/review；final 必须经过统一发布门禁'},409); return
+            if ns not in ['draft','review']: self._send_json({'error':'无效状态'},400); return
             cp = CHAPTERS_DIR / f"ch{ch:03d}.nwd"
             if cp.exists():
                 cp.write_text(re.sub(r'status:\w+',f'status:{ns}',cp.read_text(encoding='utf-8')),encoding='utf-8')
@@ -732,8 +746,6 @@ class DashboardHandler(BaseHTTPRequestHandler):
             cp = CHAPTERS_DIR / f"ch{ch:03d}.nwd"
             cp.write_text(new_content, encoding='utf-8')
             cn = len(re.findall(r'[\u4e00-\u9fff]', new_content))
-            # 自动同步
-            mark_synced(ch)
             self._send_json({'chapter':ch,'version_id':vid,'cn_chars':cn,'ok':True})
         elif path.startswith('/api/chapter/') and path.endswith('/publish-version'):
             ch = int(path.split('/')[3])
@@ -744,18 +756,29 @@ class DashboardHandler(BaseHTTPRequestHandler):
             if not data.get('human_approved'):
                 self._send_json({'error':'需要人工审核确认后才能发布','code':'HUMAN_APPROVAL_REQUIRED'},409); return
             vpath = VERSIONS_DIR / f"{vid}.nwd"
-            gate_content = vpath.read_text(encoding='utf-8') if vpath.exists() else None
+            if not vpath.exists():
+                self._send_json({'error':'版本正文不存在或不属于当前项目'},404); return
+            gate_content = vpath.read_text(encoding='utf-8')
             gate = get_review_gate(ch, gate_content)
             if gate.get('gate') in ('BLOCKED', 'GATE_ERROR'):
                 self._send_json({'error':'Anti-AI Gate 阻断发布','code':'REVIEW_GATE_BLOCKED','review_gate':gate},409); return
+            if str(SCRIPTS_DIR) not in sys.path:
+                sys.path.insert(0, str(SCRIPTS_DIR))
+            from quality_gate_v2 import configure_context as configure_quality_context, process_chapter_with_quality
+            from workflow_pipeline import preflight_allows_finalize
+            configure_quality_context(os.environ.get('NOVEL_PROJECT_ID') or None, os.environ.get('NOVEL_PROJECT_ROOT') or None)
+            quality_report = process_chapter_with_quality(str(vpath), auto_repair=False)
+            allowed, reason = preflight_allows_finalize(quality_report)
+            if not allowed:
+                self._send_json({'error':'统一质量门禁未通过','code':'QUALITY_GATE_BLOCKED',
+                                 'reason':reason,'quality_report':quality_report},409); return
             pub = _load_published()
             pub[str(ch)] = vid
             _save_published(pub)
             # 同时将.nwd内容替换为发布版本
-            vpath = VERSIONS_DIR / f"{vid}.nwd"
-            if vpath.exists():
-                cp = CHAPTERS_DIR / f"ch{ch:03d}.nwd"
-                cp.write_text(vpath.read_text(encoding='utf-8'), encoding='utf-8')
+            cp = CHAPTERS_DIR / f"ch{ch:03d}.nwd"
+            cp.write_text(vpath.read_text(encoding='utf-8'), encoding='utf-8')
+            mark_synced(ch)
             self._send_json({'chapter':ch,'published_version_id':vid,'ok':True})
         elif path == '/api/threads/update':
             data = json.loads(body)

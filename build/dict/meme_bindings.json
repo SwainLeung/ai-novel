@@ -1,0 +1,107 @@
+{
+  "version": "meme-bindings-v1",
+  "schema_version": "1.0.0",
+  "policy": {
+    "binding_is_preference_not_canon": true,
+    "setting_binding_is_world_texture_not_dialogue_requirement": true,
+    "recommendation_requires_review": true
+  },
+  "character_bindings": [
+    {
+      "entity_key": "character:季爽",
+      "preferred_family_ids": ["self_toast", "no_ambition_meltdown", "cyber_reconciliation", "deep_search"],
+      "preferred_categories": ["self_mockery_failure", "tech_ai", "plot_structure"],
+      "preferred_effects": ["characterization", "strong_contrast", "situational_conflict", "tension_relief"],
+      "avoid_effects": ["warmth"],
+      "binding_status": "candidate",
+      "rationale": "冷幽默、信息差和生存自嘲是表达纹理，不改变冷血、不圣母、不CP等人物红线。"
+    },
+    {
+      "entity_key": "character:守墓人",
+      "preferred_family_ids": ["cyber_reconciliation", "deep_search"],
+      "preferred_categories": ["tech_ai", "plot_structure", "identity_role"],
+      "preferred_effects": ["strong_contrast", "foreshadowing", "irony", "shock"],
+      "binding_status": "candidate",
+      "rationale": "数据记录、身份错位和反向观察服务于三转反转，不把梗当作轻浮笑话。"
+    },
+    {
+      "entity_key": "character:屠夫",
+      "preferred_categories": ["workplace_labor", "gaming_gacha", "poverty_consumption"],
+      "preferred_effects": ["comedy", "characterization", "situational_conflict"],
+      "binding_status": "candidate",
+      "rationale": "军火清单、旧货翻新和互相嘴硬适合动作中的干冷喜剧。"
+    },
+    {
+      "entity_key": "character:老账本",
+      "preferred_categories": ["tech_ai", "controversy_debate", "workplace_labor"],
+      "preferred_effects": ["irony", "foreshadowing", "situational_conflict"],
+      "binding_status": "candidate",
+      "rationale": "账目、分期承诺和尾款压力天然携带交易型冲突。"
+    },
+    {
+      "entity_key": "character:裁缝",
+      "preferred_categories": ["identity_role", "tech_ai", "social_embarrassment"],
+      "preferred_effects": ["strong_contrast", "awkwardness", "characterization"],
+      "binding_status": "candidate",
+      "rationale": "身份伪装的专业能力与极度社恐形成强烈反差。"
+    },
+    {
+      "entity_key": "character:信号",
+      "preferred_categories": ["tech_ai", "plot_structure", "controversy_debate"],
+      "preferred_effects": ["foreshadowing", "irony", "situational_conflict"],
+      "binding_status": "candidate",
+      "rationale": "名单、窗口位和信息中转适合用证据型梗承载暗线。"
+    }
+  ],
+  "setting_bindings": [
+    {
+      "entity_key": "location:基地",
+      "preferred_categories": ["tech_ai", "plot_structure", "workplace_labor"],
+      "preferred_effects": ["strong_contrast", "foreshadowing", "situational_conflict"],
+      "setting_tags": ["home_as_prison", "data_ritual", "false_safety"],
+      "rationale": "家的表面与实验设施的真实功能形成世界观级反差。"
+    },
+    {
+      "entity_key": "location:烬城",
+      "preferred_categories": ["daily_life", "poverty_consumption", "controversy_debate", "workplace_labor"],
+      "preferred_effects": ["comedy", "situational_conflict", "strong_contrast"],
+      "setting_tags": ["class_gap", "survival_trade", "public_gossip"],
+      "rationale": "城邦阶层、交易和生存压力适合将生活梗转成现实阻力。"
+    },
+    {
+      "entity_key": "faction:荣光塔",
+      "preferred_categories": ["poverty_consumption", "tech_ai", "contrast_posturing"],
+      "preferred_effects": ["strong_contrast", "irony", "situational_conflict"],
+      "setting_tags": ["luxury_life_extension", "status_display", "body_trade"],
+      "rationale": "把永生技术当奢侈品出售，天然携带阶层反差和交易讽刺。"
+    },
+    {
+      "entity_key": "faction:黎明教会",
+      "preferred_categories": ["contrast_posturing", "controversy_debate", "language_template"],
+      "preferred_effects": ["irony", "strong_contrast", "awkwardness"],
+      "setting_tags": ["public_sermon", "holy_rhetoric", "hidden_cadaver"],
+      "rationale": "公开神圣话语与地窖尸骸形成强烈反讽。"
+    },
+    {
+      "entity_key": "faction:灰烬军团",
+      "preferred_categories": ["hot_blooded_reversal", "workplace_labor", "tech_ai"],
+      "preferred_effects": ["situational_conflict", "strong_contrast", "shock"],
+      "setting_tags": ["military_asset", "revived_soldier", "command_pressure"],
+      "rationale": "军令、实验和不死兵器把热血表达压进残酷现场冲突。"
+    },
+    {
+      "entity_key": "faction:守夜人公会",
+      "preferred_categories": ["tech_ai", "plot_structure", "controversy_debate"],
+      "preferred_effects": ["foreshadowing", "irony", "situational_conflict"],
+      "setting_tags": ["information_market", "neutral_facade", "hunter_list"],
+      "rationale": "中立表象与信息控制适合证据型、交易型和反讽型素材。"
+    },
+    {
+      "entity_key": "faction:棋手组织",
+      "preferred_categories": ["tech_ai", "plot_structure", "identity_role"],
+      "preferred_effects": ["strong_contrast", "foreshadowing", "shock"],
+      "setting_tags": ["layered_identity", "controlled_immortality", "experiment_home"],
+      "rationale": "组织、实验体和家的幻觉需要优先使用伏笔承载与身份反差。"
+    }
+  ]
+}

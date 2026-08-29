@@ -10,17 +10,27 @@ import tempfile
 from pathlib import Path
 from typing import Iterable
 
+from project_naming import chapter_filename, parse_chapter_filename
+
 
 SECTION_RE = re.compile(r"^\[(\w+)\](?:\s*(.*))?$")
-CHAPTER_FILE_RE = re.compile(r"^ch(\d+)\.nwd$", re.IGNORECASE)
+CHAPTER_FILE_RE = re.compile(r"^(?:ch(\d+)|chapter-(\d{4}))([ab])?\.nwd$", re.IGNORECASE)
 
 
 def chapter_number_from_path(path: Path) -> int:
-    match = CHAPTER_FILE_RE.match(path.name)
-    if match:
-        return int(match.group(1))
+    parsed = parse_chapter_filename(path)
+    if parsed:
+        return parsed[0]
     match = re.search(r"(\d+)", path.stem)
     return int(match.group(1)) if match else 0
+
+
+def chapter_sort_key(path: Path) -> tuple[int, int]:
+    parsed = parse_chapter_filename(path)
+    if not parsed:
+        return chapter_number_from_path(path), 0
+    episode_order = {"": 0, "a": 1, "b": 2}.get(parsed[1], 0)
+    return parsed[0], episode_order
 
 
 def parse_chapter_range(spec: str | None) -> set[int] | None:
@@ -47,11 +57,15 @@ def parse_chapter_range(spec: str | None) -> set[int] | None:
 def iter_chapter_files(chapters_dir: Path | str, selected: set[int] | None = None) -> list[Path]:
     root = Path(chapters_dir)
     files = []
-    for path in root.glob("ch*.nwd"):
+    for path in list(root.glob("ch*.nwd")) + list(root.glob("chapter-*.nwd")):
         chapter_num = chapter_number_from_path(path)
         if selected is None or chapter_num in selected:
             files.append(path)
-    return sorted(files, key=chapter_number_from_path)
+    return sorted(files, key=chapter_sort_key)
+
+
+def chapter_path(chapters_dir: Path | str, number: int, episode: str = "", *, legacy: bool = False) -> Path:
+    return Path(chapters_dir) / chapter_filename(number, episode, legacy=legacy)
 
 
 def parse_nwd_sections(path: Path | str) -> dict:

@@ -1,0 +1,23 @@
+{
+  "timestamp": "2026-08-12T09:52:07.587203",
+  "chapters": 343,
+  "score": -155,
+  "platform": "fanqiao",
+  "compatibility_inputs": {
+    "tension_map": {
+      "status": "fallback",
+      "path": "D:\\AI novel\\build\\workspace\\tension_map.json",
+      "reason": "missing"
+    },
+    "arc_matrix": {
+      "status": "fallback",
+      "path": "D:\\AI novel\\build\\workspace\\arc_matrix.json",
+      "reason": "missing"
+    },
+    "memory_bank": {
+      "status": "fallback",
+      "path": "D:\\AI novel\\build\\workspace\\memory_bank.json",
+      "reason": "missing"
+    }
+  }
+}

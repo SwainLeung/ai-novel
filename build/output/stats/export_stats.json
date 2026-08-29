@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-08-11T10:58:02.121913",
+  "total_chapters": 300,
+  "total_episodes": 308,
+  "total_words": 1048198,
+  "average_words_per_chapter": 3493,
+  "volumes": {
+    "1": {
+      "chapters": 308,
+      "words": 1048198
+    }
+  },
+  "status_distribution": {
+    "draft": 300,
+    "final": 0
+  }
+}

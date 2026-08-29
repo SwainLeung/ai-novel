@@ -161,7 +161,6 @@ class NovelDB:
         if path.exists():
             version_id = self._save_version(chapter_num, path.read_text(encoding='utf-8'), label or f'v{datetime.now():%Y%m%d%H%M%S}')
         path.write_text(content, encoding='utf-8')
-        self._mark_synced(chapter_num)
         return version_id
 
     def get_chapter_list(self, start=1, end=2000):

@@ -68,6 +68,8 @@ def configure_context(project_id=None, project_root=None) -> None:
     global CONTEXT, ROOT, CONFIGURED_PLAN_FILE, CHAPTERS_DIR, PLAN_FILE
     global SOUL_FILE, CONSTITUTION_FILE, ARCH_FILE, LEDGER_FILE, MANIFEST_FILE
     CONTEXT = resolve_context(project_id, project_root=project_root)
+    os.environ["NOVEL_PROJECT_ID"] = CONTEXT.project_id
+    os.environ["NOVEL_PROJECT_ROOT"] = str(CONTEXT.project_root)
     ROOT = CONTEXT.project_root
     CONFIGURED_PLAN_FILE = os.environ.get("STORY_PLAN_FILE", "").strip()
     CHAPTERS_DIR = CONTEXT.chapters_dir
