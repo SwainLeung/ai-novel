@@ -1,0 +1,26 @@
+{
+  "schema_version": "governance-hardening-checklist@1.0.0",
+  "owner": "ai-novel-maintainers",
+  "items": [
+    {
+      "id": "NOVEL-P0-001",
+      "priority": "P0",
+      "domain": "interactive_construction_engine",
+      "title": "新建小说的互动式构建引擎",
+      "status": "in_progress",
+      "owner": "ai-novel-maintainers",
+      "depends_on": [],
+      "exit_evidence": [
+        "docs/interactive-construction-engine-design.md",
+        "build/interactive_engine/",
+        "build/scripts/test_interactive_engine.py"
+      ],
+      "next_action": "Implement a minimal vertical slice that creates a novel workspace, accepts one interactive decision, persists the branch state, and verifies the result.",
+      "blind_spots": [
+        "scope_expansion",
+        "canon_drift",
+        "human_review_gap"
+      ]
+    }
+  ]
+}

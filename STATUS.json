@@ -1,0 +1,31 @@
+{
+  "schema_version": "governed-project-state@1.1.0",
+  "project_id": "ai-novel",
+  "stage": "executing",
+  "status": "warn",
+  "owner": "ai-novel-maintainers",
+  "generated_at": "2026-08-29T10:45:49+08:00",
+  "last_verified_at": "2026-08-29T10:45:49+08:00",
+  "freshness_ttl_hours": 24,
+  "run_id": "goal-NOVEL-P0-001-20260829T024549Z",
+  "execution_scope": "project_root_execution",
+  "startup_context_ref": ".agent-manager/checklist-loop/loop-NOVEL-P0-001-20260829T024549Z.json",
+  "source_refs": [
+    "AGENTS.md",
+    "CHECKLIST.md",
+    "config/governance-checklist.json"
+  ],
+  "evidence": [],
+  "dependencies": [],
+  "next_action": "Implement the bounded interactive construction-engine vertical slice and produce the declared exit evidence.",
+  "decision": null,
+  "rollback_ref": null,
+  "reconciliation": {
+    "status": "not_run",
+    "checked_at": "2026-08-29T10:45:00+08:00",
+    "evidence_ref": "CHECKLIST.md"
+  },
+  "metrics": {
+    "governance_checklist_items": 1
+  }
+}
