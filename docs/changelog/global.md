@@ -2,6 +2,12 @@
 
 > 历史记录（下）属于旧项目《苟在异界长生久视》：2026-08-07 已全部清退素材与中间状态（commit 665ad18），仅保留历史文本备查。
 
+## 2026-09-02 — 根目录当前写作 Workflow Mermaid 图谱
+
+- 新增根目录 `workflow/`：分别以纯文本 Mermaid 源码描述治理/多作品路由、`nd260830` 候选写作闭环、正式工作稿与发布边界、Dashboard 与桌面入口。每张图可独立渲染，并由 `workflow/README.md` 标明范围和同步规则。
+- 图中明确候选资产全程为 `candidate / not_canon`，`NOVEL-P1-006` 的候选→正式工作稿桥接仍为待接通状态；在此之前 `/workbench` 是安全页，候选不得自动写入 `content/chapters/`、canon 或发布流程。
+- README、Checklist、机器 checklist 和 STATUS 同步引用该图谱，避免当前 UI、治理状态和写作边界发生文档断链。
+
 ## 2026-09-02 — D 盘 AI Agent Governance 仓库级治理
 
 - 新增 `repository_governance_audit.py`，由 `D:\AI Agent Manager` 控制平面记录路由、轨迹和检查点，并汇总已登记项目的结构与 Readiness 治理状态。运行报告和项目审计事件均在忽略的运行目录内，不改写正文、canon、发布状态、人工确认哈希或项目注册表。

@@ -1,0 +1,21 @@
+%% Dashboard、桌面入口与状态读取
+%% 2026-09-02 | Dashboard 是人工操作与观察层，不是唯一事实源
+
+flowchart LR
+    A[桌面双击快捷方式] --> B[启动脚本读取运行时元数据]
+    B --> C{project_id / 端口}
+    C -->|legacy-current : 8765| D[旧书 Dashboard]
+    C -->|nd260830 : 8772| E[新书 Dashboard]
+    E --> F[/blueprint<br/>新书初设与卷选择]
+    E --> G[/writing<br/>候选章节侧栏与对照编辑]
+    E --> H[/workbench<br/>P1-006 前安全页]
+    G --> I[读取持久化 Readiness / 纲要 / 候选草稿]
+    I --> J[人工保存候选编辑]
+    J --> K[候选编辑审计 + Readiness 观察]
+    K --> L[不写正式正文 / 不转 canon / 不发布]
+    D --> M[旧书既有 Dashboard 工作流]
+    F --> N[具名选择后才开放候选写作]
+    H --> O[禁止误入旧书编辑器]
+    P[repository-governance-audit.py] --> Q[治理报告与待处理事项]
+    Q --> E
+    Q --> D

@@ -206,6 +206,26 @@
       ],
       "next_action": "The 2026-09-02 aggregate audit is needs_attention: resolve 21 legacy-current failed Readiness records, obtain named human reconfirmation for 200 nd260830 candidate-policy hash drifts, and manually register or archive alpha-novel and beta-novel. Do not auto-repair locked hashes or auto-assign/delete orphan directories.",
       "blind_spots": ["cross_project_state_leakage", "silent_lock_hash_rewrite", "orphan_auto_assignment", "orphan_auto_deletion"]
+    },
+    {
+      "id": "NOVEL-P1-011",
+      "priority": "P1",
+      "domain": "workflow_documentation",
+      "title": "根目录当前写作 Workflow Mermaid 图谱",
+      "status": "completed",
+      "owner": "ai-novel-maintainers",
+      "depends_on": ["NOVEL-P1-003", "NOVEL-P1-006", "NOVEL-P1-010"],
+      "exit_evidence": [
+        "workflow/README.md",
+        "workflow/01-governance-and-project-routing.txt",
+        "workflow/02-candidate-writing-loop.txt",
+        "workflow/03-formal-writing-and-publication.txt",
+        "workflow/04-dashboard-and-desktop-entry.txt",
+        "README.md",
+        "docs/changelog/global.md"
+      ],
+      "next_action": "Completed on 2026-09-02: retain this map as a synchronized view of actual workflow boundaries. Update it when a workflow changes, especially when NOVEL-P1-006 implements the named candidate-to-work-draft bridge.",
+      "blind_spots": ["diagram_drift", "candidate_as_canon", "pending_bridge_misrepresentation", "dashboard_as_source_of_truth"]
     }
   ]
 }

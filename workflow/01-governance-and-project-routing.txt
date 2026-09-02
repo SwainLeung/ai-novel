@@ -1,0 +1,25 @@
+%% D:\AI novel 当前治理与多作品路由
+%% 2026-09-02 | 纯 Mermaid 源码 | 运行轨迹与检查点在 .agent-manager/（忽略）
+
+flowchart TD
+    A[本地变更请求] --> B[D:\AI Agent Manager<br/>adapter prepare]
+    B --> C[adapter run<br/>记录 route / trace / checkpoint]
+    C --> D{已指定 project_id?}
+    D -->|否| E[workspace-default<br/>安全空工作区]
+    D -->|是| F[project_context 解析项目隔离目录]
+    F --> G{projects/ 目录已登记?}
+    G -->|是| H[项目级操作<br/>规划 / Readiness / 候选写作]
+    G -->|否| I[孤立目录<br/>人工选择：注册或归档]
+    I --> J[禁止自动归属 / 删除]
+    H --> K[repository_governance_audit.py]
+    E --> K
+    J --> K
+    K --> L[项目结构审计 + 项目治理审计]
+    L --> M{锁定候选简报发生规则迁移哈希漂移?}
+    M -->|是| N[needs_attention<br/>具名人工重新确认]
+    N --> O[禁止静默重写确认或锁定 hash]
+    M -->|否| P{失败 Readiness 或结构问题?}
+    P -->|是| Q[needs_attention / blocked<br/>记录需处理事项]
+    P -->|否| R[ready 或 in_progress]
+    K --> S[忽略的运行报告<br/>build/workspace/repository-governance-audit.json]
+    K --> T[可逆项目治理事件<br/>workspace/*agent-governance*.jsonl]

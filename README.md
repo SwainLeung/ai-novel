@@ -217,6 +217,8 @@ python build\scripts\repository_governance_audit.py
 
 系统当前由“原生创作主线”和“导入/接管可选线”组成，两条线最终都应汇入同一套作品上下文、规划合同、卷章约束、实体状态、质量报告和人工确认机制。导入线目前仍是建设中的可选入口，不能把“能读取文件”误认为“已完成导入到正文的闭环”。
 
+当前实际写作流程的 Mermaid 源码已集中在 [`workflow/`](workflow/README.md)：治理与多作品路由、候选写作闭环、正式稿/发布边界、Dashboard/桌面入口各自独立成图。候选到正式工作稿的桥接仍处于 `NOVEL-P1-006`，图中明确标为待接通，不能据此推断候选草稿会自动进入 `content/chapters/`、canon 或发布。
+
 ### 原生创作主线
 
 1. 注册并审计 `project_id`：`project_manager.py init` → `project_structure.py audit`。

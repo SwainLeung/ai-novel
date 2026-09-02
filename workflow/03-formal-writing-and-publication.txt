@@ -1,0 +1,24 @@
+%% 正式工作稿与发布流程
+%% 2026-09-02 | 候选桥接 NOVEL-P1-006 尚未接通
+
+flowchart TD
+    A[候选草稿<br/>candidate / not_canon] --> B{显式具名人工转入?<br/>P1-006 待实现}
+    B -->|否 / 当前默认| C[阻止进入 content/chapters/<br/>/workbench 显示安全页]
+    B -->|是 / 未来受控桥接| D[创建项目隔离正式工作稿]
+    D --> E[记录来源 hash / 目标版本<br/>差异合并决定 / 回滚点]
+    E --> F[人工编辑与版本对照]
+    F --> G[质量门禁<br/>字数 / 钩子 / 节奏 / 一致性]
+    G --> H{质量与事实检查通过?}
+    H -->|否| F
+    H -->|是| I[Anti-AI Review Gate]
+    I --> J{具名人工批准定稿?}
+    J -->|否| F
+    J -->|是| K[同步记忆 / 角色 / 时间线 / 伏笔]
+    K --> L{具名人工确认发布?}
+    L -->|否| F
+    L -->|是| M[导出 TXT / DOCX / HTML / EPUB]
+    M --> N[发布或内部验收]
+    N --> O[反馈回写至后续规划]
+
+    classDef pending fill:#fff3cd,stroke:#856404,color:#533f03;
+    class B,C pending;
