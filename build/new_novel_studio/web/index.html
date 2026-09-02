@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>新书构建台</title>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">独立端口 · 127.0.0.1:8766</p>
+          <h1>新书构建台</h1>
+          <p class="subtitle">从一本书的定位开始，建立可审阅、可撤回、彼此隔离的创作起点。</p>
+        </div>
+        <a class="legacy-link" href="http://127.0.0.1:8765" target="_blank" rel="noreferrer">打开旧书 Dashboard ↗</a>
+      </header>
+
+      <section class="boundary" aria-label="隔离边界">
+        <div><span>新书构建域</span><strong>只创建 project-v2</strong></div>
+        <p>每本新书写入 <code>projects/&lt;project_id&gt;/</code>；创建简报默认为 <code>candidate / not_canon</code>，不会覆盖旧书，也不会自动写入正文或 canon。</p>
+      </section>
+
+      <section id="active-project-dashboard" class="active-project-dashboard" hidden aria-labelledby="active-project-title">
+        <div class="active-project-heading">
+          <div><p class="eyebrow">已激活的新书 Dashboard</p><h2 id="active-project-title">未选择项目</h2><p id="active-project-meta"></p></div>
+          <div class="active-project-actions"><button id="active-scroll-button" class="secondary" type="button">查看创建档案</button><button id="deactivate-button" class="secondary" type="button">退出当前项目</button></div>
+        </div>
+        <div id="active-project-summary" class="active-project-summary"></div>
+      </section>
+
+      <section class="panel wizard-panel" aria-labelledby="wizard-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">新书创建向导</p>
+            <h2 id="wizard-title">把设定变成一个可继续构建的工作区</h2>
+          </div>
+          <span id="step-label" class="tag">第 1 / 5 步</span>
+        </div>
+
+        <ol class="wizard-progress five-steps" aria-label="创建步骤">
+          <li class="active" data-step-dot="1"><span>1</span><strong>创作定位</strong><small>作品身份与读者预期</small></li>
+          <li data-step-dot="2"><span>2</span><strong>故事种子</strong><small>人物、世界与冲突</small></li>
+          <li data-step-dot="3"><span>3</span><strong>世界与力量</strong><small>规则、势力与代价</small></li>
+          <li data-step-dot="4"><span>4</span><strong>构建参数</strong><small>结构、叙事与边界</small></li>
+          <li data-step-dot="5"><span>5</span><strong>预览确认</strong><small>检查隔离与下一步</small></li>
+        </ol>
+
+        <form id="create-form" novalidate>
+          <section class="wizard-step" data-step="1">
+            <div class="step-intro"><p class="step-kicker">01 / 创作定位</p><h3>先确定这本书为什么值得被打开</h3><p>这些字段会成为项目档案的起点，之后仍可由人工修订。</p></div>
+            <div class="field-grid three">
+              <label>项目 ID <input name="project_id" pattern="[A-Za-z0-9._-]+" placeholder="glass-city" autocomplete="off" required><small>仅字母、数字、点、下划线或连字符。</small></label>
+              <label>正式书名 <input name="title" placeholder="例如：玻璃城的记忆税" required></label>
+              <label>工作区显示名 <input name="display_name" placeholder="可留空，默认使用书名"></label>
+            </div>
+            <div class="choice-row" aria-label="题材模板">
+              <span>快速定位</span>
+              <button class="choice-chip" type="button" data-genre="都市悬疑" data-tone="冷峻、信息差、反转驱动">都市悬疑</button>
+              <button class="choice-chip" type="button" data-genre="东方奇幻" data-tone="克制、史诗感、成长驱动">东方奇幻</button>
+              <button class="choice-chip" type="button" data-genre="科幻惊悚" data-tone="高压、具象、节奏递进">科幻惊悚</button>
+              <button class="choice-chip" type="button" data-genre="现实情感" data-tone="细腻、节制、人物驱动">现实情感</button>
+            </div>
+            <div class="field-grid three">
+              <label>题材 <input name="genre" placeholder="都市悬疑" required></label>
+              <label>核心主题 <input name="theme" placeholder="身份与代价"></label>
+              <label>目标读者 <input name="target_audience" placeholder="番茄男频 / 18-30 岁"></label>
+            </div>
+            <label class="wide-field">一句话卖点 <textarea name="premise" rows="3" placeholder="主角在什么困境中，必须用什么代价解决什么问题？"></textarea><small>这是候选创作简报，不是最终宣传文案。</small></label>
+          </section>
+
+          <section class="wizard-step" data-step="2" hidden>
+            <div class="step-intro"><p class="step-kicker">02 / 创意推荐与遴选</p><h3>先选候选，再由你决定哪些设定值得留下</h3><p>推荐只基于已填的定位字段在本地生成，不调用外部模型。点击某项会回填对应的故事种子；未选择的候选不会被保存。</p></div>
+            <input name="creative_selections" type="hidden" value="{}">
+            <section class="recommendation-workbench" aria-labelledby="recommendation-title">
+              <div class="recommendation-heading"><div><p class="eyebrow">候选创意</p><h3 id="recommendation-title">从关键要素直接出发</h3></div><button id="recommend-button" type="button">生成创意推荐</button></div>
+              <p id="recommendation-message" class="recommendation-message">完成第 1 步后，系统会自动生成第一组候选。你也可以在修改定位后重新生成。</p>
+              <div id="recommendation-list" class="recommendation-list"></div>
+            </section>
+            <div class="field-grid two">
+              <label>主角姓名 / 称谓 <input name="protagonist_name" placeholder="季焰 / 代号：蜘蛛"></label>
+              <label>主角当前目标 <input name="protagonist_goal" placeholder="找到失踪的弟弟，并藏住真实身份"></label>
+            </div>
+            <div class="field-grid two">
+              <label>世界 / 舞台 <textarea name="world_setting" rows="4" placeholder="故事发生在哪里？这里有什么独有规则、资源或压迫？"></textarea></label>
+              <label>核心冲突 <textarea name="central_conflict" rows="4" placeholder="谁在阻止主角？选择会付出什么无法回避的代价？"></textarea></label>
+            </div>
+            <div class="seed-notes"><strong>完成度提示</strong><span>不要求此刻写完世界观。优先保留能指导第一卷与第一章选择的真实约束。</span></div>
+          </section>
+
+          <section class="wizard-step" data-step="3" hidden>
+            <div class="step-intro"><p class="step-kicker">03 / 世界观与力量体系</p><h3>让世界规则和力量代价一起驱动冲突</h3><p>先从候选规则中遴选，再按本书需要手动修订。这里保存的是独立新书的候选世界设定，不会继承旧书世界观。</p></div>
+            <input name="world_power_selections" type="hidden" value="{}">
+            <section class="recommendation-workbench world-workbench" aria-labelledby="world-recommendation-title">
+              <div class="recommendation-heading"><div><p class="eyebrow">候选世界设定</p><h3 id="world-recommendation-title">从题材与主题推导规则，而不是堆砌名词</h3></div><button id="world-recommend-button" type="button">生成世界与力量推荐</button></div>
+              <p id="world-recommendation-message" class="recommendation-message">进入此步后会自动生成候选。你可以只选其中一部分，并继续手动调整。</p>
+              <div id="world-recommendation-list" class="recommendation-list"></div>
+            </section>
+            <div class="field-grid two">
+              <label>时代 / 社会背景 <textarea name="era_context" rows="3" placeholder="例如：灾变后二十年；大城邦与边境废土并存"></textarea></label>
+              <label>世界规则 <textarea name="world_rules" rows="3" placeholder="什么规则决定人们的安全、资源与资格？"></textarea></label>
+            </div>
+            <label class="wide-field">主要势力 <input name="factions" placeholder="用逗号分隔，例如：资源管理局, 无证使用者, 地下中介"></label>
+            <div class="field-grid two world-fields">
+              <label>力量来源 <textarea name="power_source" rows="3" placeholder="力量从哪里来？谁能获得？"></textarea></label>
+              <label>等级 / 进阶路径 <textarea name="power_levels" rows="3" placeholder="例如：感知 → 运用 → 掌控 → 改写"></textarea></label>
+            </div>
+            <div class="field-grid two">
+              <label>使用代价 <textarea name="power_cost" rows="3" placeholder="每次使用、突破或失控会付出什么？"></textarea></label>
+              <label>硬限制 <textarea name="power_limit" rows="3" placeholder="什么情况下不能用？怎样避免无限升级？"></textarea></label>
+            </div>
+            <div class="review-callout"><strong>体系红线</strong><p>力量必须有来源、代价和限制；世界规则必须能改变人物选择。任何候选都需要人审后才能成为正式世界观或 canon。</p></div>
+          </section>
+
+          <section class="wizard-step" data-step="4" hidden>
+            <div class="step-intro"><p class="step-kicker">03 / 构建参数</p><h3>为后续规划设定可调整的尺度与红线</h3><p>这些参数只影响新项目自己的候选简报和项目档案，不会污染其他书。</p></div>
+            <div class="field-grid three">
+              <label>计划卷数 <input name="planned_volumes" type="number" min="1" max="100" value="10" required></label>
+              <label>每卷章节 <input name="chapters_per_volume" type="number" min="1" max="200" value="20" required></label>
+              <label>单章目标字数 <input name="target_words_per_chapter" type="number" min="300" max="20000" value="2500" required></label>
+            </div>
+            <div class="field-grid three">
+              <label>叙事视角 <select name="pov"><option>第三人称限知</option><option>第一人称</option><option>多视角限知</option></select></label>
+              <label>节奏 <select name="pacing"><option>中快节奏</option><option>高压快节奏</option><option>中速铺陈</option><option>慢热沉浸</option></select></label>
+              <label>对话占比 <select name="dialogue_ratio"><option>30%-45%</option><option>15%-30%</option><option>45%-60%</option></select></label>
+            </div>
+            <div class="field-grid two">
+              <label>语言气质 <input name="tone" value="克制、具象、行动驱动" placeholder="例如：冷峻、幽默、诗性"></label>
+              <label>禁止项 <input name="taboos" placeholder="用逗号分隔，例如：恋爱线, 天降神力"></label>
+            </div>
+            <label class="wide-field">标志性意象 / 母题 <input name="motifs" placeholder="用逗号分隔，例如：雨夜, 旧磁带, 钥匙"></label>
+          </section>
+
+          <section class="wizard-step" data-step="5" hidden>
+            <div class="step-intro"><p class="step-kicker">04 / 预览确认</p><h3>确认创建边界，再建立这本书的独立工作区</h3><p>创建后会保存项目档案与候选创建简报。它们不会自动生成正文、规划或发布内容。</p></div>
+            <div id="creation-preview" class="creation-preview"></div>
+            <div class="review-callout"><strong>人工确认点</strong><p>这一步只确认“建立工作区”。任何 canon、章节、AI Readiness、定稿和发布，仍需在后续工作流中分别通过人工确认。</p></div>
+          </section>
+
+          <div class="wizard-nav">
+            <button id="previous-button" class="secondary" type="button" hidden>← 上一步</button>
+            <span id="form-message" class="form-message" role="status"></span>
+            <button id="next-button" type="button">继续：故事种子 →</button>
+            <button id="submit-button" type="submit" hidden>创建独立新书工作区</button>
+          </div>
+        </form>
+        <div id="creation-result" class="creation-result" hidden></div>
+      </section>
+
+      <section class="panel open-panel">
+        <div class="panel-heading"><div><p class="eyebrow">多开工作区</p><h2>当前打开的作品</h2></div><span id="open-count" class="tag">0</span></div>
+        <div id="open-projects" class="open-projects"><p class="empty">创建后或从作品库中打开一本或多本新书。</p></div>
+      </section>
+
+      <section class="panel library-panel">
+        <div class="panel-heading"><div><p class="eyebrow">项目注册表</p><h2>作品库</h2></div><button id="refresh-button" class="secondary" type="button">刷新</button></div>
+        <div id="project-library" class="project-library" aria-live="polite"></div>
+      </section>
+    </main>
+    <template id="project-template">
+      <article class="project-card"><div class="project-card-top"><span class="project-status"></span><code class="project-id"></code></div><h3 class="project-title"></h3><p class="project-name"></p><p class="project-root"></p><div class="card-actions"><button class="open-button" type="button">打开构建域</button><button class="copy-button secondary" type="button">复制项目命令</button></div></article>
+    </template>
+    <script src="/app.js"></script>
+  </body>
+</html>

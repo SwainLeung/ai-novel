@@ -753,8 +753,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
             vid = data.get('version_id', '')
             if not vid:
                 self._send_json({'error':'version_id 必填'},400); return
-            if not data.get('human_approved'):
-                self._send_json({'error':'需要人工审核确认后才能发布','code':'HUMAN_APPROVAL_REQUIRED'},409); return
+            reviewer_id = str(data.get('reviewer_id', '')).strip()
+            approval_note = str(data.get('approval_note', '')).strip()
+            if not data.get('human_approved') or len(reviewer_id) < 2 or not approval_note:
+                self._send_json({'error':'发布需要具名人工审核确认和审批说明','code':'HUMAN_APPROVAL_REQUIRED'},409); return
             vpath = VERSIONS_DIR / f"{vid}.nwd"
             if not vpath.exists():
                 self._send_json({'error':'版本正文不存在或不属于当前项目'},404); return
@@ -765,13 +767,16 @@ class DashboardHandler(BaseHTTPRequestHandler):
             if str(SCRIPTS_DIR) not in sys.path:
                 sys.path.insert(0, str(SCRIPTS_DIR))
             from quality_gate_v2 import configure_context as configure_quality_context, process_chapter_with_quality
-            from workflow_pipeline import preflight_allows_finalize
+            from workflow_pipeline import preflight_allows_finalize, record_human_approval
             configure_quality_context(os.environ.get('NOVEL_PROJECT_ID') or None, os.environ.get('NOVEL_PROJECT_ROOT') or None)
             quality_report = process_chapter_with_quality(str(vpath), auto_repair=False)
             allowed, reason = preflight_allows_finalize(quality_report)
             if not allowed:
                 self._send_json({'error':'统一质量门禁未通过','code':'QUALITY_GATE_BLOCKED',
                                  'reason':reason,'quality_report':quality_report},409); return
+            approval = record_human_approval(
+                ch, reviewer_id, approval_note, source='dashboard_publish', content=gate_content
+            )
             pub = _load_published()
             pub[str(ch)] = vid
             _save_published(pub)
@@ -779,7 +784,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
             cp = CHAPTERS_DIR / f"ch{ch:03d}.nwd"
             cp.write_text(vpath.read_text(encoding='utf-8'), encoding='utf-8')
             mark_synced(ch)
-            self._send_json({'chapter':ch,'published_version_id':vid,'ok':True})
+            self._send_json({'chapter':ch,'published_version_id':vid,'human_approval':approval,'ok':True})
         elif path == '/api/threads/update':
             data = json.loads(body)
             self._send_json(update_thread_status(data.get('id',''),data.get('status','open')))

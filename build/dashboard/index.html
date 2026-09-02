@@ -32,6 +32,8 @@ body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;backgr
 .editor-layout{display:flex;gap:12px;height:calc(100vh - 80px)}
 .sidebar{width:260px;flex-shrink:0;overflow-y:auto;background:var(--card);border-radius:8px;padding:10px;border:1px solid var(--border)}
 .sidebar h3{font-size:12px;color:var(--accent);margin-bottom:6px}.tree-item{padding:2px 0;cursor:pointer;font-size:12px;border-radius:3px}
+.readiness-sidebar{width:320px}.readiness-sidebar #readinessPanel{margin-top:0!important}.readiness-sidebar .settings-card{padding:10px}
+.readiness-form{display:grid;gap:6px;margin-top:8px}.readiness-form input,.readiness-form textarea{width:100%;min-width:0;background:#222;border:1px solid var(--border);border-radius:4px;padding:5px;color:var(--text);font:inherit;font-size:11px;resize:vertical}.readiness-detail-grid{display:grid;grid-template-columns:1fr;gap:6px;margin-top:6px}.readiness-detail-grid label{display:grid;gap:3px;font-size:10px;color:var(--text-dim)}.readiness-detail-grid textarea{min-height:48px}.readiness-input-note{font-size:10px;color:var(--text-dim);line-height:1.5}
 .tree-item:hover{background:rgba(255,255,255,.05)}
 .tree-arc{font-weight:600;color:var(--accent);padding:4px 4px;margin-top:4px;border-left:2px solid var(--accent);font-size:13px}
 .tree-stage{padding-left:12px;color:var(--text);font-size:12px;padding:3px 4px}
@@ -52,6 +54,14 @@ body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;backgr
 .editor-tab.active{background:var(--card);color:var(--text)}
 .editor-textarea{width:100%;min-height:350px;padding:12px;background:#0a0a14;color:#c8d6e5;border:none;font-family:'Consolas',monospace;font-size:12px;line-height:1.6;resize:vertical;tab-size:2}
 .editor-textarea:focus{outline:none;background:#0d0d1a}
+.tiptap-host{position:relative;background:#0a0a14;min-height:350px;border:1px solid var(--border);border-top:none}
+.tiptap-toolbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 10px;background:#111126;border-bottom:1px solid var(--border);color:var(--text-dim);font-size:11px}
+.tiptap-editor-shell{min-height:350px;max-height:calc(100vh - 250px);overflow-y:auto}
+.tiptap-prose{min-height:350px;padding:12px;color:#c8d6e5;font-family:'PingFang SC','Microsoft YaHei',sans-serif;font-size:14px;line-height:1.85;white-space:pre-wrap}
+.tiptap-prose:focus{outline:none;background:#0d0d1a}.tiptap-prose p{margin:0 0 .65em}.tiptap-prose p:last-child{margin-bottom:0}
+.tiptap-command-menu{position:absolute;z-index:20;top:42px;left:12px;width:min(360px,calc(100% - 24px));padding:6px;background:#20203a;border:1px solid var(--accent);border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.tiptap-command-menu[hidden]{display:none}.tiptap-command-title{padding:3px 5px 6px;color:var(--text-dim);font-size:10px}
+.tiptap-command-menu button{display:grid;grid-template-columns:92px 1fr;gap:6px;width:100%;padding:7px;border:0;border-radius:4px;background:transparent;color:var(--text);text-align:left;cursor:pointer}.tiptap-command-menu button:hover{background:rgba(0,255,136,.12)}.tiptap-command-menu button span{color:var(--text-dim);font-size:11px}
 .editor-preview{padding:14px;background:#0a0a14;min-height:350px;font-size:13px;line-height:1.7;white-space:pre-wrap;overflow-y:auto}
 .diff-toolbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:8px;background:#111;border-bottom:1px solid var(--border);font-size:11px}
 .diff-toolbar select{background:#222;color:var(--text);border:1px solid var(--border);border-radius:4px;padding:4px;max-width:220px;font-size:11px}
@@ -98,13 +108,14 @@ pre{background:#111;padding:8px;border-radius:4px;font-size:11px;line-height:1.4
 <body>
 <div class="app">
 <div class="header">
-  <div><h1>📖 苟在异界长生久视 <span class="subtitle" style="font-size:10px">不杀人·诛心·时间跳跃·弄拙成巧</span></h1></div>
+  <div><h1 id="projectTitle">📖 加载当前项目… <span id="projectSubtitle" class="subtitle" style="font-size:10px"></span></h1></div>
   <div class="nav">
     <a class="active" onclick="switchPage('dashboard')">📊 进度</a>
     <a onclick="switchPage('hitl')">🧭 HITL</a>
     <a onclick="switchPage('editor')">✍️ 编辑</a>
     <a onclick="switchPage('world')">🌍 设定</a>
     <a onclick="switchPage('threads')">🔗 伏笔</a>
+    <a href="/blueprint">🧱 初设</a>
   </div>
 </div>
 
@@ -167,7 +178,8 @@ pre{background:#111;padding:8px;border-radius:4px;font-size:11px;line-height:1.4
       <div class="editor-tab" onclick="switchEditorTab('zhuque',this)">🔍 朱雀</div>
       <div class="editor-tab" onclick="switchEditorTab('versions',this)">📦 版本</div>
     </div>
-    <textarea class="editor-textarea" id="editorContent" placeholder="在此编辑章节正文..." oninput="updateZhuqueInline()"></textarea>
+    <div id="editorTiptap" class="tiptap-host" aria-label="Tiptap 章节正文编辑器"></div>
+    <textarea class="editor-textarea hidden" id="editorContent" placeholder="在此编辑章节正文..." oninput="updateZhuqueInline()"></textarea>
     <!-- 朱雀实时检测条（编辑器内联） -->
     <div id="zhuqueInlineBar" style="padding:6px 10px;background:#0d0d1a;border-top:1px solid var(--border);font-size:11px;display:flex;flex-wrap:wrap;gap:6px;align-items:center">
       <span style="color:var(--text-dim);font-weight:600">🦅 朱雀</span>
@@ -210,6 +222,9 @@ pre{background:#111;padding:8px;border-radius:4px;font-size:11px;line-height:1.4
     <div id="reviewPanel" style="margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px"></div>
     <div id="impulsePanel"></div>
   </div>
+  <aside class="sidebar readiness-sidebar" aria-label="写作 Readiness">
+    <div id="readinessPanel"><div class="loading">选择章节后填写 Readiness</div></div>
+  </aside>
 </div>
 </div>
 
@@ -221,11 +236,50 @@ pre{background:#111;padding:8px;border-radius:4px;font-size:11px;line-height:1.4
 
 </div>
 
+<script src="/static/assets/tiptap-bridge.js"></script>
 <script>
 const API='';let _ch=0,_curVer='';
+let _tiptapReady=false;
 function $(id){return document.getElementById(id)}
 function toast(m){const e=document.createElement('div');e.className='toast';e.textContent=m;document.body.appendChild(e);setTimeout(()=>e.remove(),2200)}
 async function api(p,m,b){const r=await fetch(`${API}${p}`,{method:m||'GET',body:b?JSON.stringify(b):undefined,headers:b?{'Content-Type':'application/json'}:{}});return r.json()}
+async function loadCurrentProject(){
+  try{
+    const project=await api('/api/project/current')
+    const title=project.title||project.display_name||project.project_id||'未命名项目'
+    const tags=[project.project_id,project.genre,project.theme].filter(Boolean).join(' · ')
+    $('projectTitle').firstChild.nodeValue=`📖 ${title} `
+    $('projectSubtitle').textContent=tags
+    document.title=`${title} - Writing Dashboard`
+  }catch(error){
+    $('projectTitle').firstChild.nodeValue='📖 项目身份加载失败 '
+    $('projectSubtitle').textContent='请检查当前 Dashboard 项目上下文'
+  }
+}
+function replaceNwdBody(source,body){
+  const value=String(source||'')
+  const found=value.match(/^([\s\S]*?\[Body\]\s*\r?\n?)[\s\S]*$/)
+  return found?found[1]+body:`[Body]\n${body}`
+}
+function syncTiptapFromSource(){if(_tiptapReady)window.NovelTiptap.setNwdContent($('editorContent').value)}
+function setupTiptapEditor(){
+  const host=$('editorTiptap'),fallback=$('editorContent')
+  if(!host||!fallback)return
+  if(!window.NovelTiptap){host.classList.add('hidden');fallback.classList.remove('hidden');toast('Tiptap 未加载，已回退到原始编辑器');return}
+  try{
+    window.NovelTiptap.mount(host,body=>{$('editorContent').value=replaceNwdBody($('editorContent').value,body);updateZhuqueInline()})
+    _tiptapReady=true;fallback.classList.add('hidden');syncTiptapFromSource()
+  }catch(e){host.classList.add('hidden');fallback.classList.remove('hidden');toast('Tiptap 初始化失败，已回退到原始编辑器')}
+}
+document.addEventListener('novel:tiptap-command',event=>{
+  const command=event.detail?.command
+  if(command==='readiness'){$('readinessPanel')?.scrollIntoView({behavior:'smooth',block:'start'})}
+  if(command==='review'){$('reviewPanel')?.scrollIntoView({behavior:'smooth',block:'start'})}
+  if(command==='candidate'){
+    const tab=[...document.querySelectorAll('.editor-tab')].find(item=>item.textContent.includes('差异'))
+    if(tab)switchEditorTab('diff',tab)
+  }
+})
 
 function switchPage(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'))
@@ -243,6 +297,7 @@ function switchPage(name){
 async function loadDashboard(){
   const d=await api('/api/dashboard')
   const pct=Math.round(d.total_written/d.total_planned*100||0)
+  let h=''
   $('summaryCards').innerHTML=`
     <div class="summary-card"><div class="num green">${d.total_planned}</div><div class="label">规划章节</div></div>
     <div class="summary-card"><div class="num blue">${d.total_written}<span style="font-size:12px;color:var(--text-dim);margin-left:4px">/${d.total_planned} ${pct}%</span></div><div class="label">已有内容</div></div>
@@ -444,6 +499,7 @@ async function loadEditor(ch){
   const title=d?.plan?.plan?.title_suggestion||d?.file?.title||`第${ch}章`
   $('editorTitle').textContent=`ch${String(ch).padStart(3,'0')} — ${title}`
   $('editorContent').value=d.content||''
+  syncTiptapFromSource()
   // Status tag
   const st=d?.file?.status||'draft'
   const es=$('editorStatus')
@@ -459,12 +515,13 @@ async function loadEditor(ch){
   loadImpulse(ch)
   loadZhuque()
   loadDiffVersions()
+  loadReadiness(ch)
 }
 function switchEditorTab(name,el){
   document.querySelectorAll('.editor-tab').forEach(t=>t.classList.remove('active'))
   el.classList.add('active')
-  ;['editorContent','editorPreview','editorZhuque','editorVersions','editorDiff'].forEach(id=>$(id).classList.add('hidden'))
-  if(name==='write')$('editorContent').classList.remove('hidden')
+  ;['editorContent','editorTiptap','editorPreview','editorZhuque','editorVersions','editorDiff'].forEach(id=>$(id).classList.add('hidden'))
+  if(name==='write')$(_tiptapReady?'editorTiptap':'editorContent').classList.remove('hidden')
   if(name==='preview'){$('editorPreview').classList.remove('hidden');previewChapter()}
   if(name==='versions'){$('editorVersions').classList.remove('hidden');loadVersions()}
   if(name==='diff'){$('editorDiff').classList.remove('hidden');loadDiffVersions();loadLastChapterDiff()}
@@ -487,7 +544,7 @@ function copyBody(){
   navigator.clipboard.writeText(body).then(()=>toast('已复制正文到剪贴板')).catch(()=>toast('复制失败'))
 }
 function clearEditor(){
-  if(confirm('清空编辑器内容？确认后可以粘贴修改后的文稿再保存。')){$('editorContent').value='';previewChapter();toast('已清空')}
+  if(confirm('清空编辑器内容？确认后可以粘贴修改后的文稿再保存。')){$('editorContent').value='';if(_tiptapReady)window.NovelTiptap.setBody('');previewChapter();updateZhuqueInline();toast('已清空')}
 }
 async function saveChapter(){
   const c=_ch;if(!c){toast('请选章节');return}
@@ -783,6 +840,79 @@ async function loadCharacters(ch){
   }catch(e){$('charPanel').innerHTML=''}
 }
 
+// ===== HUMAN-LED AI READINESS =====
+const readinessLabels={
+  who:'人物 / 视角对象',what:'本章要完成什么',when:'时间位置',where:'地点 / 场景',why:'人物动机',how:'推进方式',
+  pov_voice:'叙事视角与声音',emotional_shift:'情绪变化',canon_constraints:'设定 / 连续性约束',
+  decision_stakes:'人物决定与代价',output_boundary:'AI 输出边界',human_review_target:'人工审读重点',
+  style_guidance:'风格提示',audience_hook:'读者钩子',research_boundaries:'资料边界',risk_flags:'风险提示'
+}
+const readinessRequiredFields=['who','what','when','where','why','how','pov_voice','emotional_shift','canon_constraints','decision_stakes','output_boundary','human_review_target']
+const readinessAdvisoryFields=['style_guidance','audience_hook','research_boundaries','risk_flags']
+function readinessEsc(v){return String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function readinessFieldList(brief){
+  const advisory=['style_guidance','audience_hook','research_boundaries','risk_flags']
+  let html='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:5px;margin-top:7px">'
+  for(const key of readinessRequiredFields){html+=`<div class="item" style="border-left:2px solid var(--accent);padding-left:6px"><span class="k">${readinessLabels[key]}</span>${readinessEsc(brief?.[key]||'未提供')}</div>`}
+  html+='</div>'
+  const present=advisory.filter(key=>brief?.[key])
+  if(present.length)html+='<div style="margin-top:7px;font-size:11px;color:var(--text-dim)">AI advisory：'+present.map(key=>`${readinessLabels[key]}：${readinessEsc(brief[key])}`).join('　')+'</div>'
+  return html
+}
+function readinessError(r){return r?.detail||r?.error||r?.reason||'操作失败'}
+function readinessEditableFieldList(brief){
+  let fields=''
+  for(const key of [...readinessRequiredFields,...readinessAdvisoryFields]){fields+=`<label>${readinessLabels[key]}<textarea id="readinessProposal_${key}" rows="2">${readinessEsc(brief?.[key]||'')}</textarea></label>`}
+  return `<div class="readiness-form"><div class="readiness-input-note">以下为 AI 生成的 Readiness。你可以在批准前修订；点击确认后会将当前版本锁定为写作检测状态。</div><div class="readiness-detail-grid">${fields}</div></div>`
+}
+async function loadReadiness(ch){
+  const panel=$('readinessPanel'); if(!panel||!ch)return
+  panel.innerHTML='<div class="settings-card" style="border-left:3px solid var(--text-dim)"><h3>🧭 写作 Readiness <span style="float:right;color:var(--text-dim)">加载中…</span></h3></div>'
+  try{
+    const r=await api(`/api/hitl/chapters/${ch}/readiness`)
+    if(r?.detail){
+      panel.innerHTML=`<div class="settings-card" style="border-left:3px solid var(--warn)"><h3>🧭 写作 Readiness</h3><div class="item" style="color:var(--warn)">${readinessEsc(r.detail)}。Dashboard 将在下次打开章节时重新读取持久化数据库，未触发 AI 生成。</div></div>`
+      return
+    }
+    const record=r?.record||{}, proposal=record.proposal||null, confirmation=record.human_confirmation||null
+    const missing=r?.missing||[]
+    let color=r?.ready?'var(--final)':confirmation?'var(--error)':proposal?'var(--warn)':'var(--error)'
+    let state=r?.ready?'已确认，可启用 AI 辅助':confirmation?'确认已失效':proposal?'等待人工确认':'AI 辅助已阻断'
+    let h=`<div class="settings-card" style="border-left:3px solid ${color}"><h3>🧭 写作 Readiness <span style="float:right;color:${color}">${state}</span></h3>`
+    h+='<div class="item" style="color:var(--text-dim)">Readiness 由 AI 基于文稿/粗纲上下文生成；人工只在审阅时修改并确认。确认后即锁定为写作检测状态。</div>'
+    if(!proposal){
+      const generation=r?.generation||record?.generation||{}
+      const generationStatus={pending:'等待 AI 建库',failed:'AI 建库失败',not_built:'尚未建立 Readiness 数据库'}[generation.status]||'尚未生成'
+      h+=`<div class="item" style="color:${generation.status==='failed'?'var(--error)':'var(--warn)'}">${generationStatus}。Dashboard 仅读取持久化数据库，不会在页面加载时调用 AI。</div>`
+      if(generation.status==='failed'&&generation.error)h+=`<div class="item" style="color:var(--text-dim)">${readinessEsc(generation.error)}</div>`
+    }else{
+      h+=`<div class="item"><span class="k">AI 提案</span>请求人：${readinessEsc(proposal.requested_by)}　意图：${readinessEsc(proposal.intent||'未说明')}　模型：${readinessEsc(proposal.model||'未记录')}</div>`
+      if(r?.ready){
+        h+=`<div class="item" style="margin-top:8px;color:var(--final)">已由 ${readinessEsc(confirmation?.reviewer_id)} 于 ${readinessEsc(confirmation?.confirmed_at||'')} 确认：${readinessEsc(confirmation?.note||'')}。写作检测状态已锁定。</div>`
+        h+=readinessFieldList(proposal.brief||{})
+      }else{
+        if(confirmation)h+=`<div class="item" style="margin-top:8px;color:var(--error)">此前由 ${readinessEsc(confirmation.reviewer_id||'')} 确认，但提案内容已改变；请重新确认。</div>`
+        h+=readinessEditableFieldList(proposal.brief||{})
+        h+=`<div style="display:grid;grid-template-columns:minmax(120px,.4fr) 1fr auto;gap:6px;margin-top:8px">
+          <input id="readinessReviewer" placeholder="审读人 ID（必填）" style="background:#222;border:1px solid var(--border);border-radius:4px;padding:5px;color:var(--text)">
+          <input id="readinessNote" placeholder="确认说明（必填）" style="background:#222;border:1px solid var(--border);border-radius:4px;padding:5px;color:var(--text)">
+          <button class="btn btn-primary btn-sm" onclick="confirmReadiness(${ch})">确认并锁定检测</button>
+        </div>`
+      }
+    }
+    panel.innerHTML=h+'</div>'
+  }catch(e){panel.innerHTML='<div class="settings-card" style="border-left:3px solid var(--error)"><h3>🧭 写作 Readiness</h3><div class="item" style="color:var(--error)">Readiness 数据库读取失败，请检查本地服务。</div></div>'}
+}
+async function confirmReadiness(ch){
+  const reviewer_id=$('readinessReviewer')?.value.trim()||'',note=$('readinessNote')?.value.trim()||''
+  if(reviewer_id.length<2||!note){toast('请填写具名审读人和确认说明');return}
+  const brief={}
+  for(const key of [...readinessRequiredFields,...readinessAdvisoryFields]){const value=$(`readinessProposal_${key}`)?.value.trim()||'';if(value)brief[key]=value}
+  const r=await api(`/api/hitl/chapters/${ch}/readiness/confirm`,'POST',{reviewer_id,note,brief})
+  if(r?.ready){toast('Readiness 已确认，写作检测状态已锁定');loadReadiness(ch)}
+  else toast(readinessError(r))
+}
+
 // ===== REVIEW PANEL =====
 async function loadReview(ch){
   try{
@@ -1050,7 +1180,11 @@ async function loadPublish(){
 }
 
 // === INIT ===
-loadDashboard()
+setupTiptapEditor()
+loadCurrentProject()
+const requestedChapter=Number(new URLSearchParams(window.location.search).get('chapter'))
+if(Number.isInteger(requestedChapter)&&requestedChapter>0)goEditor(requestedChapter)
+else loadDashboard()
 </script>
 </body>
 </html>

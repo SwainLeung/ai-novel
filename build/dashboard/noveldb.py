@@ -51,6 +51,7 @@ class NovelDB:
                 'macro_arch': c.pages_dir / (f"{c.project_id}__macro-architecture.json" if c.canonical_naming else "macro-architecture.json"),
                 'plot_threads': c.thread_file,
                 'volume_outline': c.volume_file,
+                'initial_blueprint': c.pages_dir / f"{c.project_id}__initial-blueprint-candidates.json",
                 'settings': c.settings_file,
                 'published': c.published_file,
                 'sync_tracker': c.sync_tracker_file,
@@ -177,8 +178,18 @@ class NovelDB:
     def get_chapter_tree(self, max_chapters=50):
         """获取卷→篇→章三级结构"""
         outline = self._read_json('arc_outline', {})
+        source_volumes = outline.get('volumes', outline.get('arcs', []))
+        if not source_volumes and self.context and self.context.canonical_naming:
+            blueprint = self._read_json('initial_blueprint', {})
+            source_volumes = [
+                {
+                    'title': volume.get('title', f"第{volume.get('volume', '?')}卷"),
+                    'parts': [{'title': '候选粗纲', 'chapter_range': volume.get('chapter_range', [0, 0])}],
+                }
+                for volume in blueprint.get('volumes', [])
+            ]
         tree = []  # list of volumes
-        for vol in outline.get('volumes', outline.get('arcs', [])):
+        for vol in source_volumes:
             parts_data = []  # list of parts within this volume
             for part in vol.get('parts', vol.get('stages', [])):
                 cr = part.get('chapter_range', [0, 0])
@@ -693,9 +704,19 @@ class NovelDB:
     def build_dashboard(self):
         """构建 Dashboard 数据（written = 已优化/已定稿章节，而非文件存在数）"""
         outline = self._read_json('arc_outline', {})
+        source_volumes = outline.get('volumes', outline.get('arcs', []))
+        if not source_volumes and self.context and self.context.canonical_naming:
+            blueprint = self._read_json('initial_blueprint', {})
+            source_volumes = [
+                {
+                    'title': volume.get('title', f"第{volume.get('volume', '?')}卷"),
+                    'parts': [{'title': '候选粗纲', 'chapter_range': volume.get('chapter_range', [0, 0])}],
+                }
+                for volume in blueprint.get('volumes', [])
+            ]
         volumes_data = []
         tp = tw = tf = to = 0
-        for vol in outline.get('volumes', outline.get('arcs', [])):
+        for vol in source_volumes:
             parts_data = []
             for part in vol.get('parts', vol.get('stages', [])):
                 cr = part.get('chapter_range', [0, 0])

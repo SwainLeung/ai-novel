@@ -18,7 +18,7 @@ workflow_pipeline.py — 6步人机协同写作管线
     python workflow_pipeline.py --status <ch>   查看某章的工作流状态
 """
 
-import json, os, re, sys, urllib.request, urllib.error, shutil
+import hashlib, json, os, re, sys, urllib.request, urllib.error, shutil
 from pathlib import Path
 from datetime import datetime
 sys.stdout.reconfigure(encoding='utf-8')
@@ -26,6 +26,8 @@ sys.stdout.reconfigure(encoding='utf-8')
 from nwd_utils import atomic_write_json, atomic_write_text
 from project_context import resolve_context
 from chapter_lifecycle import append_lifecycle_event, status_from_workflow
+from human_writing_readiness import REQUIRED_FIELDS, confirm_ai_proposal, readiness_for_ai, save_ai_proposal
+from legacy_content_registry import chapter_source_context
 
 CONTEXT = resolve_context()
 BASE_DIR = CONTEXT.project_root / "build" if CONTEXT.layout == "legacy-root" else CONTEXT.project_root
@@ -69,12 +71,72 @@ def save_json(path, data):
     atomic_write_json(path, data)
 
 
+def chapter_sha256(path):
+    """Return a stable content binding for a human approval record."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def record_human_approval(chapter_num, reviewer_id, note, *, source="workflow", content=None):
+    """Record a named human decision before final/published transitions.
+
+    AI reports remain advisory. The approval is bound to the exact chapter or
+    version text a human reviewed, so later edits invalidate the decision.
+    """
+    reviewer_id = str(reviewer_id or "").strip()
+    note = str(note or "").strip()
+    if len(reviewer_id) < 2:
+        raise ValueError("human approval requires a reviewer_id")
+    if not note:
+        raise ValueError("human approval requires a review note")
+    chapter_path = CONTEXT.existing_chapter_file(chapter_num)
+    if content is None:
+        if not chapter_path.exists():
+            raise ValueError("chapter file does not exist")
+        content_hash = chapter_sha256(chapter_path)
+    else:
+        content_hash = hashlib.sha256(str(content).encode("utf-8")).hexdigest()
+    set_workflow_status(chapter_num, 5, "completed", f"human approval recorded: {reviewer_id}")
+    workflow = load_json(WORKFLOW_DB)
+    entry = workflow.setdefault(str(chapter_num), {"step": 5, "status": "completed", "history": []})
+    approval = {
+        "approved": True,
+        "reviewer_id": reviewer_id,
+        "note": note,
+        "source": source,
+        "content_sha256": content_hash,
+        "approved_at": datetime.now().isoformat(),
+    }
+    entry["human_approval"] = approval
+    save_json(WORKFLOW_DB, workflow)
+    return approval
+
+
+def current_human_approval(chapter_num):
+    """Return a valid approval only when it still matches the current text."""
+    workflow = load_json(WORKFLOW_DB)
+    approval = workflow.get(str(chapter_num), {}).get("human_approval")
+    if not isinstance(approval, dict) or not approval.get("approved"):
+        return False, "human approval is required before finalization", None
+    chapter_path = CONTEXT.existing_chapter_file(chapter_num)
+    if not chapter_path.exists():
+        return False, "chapter file does not exist", approval
+    if approval.get("content_sha256") != chapter_sha256(chapter_path):
+        return False, "chapter changed after human approval; review it again", approval
+    return True, "named human approval is current", approval
+
+
 def run_quality_preflight(chapter_num):
     """Run the chapter gate and return its persisted report.
 
     The workflow must inspect the report before allowing Step 6 to publish;
     previously Step 6 marked a chapter final even when the gate had blocked it.
     """
+    readiness = readiness_for_ai(CONTEXT, chapter_num)
+    if not readiness["ready"]:
+        return {
+            "workflow_status": "needs_human_review",
+            "ai_readiness": readiness,
+        }
     import subprocess
 
     result = subprocess.run(
@@ -92,6 +154,7 @@ def run_quality_preflight(chapter_num):
     report["preflight_process_returncode"] = result.returncode
     report["preflight_stdout_tail"] = (result.stdout or "")[-1000:]
     report["preflight_stderr_tail"] = (result.stderr or "")[-1000:]
+    report["ai_readiness"] = readiness
     return report
 
 
@@ -99,8 +162,16 @@ def preflight_allows_finalize(report):
     """Return whether the report is safe to pass from Step 5 to Step 6."""
     if not report:
         return False, "质量门禁没有生成报告"
+    # A failed preflight subprocess makes every downstream field unreliable.
+    # Surface this operational failure before semantic readiness checks so
+    # callers receive the decisive, actionable block reason.
     if report.get("preflight_process_returncode", 0) != 0:
         return False, "质量门禁进程失败，禁止定稿"
+    readiness = report.get("ai_readiness", {})
+    if not readiness.get("ready", False):
+        missing = " / ".join(readiness.get("missing", []))
+        detail = f": {missing}" if missing else ""
+        return False, f"AI assistance requires an AI-proposed, human-confirmed readiness brief{detail}"
     if report.get("workflow_status") == "blocked":
         return False, "质量门禁仍为 blocked"
     if report.get("style_consistency_gate", {}).get("status") == "FAIL":
@@ -110,10 +181,9 @@ def preflight_allows_finalize(report):
     persona_review = report.get("ai_persona_review", {})
     if not persona_review.get("approved", False):
         remediation = report.get("remediation_plan", {})
-        reasons = "；".join(remediation.get("human_escalation_reasons", [])) or "AI修复尚未达到准入合同"
-        options = " / ".join(item.get("label", item.get("id", "方案")) for item in remediation.get("human_options", []))
-        return False, f"AI拟人审批未通过：{reasons}；可选方案：{options}"
-    return True, "允许进入定稿（人工审批责任仍有效）"
+        reasons = "；".join(remediation.get("human_escalation_reasons", [])) or "AI review has open advisories"
+        return True, f"quality checks passed; AI advisory requires human judgment: {reasons}"
+    return True, "quality checks passed; named human approval is still required"
 
 
 def backup_chapter(chapter_path, label):
@@ -157,10 +227,140 @@ def set_workflow_status(chapter_num, step, status='completed', note=''):
             'note': note,
         })
 
+
+def require_human_readiness(chapter_num, step):
+    """Stop an AI-assisted step until a named human 5W1H brief is complete."""
+    readiness = readiness_for_ai(CONTEXT, chapter_num)
+    if readiness["ready"]:
+        return None
+    missing = " / ".join(readiness.get("missing", []))
+    reason = f"AI assistance blocked: complete human 5W1H readiness is required ({missing})"
+    set_workflow_status(chapter_num, step, "needs_human_review", reason)
+    return {"ok": False, "step": step, "blocked": True, "error": reason, "readiness": readiness}
+
+
+def _parse_json_object(text):
+    candidate = str(text or "").strip()
+    fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", candidate, flags=re.IGNORECASE | re.DOTALL)
+    if fenced:
+        candidate = fenced.group(1)
+    elif candidate.startswith("```"):
+        candidate = re.sub(r"^```(?:json)?\s*|\s*```$", "", candidate, flags=re.IGNORECASE)
+    start, end = candidate.find("{"), candidate.rfind("}")
+    if start < 0 or end < start:
+        raise ValueError("AI readiness response did not contain a JSON object")
+    payload = candidate[start:end + 1]
+    try:
+        value = json.loads(payload)
+    except json.JSONDecodeError as original_error:
+        repaired: list[str] = []
+        in_string = False
+        inner_quote_open = False
+        index = 0
+        while index < len(payload):
+            char = payload[index]
+            if char == "\\" and in_string and index + 1 < len(payload):
+                repaired.extend((char, payload[index + 1]))
+                index += 2
+                continue
+            if char != '"':
+                repaired.append(char)
+                index += 1
+                continue
+            if not in_string:
+                in_string = True
+                inner_quote_open = False
+                repaired.append(char)
+                index += 1
+                continue
+            lookahead = index + 1
+            while lookahead < len(payload) and payload[lookahead].isspace():
+                lookahead += 1
+            next_char = payload[lookahead] if lookahead < len(payload) else ""
+            if next_char in {":", ",", "}", "]", ""}:
+                in_string = False
+                inner_quote_open = False
+                repaired.append(char)
+            else:
+                repaired.append("“" if not inner_quote_open else "”")
+                inner_quote_open = not inner_quote_open
+            index += 1
+        try:
+            value = json.loads("".join(repaired))
+        except json.JSONDecodeError:
+            raise original_error
+    if not isinstance(value, dict):
+        raise ValueError("AI readiness response must be a JSON object")
+    return value
+
+
+def _request_readiness_json(prompt: str) -> dict:
+    payload = json.dumps({
+        "model": LLM_MODEL,
+        "messages": [{"role": "user", "content": prompt}],
+        "max_tokens": 4096,
+    }).encode()
+    req = urllib.request.Request(f"{LLM_BASE_URL}/chat/completions", payload)
+    req.add_header("Content-Type", "application/json")
+    req.add_header("Authorization", f"Bearer {LLM_API_KEY}")
+    response = urllib.request.urlopen(req, timeout=120)
+    content = json.loads(response.read())["choices"][0]["message"]["content"]
+    return _parse_json_object(content)
+
+
+def propose_ai_readiness(chapter_num, requested_by, intent, *, readiness_notes=None):
+    """Ask AI for a 5W1H candidate; human confirmation activates it."""
+    intent = str(intent or "").strip()
+    if not intent:
+        raise ValueError("AI readiness proposal requires a human request or writing intent")
+    readiness_notes = {
+        key: str((readiness_notes or {}).get(key, "")).strip()
+        for key in REQUIRED_FIELDS
+        if str((readiness_notes or {}).get(key, "")).strip()
+    }
+    chapter_path = CONTEXT.existing_chapter_file(chapter_num)
+    chapter_text = chapter_path.read_text(encoding="utf-8")[:3500] if chapter_path.exists() else "(new chapter; no draft yet)"
+    legacy_context = chapter_source_context(CONTEXT, chapter_num).get("record")
+    prompt = f"""You are assisting a human novelist. Based on the human request and current chapter context, propose a concise writing-readiness brief. Do not write prose and do not claim final authority. Return JSON only with these non-empty required fields: who, what, when, where, why, how, pov_voice, emotional_shift, canon_constraints, decision_stakes, output_boundary, human_review_target. You may also add optional advisory fields: style_guidance, audience_hook, research_boundaries, risk_flags. Keep every field concise (normally under 120 Chinese characters) so the JSON is complete. Values must never contain unescaped ASCII double quotes: use Chinese quotation marks instead.
+
+Human request: {intent}
+Human-provided Readiness notes (treat these as constraints and fill any gaps; do not copy blank values):
+{json.dumps(readiness_notes, ensure_ascii=False) if readiness_notes else "(none)"}
+Historical manuscript / outline context (evidence only; use it to generate a new AI Readiness candidate, never treat it as approved Readiness):
+{json.dumps(legacy_context, ensure_ascii=False) if legacy_context else "(not indexed; rely on current chapter context)"}
+Current chapter context:
+{chapter_text}
+"""
+    try:
+        brief = _request_readiness_json(prompt)
+        missing = [key for key in REQUIRED_FIELDS if not str(brief.get(key, "")).strip()]
+        if missing:
+            repair_prompt = f"""Return JSON only. Complete the following AI-generated Readiness candidate. Every required key must be present and non-empty: {', '.join(REQUIRED_FIELDS)}. Keep existing facts, add concise values only for missing fields, and use Chinese quotation marks inside values instead of ASCII double quotes.
+
+Missing fields: {', '.join(missing)}
+Candidate: {json.dumps(brief, ensure_ascii=False)}
+Historical source context: {json.dumps(legacy_context, ensure_ascii=False) if legacy_context else "(not indexed)"}
+"""
+            brief = _request_readiness_json(repair_prompt)
+    except Exception as exc:
+        raise RuntimeError(f"AI readiness proposal failed: {exc}") from exc
+    return save_ai_proposal(
+        CONTEXT,
+        chapter_num,
+        requested_by,
+        intent,
+        brief,
+        model=LLM_MODEL,
+        human_input=readiness_notes,
+    )
+
 # ==================== Step 1: AI写作 ====================
 
 def step1_ai_write(chapter_num):
     """AI写草稿"""
+    blocked = require_human_readiness(chapter_num, 1)
+    if blocked:
+        return blocked
     set_workflow_status(chapter_num, 1, 'running')
     try:
         import subprocess
@@ -185,6 +385,9 @@ def step1_ai_write(chapter_num):
 
 def step3_ai_compare(chapter_num):
     """AI对比原文 vs 人工修改"""
+    blocked = require_human_readiness(chapter_num, 3)
+    if blocked:
+        return blocked
     # 获取上一个AI版本和当前人工版本
     stem = CONTEXT.chapter_stem(chapter_num)
     patterns = [f"{stem}__*.nwd", f"{stem}_*.nwd"]
@@ -266,6 +469,9 @@ def step3_ai_compare(chapter_num):
 
 def step4_ai_optimize(chapter_num):
     """AI根据对比报告逐项优化"""
+    blocked = require_human_readiness(chapter_num, 4)
+    if blocked:
+        return blocked
     ch_path = CONTEXT.existing_chapter_file(chapter_num)
     if not ch_path.exists():
         return {'ok': False, 'error': '章节文件不存在'}
@@ -307,30 +513,13 @@ def step4_ai_optimize(chapter_num):
     backup_chapter(ch_path, "pre_optimized")
     atomic_write_text(opt_path, optimized)
     
-    # 同时更新工作文件
-    atomic_write_text(ch_path, optimized)
-
-    try:
-        report = run_quality_preflight(chapter_num)
-        allowed, reason = preflight_allows_finalize(report)
-        if not allowed:
-            set_workflow_status(chapter_num, 4, 'blocked', f'优化后门禁阻断：{reason}')
-            return {
-                'ok': False,
-                'step': 4,
-                'blocked': True,
-                'error': reason,
-                'quality_report': report,
-            }
-    except Exception as exc:
-        set_workflow_status(chapter_num, 4, 'failed', f'优化后门禁异常：{exc}')
-        return {'ok': False, 'error': str(exc)}
-
-    set_workflow_status(chapter_num, 4, 'completed', 'AI优化完成')
+    # Keep AI output as a candidate. A human must selectively apply or replace
+    # it before the working chapter and its approval binding can change.
+    set_workflow_status(chapter_num, 4, 'completed', f'AI candidate saved: {opt_path.name}')
     set_workflow_status(chapter_num, 5, 'pending', '等待人工审批')
     
     cn = len(re.findall(r'[\u4e00-\u9fff]', optimized))
-    return {'ok': True, 'step': 4, 'next': 5, 'cn_chars': cn}
+    return {'ok': True, 'step': 4, 'next': 5, 'cn_chars': cn, 'candidate_path': str(opt_path)}
 
 # ==================== Step 6: 最终定稿 ====================
 
@@ -339,6 +528,17 @@ def step6_finalize(chapter_num):
     ch_path = CONTEXT.existing_chapter_file(chapter_num)
     if not ch_path.exists():
         return {'ok': False, 'error': '章节文件不存在'}
+
+    human_approved, approval_reason, approval = current_human_approval(chapter_num)
+    if not human_approved:
+        set_workflow_status(chapter_num, 5, 'needs_human_review', f'定稿前人工确认缺失：{approval_reason}')
+        return {
+            'ok': False,
+            'step': 6,
+            'blocked': True,
+            'error': approval_reason,
+            'human_approval': approval,
+        }
 
     try:
         report = run_quality_preflight(chapter_num)
@@ -454,6 +654,21 @@ if __name__ == '__main__':
     elif sys.argv[1] == '--step6':
         r = step6_finalize(int(sys.argv[2]))
         print(json.dumps(r, ensure_ascii=False, indent=2))
+    elif sys.argv[1] == '--approve':
+        if len(sys.argv) < 5:
+            raise SystemExit('usage: --approve <chapter> <reviewer_id> <note>')
+        r = record_human_approval(int(sys.argv[2]), sys.argv[3], ' '.join(sys.argv[4:]))
+        print(json.dumps({'ok': True, 'human_approval': r}, ensure_ascii=False, indent=2))
+    elif sys.argv[1] == '--propose-readiness':
+        if len(sys.argv) < 5:
+            raise SystemExit('usage: --propose-readiness <chapter> <requester_id> <writing intent>')
+        r = propose_ai_readiness(int(sys.argv[2]), sys.argv[3], ' '.join(sys.argv[4:]))
+        print(json.dumps({'ok': True, 'readiness_proposal': r}, ensure_ascii=False, indent=2))
+    elif sys.argv[1] == '--confirm-readiness':
+        if len(sys.argv) < 5:
+            raise SystemExit('usage: --confirm-readiness <chapter> <reviewer_id> <confirmation note>')
+        r = confirm_ai_proposal(CONTEXT, int(sys.argv[2]), sys.argv[3], ' '.join(sys.argv[4:]))
+        print(json.dumps({'ok': True, 'readiness_confirmation': r}, ensure_ascii=False, indent=2))
     elif sys.argv[1] == '--status':
         show_status(int(sys.argv[2]))
     elif sys.argv[1] == '--preflight':

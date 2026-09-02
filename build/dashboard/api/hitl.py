@@ -8,6 +8,19 @@ from fastapi import APIRouter, Body, HTTPException
 
 from hitl import HITLStore, build_text_diff
 from noveldb import NovelDB
+from project_context import resolve_context
+from human_writing_readiness import (
+    ReadinessDatabaseBusy,
+    confirm_ai_proposal,
+    readiness_for_ai,
+    writing_detection_state,
+)
+from legacy_content_registry import (
+    chapter_source_context,
+    list_story_candidates,
+    retire_story_candidate,
+    sync_legacy_content_registry,
+)
 
 
 router = APIRouter(prefix="/api/hitl", tags=["human-in-the-loop"])
@@ -56,6 +69,93 @@ def get_chapter_feedback(chapter: int):
 @router.post("/chapters/{chapter}/feedback")
 def save_chapter_feedback(chapter: int, data: Any = Body(...)):
     return store.save_feedback(chapter, _payload(data))
+
+
+@router.get("/chapters/{chapter}/readiness")
+def get_chapter_readiness(chapter: int):
+    try:
+        return readiness_for_ai(resolve_context(), chapter)
+    except ReadinessDatabaseBusy as exc:
+        # This is a persisted-database write race, never a cue to regenerate
+        # Readiness on page load.  Tell the UI to retry the same read instead.
+        raise HTTPException(503, "Readiness 数据库正在原子更新，请稍后重试") from exc
+
+
+@router.post("/chapters/{chapter}/readiness/propose")
+def propose_chapter_readiness(chapter: int, data: Any = Body(...)):
+    body = _payload(data)
+    readiness_notes = body.get("readiness_notes", {})
+    if not isinstance(readiness_notes, dict):
+        raise HTTPException(400, "readiness_notes 必须是对象")
+    try:
+        from workflow_pipeline import configure_context, propose_ai_readiness
+        context = resolve_context()
+        configure_context(context.project_id, context.project_root)
+        return propose_ai_readiness(
+            chapter,
+            str(body.get("requested_by", "")),
+            str(body.get("intent", "")),
+            readiness_notes=readiness_notes,
+        )
+    except (ValueError, RuntimeError) as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@router.post("/chapters/{chapter}/readiness/confirm")
+def confirm_chapter_readiness(chapter: int, data: Any = Body(...)):
+    body = _payload(data)
+    edited_brief = body.get("brief")
+    if edited_brief is not None and not isinstance(edited_brief, dict):
+        raise HTTPException(400, "brief 必须是对象")
+    try:
+        return confirm_ai_proposal(
+            resolve_context(),
+            chapter,
+            str(body.get("reviewer_id", "")),
+            str(body.get("note", "")),
+            edited_brief=edited_brief,
+        )
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@router.get("/chapters/{chapter}/readiness-context")
+def get_readiness_context(chapter: int):
+    """Return historical evidence used by AI to generate, never approve, Readiness."""
+    return chapter_source_context(resolve_context(), chapter)
+
+
+@router.get("/chapters/{chapter}/writing-detection")
+def get_writing_detection_state(chapter: int):
+    return writing_detection_state(resolve_context(), chapter)
+
+
+@router.post("/readiness/import-legacy")
+def import_legacy_readiness(data: Any = Body({})):
+    body = _payload(data)
+    chapters = body.get("chapters")
+    if chapters is not None and (not isinstance(chapters, list) or not all(isinstance(item, int) and item > 0 for item in chapters)):
+        raise HTTPException(400, "chapters 必须是正整数数组")
+    return sync_legacy_content_registry(resolve_context(), chapters)
+
+
+@router.get("/candidates")
+def get_story_candidates(chapter: int | None = None, include_retired: bool = False):
+    return {"candidates": list_story_candidates(resolve_context(), chapter=chapter, include_retired=include_retired)}
+
+
+@router.post("/candidates/{candidate_id}/retire")
+def retire_candidate(candidate_id: str, data: Any = Body(...)):
+    body = _payload(data)
+    try:
+        return retire_story_candidate(
+            resolve_context(),
+            candidate_id,
+            str(body.get("reviewer_id", "")),
+            str(body.get("reason", "")),
+        )
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
 
 
 @router.get("/chapters/{chapter}/suggestions")

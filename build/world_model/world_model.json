@@ -1,0 +1,1043 @@
+{
+  "schema_version": "v1.0.0",
+  "model_version": "v1.0.0",
+  "generated_at": "2026-08-29T17:38:00",
+  "sources": [
+    "build/dict/world.json",
+    "build/dict/characters.json",
+    "build/pages/plot-threads.json"
+  ],
+  "entities": [
+    {
+      "id": "world_aedc0ff3e3fb",
+      "kind": "world",
+      "name": "玄黄宇宙·多层界域",
+      "aliases": [],
+      "description": "",
+      "attributes": {
+        "world_rules": {}
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "faction_9f338d520599",
+      "kind": "faction",
+      "name": "荣光塔",
+      "aliases": [],
+      "description": "",
+      "attributes": {
+        "name": "荣光塔",
+        "type": "资本·异能生物科技财阀",
+        "position": "最有钱，最傲慢",
+        "goal": "公开卖'永生血清'，暗中研究不死实验（进度远低于棋手）",
+        "memory_point": "一瓶血清一个城邦的价；收集带编号的'货物'（活体实验品）"
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "faction_e5a9e5614c2b",
+      "kind": "faction",
+      "name": "黎明教会",
+      "aliases": [],
+      "description": "",
+      "attributes": {
+        "name": "黎明教会",
+        "type": "信仰·异能教团",
+        "position": "最会演",
+        "goal": "宣称异能是神恩，私下收集'圣骸'研究复活",
+        "memory_point": "布道点地窖里陈列异能者尸体，人死了异能还'活着'"
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "faction_d682aeaad604",
+      "kind": "faction",
+      "name": "灰烬军团",
+      "aliases": [],
+      "description": "",
+      "attributes": {
+        "name": "灰烬军团",
+        "type": "军阀·军事势力",
+        "position": "最凶残",
+        "goal": "追求'不死士兵'——把顶尖战力做成不死兵器",
+        "memory_point": "前哨站实验室里'复活'的士兵，没有痛觉，不会说话"
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "faction_a392e2557e72",
+      "kind": "faction",
+      "name": "守夜人公会",
+      "aliases": [],
+      "description": "",
+      "attributes": {
+        "name": "守夜人公会",
+        "type": "行会·异能者工会",
+        "position": "最阴",
+        "goal": "表面中立接活，实际想用不死技术换统治权",
+        "memory_point": "掌握'荒野行者名单'（活跃独狼信息）；全城情报的中转站"
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "faction_67076e5bab65",
+      "kind": "faction",
+      "name": "棋手组织",
+      "aliases": [],
+      "description": "",
+      "attributes": {
+        "name": "棋手组织",
+        "type": "暗面·最隐秘阵营",
+        "position": "从不浮出水面",
+        "goal": "完成'完美体计划'——可控不死技术的终极形态",
+        "memory_point": "唯一掌握伪不死技术；成员极少，全以代号互称；守墓人=创始人；主角=一号实验体"
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_b1f4c6f9013b",
+      "kind": "character",
+      "name": "季爽",
+      "aliases": [],
+      "description": "X-5年濒死状态被棋手组织回收改造为一号实验体，被植入'从业十年独狼'的记忆。故事开始时已完成873次死亡实验而不自知。",
+      "attributes": {
+        "name": "季爽",
+        "codename": "蚯蚓",
+        "age_start": 30,
+        "role": "独狼佣兵（表面）/一号实验体（真相）",
+        "appearance": "一张毫无特征的普通脸，丢进人群三秒找不到。换过上千张脸，最陌生的反而是自己那张。",
+        "personality": [
+          "冷血理性（目标>一切）",
+          "苟到极致的谨慎（能借刀绝不亲自动手，动手必不留活口）",
+          "吐槽型内心独白（冷幽默）",
+          "对'活着'有偏执"
+        ],
+        "creed": [
+          "真身不暴露 > 任务完成 > 报酬",
+          "不相信任何人，包括自己的后勤",
+          "每次死亡都要有收获（死也要死出情报价值）"
+        ],
+        "ability": {
+          "name": "存在感稀释",
+          "level": "D级（初评）→王座级雏形（终）",
+          "type": "特异系",
+          "combat_logic": "装备+情报+信息差+借刀=破坏方程式。正面战力长期低于目标，爽点来自结果型碾压。",
+          "growth": "卷1-2 纯装备流 → 卷3-4 D级（实验副作用激活）→ 卷5-6 C级（反向利用实验数据）→ 卷7-8 B级 → 卷9-10 A级巅峰"
+        },
+        "background": "X-5年濒死状态被棋手组织回收改造为一号实验体，被植入'从业十年独狼'的记忆。故事开始时已完成873次死亡实验而不自知。",
+        "goal": "活着（前期）→ 弄清楚'我是谁'（中期）→ 杀死自己的制造者，拒绝成为下一个怪物（后期）",
+        "flaw": "① 死亡真实痛觉积累的精神磨损；② 好奇心——冷血的人一旦有了好奇心，就是最好的钩子",
+        "secret": "真名'季爽'是孤儿院名牌上的名字——但孤儿院是组织安排的，指向守墓人失去的儿子。全书2000章无人知晓真名，结局揭晓。",
+        "relationship": "与后勤四人组互相提防但合作多年；与守墓人是'实验体与狱卒'的共生关系，后转为'两代不死者的传承与厮杀'",
+        "red_lines": [
+          "不CP",
+          "不圣母",
+          "不热血翻盘",
+          "冷血全程不破"
+        ]
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_81030a0be3aa",
+      "kind": "character",
+      "name": "守墓人",
+      "aliases": [],
+      "description": "平静到诡异；记录死亡次数精确到个位；看主角的眼神和看培养皿一致",
+      "attributes": {
+        "name": "守墓人",
+        "role": "基地管理员→最终BOSS",
+        "appearance": "从不说话的神秘角色，常年站在休眠舱边",
+        "personality": "平静到诡异；记录死亡次数精确到个位；看主角的眼神和看培养皿一致",
+        "three_turns": [
+          "一转（ch001埋）：人畜无害的基地NPC：递水、报数据、'又回来了'、'第八百七十四次了，还差得远'",
+          "二转（卷3-4）：谋害暴露，被主角假死反制后按住囚禁。被按住时笑：'你按住的，不是我。'",
+          "三转（卷7-9）：终极反转——棋手组织只是他手里的一层壳，他才是最终BOSS。比主角早20年的第一个不死者（'完美体'），主角是他实验的延续；被囚的'守墓人'只是他的一层皮"
+        ],
+        "secret": "'季爽'与孤儿院，是他年轻时失去的儿子的影子——主角是他造的'另一个自己'。",
+        "end": "卷10核心设施大爆破中终结；临死夺舍被主角以存在感稀释终极形态破解",
+        "memory_point": "主角用马甲骗世界，守墓人用马甲骗主角——全书最大反转的载体"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_5717c45eee85",
+      "kind": "character",
+      "name": "屠夫",
+      "aliases": [],
+      "description": "前特种部队出身，报武器清单像报菜名；只做战场旧货翻新",
+      "attributes": {
+        "name": "屠夫",
+        "codename": "屠夫",
+        "role": "装备/军火商（后勤组）",
+        "personality": "前特种部队出身，报武器清单像报菜名；只做战场旧货翻新",
+        "memory_point": "给每件武器起外号（'这把叫小寡妇'）；嘴硬心黑，和主角互相提防但合作十年"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_a9e6c3b0bff6",
+      "kind": "character",
+      "name": "老账本",
+      "aliases": [],
+      "description": "只记不卖；情报按'分期付款'卖，尾款收不到的那天就是你的死期",
+      "attributes": {
+        "name": "老账本",
+        "codename": "老账本",
+        "role": "情报贩子（后勤组）",
+        "personality": "只记不卖；情报按'分期付款'卖，尾款收不到的那天就是你的死期",
+        "memory_point": "从不收现金，只收'未来的承诺'；唯一隐约察觉主角'死而复生'却从不问的人"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_f1aa903822b1",
+      "kind": "character",
+      "name": "裁缝",
+      "aliases": [],
+      "description": "技术能让客户从DNA层面变成另一个人；极度社恐，永不露面，三次转手快递箱交易",
+      "attributes": {
+        "name": "裁缝",
+        "codename": "裁缝",
+        "role": "身份/证件商（后勤组）",
+        "personality": "技术能让客户从DNA层面变成另一个人；极度社恐，永不露面，三次转手快递箱交易",
+        "memory_point": "口头禅：'你的脸只值三句话的工钱，但你的指纹值十句。'"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_549e9dbbbe69",
+      "kind": "character",
+      "name": "信号",
+      "aliases": [],
+      "description": "永远坐咖啡店靠窗位；笔记本上全是'已死亡'独狼名单",
+      "attributes": {
+        "name": "信号",
+        "codename": "信号",
+        "role": "任务掮客/中间人（后勤组）",
+        "personality": "永远坐咖啡店靠窗位；笔记本上全是'已死亡'独狼名单",
+        "memory_point": "主角在他名单上的标注是'待观察'；主角最早察觉异常的线索源"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_88db467a138c",
+      "kind": "character",
+      "name": "执棋者",
+      "aliases": [],
+      "description": "棋手组织代理层",
+      "attributes": {
+        "name": "执棋者",
+        "codename": "执棋者",
+        "role": "棋手组织代理层",
+        "introduced": "卷4（假死测试钓出）",
+        "memory_point": "组织的'执行之手'，负责收割实验数据；卷6与主角正面交锋"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_ed675b79a9ec",
+      "kind": "character",
+      "name": "荣光塔·塔主",
+      "aliases": [],
+      "description": "荣光塔领袖",
+      "attributes": {
+        "name": "荣光塔·塔主",
+        "role": "荣光塔领袖",
+        "memory_point": "把'永生血清'当奢侈品卖，自己偷偷做实验——最傲慢也最怕死"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_0a291f1ba10e",
+      "kind": "character",
+      "name": "帕特里克神父",
+      "aliases": [],
+      "description": "黎明教会布道点负责人（C级精神系）",
+      "attributes": {
+        "name": "帕特里克神父",
+        "role": "黎明教会布道点负责人（C级精神系）",
+        "memory_point": "认识'蚯蚓'代号；'荒野行者名单'信息的来源；卷1-7借刀中'失踪'",
+        "status": "失踪（生不见人死不见尸，伏笔）"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_7f550d84e6da",
+      "kind": "character",
+      "name": "灰烬军团·军团长",
+      "aliases": [],
+      "description": "灰烬军团领袖",
+      "attributes": {
+        "name": "灰烬军团·军团长",
+        "role": "灰烬军团领袖",
+        "memory_point": "把'不死士兵'当战争资产，用人命做实验——最凶残也最没有底线"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "character_cd027040cb39",
+      "kind": "character",
+      "name": "守夜人公会·会长",
+      "aliases": [],
+      "description": "守夜人公会领袖",
+      "attributes": {
+        "name": "守夜人公会·会长",
+        "role": "守夜人公会领袖",
+        "memory_point": "掌握全城信息网络与'荒野行者名单'——最阴也最接近真相边缘"
+      },
+      "source": "build/dict/characters.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_cfef355db7dc",
+      "kind": "plot_thread",
+      "name": "守墓人三转（全书最大反转）",
+      "aliases": [],
+      "description": "守墓人三转：一转人畜无害的基地NPC（ch001埋）；二转卷3-4谋害暴露、被主角按住囚禁；三转卷7-9终极反转——棋手组织只是守墓人手里的一层壳，他才是最终BOSS，比主角更早的不死者，主角是他实验的延续。被囚的'守墓人'只是他的一层皮。",
+      "attributes": {
+        "id": "thread_001",
+        "name": "守墓人三转（全书最大反转）",
+        "type": "核心悬疑",
+        "importance": 10,
+        "status": "hinted",
+        "first_hint_chapter": 1,
+        "development_chapters": [
+          300,
+          600,
+          1300
+        ],
+        "revelation_chapter": 1500,
+        "closure_chapter": 1800,
+        "characters_involved": [
+          "季爽",
+          "守墓人"
+        ],
+        "description": "守墓人三转：一转人畜无害的基地NPC（ch001埋）；二转卷3-4谋害暴露、被主角按住囚禁；三转卷7-9终极反转——棋手组织只是守墓人手里的一层壳，他才是最终BOSS，比主角更早的不死者，主角是他实验的延续。被囚的'守墓人'只是他的一层皮。",
+        "expected_twist": "主角用马甲骗世界，守墓人用马甲骗主角。主角以为是'实验体反杀制造者'，实际是'两代不死者的传承与厮杀'。",
+        "hints_along_the_way": [
+          {
+            "ch": 1,
+            "hint": "守墓人报数据像盘库存：'第八百七十四次了，还差得远。'看主角的眼神和看培养皿一致"
+          },
+          {
+            "ch": 300,
+            "hint": "守墓人对主角日志习惯的评价，平淡得像夸陌生人的盆栽"
+          },
+          {
+            "ch": 600,
+            "hint": "守墓人被按住时笑：'你按住的，不是我。'"
+          },
+          {
+            "ch": 1300,
+            "hint": "牢房空了，纸条：'你按住的，不是我。现在你信了。'"
+          }
+        ]
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_009c84ca3f80",
+      "kind": "plot_thread",
+      "name": "记忆编辑（组织在借磨损删记忆）",
+      "aliases": [],
+      "description": "每次马甲死亡有精神磨损，早期丢失任务细节。主角发现丢失的记忆里有重要线索——组织在借'磨损'删他的记忆。孤儿院细节对不上是记忆编辑的实锤。",
+      "attributes": {
+        "id": "thread_002",
+        "name": "记忆编辑（组织在借磨损删记忆）",
+        "type": "核心悬疑",
+        "importance": 9,
+        "status": "hinted",
+        "first_hint_chapter": 5,
+        "development_chapters": [
+          400,
+          800
+        ],
+        "revelation_chapter": 950,
+        "closure_chapter": 1200,
+        "characters_involved": [
+          "季爽",
+          "守墓人",
+          "老账本"
+        ],
+        "description": "每次马甲死亡有精神磨损，早期丢失任务细节。主角发现丢失的记忆里有重要线索——组织在借'磨损'删他的记忆。孤儿院细节对不上是记忆编辑的实锤。",
+        "expected_twist": "主角的独狼生涯起源记忆是植入的。他的'从业十年'是组织的安排。",
+        "hints_along_the_way": [
+          {
+            "ch": 5,
+            "hint": "第一次发现死亡丢失了十几秒记忆：爆炸后到死亡之间一片空白"
+          },
+          {
+            "ch": 400,
+            "hint": "丢失的正好是与徽章相关的部分——记忆在被人动"
+          },
+          {
+            "ch": 800,
+            "hint": "写日记+加密备份对抗：他发现自己的字迹有细微的不一致"
+          },
+          {
+            "ch": 950,
+            "hint": "孤儿院细节对不上：记忆编辑实锤"
+          }
+        ]
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_a0e3bd67e9e0",
+      "kind": "plot_thread",
+      "name": "基地真相（牢笼被设计成家的样子）",
+      "aliases": [],
+      "description": "主角以为是靠自己攒下的秘密地下掩体——实为棋手组织的实验设施。基地是牢笼，守墓人是狱卒，主角却以为那是唯一的家。",
+      "attributes": {
+        "id": "thread_003",
+        "name": "基地真相（牢笼被设计成家的样子）",
+        "type": "核心悬疑",
+        "importance": 9,
+        "status": "hinted",
+        "first_hint_chapter": 1,
+        "development_chapters": [
+          300,
+          700
+        ],
+        "revelation_chapter": 900,
+        "closure_chapter": 1500,
+        "characters_involved": [
+          "季爽",
+          "守墓人"
+        ],
+        "description": "主角以为是靠自己攒下的秘密地下掩体——实为棋手组织的实验设施。基地是牢笼，守墓人是狱卒，主角却以为那是唯一的家。",
+        "expected_twist": "'独狼'是牢笼的设计。主角从第一天起就不是自由的，而他认为的自由正是最大的不自由。",
+        "hints_along_the_way": [
+          {
+            "ch": 1,
+            "hint": "基地细节：休眠舱的走线、管道布局，工整得不像人住的地方"
+          },
+          {
+            "ch": 300,
+            "hint": "基地里没有一件'多余'的物品——连墙上的划痕都像是被清点过的"
+          },
+          {
+            "ch": 700,
+            "hint": "休眠舱被人动过的痕迹——守墓人刚离开"
+          },
+          {
+            "ch": 900,
+            "hint": "资料室深处的实验日志：'一号实验体'的档案照片是主角的脸"
+          }
+        ]
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_87b81a39aff8",
+      "kind": "plot_thread",
+      "name": "意识空白期的数据流（死亡即收割）",
+      "aliases": [],
+      "description": "死亡瞬间有意识空白，空白里有画面闪影（数据流、眼睛）。真相：每次死亡，数据从大脑被抽走——有人在用他的死亡研究可控不死。",
+      "attributes": {
+        "id": "thread_004",
+        "name": "意识空白期的数据流（死亡即收割）",
+        "type": "核心悬疑",
+        "importance": 8,
+        "status": "hinted",
+        "first_hint_chapter": 10,
+        "development_chapters": [
+          400,
+          700
+        ],
+        "revelation_chapter": 1000,
+        "closure_chapter": 1600,
+        "characters_involved": [
+          "季爽"
+        ],
+        "description": "死亡瞬间有意识空白，空白里有画面闪影（数据流、眼睛）。真相：每次死亡，数据从大脑被抽走——有人在用他的死亡研究可控不死。",
+        "expected_twist": "死亡不是结束，是传输。主角的'不死'是实验的持续运行。",
+        "hints_along_the_way": [
+          {
+            "ch": 10,
+            "hint": "失眠夜'看见'数据流中有一只眼睛在看他"
+          },
+          {
+            "ch": 400,
+            "hint": "空白画面的时间在变长——从零点几秒到两秒"
+          },
+          {
+            "ch": 700,
+            "hint": "主角开始记录空白画面的规律：每次死亡后的'画面'内容不一样"
+          },
+          {
+            "ch": 1000,
+            "hint": "确认：死亡瞬间有数据流出，流向基地之外的某处"
+          }
+        ]
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_29b3b358be77",
+      "kind": "plot_thread",
+      "name": "真名'季爽'（全书唯一的真相）",
+      "aliases": [],
+      "description": "主角对外只有代号没有名字。'季爽'是孤儿院名牌上的名字——但孤儿院是组织安排的。真名指向守墓人失去的儿子：主角是他造的'另一个自己'。",
+      "attributes": {
+        "id": "thread_005",
+        "name": "真名'季爽'（全书唯一的真相）",
+        "type": "情感",
+        "importance": 8,
+        "status": "hinted",
+        "first_hint_chapter": 1,
+        "development_chapters": [
+          600,
+          900
+        ],
+        "revelation_chapter": 1150,
+        "closure_chapter": 2000,
+        "characters_involved": [
+          "季爽",
+          "守墓人"
+        ],
+        "description": "主角对外只有代号没有名字。'季爽'是孤儿院名牌上的名字——但孤儿院是组织安排的。真名指向守墓人失去的儿子：主角是他造的'另一个自己'。",
+        "expected_twist": "结局真名揭晓——'季爽。爽是痛快的爽。'主角第一次以真名站在阳光下，完成自我定义。",
+        "hints_along_the_way": [
+          {
+            "ch": 1,
+            "hint": "主角自称只有代号没有名字——读者以为酷，实为伏笔"
+          },
+          {
+            "ch": 600,
+            "hint": "孤儿院线索：主角对孤儿院的记忆开始模糊，但'季爽'两个字异常清晰"
+          },
+          {
+            "ch": 900,
+            "hint": "孤儿院细节对不上：查无此院"
+          },
+          {
+            "ch": 1150,
+            "hint": "记忆里的孤儿院与守墓人年轻时住过的地方是同一个坐标"
+          }
+        ]
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_9534872c2bea",
+      "kind": "plot_thread",
+      "name": "'还差得远'（874次与完美体）",
+      "aliases": [],
+      "description": "守墓人ch001台词：'第八百七十四次了，还差得远。'——差得远什么？真相：指主角离'完美体'差得远。守墓人的终极形态需要主角的死亡数据作为燃料。",
+      "attributes": {
+        "id": "thread_006",
+        "name": "'还差得远'（874次与完美体）",
+        "type": "悬疑",
+        "importance": 7,
+        "status": "hinted",
+        "first_hint_chapter": 1,
+        "development_chapters": [
+          400
+        ],
+        "revelation_chapter": 1450,
+        "closure_chapter": 1500,
+        "characters_involved": [
+          "守墓人",
+          "季爽"
+        ],
+        "description": "守墓人ch001台词：'第八百七十四次了，还差得远。'——差得远什么？真相：指主角离'完美体'差得远。守墓人的终极形态需要主角的死亡数据作为燃料。",
+        "expected_twist": "'完美体'=守墓人。主角的每次死亡都是他意识传输完善度提升的燃料。",
+        "hints_along_the_way": [
+          {
+            "ch": 1,
+            "hint": "守墓人：'第八百七十四次了，还差得远。'无人追问差得远什么"
+          },
+          {
+            "ch": 400,
+            "hint": "守墓人对死亡次数的记录精确到个位——像在数一笔存款"
+          },
+          {
+            "ch": 1450,
+            "hint": "真相揭晓：主角离'完美体'差得远，而完美体就是守墓人"
+          }
+        ]
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_2cb5ef8fd0af",
+      "kind": "plot_thread",
+      "name": "873次对账（记忆里的任务数=组织的死亡数）",
+      "aliases": [],
+      "description": "主角记忆里的任务是'任务脱身'，组织记录里是'实验体死亡'。对账873次——数字一致，意义完全不同。",
+      "attributes": {
+        "id": "thread_007",
+        "name": "873次对账（记忆里的任务数=组织的死亡数）",
+        "type": "悬疑",
+        "importance": 7,
+        "status": "hinted",
+        "first_hint_chapter": 50,
+        "development_chapters": [
+          900
+        ],
+        "revelation_chapter": 950,
+        "closure_chapter": 1000,
+        "characters_involved": [
+          "季爽",
+          "守墓人"
+        ],
+        "description": "主角记忆里的任务是'任务脱身'，组织记录里是'实验体死亡'。对账873次——数字一致，意义完全不同。",
+        "expected_twist": "主角的'任务失败'全是'实验数据'。他引以为傲的独狼生涯，是一场持续十年的实验。",
+        "hints_along_the_way": [
+          {
+            "ch": 50,
+            "hint": "主角日志里的任务编号连续无缺——但有些'成功'任务他完全没有破坏记忆"
+          },
+          {
+            "ch": 900,
+            "hint": "殡葬公司流水记录与主角的日志逐条对得上"
+          },
+          {
+            "ch": 950,
+            "hint": "对账完成：873次死亡，一次不多一次不少"
+          }
+        ]
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_df0a175078e6",
+      "kind": "plot_thread",
+      "name": "存在感稀释（最废异能→王座级雏形）",
+      "aliases": [],
+      "description": "D级特异系'存在感稀释'：让存在在他人感知中变淡。看似最废，实为完美伪装的核心组合。真相：是组织植入的防逃脱开关，同时也是王座级雏形。",
+      "attributes": {
+        "id": "thread_008",
+        "name": "存在感稀释（最废异能→王座级雏形）",
+        "type": "成长",
+        "importance": 8,
+        "status": "hinted",
+        "first_hint_chapter": 2,
+        "development_chapters": [
+          600,
+          900
+        ],
+        "revelation_chapter": 1500,
+        "closure_chapter": 1900,
+        "characters_involved": [
+          "季爽"
+        ],
+        "description": "D级特异系'存在感稀释'：让存在在他人感知中变淡。看似最废，实为完美伪装的核心组合。真相：是组织植入的防逃脱开关，同时也是王座级雏形。",
+        "expected_twist": "终极形态：把自己从意识层面'稀释'掉——让夺舍者找不到目标。主角用它破解守墓人的夺舍。",
+        "hints_along_the_way": [
+          {
+            "ch": 2,
+            "hint": "第一次主动运用：在C级守卫面前'变淡'——练了八年第一次敢用"
+          },
+          {
+            "ch": 600,
+            "hint": "异能有时会'自己发动'——在主角极度紧张时，守卫会下意识忽略他"
+          },
+          {
+            "ch": 900,
+            "hint": "组织资料：'存在感稀释'的实验记录远早于主角的觉醒时间"
+          },
+          {
+            "ch": 1500,
+            "hint": "真相：是防逃脱开关，也是王座级雏形——组织自己也没想到它能长到这一步"
+          }
+        ]
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_ab6b5e405b6d",
+      "kind": "plot_thread",
+      "name": "四阵营追不死（明面上的角逐）",
+      "aliases": [],
+      "description": "末世30年，首批觉醒者衰老，'不死'成为顶层唯一的话题。荣光塔卖永生血清、教会收圣骸、军团造不死士兵、公会垄断信息——四条线全指向不死。",
+      "attributes": {
+        "id": "thread_009",
+        "name": "四阵营追不死（明面上的角逐）",
+        "type": "main",
+        "importance": 7,
+        "status": "hinted",
+        "first_hint_chapter": 150,
+        "development_chapters": [
+          400,
+          800,
+          1200
+        ],
+        "revelation_chapter": 1300,
+        "closure_chapter": 1900,
+        "characters_involved": [
+          "季爽",
+          "荣光塔",
+          "黎明教会",
+          "灰烬军团",
+          "守夜人公会"
+        ],
+        "description": "末世30年，首批觉醒者衰老，'不死'成为顶层唯一的话题。荣光塔卖永生血清、教会收圣骸、军团造不死士兵、公会垄断信息——四条线全指向不死。",
+        "expected_twist": "四阵营追不死，而'不死'的答案（棋手组织的伪不死技术）就藏在最隐秘的阵营里。四阵营大乱斗被主角引爆，成为终局舞台。",
+        "hints_along_the_way": [
+          {
+            "ch": 150,
+            "hint": "荣光塔下级经销商倒卖'编号货物'——活体实验品"
+          },
+          {
+            "ch": 400,
+            "hint": "教会圣骸'有温度'——异能者尸体残余活性"
+          },
+          {
+            "ch": 800,
+            "hint": "荣光塔实验室：不死实验进度远低于棋手"
+          },
+          {
+            "ch": 1200,
+            "hint": "四阵营都在打同一个算盘：谁拿到不死技术谁称王"
+          }
+        ]
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "plot_thread_dbba850468e0",
+      "kind": "plot_thread",
+      "name": "独狼生涯的起源（我是谁）",
+      "aliases": [],
+      "description": "主角以为自己是从业十年的老练独狼，一步步从底层打拼出来。真相：独狼生涯是植入的记忆，'从业十年'是组织的安排。",
+      "attributes": {
+        "id": "thread_010",
+        "name": "独狼生涯的起源（我是谁）",
+        "type": "悬疑",
+        "importance": 8,
+        "status": "hinted",
+        "first_hint_chapter": 30,
+        "development_chapters": [
+          900
+        ],
+        "revelation_chapter": 1150,
+        "closure_chapter": 2000,
+        "characters_involved": [
+          "季爽"
+        ],
+        "description": "主角以为自己是从业十年的老练独狼，一步步从底层打拼出来。真相：独狼生涯是植入的记忆，'从业十年'是组织的安排。",
+        "expected_twist": "主角不是'成为'独狼的——他是被'制造'成独狼的。结局他烧掉一切，第一次自己定义自己是谁。",
+        "hints_along_the_way": [
+          {
+            "ch": 30,
+            "hint": "回忆片段（不可靠）：'第一次接单'的场景过于清晰，像排练过的"
+          },
+          {
+            "ch": 900,
+            "hint": "孤儿院细节对不上：查无此院"
+          },
+          {
+            "ch": 1150,
+            "hint": "记忆里的'入行十年'与组织档案的'实验启动'是同一年"
+          }
+        ]
+      },
+      "source": "build/pages/plot-threads.json",
+      "status": "confirmed",
+      "visibility": "active"
+    }
+  ],
+  "relations": [
+    {
+      "id": "relation_644e52801371",
+      "source_id": "character_b1f4c6f9013b",
+      "target_id": "plot_thread_cfef355db7dc",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_9724c5a1c6f5",
+      "source_id": "character_81030a0be3aa",
+      "target_id": "plot_thread_cfef355db7dc",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_802992fee6d0",
+      "source_id": "character_b1f4c6f9013b",
+      "target_id": "plot_thread_009c84ca3f80",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_c34ba753820a",
+      "source_id": "character_81030a0be3aa",
+      "target_id": "plot_thread_009c84ca3f80",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_d1c1c7b3efa2",
+      "source_id": "character_a9e6c3b0bff6",
+      "target_id": "plot_thread_009c84ca3f80",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_71ad920eeaca",
+      "source_id": "character_b1f4c6f9013b",
+      "target_id": "plot_thread_a0e3bd67e9e0",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_2a28b359a4bc",
+      "source_id": "character_81030a0be3aa",
+      "target_id": "plot_thread_a0e3bd67e9e0",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_d5f49ff5351c",
+      "source_id": "character_b1f4c6f9013b",
+      "target_id": "plot_thread_87b81a39aff8",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_b56180f12c99",
+      "source_id": "character_b1f4c6f9013b",
+      "target_id": "plot_thread_29b3b358be77",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_7d0b73f0f57b",
+      "source_id": "character_81030a0be3aa",
+      "target_id": "plot_thread_29b3b358be77",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_87dab62717bc",
+      "source_id": "character_81030a0be3aa",
+      "target_id": "plot_thread_9534872c2bea",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_5c5a357652dd",
+      "source_id": "character_b1f4c6f9013b",
+      "target_id": "plot_thread_9534872c2bea",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_12490ea4fa2d",
+      "source_id": "character_b1f4c6f9013b",
+      "target_id": "plot_thread_2cb5ef8fd0af",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_96f1d5232174",
+      "source_id": "character_81030a0be3aa",
+      "target_id": "plot_thread_2cb5ef8fd0af",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_8156238a7e2b",
+      "source_id": "character_b1f4c6f9013b",
+      "target_id": "plot_thread_df0a175078e6",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_c254f2bb7529",
+      "source_id": "character_b1f4c6f9013b",
+      "target_id": "plot_thread_ab6b5e405b6d",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    },
+    {
+      "id": "relation_ea5a1139d763",
+      "source_id": "character_b1f4c6f9013b",
+      "target_id": "plot_thread_dbba850468e0",
+      "relation": "involved_in",
+      "status": "confirmed",
+      "visibility": "active",
+      "source": "build/pages/plot-threads.json"
+    }
+  ],
+  "systems": [
+    {
+      "id": "power_system_552fad499651",
+      "kind": "power_system",
+      "name": "异能等级体系",
+      "aliases": [],
+      "description": "",
+      "attributes": {
+        "levels": [
+          {
+            "level": "D",
+            "description": "刚觉醒/边缘级。对普通人威胁有限，城邦底层"
+          },
+          {
+            "level": "C",
+            "description": "小队级战力，城邦中坚，黑市常见"
+          },
+          {
+            "level": "B",
+            "description": "城邦顶尖战力，一方势力骨干"
+          },
+          {
+            "level": "A",
+            "description": "城邦顶级战力，势力核心层"
+          },
+          {
+            "level": "S",
+            "description": "一方霸主，城邦之间互相忌惮的存在"
+          },
+          {
+            "level": "王座级",
+            "description": "传说级。30年全球不超过10人，一举一动影响格局"
+          }
+        ],
+        "types": [
+          {
+            "type": "元素系",
+            "description": "火/冰/雷/风等自然元素操控"
+          },
+          {
+            "type": "肉体系",
+            "description": "身体强化/再生/感知强化"
+          },
+          {
+            "type": "精神系",
+            "description": "读心/操控/幻觉/记忆"
+          },
+          {
+            "type": "特异系",
+            "description": "空间/时间/因果/存在类，极稀有，往往被低估或深藏"
+          }
+        ],
+        "protagonist_ability": {
+          "name": "存在感稀释",
+          "level": "D级（初评）→王座级雏形（终）",
+          "type": "特异系",
+          "description": "让自己的存在在他人感知中变淡。战斗无用，伪装无敌。与普通长相配合=世上最完美的隐身。",
+          "hidden_truth": "是棋手组织植入的防逃脱开关，同时也是王座级雏形——组织自己也没想到它能长到这一步（卷8揭）。",
+          "ultimate_form": "把自己从意识层面'稀释'掉——让夺舍者找不到目标（卷10用于破解守墓人夺舍）。"
+        }
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    },
+    {
+      "id": "golden_finger_759a245ceece",
+      "kind": "golden_finger",
+      "name": "不死身（马甲克隆体）",
+      "aliases": [],
+      "description": "棋手组织的'不死实验'。主角是'一号实验体'——濒死状态被组织回收改造，觉醒（实验副作用）存在感稀释异能，被植入'独狼从业十年'的记忆，以独立佣兵身份活动。",
+      "attributes": {
+        "type": "实验产物·意识传输型",
+        "core_mechanic": "基地培育仓生长克隆体马甲（无自主意识）→意识入驻马甲出任务→马甲死亡→意识回传本体（休眠仓唤醒）。伪装身份死亡，本体回归基地。",
+        "ultimate_reveal": "不死不是天赋，是实验的持续运行。每次死亡，数据从大脑被抽走——有人在用他的死亡研究'可控不死'。守墓人=第一个不死者（'完美体'），主角的死亡是他意识传输完善度的燃料。",
+        "hard_limits": [
+          "意识带宽限制：同时只能控制一具马甲",
+          "马甲制造需周期：死亡越频繁，可用马甲越少（资源压力）",
+          "死亡代价：精神磨损，记忆丢失（组织借机删记忆）",
+          "死亡真实痛觉：不死不代表不疼"
+        ],
+        "personality_note": "金手指不是系统、不是面板——是基地、是马甲、是守墓人，是'家'的幻觉。"
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    }
+  ],
+  "summary": {
+    "entities": 27,
+    "systems": 2,
+    "relations": 17,
+    "sources": 3
+  }
+}

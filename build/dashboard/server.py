@@ -22,14 +22,24 @@ def _select_dashboard_context():
         os.environ['NOVEL_PROJECT_ROOT'] = project_root
     return project_id, project_root
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 import uvicorn
 SCRIPTS_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'scripts'))
 if SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, SCRIPTS_DIR)
 from project_context import list_projects, resolve_context
+from initial_book_blueprint import advance_to_rough_outline, generate_initial_blueprint, get_blueprint, get_writing_plan, select_volume
+from candidate_volume_readiness import readiness_summary
+from golden_three_candidates import get_golden_three_candidates, get_golden_three_dashboard
+from generate_volume_one_candidate_drafts import (
+    get_volume_one_candidate_dashboard,
+    get_volume_one_workflow_dashboard,
+    update_volume_one_candidate_draft,
+)
+from author_feedback_candidate_pipeline import author_feedback_status, confirm_human_candidate_draft
+from adaptation_first_candidate import dashboard as adaptation_first_dashboard
 
 _DASHBOARD_PROJECT_ID, _DASHBOARD_PROJECT_ROOT = _select_dashboard_context()
 CURRENT_CONTEXT = resolve_context(
@@ -66,6 +76,123 @@ def project_list():
 @app.get('/api/project/current')
 def project_current():
     return CURRENT_CONTEXT.describe()
+
+@app.get('/api/blueprint')
+def blueprint_current():
+    return get_blueprint(CURRENT_CONTEXT.project_id)
+
+def _writing_access() -> dict:
+    blueprint = get_blueprint(CURRENT_CONTEXT.project_id)
+    selection = blueprint.get('human_selection') or {}
+    selected_volume = selection.get('volume')
+    return {
+        'project_id': CURRENT_CONTEXT.project_id,
+        'allowed': bool(selected_volume),
+        'selected_volume': selected_volume,
+        'reviewer_id': selection.get('reviewer_id'),
+        'reason': 'a named human must select a candidate volume before opening the writing dashboard'
+        if not selected_volume else 'named human volume selection recorded',
+    }
+
+@app.get('/api/writing-access')
+def writing_access():
+    return _writing_access()
+
+@app.get('/api/writing-plan')
+def writing_plan():
+    try:
+        return get_writing_plan(CURRENT_CONTEXT.project_id)
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
+
+@app.get('/api/volume-readiness')
+def volume_readiness():
+    try:
+        return readiness_summary(CURRENT_CONTEXT.project_id)
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
+
+@app.get('/api/golden-three')
+def golden_three():
+    result = get_golden_three_candidates(CURRENT_CONTEXT.project_id)
+    if not result:
+        raise HTTPException(404, "golden-three candidates have not been prepared")
+    return result
+
+@app.get('/api/golden-three/dashboard')
+def golden_three_dashboard():
+    result = get_golden_three_dashboard(CURRENT_CONTEXT.project_id)
+    if not result.get('detailed_outline') and not result.get('drafts'):
+        raise HTTPException(404, "golden-three detailed assets have not been prepared")
+    return result
+
+@app.get('/api/volume-one/drafts')
+def volume_one_drafts():
+    result = get_volume_one_candidate_dashboard(CURRENT_CONTEXT.project_id)
+    if not result.get('drafts'):
+        raise HTTPException(404, "volume-one candidate drafts have not been prepared")
+    return result
+
+@app.get('/api/volume-one/workflow')
+def volume_one_workflow():
+    result = get_volume_one_workflow_dashboard(CURRENT_CONTEXT.project_id)
+    if not result.get('chapters'):
+        raise HTTPException(404, "volume-one candidate workflow has not been prepared")
+    return result
+
+@app.put('/api/volume-one/drafts/{chapter}')
+def update_volume_one_draft(chapter: int, payload: dict):
+    try:
+        return update_volume_one_candidate_draft(
+            CURRENT_CONTEXT.project_id,
+            chapter,
+            str(payload.get('body', '')),
+            str(payload.get('reviewer_id', '')),
+            str(payload.get('note', '')),
+        )
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+@app.get('/api/author-feedback/status')
+def author_feedback_pipeline_status():
+    return author_feedback_status(CURRENT_CONTEXT.project_id)
+
+@app.get('/api/adaptation-first')
+def adaptation_first_status():
+    return adaptation_first_dashboard(CURRENT_CONTEXT.project_id)
+
+@app.post('/api/candidate-drafts/{chapter}/confirm')
+def confirm_candidate_draft(chapter: int, payload: dict):
+    try:
+        return confirm_human_candidate_draft(
+            CURRENT_CONTEXT.project_id,
+            chapter,
+            str(payload.get('reviewer_id', '')),
+            str(payload.get('note', '')),
+        )
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+@app.post('/api/blueprint/generate')
+def blueprint_generate():
+    try:
+        return generate_initial_blueprint(CURRENT_CONTEXT.project_id)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+@app.post('/api/blueprint/select')
+def blueprint_select(payload: dict):
+    try:
+        return select_volume(CURRENT_CONTEXT.project_id, int(payload.get('volume')), str(payload.get('reviewer_id', '')))
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+@app.post('/api/blueprint/advance')
+def blueprint_advance():
+    try:
+        return advance_to_rough_outline(CURRENT_CONTEXT.project_id)
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
 
 @app.post('/api/sync-all')
 def sync_all():
@@ -111,10 +238,37 @@ def publish_dashboard():
     return result
 
 # 鍓嶇 SPA 鍏ュ彛
-@app.get('/')
-@app.get('/index.html')
-def index():
+def _writing_dashboard_or_lock():
+    if CURRENT_CONTEXT.layout == 'project-v2' and not _writing_access()['allowed']:
+        return FileResponse(os.path.join(STATIC_DIR, 'writing-locked.html'), status_code=403)
     return FileResponse(os.path.join(STATIC_DIR, 'index.html'))
+
+@app.get('/')
+def index():
+    if CURRENT_CONTEXT.layout == 'project-v2' and not _writing_access()['allowed']:
+        return RedirectResponse('/blueprint', status_code=307)
+    if CURRENT_CONTEXT.layout == 'project-v2':
+        return FileResponse(os.path.join(STATIC_DIR, 'project-v2-writing.html'))
+    return FileResponse(os.path.join(STATIC_DIR, 'index.html'))
+
+@app.get('/index.html')
+@app.get('/writing')
+def writing_dashboard():
+    if CURRENT_CONTEXT.layout == 'project-v2' and _writing_access()['allowed']:
+        return FileResponse(os.path.join(STATIC_DIR, 'project-v2-writing.html'))
+    return _writing_dashboard_or_lock()
+
+@app.get('/workbench')
+def workbench():
+    if CURRENT_CONTEXT.layout == 'project-v2':
+        if not _writing_access()['allowed']:
+            return FileResponse(os.path.join(STATIC_DIR, 'writing-locked.html'), status_code=403)
+        return FileResponse(os.path.join(STATIC_DIR, 'project-v2-workbench-pending.html'))
+    return _writing_dashboard_or_lock()
+
+@app.get('/blueprint')
+def blueprint_page():
+    return FileResponse(os.path.join(STATIC_DIR, 'blueprint.html'))
 
 if __name__ == '__main__':
     port = 8765

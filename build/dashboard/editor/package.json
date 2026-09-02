@@ -1,0 +1,16 @@
+{
+  "name": "ai-novel-dashboard-editor",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/tiptap_bridge.js --bundle --format=iife --platform=browser --target=es2020 --minify --outfile=../assets/tiptap-bridge.js"
+  },
+  "dependencies": {
+    "@tiptap/core": "^3.20.0",
+    "@tiptap/starter-kit": "^3.20.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
