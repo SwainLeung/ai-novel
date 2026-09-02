@@ -4,11 +4,11 @@
   "projects": {
     "legacy-current": {
       "project_id": "legacy-current",
-      "display_name": "迁移兼容作品（旧根目录）",
+      "display_name": "已归档旧书（旧根目录）",
       "root": ".",
       "layout": "legacy-root",
-      "status": "compatibility",
-      "note": "仅用于兼容既有资料；新作品不得写入此上下文。"
+      "status": "archived",
+      "note": "2026-09-02 已废弃并归档；不得启动 Dashboard、生成、审核、写入或发布。仅保留历史追溯。"
     },
     "workspace-default": {
       "project_id": "workspace-default",

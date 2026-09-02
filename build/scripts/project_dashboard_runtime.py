@@ -76,6 +76,9 @@ def _allocate_port(context: Any) -> int:
 
 def prepare_project_dashboard(project_id: str, *, port: int | None = None) -> dict[str, Any]:
     context = resolve_context(project_id)
+    record = next((item for item in list_projects() if item.get("project_id") == context.project_id), {})
+    if record.get("status") != "active":
+        raise ValueError("peer project dashboard requires an active registered novel")
     if context.layout != "project-v2" or context.project_id == "workspace-default":
         raise ValueError("peer project dashboard requires an active project-v2 novel")
     selected_port = port or _allocate_port(context)

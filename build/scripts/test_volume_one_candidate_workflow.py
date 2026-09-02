@@ -20,6 +20,13 @@ from human_writing_readiness import confirm_ai_proposal
 from initial_book_blueprint import advance_to_rough_outline, generate_initial_blueprint, select_volume
 
 
+def _quality_body(chapter: int, marker: str = "候选草稿正文", unique_event: str = "") -> str:
+    return "\n\n".join(
+        f"{marker}：{unique_event}。梁飞凡在第{chapter}章把魏都雨巷里的旧印、福伯的药方和廷尉耳目的脚印放到同一张桌上。他先以恶质子身份让众人误判，再在夜里以蒙面侠客身份救出证人，恶名只兑换寿命，善意只兑换修为；两张脸不能同场，却必须为同一事件留下不同证据。第{chapter}段落{i}要求主角做出可见选择，并把新的风险留到章末。"
+        for i in range(1, 9)
+    )
+
+
 def _seed_golden_assets(context, cards: list[dict]) -> None:
     outline_path = context.pages_dir / f"{context.project_id}__golden-three-detailed-outline-candidates.json"
     outline_path.write_text(json.dumps({
@@ -42,8 +49,12 @@ def _seed_golden_assets(context, cards: list[dict]) -> None:
     drafts_dir.mkdir(parents=True, exist_ok=True)
     for card in cards:
         path = drafts_dir / f"chapter-{card['chapter']:04d}__golden-three-candidate.md"
+        body = _quality_body(
+            card["chapter"],
+            unique_event="；".join([card["opening"], card["core_turn"], card["end_hook"]]),
+        )
         path.write_text(
-            f"---\nproject_id: {context.project_id}\nchapter: {card['chapter']}\ntitle: {card['title']}\nstatus: candidate\ncanon_status: not_canon\nsource: test\nreviewer_id: editor-1\n---\n\n# 第{card['chapter']}章 {card['title']}\n\n候选草稿正文。\n",
+            f"---\nproject_id: {context.project_id}\nchapter: {card['chapter']}\ntitle: {card['title']}\nstatus: candidate\ncanon_status: not_canon\nsource: test\nreviewer_id: editor-1\n---\n\n# 第{card['chapter']}章 {card['title']}\n\n{body}\n",
             encoding="utf-8",
         )
 
@@ -74,12 +85,12 @@ def test_volume_one_workflow_links_every_candidate_asset() -> None:
             assert chapter_four["draft"]["body"]
             assert audit_volume_one_candidate_workflow("workflow-book")["passed"] is True
             edited = update_volume_one_candidate_draft(
-                "workflow-book", 4, "人工按 Readiness 和详细粗纲改写后的候选正文，仍然只属于候选草稿。", "editor-1", "补足人物选择与章节钩子。"
+                "workflow-book", 4, _quality_body(4, "人工按 Readiness 和详细粗纲改写后的候选正文，仍然只属于候选草稿"), "editor-1", "补足人物选择与章节钩子。"
             )
             assert edited["draft"]["last_human_editor"] == "editor-1"
             assert edited["draft"]["canon_status"] == "not_canon"
             assert "人工按 Readiness" in edited["draft"]["body"]
-            assert edited["readiness_sync"]["status"] == "needs_human_readiness_review"
+            assert edited["readiness_sync"]["status"] == "aligned"
             assert audit_volume_one_candidate_workflow("workflow-book")["passed"] is True
             regenerated = generate_volume_one_candidates("workflow-book")
             assert regenerated["drafts_preserved"] >= 4

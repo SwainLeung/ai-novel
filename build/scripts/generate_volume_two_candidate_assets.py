@@ -6,6 +6,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from candidate_content_quality import audit_candidate_assets
+from candidate_draft_variation import episode, outline_fields, render_candidate_draft
 from human_writing_readiness import REQUIRED_FIELDS, _load, _save, brief_hash, confirm_ai_proposal, readiness_for_ai, readiness_path
 from project_context import resolve_context
 
@@ -41,12 +43,12 @@ def brief(chapter:int, item:dict[str,Any]) -> dict[str,str]:
     _,_,name,goal,hook=phase(chapter)
     return {"who":"梁飞凡（梁国质子）/福伯/魏都人情网络中的受助者、债主与耳目","what":f"第2卷《人情做局》：{goal}","when":f"魏都质子监禁期间，第2卷第{chapter}章","where":"魏都质子府、茶棚、钱庄、暗巷和可回收的人情网络","why":item["candidate_purpose"],"how":"白日仅维持恶质子面相并积累恶名值，夜里仅以蒙面侠客救人并积累善意值；两张身份不可同时现身，却可在同一事件的不同阶段留下因果纠葛。","pov_voice":"第三人称限知，不提前公开旁人未知的双身份真相。","emotional_shift":"从把人情当工具，推进到掌握错时切换身份、让同一事件形成双面因果。","canon_constraints":"双身份、魏都监禁与纯增益善恶值系统均仅为 candidate 约束；不得自动转正 canon。","decision_stakes":f"本次人情选择会改变身份线索的因果走向：{hook}。系统只提供正向结算。","output_boundary":"仅生成候选 Readiness、详细纲要和候选草稿；不定稿、不发布、不复制到 content/chapters。","human_review_target":"核对人情线是否具体、双身份是否互斥出场又因果纠葛、恶名→寿命与善意→修为是否准确。","style_guidance":"快节奏、利益交换与身份反差驱动；避免系统惩罚式救场。","audience_hook":hook,"research_boundaries":"不新增未经审阅的历史、武学等级或政治事实。","risk_flags":"人情关系不得变万能人脉；双身份不得同时同场；候选内容不得冒充 canon。"}
 def outline(chapter:int) -> dict[str,Any]:
-    start,_,name,goal,hook=phase(chapter); step=chapter-start+1; suffix=("借债","错信","反咬","暗账","留门","失手","回礼","逼供","翻面","旧票")[(chapter-101)%10]
-    return {"chapter":chapter,"title":f"{name}·{suffix}","phase":name,"goal":goal,"scene_beats":[f"梁飞凡以第{step}次人情试探推进{goal}。","蒙面侠客在质子行动结束后的另一时段介入同一事件，让两张身份继续维持假对立。","善恶值系统仅按当前身份结算纯增益：恶名值兑换寿命，善意值兑换修为；系统只提供正向结算。",f"梁飞凡从欠条、旧票或口供里确认：{hook}。"],"character_turn":"从操盘单笔人情，推进到掌握身份错时切换，让同一事件形成可追查的双面因果。","system_rule":"恶名值仅兑换寿命，善意值仅兑换修为；两项独立纯增益，身份不可同场但事件可因果纠葛。","end_hook":hook,"status":"candidate","canon_status":"not_canon","volume":2}
+    start,_,name,goal,hook=phase(chapter); suffix=("借债","错信","反咬","暗账","留门","失手","回礼","逼供","翻面","旧票")[(chapter-101)%10]
+    variation=episode(chapter,name,goal,"魏都人情网络的债主、耳目与廷尉线人",hook,2)
+    return {"chapter":chapter,"title":f"{name}·{suffix}","phase":name,**outline_fields(chapter,variation),"variation":variation,"status":"candidate","canon_status":"not_canon","volume":2}
 def draft(project_id:str, chapter:int, item:dict[str,Any]) -> str:
-    beats=item["scene_beats"]
-    body="\n\n".join(["魏都的风从城南吹进质子府，带着粥棚、湿钱和旧债的味道。","梁飞凡把一张旧票压在茶盏下。人情最值钱的地方，不是有人来求，而是来求的人以为自己还能挑条件。",beats[0],"福伯低声提醒：这一回若真帮了他们，魏人会记在您头上。梁飞凡只答：记得越清楚，谁想改账时就越藏不住。",beats[1],"系统在雨雾里亮起：【恶名值→寿命。】【善意值→修为。】",beats[2],"梁飞凡看着两行纯增益结算，明白真正需要周旋的，是让两张脸错开出现的时间与证据。",beats[3],"他先让魏都继续相信质子与侠客势不两立，等债主亲自上门，再让同一事件在另一张脸上留下因果回声。"])
-    return f"---\nproject_id: {project_id}\nchapter: {chapter}\ntitle: {item['title']}\nstatus: candidate\ncanon_status: not_canon\nsource: volume-two-candidate-generator + locked-readiness\nreviewer_id: hao\n---\n\n# 第{chapter}章 {item['title']}\n\n{body}\n"
+    variation=item.get("variation") if isinstance(item.get("variation"),dict) else episode(chapter,str(item.get("phase","候选推进")),str(item.get("goal","推进线索")),"当前相位阻力",str(item.get("end_hook","留下新钩子")),2)
+    return render_candidate_draft(project_id,chapter,str(item["title"]),variation,"volume-two-candidate-generator + repetition-guard-v1")
 def meta(path:Path) -> dict[str,str] | None:
     if not path.exists(): return None
     raw=path.read_text(encoding="utf-8-sig")
@@ -69,7 +71,9 @@ def generate(project_id:str, reviewer_id:str) -> dict[str,Any]:
         path=context.drafts_dir/"candidates"/f"chapter-{item['chapter']:04d}__volume-two-candidate.md"; old=meta(path)
         if old and old.get("last_human_editor"): kept+=1; continue
         write_text(path,draft(context.project_id,item["chapter"],item)); made+=1
-    result={"project_id":context.project_id,"volume":2,"chapter_range":[101,200],"reviewer_id":reviewer_id,"status":"candidate","canon_status":"not_canon","readiness_count":100,"locked_count":100,"detailed_outline_count":100,"drafts_generated":made,"drafts_preserved":kept}; write(ps["summary"],result); return result
+    quality=audit_candidate_assets(context.project_id,ps["outline"],{chapter:context.drafts_dir/"candidates"/f"chapter-{chapter:04d}__volume-two-candidate.md" for chapter in CHAPTERS})
+    if quality["status"]!="ready": raise ValueError(f"candidate content quality gate failed: {len(quality['issues'])} issue(s)")
+    result={"project_id":context.project_id,"volume":2,"chapter_range":[101,200],"reviewer_id":reviewer_id,"status":"candidate","canon_status":"not_canon","readiness_count":100,"locked_count":100,"detailed_outline_count":100,"drafts_generated":made,"drafts_preserved":kept,"content_quality":quality}; write(ps["summary"],result); return result
 def audit(project_id:str) -> dict[str,Any]:
     context=resolve_context(project_id); outlines={x["chapter"]:x for x in read(paths(context)["outline"]).get("chapters",[]) if isinstance(x,dict)}; records=_load(readiness_path(context)).get("chapters",{}); errors=[]
     for c in CHAPTERS:
@@ -77,7 +81,9 @@ def audit(project_id:str) -> dict[str,Any]:
         if any(not str(b.get(k," ")).strip() for k in REQUIRED_FIELDS) or not r.get("human_confirmation",{}).get("confirmed") or r.get("writing_detection",{}).get("state")!="locked": errors.append(f"chapter {c}: readiness")
         if not o or o.get("status")!="candidate" or o.get("canon_status")!="not_canon": errors.append(f"chapter {c}: outline")
         if not d or d.get("project_id")!=context.project_id or d.get("status")!="candidate" or d.get("canon_status")!="not_canon" or not d.get("body") or d.get("title")!=o.get("title"): errors.append(f"chapter {c}: draft")
-    result={"project_id":context.project_id,"volume":2,"chapter_count":100,"passed":not errors,"errors":errors,"boundary":"candidate/not_canon"}; write(paths(context)["audit"],result); return result
+    quality=audit_candidate_assets(context.project_id,paths(context)["outline"],{chapter:context.drafts_dir/"candidates"/f"chapter-{chapter:04d}__volume-two-candidate.md" for chapter in CHAPTERS})
+    if quality["status"]!="ready": errors.append(f"candidate content quality gate: {len(quality['issues'])} issue(s)")
+    result={"project_id":context.project_id,"volume":2,"chapter_count":100,"passed":not errors,"errors":errors,"content_quality":quality,"boundary":"candidate/not_canon"}; write(paths(context)["audit"],result); return result
 def main() -> int:
     p=argparse.ArgumentParser(); p.add_argument("--project-id",required=True); p.add_argument("--reviewer-id",required=True); p.add_argument("--audit",action="store_true"); a=p.parse_args(); result=audit(a.project_id) if a.audit else generate(a.project_id,a.reviewer_id); print(json.dumps(result,ensure_ascii=False,indent=2)); return 0 if result.get("passed",True) else 1
 if __name__=="__main__": raise SystemExit(main())

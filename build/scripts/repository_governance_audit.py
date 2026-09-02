@@ -62,9 +62,18 @@ def _attention_summary(projects: list[dict[str, Any]], orphaned: list[dict[str, 
 def audit_repository() -> dict[str, Any]:
     structure = audit_all()
     projects: list[dict[str, Any]] = []
+    archived_projects: list[dict[str, Any]] = []
     for item in list_projects():
         project_id = str(item["project_id"])
         if project_id == "workspace-default":
+            continue
+        if item.get("status") == "archived":
+            archived_projects.append({
+                "project_id": project_id,
+                "layout": item.get("layout", ""),
+                "status": "archived",
+                "note": item.get("note", ""),
+            })
             continue
         context = resolve_context(project_id)
         snapshot = audit_project_governance(context)
@@ -89,6 +98,7 @@ def audit_repository() -> dict[str, Any]:
         "status": overall,
         "agent_manager_control_plane": "D:\\AI Agent Manager",
         "projects": projects,
+        "archived_projects": archived_projects,
         "structure": structure,
         "attention_summary": {key: value for key, value in attention.items() if key != "required_actions"},
         "required_actions": attention["required_actions"],

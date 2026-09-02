@@ -7,8 +7,9 @@ flowchart TD
     C --> D{已指定 project_id?}
     D -->|否| E[workspace-default<br/>安全空工作区]
     D -->|是| F[project_context 解析项目隔离目录]
-    F --> G{projects/ 目录已登记?}
+    F --> G{项目已登记且 status=active?}
     G -->|是| H[项目级操作<br/>规划 / Readiness / 候选写作]
+    G -->|archived| X[仅历史追溯<br/>禁止 Dashboard / 生成 / 审核 / 发布]
     G -->|否| I[孤立目录<br/>人工选择：注册或归档]
     I --> J[禁止自动归属 / 删除]
     H --> K[repository_governance_audit.py]

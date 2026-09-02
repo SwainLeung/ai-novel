@@ -6,8 +6,8 @@ soul: D:\AI novel\novel.SOUL.md
 
 # AI Novel — 网络小说创作管线
 
-**项目：** 《这具身份又死了，完成任务的我依旧在基地重生》  
-**状态：** 前 300 个逻辑章节完成质量复评；`348-500` 试运行正文、实体状态契约、variation 和 DOCX 复审包已完成验收；2026-08-28 已完成整体 Workflow 与执行弱点评估；2026-08-29 已完成文档同步与安全回归复核；2026-09-02 已完成 `nd260830` 人工改写闭环与动漫/短剧/漫剧改编优先候选合同
+**活跃项目：** 《红尘���愿助力我苟到仙帝？！》 (`nd260830`，主角：梁飞凡)
+**状态：** 旧书 `legacy-current` 已于 2026-09-02 归档并停止 Dashboard、生成、审核与发布；活跃候选链已接入重复/占位门禁，`nd260830` 第 1–2 卷未人工编辑候选已重建为章节差异化草稿，仍保持 `candidate / not_canon`。
 **最新更新：** 2026-09-02
 
 第二轮高风险修复基线为平均风险 12.5、平均自然度 77.7、平均质量分 88.2，`AI_APPROVED 257/308`，`BLOCKED=0`。当前 `348-500` 验收范围包含 153 个逻辑章节：缺章 0、字数失败 0、开头钩子失败 0、实体契约错误 0、variation 高危警告 0；最终验收记录为 308 份 DOCX、损坏 0，风险分高于 25 的分集为 5 个。仍保留人工复审责任，不将 `needs_human_review` 自动改写为定稿。
@@ -19,6 +19,10 @@ soul: D:\AI novel\novel.SOUL.md
 ---
 
 > 面向番茄小说平台的 AI 辅助网络小说创作系统。
+
+## 已归档旧书资料（仅供历史追溯）
+
+下列内容属于已归档的 `legacy-current`，不可作为启动、生成或审核入口；当前活跃书与质量门禁见后文“新书初设 Dashboard”。
 
 ## 小说速览
 
@@ -122,11 +126,11 @@ D:\AI novel\
 ```powershell
 # 启动 Dashboard
 cd D:\AI novel\build\dashboard
-python server.py --project-id legacy-current
-# 浏览器打开 http://127.0.0.1:8765
+python server.py --project-id nd260830
+# 浏览器打开运行时显示的项目端口（当前为 http://127.0.0.1:8772/writing）
 ```
 
-HITL 相关 API 位于 `/api/hitl/`，详细接口和工作流见 [`docs/system/hitl-writing-loop.md`](docs/system/hitl-writing-loop.md)。新项目启动时将 `legacy-current` 替换为已注册的 `project_id`。
+`legacy-current` 不可再由此命令激活；运行时只接受状态为 `active` 的 project-v2 项目。候选写作工作流见 [`workflow/02-candidate-writing-loop.txt`](workflow/02-candidate-writing-loop.txt)。
 
 ### 新书初设 Dashboard（10 卷 × 100 章）
 
@@ -134,7 +138,7 @@ HITL 相关 API 位于 `/api/hitl/`，详细接口和工作流见 [`docs/system/
 
 | 入口 | 端口 / 路径 | 用途 |
 |---|---|---|
-| 旧书 Dashboard | `http://127.0.0.1:8765` | 仅旧书 `legacy-current` 工作区 |
+| 旧书 `legacy-current` | 已归档，无 Dashboard 入口 | 仅保留 `archive/legacy-current-20260902/` 历史追溯 |
 | 新书创建台 | `http://127.0.0.1:8766` | 创建和配置新书项目 |
 | `nd260830` Dashboard | `http://127.0.0.1:8772` | `nd260830` 新版独立工作区；桌面快捷方式从运行时元数据读取当前端口 |
 | 初设面板 | `http://127.0.0.1:8772/blueprint` | 10 卷 × 每卷 100 章的初步设定与选择 |
@@ -185,7 +189,7 @@ python build\scripts\write_next_chapters.py --project-id alpha-novel --start 1 -
 python build\scripts\repository_governance_audit.py
 ```
 
-该命令汇总已登记项目的 Readiness 状态、项目结构与孤立目录，并仅写入忽略的 `build/workspace/repository-governance-audit.json` 和项目级治理事件。2026-09-02 的审计为 `needs_attention`：`legacy-current` 有 21 条失败 Readiness；`nd260830` 有 200 条锁定候选因规则迁移产生内容哈希漂移，必须由具名人工重新确认，禁止静默重写锁定/确认哈希；`alpha-novel` 与 `beta-novel` 尚未登记，必须人工选择注册或归档，系统不会自动归属或删除。
+该命令汇总活跃已登记项目的 Readiness 状态、项目结构与孤立目录，并仅写入忽略的 `build/workspace/repository-governance-audit.json` 和项目级治理事件。`legacy-current` 已归档，不再参与活跃治理结论；`nd260830` 的 200 条锁定候选因规则迁移产生内容哈希漂移，必须由具名人工重新确认，禁止静默重写锁定/确认哈希；`alpha-novel` 与 `beta-novel` 尚未登记，必须人工选择注册或归档，系统不会自动归属或删除。
 
 ## 当前交付验收
 

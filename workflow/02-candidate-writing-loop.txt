@@ -12,16 +12,19 @@ flowchart TD
     H -->|否| I[保持候选待审<br/>不进入写作确认链]
     H -->|是| J[详细候选章纲]
     J --> K[候选草稿<br/>drafts/candidates/]
-    K --> L[Dashboard /writing<br/>Readiness → 粗纲 → 草稿对照]
+    K --> Q{创建质量门禁<br/>长度 / 占位 / 元叙事 / 重复纲要 / 跨章相似度}
+    Q -->|未通过| R[仅重建未人工编辑候选<br/>保留人工稿与 Readiness 锁]
+    R --> J
+    Q -->|通过| L[Dashboard /writing<br/>Readiness → 粗纲 → 草稿对照]
     L --> M[人工编辑并保存<br/>具名编辑人 + 修改说明]
     M --> N[更新候选 Readiness 观察<br/>项目内作者风格画像]
     N --> O{具名确认本章人工改写?}
     O -->|否| L
     O -->|是| P[确认计数 +10 触发检查]
-    P --> Q{候选领先量 < 100 章?}
-    Q -->|是| R[仅补齐缺失候选 Readiness / 纲要 / 草稿]
-    R --> G
-    Q -->|否| S[保持候选领先]
+    P --> W{候选领先量 < 100 章?}
+    W -->|是| X[仅补齐缺失候选 Readiness / 纲要 / 草稿]
+    X --> G
+    W -->|否| S[保持候选领先]
     I --> T[候选规则迁移导致锁定 hash 漂移?]
     T -->|是| U[具名人工重新确认]
     U --> J

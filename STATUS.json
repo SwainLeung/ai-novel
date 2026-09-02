@@ -4,8 +4,8 @@
   "stage": "executing",
   "status": "warn",
   "owner": "ai-novel-maintainers",
-  "generated_at": "2026-09-02T16:23:01+08:00",
-  "last_verified_at": "2026-09-02T16:23:01+08:00",
+  "generated_at": "2026-09-02T17:56:26+08:00",
+  "last_verified_at": "2026-09-02T17:56:26+08:00",
   "freshness_ttl_hours": 24,
   "run_id": "repository-governance-audit-52eeac26cc2f46e2ac9b5964580475ad",
   "execution_scope": "project_root_execution",
@@ -25,6 +25,9 @@
     "python build/scripts/test_agent_governance.py => agent_governance=PASS",
     "build/scripts/repository_governance_audit.py => repository status needs_attention; no manuscript/canon/publication mutation",
     "python build/scripts/test_repository_governance_audit.py => repository_governance_audit=PASS",
+    "build/scripts/candidate_content_quality.py + test_candidate_content_quality.py => repetition, placeholder, meta-narration, outline duplication, and candidate length gates",
+    "python build/scripts/remediate_nd260830_candidate_content.py --project-id nd260830 => rewrote 5-200 generated candidates; preserved human-edited chapters 1 and 4; both volume quality gates ready",
+    "archive/legacy-current-20260902/content/chapters/: 508 retired legacy chapters",
     "workflow/: four standalone Mermaid source maps for governance, candidate writing, formal-work boundary, and Dashboard routing",
     "build/workspace/agent-governance-audit.json: 2026-08-29T14:07:14Z",
     "build/scripts/initial_book_blueprint.py",
@@ -64,16 +67,16 @@
     ,"build/scripts/test_adaptation_first_candidate.py => PASS; nd260830 adaptation-first contract tags 200 candidate Readiness records and 10 volume market scorecards"
   ],
   "dependencies": [],
-  "next_action": "NOVEL-P0-001, NOVEL-P1-004, NOVEL-P1-005, NOVEL-P1-007, NOVEL-P1-008, NOVEL-P1-009, and NOVEL-P1-011 are completed. Root workflow Mermaid maps now show governance, candidate writing, the pending formal-work bridge, and Dashboard routing. Repository governance is correctly needs_attention: resolve 21 legacy-current failed Readiness records, obtain named human reconfirmation for 200 nd260830 candidate-policy hash drifts, and manually register or archive alpha-novel and beta-novel. Do not silently rewrite locked hashes or auto-assign/delete orphan directories. NOVEL-P1-006 remains active: implement the explicit candidate-to-workbench bridge before any nd260830 candidate is copied to content/chapters. All candidate assets remain candidate/not_canon.",
+  "next_action": "NOVEL-P0-001, NOVEL-P1-004, NOVEL-P1-005, NOVEL-P1-007, NOVEL-P1-008, NOVEL-P1-009, NOVEL-P1-011, and NOVEL-P1-012 are completed. legacy-current is archived and excluded from active governance. nd260830 candidate creation now runs repetition/placeholder quality gates and its rebuilt 1-200 candidate assets are ready for human review. Repository governance remains needs_attention only for named reconfirmation of 200 candidate-policy hash drifts and manual register/archive decisions for alpha-novel and beta-novel. NOVEL-P1-006 remains active: implement the explicit candidate-to-workbench bridge before any nd260830 candidate is copied to content/chapters. All candidate assets remain candidate/not_canon.",
   "decision": null,
   "rollback_ref": null,
   "reconciliation": {
     "status": "needs_attention",
-    "checked_at": "2026-09-02T16:23:01+08:00",
+    "checked_at": "2026-09-02T17:56:26+08:00",
     "evidence_ref": "build/workspace/repository-governance-audit.json"
   },
   "metrics": {
-    "governance_checklist_items": 11
+    "governance_checklist_items": 12
   },
   "governance": {
     "status": "needs_attention",
@@ -83,17 +86,19 @@
       "build/scripts/governance_audit.py",
       "build/scripts/test_agent_governance.py",
       "build/scripts/repository_governance_audit.py",
-      "build/scripts/test_repository_governance_audit.py"
+      "build/scripts/test_repository_governance_audit.py",
+      "build/scripts/candidate_content_quality.py",
+      "build/scripts/remediate_nd260830_candidate_content.py"
     ],
     "active_operation": null,
     "operation_status_ref": "build/workspace/repository-governance-audit.json",
     "last_audit": {
       "status": "needs_attention",
-      "checked_at": "2026-09-02T16:23:01+08:00",
+      "checked_at": "2026-09-02T17:56:26+08:00",
       "projects": {
-        "legacy-current": {"generated": 1979, "failed": 21, "locked": 0},
         "nd260830": {"generated": 200, "failed": 0, "locked": 200, "named_human_reconfirmations_required": 200}
       },
+      "archived_projects": ["legacy-current"],
       "orphaned_project_directories": ["alpha-novel", "beta-novel"]
     }
   }

@@ -4,5 +4,37 @@
   "chapter_count": 100,
   "passed": true,
   "errors": [],
+  "content_quality": {
+    "project_id": "nd260830",
+    "status": "ready",
+    "outline_path": "D:\\AI novel\\projects\\nd260830\\planning\\nd260830__volume-2-detailed-outline-candidates.json",
+    "chapter_count": 100,
+    "issues": [],
+    "issues_by_chapter": {},
+    "policy": {
+      "minimum_candidate_cn_chars": 650,
+      "near_duplicate_threshold": 0.65,
+      "placeholder_terms": [
+        "TODO",
+        "TBD",
+        "FIXME",
+        "待补",
+        "待写",
+        "待定",
+        "占位",
+        "此处补",
+        "后续补",
+        "样例文本",
+        "示例文本"
+      ],
+      "meta_narration_terms": [
+        "本章的核心是",
+        "结果落地：",
+        "承接 ch",
+        "章末压力已经具体化"
+      ]
+    },
+    "boundary": "Read-only candidate quality gate; no canon, finalization, publication, or Readiness confirmation change."
+  },
   "boundary": "candidate/not_canon"
 }

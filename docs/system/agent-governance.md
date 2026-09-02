@@ -21,6 +21,12 @@ After a computer restart, a build may leave a lock whose recorded PID no longer 
 - A normal locked-hash integrity error blocks the project. A locked `candidate / not_canon` record whose approved brief changed in a later candidate-policy migration is reported as `needs_attention` with `named_human_reconfirmation_required`; the audit never silently rewrites its confirmation or lock hash.
 - An active persistent build is reported as `in_progress`; a failed generation is `needs_attention`; only an error-free, fully generated database is `ready`.
 
+## Candidate content-quality gate
+
+Candidate creation has a second, read-only quality gate after Readiness and before the Dashboard treats a batch as usable. It rejects short candidate drafts, placeholder markers, leaked generation/meta-narration phrases, duplicate detailed-outline goals/character turns/hooks, repeated long paragraphs, and high-similarity adjacent drafts. The gate does not change a locked Readiness brief, canon, final prose, or publication status.
+
+Generated candidates that fail are revised as new candidate material. Drafts with `last_human_editor` are protected from automatic replacement and are surfaced as human-review work instead. The current Dashboard receives a per-chapter gate result through the Readiness → outline → draft packet.
+
 ## Repository aggregation
 
 `repository_governance_audit.py` combines structure and project governance results across every registered project. It records a reversible project-level audit event and writes only the ignored runtime report `build/workspace/repository-governance-audit.json`; manuscripts, canon, publication state, Readiness confirmation hashes, and project registration are not mutated.
@@ -34,4 +40,6 @@ python build/scripts/governance_audit.py --project-id legacy-current
 python build/scripts/build_readiness_database.py --project-id legacy-current --generate
 python build/scripts/build_readiness_database.py --project-id legacy-current --recover-stale-lock --chapters 79,82,158 --generate
 python build/scripts/repository_governance_audit.py
+python build/scripts/audit_volume_one_candidate_workflow.py --project-id nd260830
+python build/scripts/generate_volume_two_candidate_assets.py --project-id nd260830 --reviewer-id hao --audit
 ```

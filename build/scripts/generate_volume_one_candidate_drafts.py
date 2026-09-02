@@ -12,6 +12,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from candidate_content_quality import audit_candidate_assets
+from candidate_draft_variation import episode, outline_fields, render_candidate_draft
 from human_writing_readiness import REQUIRED_FIELDS, _load, _save, brief_hash, readiness_for_ai, readiness_path
 from initial_book_blueprint import get_writing_plan
 from project_context import resolve_context
@@ -304,82 +306,23 @@ def _title(chapter: int, phase_name: str) -> str:
 def _outline(chapter: int) -> dict[str, Any]:
     start, end, phase_name, phase_goal, opposition, phase_hook = _phase(chapter)
     title = _title(chapter, phase_name)
-    step = chapter - start + 1
+    variation = episode(chapter, phase_name, phase_goal, opposition, phase_hook, 1)
     return {
         "chapter": chapter,
         "title": title,
         "phase": phase_name,
-        "goal": phase_goal,
-        "scene_beats": [
-            f"梁飞凡在魏都的公开身份继续维持恶名，并以第{step}次小动作测试{opposition}的反应。",
-            f"他通过蒙面侠客身份补上一条看似与质子相反的线索，让两张脸继续在传闻中互相追杀。",
-            "善恶值系统按当前身份结算纯增益：恶质子所得恶名值兑换寿命，蒙面大侠所得善意值兑换修为；系统只提供正向结算。",
-            f"梁飞凡从留下的细节中确认：{phase_hook}。",
-        ],
-        "character_turn": "从操盘一次局部传闻，推进到掌握两张身份错时切换、并为同一事件留下因果证据。",
-        "system_rule": "恶名值仅兑换寿命，善意值仅兑换修为；两项独立纯增益。两张身份不可同场，但可在同一事件的不同阶段形成纠葛。",
-        "end_hook": phase_hook,
+        **outline_fields(chapter, variation),
+        "variation": variation,
         "status": "candidate",
         "canon_status": "not_canon",
     }
 
 
 def _draft(project_id: str, chapter: int, item: dict[str, Any]) -> str:
-    beats = item["scene_beats"]
-    return f"""---
-project_id: {project_id}
-chapter: {chapter}
-title: {item['title']}
-status: candidate
-canon_status: not_canon
-source: volume-one-candidate-generator + locked-readiness
-reviewer_id: hao
----
-
-# 第{chapter}章 {item['title']}
-
-魏都的天色压得很低。
-
-梁飞凡坐在质子府的廊下，指尖压着一张刚送来的纸条。纸上没有署名，只有一枚被雨水晕开的飞鸟印。那枚印已经不是第一次出现了，可每一次出现，都像有人站在暗处提醒他：你以为自己在下棋，其实也正被人记账。
-
-{beats[0]}
-
-福伯端来一碗凉透的药，低声问：“殿下，这次还要把事情闹大？”
-
-“不闹大，藏在里面的人怎么肯动。”梁飞凡把纸条投入灯焰，脸上仍是魏都人熟悉的轻蔑，“让他们继续觉得梁国质子只会惹祸。越放心，越好用。”
-
-午后，他故意在众目睽睽下做出一件足够招人恨的事。有人骂他狠毒，有人咒梁国亡国，廷尉府的耳目也把每一句话记了下来。梁飞凡没有反驳，只在转身时看见一名陌生小贩的袖口沾着与飞鸟印相同的墨色。
-
-夜色落下，他从暗道离开质子府，换上蒙面侠客的斗篷。
-
-{beats[1]}
-
-对方果然顺着他留下的假线追来。梁飞凡没有硬拼，只把人引进一条积水的窄巷。屋檐滴水、马蹄声、远处更夫的梆子混在一起，足够掩住一场真假难分的交锋。
-
-他救下一个本不该救的人，又放走一个本不该放的人。不是因为心软，而是两张脸都需要新的传闻活下去。
-
-系统在他眼前亮起。
-
-【恶名值→寿命。】
-
-【善意值→修为。】
-
-{beats[2]}
-
-梁飞凡盯着浮动的字，笑意一点点淡下去。他越来越清楚，这套系统从不问他善恶，只问他愿不愿意拿另一张脸去付账。
-
-回到质子府时，天已近亮。福伯在门后等他，手里握着一件从门缝塞进来的东西。
-
-那是一枚湿透的铜钱，背面被人刻了半句极浅的话。
-
-{beats[3]}
-
-梁飞凡把铜钱攥进掌心，没有立刻追出去。
-
-他先让魏都继续相信，梁国质子和蒙面大侠是死敌。
-
-然后，再去找那个知道真相的人。
-"""
+    variation = item.get("variation") if isinstance(item.get("variation"), dict) else episode(
+        chapter, str(item.get("phase", "候选推进")), str(item.get("goal", "推进线索")), "当前相位阻力", str(item.get("end_hook", "留下新钩子")), 1
+    )
+    return render_candidate_draft(project_id, chapter, str(item["title"]), variation, "volume-one-candidate-generator + repetition-guard-v1")
 
 
 def generate_volume_one_candidates(project_id: str) -> dict[str, Any]:
@@ -427,6 +370,14 @@ def generate_volume_one_candidates(project_id: str) -> dict[str, Any]:
             continue
         _write_text(path, _draft(context.project_id, chapter, item))
         generated += 1
+    quality = audit_candidate_assets(
+        context.project_id,
+        outline_path,
+        {chapter: _draft_path(context, chapter) for chapter in range(1, 101)},
+    )
+    if quality["status"] != "ready":
+        codes = ", ".join(sorted({str(issue.get("code", "unknown")) for issue in quality["issues"]}))
+        raise ValueError(f"candidate content quality gate failed: {len(quality['issues'])} issue(s): {codes}")
     return {
         "project_id": context.project_id,
         "status": "candidate",
@@ -436,6 +387,7 @@ def generate_volume_one_candidates(project_id: str) -> dict[str, Any]:
         "drafts_preserved": preserved_drafts,
         "outline_path": str(outline_path),
         "drafts_dir": str(drafts_dir),
+        "content_quality": quality,
     }
 
 
@@ -480,6 +432,12 @@ def get_volume_one_workflow_dashboard(project_id: str) -> dict[str, Any]:
     }
     draft_by_chapter = {int(item["chapter"]): item for item in dashboard["drafts"]}
     readiness = _load(readiness_path(context)).get("chapters", {})
+    content_quality = audit_candidate_assets(
+        context.project_id,
+        context.pages_dir / f"{context.project_id}__volume-1-detailed-outline-candidates.json",
+        {chapter: _draft_path(context, chapter) for chapter in range(1, 101)},
+    )
+    quality_by_chapter = content_quality.get("issues_by_chapter", {})
     chapters = []
     for chapter_plan in plan["chapters"]:
         chapter = int(chapter_plan["chapter"])
@@ -489,6 +447,7 @@ def get_volume_one_workflow_dashboard(project_id: str) -> dict[str, Any]:
             "readiness": _readiness_comparison(readiness.get(str(chapter))),
             "outline": outline_by_chapter.get(chapter),
             "draft": draft_by_chapter.get(chapter),
+            "content_quality": quality_by_chapter.get(str(chapter), []),
         })
     return {
         "project_id": context.project_id,
@@ -497,6 +456,7 @@ def get_volume_one_workflow_dashboard(project_id: str) -> dict[str, Any]:
         "canon_status": "not_canon",
         "chapter_count": len(chapters),
         "chapters": chapters,
+        "content_quality": content_quality,
         "review_boundary": "Read-only Readiness-to-outline-to-draft comparison; no canon promotion, finalization, or publication.",
     }
 
@@ -513,6 +473,9 @@ def audit_volume_one_candidate_workflow(project_id: str) -> dict[str, Any]:
     if workflow["status"] != "candidate" or workflow["canon_status"] != "not_canon":
         errors.append("workflow boundary is not candidate/not_canon")
     by_chapter = {int(item["chapter"]): item for item in workflow["chapters"]}
+    content_quality = workflow.get("content_quality", {})
+    if content_quality.get("status") != "ready":
+        errors.append(f"candidate content quality gate: {len(content_quality.get('issues', []))} issue(s)")
     missing = sorted(expected - set(by_chapter))
     unexpected = sorted(set(by_chapter) - expected)
     if missing:
@@ -554,6 +517,7 @@ def audit_volume_one_candidate_workflow(project_id: str) -> dict[str, Any]:
         "passed": not errors,
         "chapter_count": len(by_chapter),
         "errors": errors,
+        "content_quality": content_quality,
         "boundary": "candidate/not_canon",
     }
 

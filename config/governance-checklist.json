@@ -61,7 +61,7 @@
         "build/scripts/repository_governance_audit.py",
         "build/scripts/test_repository_governance_audit.py"
       ],
-      "next_action": "Repository audit is active as of 2026-09-02. Resolve the 21 failed legacy-current Readiness records and obtain named human reconfirmation for the 200 nd260830 candidate-only policy-revision hash mismatches; never silently rewrite locked hashes.",
+      "next_action": "legacy-current was archived on 2026-09-02 and is excluded from active governance. Obtain named human reconfirmation for the 200 nd260830 candidate-only policy-revision hash mismatches; never silently rewrite locked hashes.",
       "blind_spots": ["stale_operation_lock", "external_model_format_failure", "persistent_state_write_race", "unreviewed_ai_output", "silent_lock_hash_rewrite"]
     },
     {
@@ -204,7 +204,7 @@
         "docs/system/agent-governance.md",
         "build/workspace/repository-governance-audit.json"
       ],
-      "next_action": "The 2026-09-02 aggregate audit is needs_attention: resolve 21 legacy-current failed Readiness records, obtain named human reconfirmation for 200 nd260830 candidate-policy hash drifts, and manually register or archive alpha-novel and beta-novel. Do not auto-repair locked hashes or auto-assign/delete orphan directories.",
+      "next_action": "The active aggregate audit is needs_attention: obtain named human reconfirmation for 200 nd260830 candidate-policy hash drifts, and manually register or archive alpha-novel and beta-novel. legacy-current is archived. Do not auto-repair locked hashes or auto-assign/delete orphan directories.",
       "blind_spots": ["cross_project_state_leakage", "silent_lock_hash_rewrite", "orphan_auto_assignment", "orphan_auto_deletion"]
     },
     {
@@ -226,6 +226,25 @@
       ],
       "next_action": "Completed on 2026-09-02: retain this map as a synchronized view of actual workflow boundaries. Update it when a workflow changes, especially when NOVEL-P1-006 implements the named candidate-to-work-draft bridge.",
       "blind_spots": ["diagram_drift", "candidate_as_canon", "pending_bridge_misrepresentation", "dashboard_as_source_of_truth"]
+    },
+    {
+      "id": "NOVEL-P1-012",
+      "priority": "P1",
+      "domain": "candidate_content_quality_and_legacy_archive",
+      "title": "候选创建重复/占位质量门禁与旧书归档",
+      "status": "completed",
+      "owner": "ai-novel-maintainers",
+      "depends_on": ["NOVEL-P1-003", "NOVEL-P1-005", "NOVEL-P1-007"],
+      "exit_evidence": [
+        "build/scripts/candidate_content_quality.py",
+        "build/scripts/candidate_draft_variation.py",
+        "build/scripts/remediate_nd260830_candidate_content.py",
+        "build/scripts/test_candidate_content_quality.py",
+        "archive/legacy-current-20260902/README.md",
+        "projects/registry.json"
+      ],
+      "next_action": "Completed on 2026-09-02: candidate creation now blocks short, placeholder, meta-narration, duplicated-outline, repeated-paragraph, and high-similarity drafts. Keep the gate active for every regenerated candidate batch; human-edited drafts remain protected.",
+      "blind_spots": ["semantic_repetition_below_similarity_threshold", "human_edit_quality", "manual_override_without_review", "archived_legacy_reactivation"]
     }
   ]
 }

@@ -40,7 +40,12 @@ def test_repository_audit_preserves_manual_actions_and_writes_only_runtime_repor
             events: list[dict] = []
             audit.REPOSITORY_ROOT = root
             audit.audit_all = lambda: {"projects": [], "orphaned": [{"project_id": "alpha-novel"}, {"project_id": "beta-novel"}]}
-            audit.list_projects = lambda: [{"project_id": "workspace-default"}, {"project_id": "legacy-current"}, {"project_id": "nd260830"}]
+            audit.list_projects = lambda: [
+                {"project_id": "workspace-default"},
+                {"project_id": "legacy-current"},
+                {"project_id": "nd260830"},
+                {"project_id": "retired-story", "layout": "legacy-root", "status": "archived", "note": "history only"},
+            ]
             audit.resolve_context = lambda project_id: contexts[project_id]
             audit.audit_project_governance = lambda context: snapshots[context.project_id]
             audit.append_event = lambda context, **kwargs: events.append({"project_id": context.project_id, **kwargs})
@@ -49,6 +54,7 @@ def test_repository_audit_preserves_manual_actions_and_writes_only_runtime_repor
 
             assert payload["status"] == "needs_attention"
             assert [item["project_id"] for item in payload["projects"]] == ["legacy-current", "nd260830"]
+            assert payload["archived_projects"] == [{"project_id": "retired-story", "layout": "legacy-root", "status": "archived", "note": "history only"}]
             assert payload["projects"][0]["readiness"]["failed"] == 21
             assert payload["projects"][1]["readiness"]["locked"] == 200
             assert payload["attention_summary"]["candidate_reconfirmations_required"] == 1
