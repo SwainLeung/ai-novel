@@ -57,10 +57,12 @@
         "docs/system/agent-governance.md",
         "build/scripts/agent_governance.py",
         "build/scripts/governance_audit.py",
-        "build/scripts/test_agent_governance.py"
+        "build/scripts/test_agent_governance.py",
+        "build/scripts/repository_governance_audit.py",
+        "build/scripts/test_repository_governance_audit.py"
       ],
-      "next_action": "Readiness build resumed on 2026-08-29 after verified stale-lock recovery. Chapters 201-2000 are running in the governed background builder; after it finishes, rerun the audit, resolve any failures, and obtain required named human confirmations.",
-      "blind_spots": ["stale_operation_lock", "external_model_format_failure", "persistent_state_write_race", "unreviewed_ai_output"]
+      "next_action": "Repository audit is active as of 2026-09-02. Resolve the 21 failed legacy-current Readiness records and obtain named human reconfirmation for the 200 nd260830 candidate-only policy-revision hash mismatches; never silently rewrite locked hashes.",
+      "blind_spots": ["stale_operation_lock", "external_model_format_failure", "persistent_state_write_race", "unreviewed_ai_output", "silent_lock_hash_rewrite"]
     },
     {
       "id": "NOVEL-P1-004",
@@ -186,6 +188,24 @@
       ],
       "next_action": "Completed on 2026-09-02: candidate-only adaptation contract covers animation, vertical short drama, and comic drama. It requires conflict-first Golden Three, visual action/scene narration, castable character tags, 3/10 rhythm cadence, and human-maintained market scorecards for unit-arc and mainline extension. Existing 200 Readiness records are tagged without rewriting human-approved briefs or changing canon/publication state.",
       "blind_spots": ["trend_chasing", "market_score_as_canon", "visual_style_overwriting_human_voice", "automatic_adaptation_publication"]
+    },
+    {
+      "id": "NOVEL-P1-010",
+      "priority": "P1",
+      "domain": "repository_agent_governance",
+      "title": "D盘 AI Agent Governance 仓库级聚合治理",
+      "status": "in_progress",
+      "owner": "ai-novel-maintainers",
+      "depends_on": ["NOVEL-P1-003"],
+      "exit_evidence": [
+        "AGENTS.md",
+        "build/scripts/repository_governance_audit.py",
+        "build/scripts/test_repository_governance_audit.py",
+        "docs/system/agent-governance.md",
+        "build/workspace/repository-governance-audit.json"
+      ],
+      "next_action": "The 2026-09-02 aggregate audit is needs_attention: resolve 21 legacy-current failed Readiness records, obtain named human reconfirmation for 200 nd260830 candidate-policy hash drifts, and manually register or archive alpha-novel and beta-novel. Do not auto-repair locked hashes or auto-assign/delete orphan directories.",
+      "blind_spots": ["cross_project_state_leakage", "silent_lock_hash_rewrite", "orphan_auto_assignment", "orphan_auto_deletion"]
     }
   ]
 }

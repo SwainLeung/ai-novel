@@ -39,6 +39,45 @@ def test_locked_readiness_and_ledger_pass_audit() -> None:
         assert snapshot["readiness"]["counts"]["locked"] == 1
 
 
+def test_candidate_policy_revision_requires_named_reconfirmation_without_blocking_the_project() -> None:
+    with tempfile.TemporaryDirectory() as temp:
+        context = make_context(Path(temp))
+        prepare_readiness_database(context, {"1": {"chapter": 1, "source_revision_sha256": "source"}})
+        save_ai_proposal(context, 1, "candidate-template", "候选", complete_brief(), model="test")
+        data = json.loads((context.workspace_dir / "human-writing-readiness.json").read_text(encoding="utf-8"))
+        proposal = data["chapters"]["1"]["proposal"]
+        proposal["candidate_only"] = True
+        proposal["canon_status"] = "not_canon"
+        proposal["source"] = "candidate-template"
+        (context.workspace_dir / "human-writing-readiness.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        confirm_ai_proposal(context, 1, "editor", "具名确认")
+        assert audit_project_governance(context)["status"] == "ready"
+        data = json.loads((context.workspace_dir / "human-writing-readiness.json").read_text(encoding="utf-8"))
+        data["chapters"]["1"]["proposal"]["brief"]["how"] = "政策迁移后的候选规则"
+        (context.workspace_dir / "human-writing-readiness.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        snapshot = audit_project_governance(context)
+        assert snapshot["status"] == "needs_attention"
+        assert snapshot["errors"][0]["code"] == "locked_candidate_policy_revision_hash_mismatch"
+
+
+def test_candidate_generated_record_requires_a_non_ai_attributed_source() -> None:
+    with tempfile.TemporaryDirectory() as temp:
+        context = make_context(Path(temp))
+        prepare_readiness_database(context, {"1": {"chapter": 1, "source_revision_sha256": "source"}})
+        save_ai_proposal(context, 1, "candidate-template", "候选", complete_brief(), model="test")
+        data = json.loads((context.workspace_dir / "human-writing-readiness.json").read_text(encoding="utf-8"))
+        record = data["chapters"]["1"]
+        record["generation"]["status"] = "candidate_generated"
+        record["proposal"]["candidate_only"] = True
+        record["proposal"]["canon_status"] = "not_canon"
+        record["proposal"]["source"] = ""
+        (context.workspace_dir / "human-writing-readiness.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+        snapshot = audit_project_governance(context)
+        assert snapshot["status"] == "blocked"
+        assert snapshot["readiness"]["counts"]["generated"] == 1
+        assert snapshot["errors"][0]["code"] == "candidate_proposal_not_governed_source"
+
+
 def test_explicit_stale_lock_recovery_archives_dead_owner_lock() -> None:
     with tempfile.TemporaryDirectory() as temp:
         context = make_context(Path(temp))
@@ -62,5 +101,7 @@ def test_explicit_stale_lock_recovery_archives_dead_owner_lock() -> None:
 
 if __name__ == "__main__":
     test_locked_readiness_and_ledger_pass_audit()
+    test_candidate_policy_revision_requires_named_reconfirmation_without_blocking_the_project()
+    test_candidate_generated_record_requires_a_non_ai_attributed_source()
     test_explicit_stale_lock_recovery_archives_dead_owner_lock()
     print("agent_governance=PASS")

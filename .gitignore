@@ -18,6 +18,9 @@ build/workspace/human-writing-readiness.json
 build/workspace/agent-governance*.json
 build/workspace/agent-governance*.jsonl
 build/workspace/agent-governance-locks/
+build/workspace/repository-governance-audit.json
+projects/*/workspace/*__agent-governance*.json
+projects/*/workspace/*__agent-governance*.jsonl
 .agent-manager/
 build/output/~$*
 build/dashboard/editor/node_modules/

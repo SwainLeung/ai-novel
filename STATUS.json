@@ -4,10 +4,10 @@
   "stage": "executing",
   "status": "warn",
   "owner": "ai-novel-maintainers",
-  "generated_at": "2026-09-02T10:00:00+08:00",
-  "last_verified_at": "2026-09-02T10:00:00+08:00",
+  "generated_at": "2026-09-02T12:18:00+08:00",
+  "last_verified_at": "2026-09-02T12:18:00+08:00",
   "freshness_ttl_hours": 24,
-  "run_id": "readiness-build-1788012435",
+  "run_id": "repository-governance-audit-52eeac26cc2f46e2ac9b5964580475ad",
   "execution_scope": "project_root_execution",
   "startup_context_ref": ".agent-manager/checklist-loop/loop-NOVEL-P0-001-20260829T024549Z.json",
   "source_refs": [
@@ -23,6 +23,8 @@
     "python build/scripts/test_interactive_engine.py => interactive_engine=PASS",
     "build/scripts/agent_governance.py: explicit stale-lock recovery",
     "python build/scripts/test_agent_governance.py => agent_governance=PASS",
+    "build/scripts/repository_governance_audit.py => repository status needs_attention; no manuscript/canon/publication mutation",
+    "python build/scripts/test_repository_governance_audit.py => repository_governance_audit=PASS",
     "build/workspace/agent-governance-audit.json: 2026-08-29T14:07:14Z",
     "build/scripts/initial_book_blueprint.py",
     "build/dashboard/blueprint.html",
@@ -61,36 +63,37 @@
     ,"build/scripts/test_adaptation_first_candidate.py => PASS; nd260830 adaptation-first contract tags 200 candidate Readiness records and 10 volume market scorecards"
   ],
   "dependencies": [],
-  "next_action": "NOVEL-P0-001, NOVEL-P1-004, NOVEL-P1-005, NOVEL-P1-007, NOVEL-P1-008, and NOVEL-P1-009 are completed. nd260830 now derives inspectable candidate Readiness observations and a project-only style profile from named human candidate rewrites; only explicit draft confirmations count toward the 10-chapter cadence that keeps a 100-chapter candidate lead. Its adaptation-first candidate contract guides animation, vertical short drama, and comic drama feasibility through visual narration, castable roles, 3/10 pacing and human-maintained market scorecards. The verified pure-gain rule remains public evil identity 恶名→寿命 and masked heroic identity 善意→修为. NOVEL-P1-003 remains actively building Readiness candidates for chapters 201-2000 after verified stale-lock recovery. NOVEL-P1-006 is active: implement the explicit candidate-to-workbench bridge with named transfer, hashes, diff/merge and rollback before any nd260830 candidate is copied to content/chapters. All candidate assets remain candidate/not_canon.",
+  "next_action": "NOVEL-P0-001, NOVEL-P1-004, NOVEL-P1-005, NOVEL-P1-007, NOVEL-P1-008, and NOVEL-P1-009 are completed. Repository governance is now aggregated through D:\\AI Agent Manager and is correctly needs_attention: resolve 21 legacy-current failed Readiness records, obtain named human reconfirmation for 200 nd260830 candidate-policy hash drifts, and manually register or archive alpha-novel and beta-novel. Do not silently rewrite locked hashes or auto-assign/delete orphan directories. NOVEL-P1-006 remains active: implement the explicit candidate-to-workbench bridge before any nd260830 candidate is copied to content/chapters. All candidate assets remain candidate/not_canon.",
   "decision": null,
   "rollback_ref": null,
   "reconciliation": {
-    "status": "in_progress",
-    "checked_at": "2026-09-02T10:00:00+08:00",
-    "evidence_ref": "build/workspace/agent-governance-audit.json"
+    "status": "needs_attention",
+    "checked_at": "2026-09-02T12:18:00+08:00",
+    "evidence_ref": "build/workspace/repository-governance-audit.json"
   },
   "metrics": {
-    "governance_checklist_items": 7
+    "governance_checklist_items": 8
   },
   "governance": {
-    "status": "in_progress",
+    "status": "needs_attention",
     "evidence": [
       "docs/system/agent-governance.md",
       "build/scripts/agent_governance.py",
       "build/scripts/governance_audit.py",
-      "build/scripts/test_agent_governance.py"
+      "build/scripts/test_agent_governance.py",
+      "build/scripts/repository_governance_audit.py",
+      "build/scripts/test_repository_governance_audit.py"
     ],
-    "active_operation": "readiness-database-build",
-    "operation_status_ref": "build/workspace/agent-governance-status.json",
+    "active_operation": null,
+    "operation_status_ref": "build/workspace/repository-governance-audit.json",
     "last_audit": {
-      "status": "in_progress",
-      "checked_at": "2026-08-29T22:07:14+08:00",
-      "readiness": {
-        "pending": 1800,
-        "generated": 200,
-        "failed": 0,
-        "locked": 0
-      }
+      "status": "needs_attention",
+      "checked_at": "2026-09-02T12:18:00+08:00",
+      "projects": {
+        "legacy-current": {"generated": 1979, "failed": 21, "locked": 0},
+        "nd260830": {"generated": 200, "failed": 0, "locked": 200, "named_human_reconfirmations_required": 200}
+      },
+      "orphaned_project_directories": ["alpha-novel", "beta-novel"]
     }
   }
 }

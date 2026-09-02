@@ -17,8 +17,15 @@ After a computer restart, a build may leave a lock whose recorded PID no longer 
 - An AI-generated Readiness proposal must contain every 5W1H and human-led field.
 - Human confirmation binds to the exact proposal hash and locks the writing-detection state.
 - Candidate hooks remain `not_canon`, carry a stage and history, and use soft retirement.
-- A governance audit blocks a clean status if generated records lack AI proposals or locked Readiness has mismatched approval/detection hashes.
+- Project-v2 candidate Readiness may use an attributed non-`ai` candidate source only when it is explicitly `candidate_only: true` and `canon_status: not_canon`; generated candidates without a proposal or an attributed source remain blocking.
+- A normal locked-hash integrity error blocks the project. A locked `candidate / not_canon` record whose approved brief changed in a later candidate-policy migration is reported as `needs_attention` with `named_human_reconfirmation_required`; the audit never silently rewrites its confirmation or lock hash.
 - An active persistent build is reported as `in_progress`; a failed generation is `needs_attention`; only an error-free, fully generated database is `ready`.
+
+## Repository aggregation
+
+`repository_governance_audit.py` combines structure and project governance results across every registered project. It records a reversible project-level audit event and writes only the ignored runtime report `build/workspace/repository-governance-audit.json`; manuscripts, canon, publication state, Readiness confirmation hashes, and project registration are not mutated.
+
+The aggregate status is `needs_attention` when a registered project needs attention or an orphan project directory exists. Orphan directories require a human register/archive decision. Use `--strict` only in automation that should fail until the aggregate state is `ready` or `in_progress`.
 
 ## Commands
 
@@ -26,4 +33,5 @@ After a computer restart, a build may leave a lock whose recorded PID no longer 
 python build/scripts/governance_audit.py --project-id legacy-current
 python build/scripts/build_readiness_database.py --project-id legacy-current --generate
 python build/scripts/build_readiness_database.py --project-id legacy-current --recover-stale-lock --chapters 79,82,158 --generate
+python build/scripts/repository_governance_audit.py
 ```

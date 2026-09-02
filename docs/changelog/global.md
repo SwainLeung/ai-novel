@@ -2,6 +2,16 @@
 
 > 历史记录（下）属于旧项目《苟在异界长生久视》：2026-08-07 已全部清退素材与中间状态（commit 665ad18），仅保留历史文本备查。
 
+## 2026-09-02 — D 盘 AI Agent Governance 仓库级治理
+
+- 新增 `repository_governance_audit.py`，由 `D:\AI Agent Manager` 控制平面记录路由、轨迹和检查点，并汇总已登记项目的结构与 Readiness 治理状态。运行报告和项目审计事件均在忽略的运行目录内，不改写正文、canon、发布状态、人工确认哈希或项目注册表。
+- `candidate / not_canon` 的锁定 Readiness 如因后续候选规则迁移而产生简报哈希漂移，现明确分类为 `locked_candidate_policy_revision_hash_mismatch`：项目状态为 `needs_attention`，必须具名人工重新确认；系统不再把这类记录误报为普通阻断，也绝不静默修复锁定哈希。
+- 仓库级审计的实际结果为 `needs_attention`：`legacy-current` 有 21 条失败 Readiness；`nd260830` 有 200 条待具名重新确认的候选规则漂移；`alpha-novel`、`beta-novel` 是未登记目录，需人工选择注册或归档，系统不会自动归属或删除。
+
+### 验证
+
+- `test_agent_governance.py` 覆盖候选生成记录的归属来源、候选规则漂移与锁定边界；`test_repository_governance_audit.py` 覆盖聚合状态、人工处理项和忽略运行报告。
+
 ## 2026-08-29 — AI Agent Governance 加固
 
 ### 变更

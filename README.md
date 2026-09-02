@@ -177,6 +177,16 @@ python build\scripts\write_next_chapters.py --project-id alpha-novel --start 1 -
 
 使用 `python build\scripts\project_structure.py audit-all` 检查所有已登记项目。未登记的 `projects/` 子目录会报告为孤立目录，系统不会自动删除或归属它们。完整规则见 [`docs/system/multi-project-architecture.md`](docs/system/multi-project-architecture.md)。
 
+### D 盘 AI Agent Governance 仓库级治理
+
+仓库级治理由 `D:\AI Agent Manager` 作为控制平面：每次非平凡的本地变更先执行 `adapter prepare`，结构化运行轨迹和检查点只写入忽略的 `.agent-manager/`。项目内审计仍由本仓库脚本执行，控制平面不替代模型、人工确认或候选/正式稿边界。
+
+```powershell
+python build\scripts\repository_governance_audit.py
+```
+
+该命令汇总已登记项目的 Readiness 状态、项目结构与孤立目录，并仅写入忽略的 `build/workspace/repository-governance-audit.json` 和项目级治理事件。2026-09-02 的审计为 `needs_attention`：`legacy-current` 有 21 条失败 Readiness；`nd260830` 有 200 条锁定候选因规则迁移产生内容哈希漂移，必须由具名人工重新确认，禁止静默重写锁定/确认哈希；`alpha-novel` 与 `beta-novel` 尚未登记，必须人工选择注册或归档，系统不会自动归属或删除。
+
 ## 当前交付验收
 
 `348-500` 的最终验收证据位于：

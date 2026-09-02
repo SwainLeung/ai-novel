@@ -20,6 +20,7 @@ from human_writing_readiness import REQUIRED_FIELDS, brief_hash, readiness_path
 
 
 SCHEMA_VERSION = "agent-governance-v1"
+CANDIDATE_GENERATION_STATUSES = {"candidate_generated"}
 
 
 def _now() -> str:
@@ -173,15 +174,22 @@ def _audit_readiness(context: Any) -> dict[str, Any]:
         status = generation.get("status", "not_built")
         if status in counts:
             counts[status] += 1
+        elif status in CANDIDATE_GENERATION_STATUSES:
+            counts["generated"] += 1
         proposal = record.get("proposal") if isinstance(record.get("proposal"), dict) else None
         confirmation = record.get("human_confirmation") if isinstance(record.get("human_confirmation"), dict) else None
         detection = record.get("writing_detection") if isinstance(record.get("writing_detection"), dict) else None
-        if status == "generated" and proposal is None:
+        if status in {"generated", *CANDIDATE_GENERATION_STATUSES} and proposal is None:
             errors.append({"chapter": key, "code": "generated_without_proposal"})
         if proposal is None:
             continue
-        if proposal.get("source") != "ai":
-            errors.append({"chapter": key, "code": "proposal_not_ai_generated"})
+        candidate_only = bool(proposal.get("candidate_only")) and proposal.get("canon_status") == "not_canon"
+        source = str(proposal.get("source") or "").strip()
+        if candidate_only:
+            if not source or source == "ai":
+                errors.append({"chapter": key, "code": "candidate_proposal_not_governed_source"})
+        elif source != "ai":
+            errors.append({"chapter": key, "code": "proposal_not_governed_source"})
         missing = [field for field in REQUIRED_FIELDS if not str(proposal.get("brief", {}).get(field, "")).strip()]
         if missing:
             errors.append({"chapter": key, "code": "proposal_missing_required_fields", "fields": missing})
@@ -191,7 +199,11 @@ def _audit_readiness(context: Any) -> dict[str, Any]:
             if not confirmation or not confirmation.get("confirmed"):
                 errors.append({"chapter": key, "code": "locked_without_human_confirmation"})
             if detection.get("readiness_sha256") != digest or (confirmation or {}).get("proposal_sha256") != digest:
-                errors.append({"chapter": key, "code": "locked_detection_hash_mismatch"})
+                errors.append({
+                    "chapter": key,
+                    "code": "locked_candidate_policy_revision_hash_mismatch" if candidate_only else "locked_detection_hash_mismatch",
+                    "action": "named_human_reconfirmation_required" if candidate_only else "repair_locked_readiness_hash",
+                })
     return {"path": str(path), "counts": counts, "errors": errors}
 
 
@@ -223,7 +235,8 @@ def audit_project_governance(context: Any) -> dict[str, Any]:
     readiness = _audit_readiness(context)
     candidates = _audit_candidate_registry(context)
     errors = [*readiness["errors"], *candidates["errors"]]
-    status = "blocked" if errors else "needs_attention" if readiness["counts"]["failed"] else "in_progress" if readiness["counts"]["pending"] else "ready"
+    policy_revision_only = bool(errors) and all(error.get("code") == "locked_candidate_policy_revision_hash_mismatch" for error in errors)
+    status = "blocked" if errors and not policy_revision_only else "needs_attention" if policy_revision_only or readiness["counts"]["failed"] else "in_progress" if readiness["counts"]["pending"] else "ready"
     snapshot = {
         "schema_version": SCHEMA_VERSION,
         "project_id": context.project_id,
