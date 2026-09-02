@@ -1,0 +1,55 @@
+{
+  "schema_version": "adaptation-first-candidate-v1",
+  "project_id": "nd260830",
+  "status": "candidate",
+  "canon_status": "not_canon",
+  "updated_at": "2026-09-02T02:18:22Z",
+  "targets": [
+    "动画",
+    "竖屏短剧",
+    "漫剧"
+  ],
+  "golden_three": [
+    "开篇直入可见困境、明确冲突和章末钩子；不以世界观讲解替代事件。",
+    "每章至少给出一个可分镜动作、一个具体场景锚点和一个可拍摄的情绪动作。",
+    "前三章完成一次小爽点；第十章完成一次可拆分的大转折。"
+  ],
+  "narration": {
+    "prefer": [
+      "动作",
+      "场景",
+      "可见细节",
+      "对话推进",
+      "情绪外化"
+    ],
+    "warn": [
+      "堆叠形容词",
+      "长段内心独白",
+      "先讲设定后发生事件"
+    ]
+  },
+  "character_casting": [
+    "主角和关键配角须有一句话标签、极致反差、可视化标志物和可执行行为。",
+    "角色传播点必须能落到选角方向、服化道或标志性动作。"
+  ],
+  "rhythm": {
+    "micro_payoff_every": 3,
+    "major_turn_every": 10,
+    "rule": "稳定起伏优先于章章大高潮。"
+  },
+  "market_selection": {
+    "mode": "human-maintained scorecard",
+    "axes": [
+      "目标格式适配",
+      "开篇钩子",
+      "镜头可视化",
+      "角色记忆与选角",
+      "情绪节奏",
+      "单元可拆分",
+      "主线延展",
+      "制作成本"
+    ],
+    "rule": "每卷与新选题均需人工填写评分和市场备注；系统不把短期热点自动写入 canon。"
+  },
+  "boundary": "All adaptation guidance is candidate-only. It cannot rewrite human text, lock Readiness, promote canon, or publish."
+}

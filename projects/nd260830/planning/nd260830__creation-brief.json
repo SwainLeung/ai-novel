@@ -1,0 +1,173 @@
+{
+  "schema_version": "new-novel-creation-brief-v1",
+  "project_id": "nd260830",
+  "created_at": "2026-08-29T19:50:10Z",
+  "status": "candidate",
+  "canon_status": "not_canon",
+  "creation_stage": "new_book_setup",
+  "overview": {
+    "title": "红尘凡愿助力我苟到仙帝？！",
+    "display_name": "红尘凡愿助力我苟到仙帝？！",
+    "genre": "东方奇幻",
+    "theme": "穿越末法时代，靠做好事不留名系统转换凡人善恶值延寿修仙",
+    "target_audience": "番茄男频18-45",
+    "one_sentence_premise": "主角必须在倒计时结束前回应一条通知，否则力量体系正在向主角索债。"
+  },
+  "story_seed": {
+    "protagonist_name": "梁飞凡",
+    "protagonist_goal": "优先获取恶意值延长寿命，在此基础上对事件触发的各方进行反向操作，薅善意值的羊毛。",
+    "world_setting": "让人畏惧厌恶等负面评价，可以增加寿命，而让人尊敬爱戴等正面情绪可以增加修为！",
+    "central_conflict": "恶名值可转换为寿命，善意值可转换为修为；主角可按局势选择积累方向。"
+  },
+  "construction_targets": {
+    "planned_volumes": 10,
+    "chapters_per_volume": 100,
+    "target_words_per_chapter": 2500,
+    "pov": "第三人称限知",
+    "tone": "玩梗、幽默感、成长驱动",
+    "pacing": "中快节奏",
+    "dialogue_ratio": "30%-45%",
+    "taboos": [
+      "恋爱线，圣母心，说教"
+    ],
+    "motifs": [
+      "鱼和熊掌不可兼得：难以同时兼顾善意和恶意的高分获取"
+    ]
+  },
+  "creative_selection": {
+    "status": "selected_candidate",
+    "source": "local-explainable-recommendation-v1",
+    "choices": [
+      {
+        "category_id": "opening_hook",
+        "category_label": "开篇钩子",
+        "option_id": "hook-deadline",
+        "title": "倒计时逼近",
+        "detail": "在第一场景结束前，主角必须回应一条会改变关系的通知。",
+        "apply": {
+          "premise": "主角必须在倒计时结束前回应一条通知，否则力量体系正在向主角索债。"
+        }
+      },
+      {
+        "category_id": "world_pressure",
+        "category_label": "世界压力",
+        "option_id": "world-double",
+        "title": "双层秩序",
+        "detail": "公开制度保障安全，地下秩序决定真实生存资格。",
+        "apply": {
+          "world_setting": "公开制度承诺安全，地下秩序却决定谁能真正获得生存资格。"
+        }
+      },
+      {
+        "category_id": "protagonist_drive",
+        "category_label": "主角驱动",
+        "option_id": "drive-prove",
+        "title": "证明一个被否定的真相",
+        "detail": "主角必须先承认自己也可能错，才能让别人相信证据。",
+        "apply": {
+          "protagonist_goal": "证明一个被所有人否定的真相，即使这会推翻主角对自己的判断。"
+        }
+      },
+      {
+        "category_id": "central_conflict",
+        "category_label": "核心冲突",
+        "option_id": "conflict-cost",
+        "title": "解决会制造新债",
+        "detail": "每解决一个问题，都会欠下一个更难偿还的人情或资源债。",
+        "apply": {
+          "central_conflict": "每解决一个危机，都会欠下更难偿还的人情或资源债；主角必须决定债由谁承担。"
+        }
+      },
+      {
+        "category_id": "signature_motif",
+        "category_label": "标志意象",
+        "option_id": "motif-place",
+        "title": "地点意象",
+        "detail": "让同一处地点在不同阶段呈现相反含义，见证人物选择。",
+        "apply": {
+          "motifs": "反复变义的地点"
+        }
+      }
+    ],
+    "selected_at": "2026-08-29T19:50:10Z"
+  },
+  "world_building": {
+    "status": "candidate",
+    "canon_status": "not_canon",
+    "era_context": "末法时代，灵气枯竭三万年。",
+    "world_rules": "灵气将在三千年后复苏，但几乎无人相信这个预言；修复和利用修仙秘籍被视为徒劳无功。",
+    "factions": [
+      "掌控凡间资源的管理者",
+      "追求突破的边缘者",
+      "维持秩序的执行者"
+    ],
+    "power_system": {
+      "source": "力量来自可追溯的契约与交换，每次调用都会新增一笔必须偿还的债。",
+      "levels": "善恶事件 - 目标数值 - 达到目标 - 数值转换 - 寿命或修为增长",
+      "cost": "每次事件获得的恶名值与善意值都会分别转化为寿命或修为增益。",
+      "limitations": "可根据局势选择积累恶名值或善意值；两项均为正向增益。"
+    },
+    "selected_candidates": {
+      "source": "local-explainable-world-power-recommendation-v1",
+      "choices": [
+        {
+          "category_id": "world_order",
+          "category_label": "世界秩序",
+          "option_id": "order-fracture",
+          "title": "崩坏中的旧秩序",
+          "detail": "旧制度仍在运转，但漏洞已经成为新的生存通道。",
+          "apply": {
+            "world_rules": "旧制度仍在运转，漏洞却被不同势力当作生存通道；修补与利用同样危险。"
+          }
+        },
+        {
+          "category_id": "power_source",
+          "category_label": "力量来源",
+          "option_id": "source-contract",
+          "title": "契约与交换",
+          "detail": "力量来自与人、物或组织达成的交换。",
+          "apply": {
+            "power_source": "力量来自可追溯的契约与交换，每次调用都会新增一笔必须偿还的债。"
+          }
+        },
+        {
+          "category_id": "power_cost",
+          "category_label": "代价与限制",
+          "option_id": "cost-exposure",
+          "title": "使用即暴露",
+          "detail": "力量越强，越容易被对手或体系定位。",
+          "apply": {
+            "power_cost": "每次高强度使用都会留下可追踪的痕迹。",
+            "power_limit": "必须在隐蔽、效率与力量强度之间取舍。"
+          }
+        },
+        {
+          "category_id": "power_progression",
+          "category_label": "等级与势力张力",
+          "option_id": "progression-four",
+          "title": "四阶进阶",
+          "detail": "感知 → 运用 → 掌控 → 改写，每阶开放一个新问题。",
+          "apply": {
+            "power_levels": "感知 → 运用 → 掌控 → 改写",
+            "factions": "掌控资源的管理者, 追求突破的边缘者, 维持秩序的执行者"
+          }
+        }
+      ],
+      "selected_at": "2026-08-29T19:50:10Z"
+    }
+  },
+  "review_boundary": "This creation brief is a reversible candidate. Human review is required before it can influence canon, planning manifests, prose, or publication.",
+  "system_revision": "pure_gain_v2: 恶名→寿命；善意→修为；无数值损耗；双身份互斥出场、同事件因果纠葛",
+  "identity_switching_rule": "梁飞凡的明面恶质子身份与暗面蒙面大侠身份不可同时现身；前者只积累恶名值并兑换寿命，后者只积累善意值并兑换修为。同一时空或事件可留下两张身份的因果纠葛，系统只提供正向结算。",
+  "adaptation": {
+    "status": "candidate",
+    "canon_status": "not_canon",
+    "contract_ref": "D:\\AI novel\\projects\\nd260830\\workspace\\nd260830__adaptation-first-contract.json",
+    "targets": [
+      "动画",
+      "竖屏短剧",
+      "漫剧"
+    ],
+    "selection_rule": "每卷与新选题均需人工填写评分和市场备注；系统不把短期热点自动写入 canon。"
+  }
+}

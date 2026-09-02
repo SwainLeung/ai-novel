@@ -1,0 +1,17 @@
+{
+  "schema_version": "volume-readiness-candidates-v1",
+  "project_id": "nd260830",
+  "selected_volume": 1,
+  "chapter_range": [
+    1,
+    100
+  ],
+  "generated_at": "2026-08-30T02:51:09Z",
+  "status": "candidate",
+  "canon_status": "not_canon",
+  "candidate_count": 100,
+  "generated": 100,
+  "preserved_locked": 0,
+  "readiness_path": "D:\\AI novel\\projects\\nd260830\\workspace\\nd260830__human-writing-readiness.json",
+  "review_gate": "Each chapter requires explicit named human confirmation before writing_detection can be locked."
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": "cross-volume-readiness-contracts-v1",
+  "project_id": "nd260830",
+  "status": "candidate",
+  "canon_status": "not_canon",
+  "contracts": [
+    {
+      "id": "handoff-v1-ch100-to-v2-ch101",
+      "project_id": "nd260830",
+      "source_volume": 1,
+      "source_chapter": 100,
+      "target_volume": 2,
+      "target_chapter": 101,
+      "status": "candidate",
+      "canon_status": "not_canon",
+      "reviewer_id": "hao",
+      "confirmed_at": "2026-09-01T15:51:08Z",
+      "source_draft_sha256": "ec4f5017fdc8bc176b1566d88eb81f04801f53386ac8188fb43489bf256d57c0",
+      "target_draft_sha256": "f08e92ad3c75bf2313cc0d493e18943f8f32274d2bdc905440aed1131ac9ef42",
+      "open_obligations": [
+        "卷末血字提示：梁飞凡的第二张脸并非他亲手造出"
+      ],
+      "target_requirements": [
+        "借施粥试探魏都底层人情",
+        "承接两张身份留下的未解因果线索",
+        "承接梁飞凡双身份的魏都误判"
+      ],
+      "boundary": "Human-confirmed candidate handoff only; no canon, formal chapter, or publication transition."
+    }
+  ],
+  "system_revision": "pure_gain_v2: 恶名→寿命；善意→修为；无数值损耗；双身份互斥出场、同事件因果纠葛",
+  "identity_switching_rule": "梁飞凡的明面恶质子身份与暗面蒙面大侠身份不可同时现身；前者只积累恶名值并兑换寿命，后者只积累善意值并兑换修为。同一时空或事件可留下两张身份的因果纠葛，系统只提供正向结算。"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": "project-profile-v2",
+  "project_id": "nd260830",
+  "title": "红尘凡愿助力我苟到仙帝？！",
+  "display_name": "红尘凡愿助力我苟到仙帝？！",
+  "genre": "东方奇幻",
+  "theme": "穿越末法时代，靠做好事不留名系统转换凡人善恶值延寿修仙",
+  "style_profile": {
+    "voice": "第三人称限知",
+    "pacing": "中快节奏",
+    "sentence_texture": "玩梗、幽默感、成长驱动",
+    "dialogue_ratio": "30%-45%",
+    "taboos": [
+      "恋爱线，圣母心，说教"
+    ],
+    "signature_motifs": [
+      "鱼和熊掌不可兼得：难以同时兼顾善意和恶意的高分获取"
+    ]
+  },
+  "pipeline_contract": {
+    "canon_fields": [
+      "core",
+      "character_choice",
+      "causal_result",
+      "thread_obligations"
+    ],
+    "style_fields": [
+      "voice",
+      "pacing",
+      "sentence_texture",
+      "dialogue_ratio",
+      "taboos"
+    ],
+    "output_fields": [
+      "chapters",
+      "plans",
+      "memory",
+      "reviews",
+      "exports",
+      "drafts"
+    ]
+  },
+  "naming_contract": {
+    "layout": "project-v2",
+    "chapter_pattern": "chapter-0001[ab].nwd",
+    "quality_pattern": "chapter-0001[ab].quality.json",
+    "review_pattern": "chapter-0001[ab].human-review.docx",
+    "project_artifact_prefix": "p-nd260830__"
+  }
+}

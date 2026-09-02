@@ -1,0 +1,16 @@
+{
+  "project_id": "nd260830",
+  "volume": 2,
+  "chapter_range": [
+    101,
+    200
+  ],
+  "reviewer_id": "hao",
+  "status": "candidate",
+  "canon_status": "not_canon",
+  "readiness_count": 100,
+  "locked_count": 100,
+  "detailed_outline_count": 100,
+  "drafts_generated": 100,
+  "drafts_preserved": 0
+}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "project-dashboard-runtime-v1",
+  "project_id": "nd260830",
+  "project_root": "D:\\AI novel\\projects\\nd260830",
+  "port": 8772,
+  "dashboard_url": "http://127.0.0.1:8772/writing",
+  "desktop_launcher": "D:\\AI novel\\build\\dashboard\\start_project_dashboard.ps1",
+  "desktop_shortcut_name": "AI Novel - nd260830 Dashboard.lnk",
+  "server_entrypoint": "build/dashboard/server.py",
+  "database_ref": "D:\\AI novel\\projects\\nd260830\\workspace\\nd260830__dashboard-db.json",
+  "status": "prepared",
+  "updated_at": "2026-09-01T16:03:42Z"
+}

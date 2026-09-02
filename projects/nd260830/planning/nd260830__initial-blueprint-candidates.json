@@ -1,0 +1,393 @@
+{
+  "schema_version": "initial-book-blueprint-v1",
+  "project_id": "nd260830",
+  "generated_at": "2026-08-30T02:21:48Z",
+  "status": "candidate",
+  "canon_status": "not_canon",
+  "title": "红尘凡愿助力我苟到仙帝？！",
+  "protagonist": "梁飞凡",
+  "volume_count": 10,
+  "chapters_per_volume": 100,
+  "total_chapters": 1000,
+  "world_building": {
+    "status": "candidate",
+    "canon_status": "not_canon",
+    "era_context": "末法时代，灵气枯竭三万年。",
+    "world_rules": "灵气将在三千年后复苏，但几乎无人相信这个预言；修复和利用修仙秘籍被视为徒劳无功。",
+    "factions": [
+      "掌控凡间资源的管理者",
+      "追求突破的边缘者",
+      "维持秩序的执行者"
+    ],
+    "power_system": {
+      "source": "力量来自可追溯的契约与交换，每次调用都会新增一笔必须偿还的债。",
+      "levels": "善恶事件 - 目标数值 - 达到目标 - 数值转换 - 寿命或修为增长",
+      "cost": "每次事件获得的恶名值与善意值都会分别转化为寿命或修为增益。",
+      "limitations": "可根据局势选择积累恶名值或善意值；两项均为正向增益。"
+    }
+  },
+  "volumes": [
+    {
+      "volume": 1,
+      "title": "第1卷·规则初醒",
+      "chapter_range": [
+        1,
+        100
+      ],
+      "chapter_count": 100,
+      "candidate_purpose": "主角发现善恶与寿命/修行的交换规则，先求活下去",
+      "candidate_conflict": "恶名值可转换为寿命，善意值可转换为修为；主角可按局势选择积累方向。",
+      "end_hook": "第一笔高代价收益出现",
+      "status": "candidate",
+      "canon_status": "not_canon",
+      "adaptation_market_screening_candidate": {
+        "status": "pending_human_score",
+        "targets": [
+          "动画",
+          "竖屏短剧",
+          "漫剧"
+        ],
+        "axes": [
+          "目标格式适配",
+          "开篇钩子",
+          "镜头可视化",
+          "角色记忆与选角",
+          "情绪节奏",
+          "单元可拆分",
+          "主线延展",
+          "制作成本"
+        ],
+        "unit_arc_requirement": "本卷可拆为强冲突单元，同时推进全书主线。",
+        "canon_status": "not_canon"
+      }
+    },
+    {
+      "volume": 2,
+      "title": "第2卷·人情做局",
+      "chapter_range": [
+        101,
+        200
+      ],
+      "chapter_count": 100,
+      "candidate_purpose": "主角用小善小恶试探人心与势力边界",
+      "candidate_conflict": "恶名值可转换为寿命，善意值可转换为修为；主角可按局势选择积累方向。",
+      "end_hook": "一次善举令全城误判加深",
+      "status": "candidate",
+      "canon_status": "not_canon",
+      "adaptation_market_screening_candidate": {
+        "status": "pending_human_score",
+        "targets": [
+          "动画",
+          "竖屏短剧",
+          "漫剧"
+        ],
+        "axes": [
+          "目标格式适配",
+          "开篇钩子",
+          "镜头可视化",
+          "角色记忆与选角",
+          "情绪节奏",
+          "单元可拆分",
+          "主线延展",
+          "制作成本"
+        ],
+        "unit_arc_requirement": "本卷可拆为强冲突单元，同时推进全书主线。",
+        "canon_status": "not_canon"
+      }
+    },
+    {
+      "volume": 3,
+      "title": "第3卷·旧法残卷",
+      "chapter_range": [
+        201,
+        300
+      ],
+      "chapter_count": 100,
+      "candidate_purpose": "追查被废弃的旧法与灵气复苏传闻",
+      "candidate_conflict": "恶名值可转换为寿命，善意值可转换为修为；主角可按局势选择积累方向。",
+      "end_hook": "残卷指向主角身世缺口",
+      "status": "candidate",
+      "canon_status": "not_canon",
+      "adaptation_market_screening_candidate": {
+        "status": "pending_human_score",
+        "targets": [
+          "动画",
+          "竖屏短剧",
+          "漫剧"
+        ],
+        "axes": [
+          "目标格式适配",
+          "开篇钩子",
+          "镜头可视化",
+          "角色记忆与选角",
+          "情绪节奏",
+          "单元可拆分",
+          "主线延展",
+          "制作成本"
+        ],
+        "unit_arc_requirement": "本卷可拆为强冲突单元，同时推进全书主线。",
+        "canon_status": "not_canon"
+      }
+    },
+    {
+      "volume": 4,
+      "title": "第4卷·善恶倒账",
+      "chapter_range": [
+        301,
+        400
+      ],
+      "chapter_count": 100,
+      "candidate_purpose": "系统账目开始失真，主角被迫选择承担者",
+      "candidate_conflict": "恶名值可转换为寿命，善意值可转换为修为；主角可按局势选择积累方向。",
+      "end_hook": "最信任的人被写进暗线名单",
+      "status": "candidate",
+      "canon_status": "not_canon",
+      "adaptation_market_screening_candidate": {
+        "status": "pending_human_score",
+        "targets": [
+          "动画",
+          "竖屏短剧",
+          "漫剧"
+        ],
+        "axes": [
+          "目标格式适配",
+          "开篇钩子",
+          "镜头可视化",
+          "角色记忆与选角",
+          "情绪节奏",
+          "单元可拆分",
+          "主线延展",
+          "制作成本"
+        ],
+        "unit_arc_requirement": "本卷可拆为强冲突单元，同时推进全书主线。",
+        "canon_status": "not_canon"
+      }
+    },
+    {
+      "volume": 5,
+      "title": "第5卷·诸方收网",
+      "chapter_range": [
+        401,
+        500
+      ],
+      "chapter_count": 100,
+      "candidate_purpose": "管理者、边缘者与掠夺者同时收网",
+      "candidate_conflict": "恶名值可转换为寿命，善意值可转换为修为；主角可按局势选择积累方向。",
+      "end_hook": "主角主动制造身份死亡",
+      "status": "candidate",
+      "canon_status": "not_canon",
+      "adaptation_market_screening_candidate": {
+        "status": "pending_human_score",
+        "targets": [
+          "动画",
+          "竖屏短剧",
+          "漫剧"
+        ],
+        "axes": [
+          "目标格式适配",
+          "开篇钩子",
+          "镜头可视化",
+          "角色记忆与选角",
+          "情绪节奏",
+          "单元可拆分",
+          "主线延展",
+          "制作成本"
+        ],
+        "unit_arc_requirement": "本卷可拆为强冲突单元，同时推进全书主线。",
+        "canon_status": "not_canon"
+      }
+    },
+    {
+      "volume": 6,
+      "title": "第6卷·灵潮前夜",
+      "chapter_range": [
+        501,
+        600
+      ],
+      "chapter_count": 100,
+      "candidate_purpose": "灵气复苏前兆引爆资源争夺",
+      "candidate_conflict": "恶名值可转换为寿命，善意值可转换为修为；主角可按局势选择积累方向。",
+      "end_hook": "世界规则第一次公开崩裂",
+      "status": "candidate",
+      "canon_status": "not_canon",
+      "adaptation_market_screening_candidate": {
+        "status": "pending_human_score",
+        "targets": [
+          "动画",
+          "竖屏短剧",
+          "漫剧"
+        ],
+        "axes": [
+          "目标格式适配",
+          "开篇钩子",
+          "镜头可视化",
+          "角色记忆与选角",
+          "情绪节奏",
+          "单元可拆分",
+          "主线延展",
+          "制作成本"
+        ],
+        "unit_arc_requirement": "本卷可拆为强冲突单元，同时推进全书主线。",
+        "canon_status": "not_canon"
+      }
+    },
+    {
+      "volume": 7,
+      "title": "第7卷·天命伪证",
+      "chapter_range": [
+        601,
+        700
+      ],
+      "chapter_count": 100,
+      "candidate_purpose": "主角发现命运叙事被人为维护",
+      "candidate_conflict": "恶名值可转换为寿命，善意值可转换为修为；主角可按局势选择积累方向。",
+      "end_hook": "真相让既有同盟分裂",
+      "status": "candidate",
+      "canon_status": "not_canon",
+      "adaptation_market_screening_candidate": {
+        "status": "pending_human_score",
+        "targets": [
+          "动画",
+          "竖屏短剧",
+          "漫剧"
+        ],
+        "axes": [
+          "目标格式适配",
+          "开篇钩子",
+          "镜头可视化",
+          "角色记忆与选角",
+          "情绪节奏",
+          "单元可拆分",
+          "主线延展",
+          "制作成本"
+        ],
+        "unit_arc_requirement": "本卷可拆为强冲突单元，同时推进全书主线。",
+        "canon_status": "not_canon"
+      }
+    },
+    {
+      "volume": 8,
+      "title": "第8卷·万愿归一",
+      "chapter_range": [
+        701,
+        800
+      ],
+      "chapter_count": 100,
+      "candidate_purpose": "所有愿力/善恶账汇入同一源头",
+      "candidate_conflict": "恶名值可转换为寿命，善意值可转换为修为；主角可按局势选择积累方向。",
+      "end_hook": "力量来源反咬持有者",
+      "status": "candidate",
+      "canon_status": "not_canon",
+      "adaptation_market_screening_candidate": {
+        "status": "pending_human_score",
+        "targets": [
+          "动画",
+          "竖屏短剧",
+          "漫剧"
+        ],
+        "axes": [
+          "目标格式适配",
+          "开篇钩子",
+          "镜头可视化",
+          "角色记忆与选角",
+          "情绪节奏",
+          "单元可拆分",
+          "主线延展",
+          "制作成本"
+        ],
+        "unit_arc_requirement": "本卷可拆为强冲突单元，同时推进全书主线。",
+        "canon_status": "not_canon"
+      }
+    },
+    {
+      "volume": 9,
+      "title": "第9卷·仙帝门槛",
+      "chapter_range": [
+        801,
+        900
+      ],
+      "chapter_count": 100,
+      "candidate_purpose": "主角逼近终局资格，却需决定保留何种人性",
+      "candidate_conflict": "恶名值可转换为寿命，善意值可转换为修为；主角可按局势选择积累方向。",
+      "end_hook": "最终敌手给出共治条件",
+      "status": "candidate",
+      "canon_status": "not_canon",
+      "adaptation_market_screening_candidate": {
+        "status": "pending_human_score",
+        "targets": [
+          "动画",
+          "竖屏短剧",
+          "漫剧"
+        ],
+        "axes": [
+          "目标格式适配",
+          "开篇钩子",
+          "镜头可视化",
+          "角色记忆与选角",
+          "情绪节奏",
+          "单元可拆分",
+          "主线延展",
+          "制作成本"
+        ],
+        "unit_arc_requirement": "本卷可拆为强冲突单元，同时推进全书主线。",
+        "canon_status": "not_canon"
+      }
+    },
+    {
+      "volume": 10,
+      "title": "第10卷·红尘凡愿",
+      "chapter_range": [
+        901,
+        1000
+      ],
+      "chapter_count": 100,
+      "candidate_purpose": "以凡人选择重写力量结算方式",
+      "candidate_conflict": "恶名值可转换为寿命，善意值可转换为修为；主角可按局势选择积累方向。",
+      "end_hook": "结局留下可验证但不封死的余波",
+      "status": "candidate",
+      "canon_status": "not_canon",
+      "adaptation_market_screening_candidate": {
+        "status": "pending_human_score",
+        "targets": [
+          "动画",
+          "竖屏短剧",
+          "漫剧"
+        ],
+        "axes": [
+          "目标格式适配",
+          "开篇钩子",
+          "镜头可视化",
+          "角色记忆与选角",
+          "情绪节奏",
+          "单元可拆分",
+          "主线延展",
+          "制作成本"
+        ],
+        "unit_arc_requirement": "本卷可拆为强冲突单元，同时推进全书主线。",
+        "canon_status": "not_canon"
+      }
+    }
+  ],
+  "human_selection": {
+    "volume": 1,
+    "reviewer_id": "hao",
+    "selected_at": "2026-08-30T02:25:04Z",
+    "source": "human_blueprint_selection"
+  },
+  "writing_access": {
+    "status": "human_selected",
+    "volume": 1,
+    "reason": "selected volume may enter the human writing workflow after rough outline review"
+  },
+  "selection_history": [],
+  "advance": {
+    "generated_at": "2026-08-30T02:25:48Z",
+    "selected_volume": 1,
+    "rough_outline_chapters": 1000,
+    "foreshadow_count": 20,
+    "status": "candidate",
+    "canon_status": "not_canon"
+  },
+  "system_revision": "pure_gain_v2: 恶名→寿命；善意→修为；无数值损耗；双身份互斥出场、同事件因果纠葛",
+  "identity_switching_rule": "梁飞凡的明面恶质子身份与暗面蒙面大侠身份不可同时现身；前者只积累恶名值并兑换寿命，后者只积累善意值并兑换修为。同一时空或事件可留下两张身份的因果纠葛，系统只提供正向结算。"
+}

@@ -17,6 +17,13 @@
       "layout": "project-v2",
       "status": "unconfigured",
       "note": "无显式 project_id 时的安全空上下文；正式写作必须选择具体作品。"
+    },
+    "nd260830": {
+      "project_id": "nd260830",
+      "display_name": "红尘凡愿助力我苟到仙帝？！",
+      "root": "projects/nd260830",
+      "layout": "project-v2",
+      "status": "active"
     }
   }
 }

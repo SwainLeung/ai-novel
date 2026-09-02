@@ -1,0 +1,75 @@
+{
+  "schema_version": "new-novel-world-setup-candidate-v1",
+  "project_id": "nd260830",
+  "created_at": "2026-08-29T19:50:10Z",
+  "status": "candidate",
+  "canon_status": "not_canon",
+  "world_building": {
+    "status": "candidate",
+    "canon_status": "not_canon",
+    "era_context": "末法时代，灵气枯竭三万年。",
+    "world_rules": "灵气将在三千年后复苏，但几乎无人相信这个预言；修复和利用修仙秘籍被视为徒劳无功。",
+    "factions": [
+      "掌控凡间资源的管理者",
+      "追求突破的边缘者",
+      "维持秩序的执行者"
+    ],
+    "power_system": {
+      "source": "力量来自可追溯的契约与交换，每次调用都会新增一笔必须偿还的债。",
+      "levels": "善恶事件 - 目标数值 - 达到目标 - 数值转换 - 寿命或修为增长",
+      "cost": "每次事件获得的恶名值与善意值都会分别转化为寿命或修为增益。",
+      "limitations": "可根据局势选择积累恶名值或善意值；两项均为正向增益。"
+    },
+    "selected_candidates": {
+      "source": "local-explainable-world-power-recommendation-v1",
+      "choices": [
+        {
+          "category_id": "world_order",
+          "category_label": "世界秩序",
+          "option_id": "order-fracture",
+          "title": "崩坏中的旧秩序",
+          "detail": "旧制度仍在运转，但漏洞已经成为新的生存通道。",
+          "apply": {
+            "world_rules": "旧制度仍在运转，漏洞却被不同势力当作生存通道；修补与利用同样危险。"
+          }
+        },
+        {
+          "category_id": "power_source",
+          "category_label": "力量来源",
+          "option_id": "source-contract",
+          "title": "契约与交换",
+          "detail": "力量来自与人、物或组织达成的交换。",
+          "apply": {
+            "power_source": "力量来自可追溯的契约与交换，每次调用都会新增一笔必须偿还的债。"
+          }
+        },
+        {
+          "category_id": "power_cost",
+          "category_label": "代价与限制",
+          "option_id": "cost-exposure",
+          "title": "使用即暴露",
+          "detail": "力量越强，越容易被对手或体系定位。",
+          "apply": {
+            "power_cost": "每次高强度使用都会留下可追踪的痕迹。",
+            "power_limit": "必须在隐蔽、效率与力量强度之间取舍。"
+          }
+        },
+        {
+          "category_id": "power_progression",
+          "category_label": "等级与势力张力",
+          "option_id": "progression-four",
+          "title": "四阶进阶",
+          "detail": "感知 → 运用 → 掌控 → 改写，每阶开放一个新问题。",
+          "apply": {
+            "power_levels": "感知 → 运用 → 掌控 → 改写",
+            "factions": "掌控资源的管理者, 追求突破的边缘者, 维持秩序的执行者"
+          }
+        }
+      ],
+      "selected_at": "2026-08-29T19:50:10Z"
+    }
+  },
+  "review_boundary": "This creation brief is a reversible candidate. Human review is required before it can influence canon, planning manifests, prose, or publication.",
+  "system_revision": "pure_gain_v2: 恶名→寿命；善意→修为；无数值损耗；双身份互斥出场、同事件因果纠葛",
+  "identity_switching_rule": "梁飞凡的明面恶质子身份与暗面蒙面大侠身份不可同时现身；前者只积累恶名值并兑换寿命，后者只积累善意值并兑换修为。同一时空或事件可留下两张身份的因果纠葛，系统只提供正向结算。"
+}

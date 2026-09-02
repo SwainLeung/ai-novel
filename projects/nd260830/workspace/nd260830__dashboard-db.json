@@ -1,0 +1,19 @@
+{
+  "schema_version": "project-noveldb-mapping-v1",
+  "project_id": "nd260830",
+  "layout": "project-v2",
+  "backend": "NovelDB project-v2 file mapping",
+  "stores": {
+    "chapters": "D:\\AI novel\\projects\\nd260830\\content\\chapters",
+    "world": "D:\\AI novel\\projects\\nd260830\\world\\nd260830__world.json",
+    "characters": "D:\\AI novel\\projects\\nd260830\\world\\nd260830__characters.json",
+    "planning": "D:\\AI novel\\projects\\nd260830\\planning",
+    "workflow": "D:\\AI novel\\projects\\nd260830\\workspace\\nd260830__workflow.json",
+    "memory": "D:\\AI novel\\projects\\nd260830\\workspace\\nd260830__memory-bank.json",
+    "stats": "D:\\AI novel\\projects\\nd260830\\output\\stats\\nd260830",
+    "exports": "D:\\AI novel\\projects\\nd260830\\output\\exports\\nd260830",
+    "published": "D:\\AI novel\\projects\\nd260830\\workspace\\nd260830__published.json"
+  },
+  "isolation": "All dashboard reads and writes resolve through this project context only.",
+  "updated_at": "2026-09-01T16:03:42Z"
+}

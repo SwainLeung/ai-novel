@@ -1,0 +1,169 @@
+{
+  "schema_version": "foreshadowing-ledger-candidates-v1",
+  "project_id": "nd260830",
+  "generated_at": "2026-08-30T02:25:48Z",
+  "status": "candidate",
+  "canon_status": "not_canon",
+  "items": [
+    {
+      "id": "fs-01",
+      "plant_chapter": 1,
+      "payoff_chapter": 100,
+      "candidate": "伏笔 1: 将第1个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-02",
+      "plant_chapter": 51,
+      "payoff_chapter": 150,
+      "candidate": "伏笔 2: 将第2个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-03",
+      "plant_chapter": 101,
+      "payoff_chapter": 200,
+      "candidate": "伏笔 3: 将第3个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-04",
+      "plant_chapter": 151,
+      "payoff_chapter": 250,
+      "candidate": "伏笔 4: 将第4个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-05",
+      "plant_chapter": 201,
+      "payoff_chapter": 300,
+      "candidate": "伏笔 5: 将第5个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-06",
+      "plant_chapter": 251,
+      "payoff_chapter": 350,
+      "candidate": "伏笔 6: 将第6个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-07",
+      "plant_chapter": 301,
+      "payoff_chapter": 400,
+      "candidate": "伏笔 7: 将第7个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-08",
+      "plant_chapter": 351,
+      "payoff_chapter": 450,
+      "candidate": "伏笔 8: 将第8个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-09",
+      "plant_chapter": 401,
+      "payoff_chapter": 500,
+      "candidate": "伏笔 9: 将第9个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-10",
+      "plant_chapter": 451,
+      "payoff_chapter": 550,
+      "candidate": "伏笔 10: 将第10个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-11",
+      "plant_chapter": 501,
+      "payoff_chapter": 600,
+      "candidate": "伏笔 11: 将第11个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-12",
+      "plant_chapter": 551,
+      "payoff_chapter": 650,
+      "candidate": "伏笔 12: 将第12个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-13",
+      "plant_chapter": 601,
+      "payoff_chapter": 700,
+      "candidate": "伏笔 13: 将第13个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-14",
+      "plant_chapter": 651,
+      "payoff_chapter": 750,
+      "candidate": "伏笔 14: 将第14个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-15",
+      "plant_chapter": 701,
+      "payoff_chapter": 800,
+      "candidate": "伏笔 15: 将第15个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-16",
+      "plant_chapter": 751,
+      "payoff_chapter": 850,
+      "candidate": "伏笔 16: 将第16个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-17",
+      "plant_chapter": 801,
+      "payoff_chapter": 900,
+      "candidate": "伏笔 17: 将第17个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-18",
+      "plant_chapter": 851,
+      "payoff_chapter": 950,
+      "candidate": "伏笔 18: 将第18个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-19",
+      "plant_chapter": 901,
+      "payoff_chapter": 1000,
+      "candidate": "伏笔 19: 将第19个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    },
+    {
+      "id": "fs-20",
+      "plant_chapter": 951,
+      "payoff_chapter": 1000,
+      "candidate": "伏笔 20: 将第20个规则代价埋入人物选择，并在后续反转其含义",
+      "status": "candidate",
+      "canon_status": "not_canon"
+    }
+  ]
+}

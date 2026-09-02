@@ -1,0 +1,14 @@
+{
+  "schema_version": "golden-three-directive-candidate-v1",
+  "project_id": "nd260830",
+  "status": "candidate",
+  "canon_status": "not_canon",
+  "source": "human-directed-golden-three-setup",
+  "constraints": [
+    "梁飞凡是梁国质子，受困于魏国都城的监禁/软禁体系。",
+    "梁飞凡平日以恶人面孔示人，背地里还假扮另一名江湖大侠。",
+    "江湖传闻恶名质子与蒙面大侠对立，实则二者是同一个人。",
+    "善恶值系统在黄金三章中完成引出、试用和第一次两难结算。"
+  ],
+  "review_boundary": "Human-directed candidate setup only; it must not be promoted to canon or prose without per-chapter readiness confirmation."
+}

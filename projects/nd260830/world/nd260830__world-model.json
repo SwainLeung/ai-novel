@@ -1,0 +1,29 @@
+{
+  "schema_version": "v1.0.0",
+  "model_version": "v1.0.0",
+  "generated_at": "2026-09-01T11:45:50",
+  "sources": [],
+  "entities": [
+    {
+      "id": "world_aedc0ff3e3fb",
+      "kind": "world",
+      "name": "玄黄宇宙·多层界域",
+      "aliases": [],
+      "description": "",
+      "attributes": {
+        "world_rules": {}
+      },
+      "source": "build/dict/world.json",
+      "status": "confirmed",
+      "visibility": "active"
+    }
+  ],
+  "relations": [],
+  "systems": [],
+  "summary": {
+    "entities": 1,
+    "systems": 0,
+    "relations": 0,
+    "sources": 0
+  }
+}
