@@ -13,8 +13,14 @@ __pycache__/
 build/output/exports/
 build/workspace/context_manifests/
 build/workspace/hitl/
+build/workspace/legacy-content-registry.json
+build/workspace/human-writing-readiness.json
+build/workspace/agent-governance*.json
+build/workspace/agent-governance*.jsonl
+build/workspace/agent-governance-locks/
 .agent-manager/
 build/output/~$*
+build/dashboard/editor/node_modules/
 
 # Nested third-party repositories kept outside the top-level import
 NovelForge/

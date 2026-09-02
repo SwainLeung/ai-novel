@@ -4,6 +4,10 @@
 
 当前新作品标准是 `project-v2`：通用脚本位于仓库级 `build/scripts` 和 `build/dashboard`，每部小说的数据、记忆、正文、报告、复审文档和导出物位于 `projects/<project_id>/` 的独立上下文中。所有脚本通过 `project_context.resolve_context()` 解析路径，不得在业务代码中重新拼接另一部作品的路径。
 
+### project-v2 候选写作链完整性
+
+`nd260830` 第 1 卷的候选写作链固定为 **Readiness → 详细粗纲 → 候选草稿 → Dashboard 对照/人工候选编辑**。`/api/volume-one/workflow` 以章节号聚合三类资产；Dashboard 左侧显示 100 章候选草稿，右侧按同一章节展示写作前提、场景设计和草稿。`PUT /api/volume-one/drafts/{chapter}` 仅接受具名编辑人、修改说明与候选正文，写入 `drafts/candidates/` 及项目级 JSONL 审计记录；它拒绝非候选、跨项目、无说明或越界章节，并不能转为正文、canon 或发布版本。`build/scripts/audit_volume_one_candidate_workflow.py --project-id <project_id>` 会检查 1–100 章的缺失、章节/标题错配、Readiness 确认/锁定缺失，以及 `candidate / not_canon` 边界漂移；审计失败时应先修复链路，再进入人工写作。候选转正式工作稿尚未实现，作为 `NOVEL-P1-006` 受控桥接任务跟踪；project-v2 的 `/workbench` 在桥接完成前只显示安全说明页，不得回退到旧书编辑器。
+
 ### 新项目命名契约
 
 ```text
@@ -109,5 +113,37 @@ python build\scripts\memory_manager.py --compact
 | check_consistency.py | 一致性检查 | `--all / ch001.nwd` |
 | update_from_chapter.py | 写入同步 | `--all / ch001.nwd` |
 | export_pipeline.py | 多格式导出 | `txt/docx/html/epub/all` |
+
+## Human-led operating rule
+
+AI-generated drafts, comparisons, and optimization output are candidates and advisory evidence. They do not overwrite a human working version or approve publication by themselves. A chapter may enter `final` or `published` only after the quality gates pass and a named human approval is recorded against the exact approved content hash. Use:
+
+```powershell
+python build/scripts/workflow_pipeline.py --approve <chapter> <reviewer-id> "approval note"
+python build/scripts/workflow_pipeline.py --step6 <chapter>
+```
+
+## Human writing readiness before AI assistance
+
+Before any AI draft, comparison, optimization, or AI-backed quality preflight, AI must generate a complete readiness proposal for the chapter. The mandatory fields are 5W1H — `who`, `what`, `when`, `where`, `why`, `how` — plus `pov_voice`, `emotional_shift`, `canon_constraints`, `decision_stakes`, `output_boundary`, and `human_review_target`. A named human then confirms or rejects the exact proposal; AI may not proceed until the confirmation matches the proposal hash. AI may also attach non-blocking advice for style, reader hook, research boundaries, and risk flags.
+
+```powershell
+python build/scripts/workflow_pipeline.py --propose-readiness <chapter> <requester-id> "writing intent"
+python build/scripts/workflow_pipeline.py --confirm-readiness <chapter> <reviewer-id> "confirmation note"
+```
+
+The HITL API exposes `GET /api/hitl/chapters/{chapter}/readiness`, plus `POST /api/hitl/chapters/{chapter}/readiness/propose` and `POST /api/hitl/chapters/{chapter}/readiness/confirm` for this two-step flow.
+
+### Dashboard editor boundary
+
+The Dashboard uses a locally bundled Tiptap adapter (`build/dashboard/editor/src/tiptap_bridge.js`) as the prose-editing surface. The adapter is deliberately plain-text in this first vertical slice: it edits only the `.nwd` `[Body]` section and mirrors changes into the existing chapter save payload, preserving metadata, versions, readiness state, and the human approval contract as the authoritative workflow. Its `/readiness`, `/candidate`, and `/review` commands are navigation aids only; they never generate prose, overwrite a human draft, or bypass a gate.
+
+To rebuild the tracked browser bundle after changing the adapter:
+
+```powershell
+cd build/dashboard/editor
+npm install
+npm run build
+```
 | director/director.py | AI统筹规划 | `--step N / --dry-run` |
 | dashboard_server.py | Web仪表盘 | 双击 start_dashboard.bat |

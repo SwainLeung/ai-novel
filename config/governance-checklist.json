@@ -7,7 +7,7 @@
       "priority": "P0",
       "domain": "interactive_construction_engine",
       "title": "新建小说的互动式构建引擎",
-      "status": "in_progress",
+      "status": "completed",
       "owner": "ai-novel-maintainers",
       "depends_on": [],
       "exit_evidence": [
@@ -15,12 +15,177 @@
         "build/interactive_engine/",
         "build/scripts/test_interactive_engine.py"
       ],
-      "next_action": "Implement a minimal vertical slice that creates a novel workspace, accepts one interactive decision, persists the branch state, and verifies the result.",
+      "next_action": "Completed on 2026-08-29: the bounded vertical slice creates an isolated candidate workspace, records one human decision, persists the selected branch, and passes focused verification.",
       "blind_spots": [
         "scope_expansion",
         "canon_drift",
         "human_review_gap"
       ]
+    },
+    {
+      "id": "NOVEL-P1-002",
+      "priority": "P1",
+      "domain": "human_led_pipeline",
+      "title": "Make the writing pipeline human-led and AI-assisted",
+      "status": "completed",
+      "owner": "ai-novel-maintainers",
+      "depends_on": [],
+      "exit_evidence": [
+        "build/scripts/workflow_pipeline.py",
+        "build/scripts/human_writing_readiness.py",
+        "build/scripts/test_human_writing_readiness.py",
+        "build/dashboard/api/hitl.py",
+        "build/dashboard/dashboard_server.py",
+        "build/dashboard/editor/src/tiptap_bridge.js",
+        "build/dashboard/assets/tiptap-bridge.js",
+        "build/scripts/test_human_approval.py",
+        "build/scripts/test_dashboard_readiness_ui.py",
+        "docs/system/architecture.md"
+      ],
+      "next_action": "Generate an AI readiness proposal (5W1H plus human-led constraints), confirm it with a named human reviewer, then use --approve after human editing and before Step 6.",
+      "blind_spots": ["approval_bypass", "candidate_overwrite", "stale_approval", "missing_human_intent"]
+    },
+    {
+      "id": "NOVEL-P1-003",
+      "priority": "P1",
+      "domain": "ai_agent_governance",
+      "title": "统一 AI 任务治理账本、检查点和完整性审计",
+      "status": "in_progress",
+      "owner": "ai-novel-maintainers",
+      "depends_on": ["NOVEL-P1-002"],
+      "exit_evidence": [
+        "docs/system/agent-governance.md",
+        "build/scripts/agent_governance.py",
+        "build/scripts/governance_audit.py",
+        "build/scripts/test_agent_governance.py"
+      ],
+      "next_action": "Readiness build resumed on 2026-08-29 after verified stale-lock recovery. Chapters 201-2000 are running in the governed background builder; after it finishes, rerun the audit, resolve any failures, and obtain required named human confirmations.",
+      "blind_spots": ["stale_operation_lock", "external_model_format_failure", "persistent_state_write_race", "unreviewed_ai_output"]
+    },
+    {
+      "id": "NOVEL-P1-004",
+      "priority": "P1",
+      "domain": "project_v2_initial_blueprint",
+      "title": "新书 10 卷 × 100 章初设、粗纲与伏笔候选 Dashboard",
+      "status": "completed",
+      "owner": "ai-novel-maintainers",
+      "depends_on": ["NOVEL-P0-001"],
+      "exit_evidence": [
+        "build/scripts/initial_book_blueprint.py",
+        "build/dashboard/blueprint.html",
+        "build/dashboard/writing-locked.html",
+        "build/scripts/test_initial_book_blueprint.py",
+        "build/scripts/test_dashboard_blueprint_entry.py",
+        "projects/nd260830/planning/nd260830__initial-blueprint-candidates.json",
+        "projects/nd260830/planning/nd260830__rough-outline-candidates.json",
+        "projects/nd260830/memory/longterm/nd260830__foreshadowing-ledger.json"
+      ],
+      "next_action": "Completed on 2026-08-30: named reviewer hao selected volume 1, explicitly generated the 1,000-chapter rough-outline candidate and 20 foreshadowing candidates, and opened the isolated writing entry. All outputs remain candidate/not_canon pending further human review.",
+      "blind_spots": ["automatic_canon_promotion", "writing_without_human_volume_selection", "cross_project_plan_leakage"]
+    },
+    {
+      "id": "NOVEL-P1-005",
+      "priority": "P1",
+      "domain": "nd260830_volume1_readiness",
+      "title": "nd260830 第 1 卷 100 章 Readiness 候选与逐章人工确认",
+      "status": "completed",
+      "owner": "ai-novel-maintainers",
+      "depends_on": ["NOVEL-P1-004"],
+      "exit_evidence": [
+        "build/scripts/candidate_volume_readiness.py",
+        "build/scripts/test_candidate_volume_readiness.py",
+        "build/scripts/golden_three_candidates.py",
+        "build/scripts/test_golden_three_candidates.py",
+        "build/scripts/generate_volume_one_candidate_drafts.py",
+        "build/scripts/audit_volume_one_candidate_workflow.py",
+        "build/scripts/test_volume_one_candidate_workflow.py",
+        "build/dashboard/project-v2-writing.html",
+        "build/dashboard/server.py",
+        "projects/nd260830/workspace/nd260830__human-writing-readiness.json",
+        "projects/nd260830/workspace/nd260830__volume-readiness-candidates.json",
+        "projects/nd260830/planning/nd260830__golden-three-candidates.json",
+        "projects/nd260830/planning/nd260830__golden-three-detailed-outline-candidates.json",
+        "projects/nd260830/planning/nd260830__volume-1-detailed-outline-candidates.json",
+        "projects/nd260830/drafts/candidates/chapter-0001__golden-three-candidate.md",
+        "projects/nd260830/drafts/candidates/chapter-0002__golden-three-candidate.md",
+        "projects/nd260830/drafts/candidates/chapter-0003__golden-three-candidate.md"
+      ],
+      "next_action": "Completed on 2026-09-01: named reviewer hao confirmed chapters 1-100, locking all writing-detection records. The 100 Readiness → detailed-outline → candidate-draft links pass the integrity audit and are presented in the project-v2 runtime-managed Dashboard (currently port 8772), where named humans may edit candidate drafts only. The 2026-09-01 pure-gain migration sets public evil identity 恶名→寿命 and masked heroic identity 善意→修为; identities are mutually exclusive in appearance but causally entangled by shared events. No item is canon or published.",
+      "blind_spots": ["automatic_human_confirmation", "candidate_as_canon", "writing_before_readiness_lock", "cross_project_readiness_leakage"]
+    },
+    {
+      "id": "NOVEL-P1-006",
+      "priority": "P1",
+      "domain": "nd260830_candidate_to_workbench_bridge",
+      "title": "nd260830 候选草稿到正式工作稿的受控桥接",
+      "status": "in_progress",
+      "owner": "ai-novel-maintainers",
+      "depends_on": ["NOVEL-P1-005"],
+      "exit_evidence": [
+        "build/scripts/candidate_workbench_bridge.py",
+        "build/scripts/test_candidate_workbench_bridge.py",
+        "build/dashboard/project-v2-workbench.html",
+        "projects/nd260830/workspace/nd260830__candidate-workbench-lineage.jsonl"
+      ],
+      "next_action": "Create an explicit named-human transfer from a candidate draft to a project-isolated work draft, recording source and target hashes, diff/merge choice, rollback reference, and no canon/publication transition. The legacy workbench is blocked for project-v2 until this bridge exists.",
+      "blind_spots": ["candidate_overwrite", "cross_project_workbench_leakage", "automatic_canon_promotion", "untracked_human_merge"]
+    },
+    {
+      "id": "NOVEL-P1-007",
+      "priority": "P1",
+      "domain": "nd260830_volume2_candidate_batch",
+      "title": "nd260830 第2卷 101-200章候选批次",
+      "status": "completed",
+      "owner": "ai-novel-maintainers",
+      "depends_on": ["NOVEL-P1-005"],
+      "exit_evidence": [
+        "build/scripts/generate_volume_two_candidate_assets.py",
+        "build/scripts/test_volume_two_candidate_assets.py",
+        "projects/nd260830/workspace/nd260830__volume-2-readiness-candidates.json",
+        "projects/nd260830/planning/nd260830__volume-2-detailed-outline-candidates.json",
+        "projects/nd260830/drafts/candidates/chapter-0101__volume-two-candidate.md",
+        "projects/nd260830/workspace/nd260830__volume-2-candidate-audit.json"
+      ],
+      "next_action": "Completed on 2026-09-01: named reviewer hao directed and confirmed chapters 101-200. Readiness, detailed outlines, and drafts are candidate/not_canon, use the same pure-gain and mutually-exclusive-identity rule as volume 1, and pass the volume-two and cross-volume audits; do not copy them into content/chapters before NOVEL-P1-006 is complete.",
+      "blind_spots": ["automatic_human_confirmation", "candidate_overwrite", "cross_project_draft_leakage", "candidate_as_canon"]
+    },
+    {
+      "id": "NOVEL-P1-008",
+      "priority": "P1",
+      "domain": "nd260830_author_feedback_candidate_lead",
+      "title": "nd260830 人工改写学习与候选领先补稿",
+      "status": "completed",
+      "owner": "ai-novel-maintainers",
+      "depends_on": ["NOVEL-P1-005", "NOVEL-P1-007"],
+      "exit_evidence": [
+        "build/scripts/author_feedback_candidate_pipeline.py",
+        "build/scripts/test_author_feedback_candidate_pipeline.py",
+        "build/dashboard/project-v2-writing.html",
+        "build/dashboard/server.py",
+        "projects/nd260830/workspace/nd260830__author-style-profile.json",
+        "projects/nd260830/workspace/nd260830__candidate-lead-status.json"
+      ],
+      "next_action": "Completed on 2026-09-02: named human candidate rewrites now add inspectable Readiness observations and update a project-only style profile. Explicit candidate-draft confirmations, not autosaves, count toward the 10-chapter trigger; the lead builder creates only missing candidate/not_canon Readiness, outlines, and drafts until the human-confirmed frontier has a 100-chapter lead. It never overwrites human text, locks Readiness, writes content/chapters, promotes canon, or publishes.",
+      "blind_spots": ["style_overfitting", "autosave_as_confirmation", "candidate_overwrite", "automatic_canon_promotion", "unreviewed_readiness_rewrite"]
+    },
+    {
+      "id": "NOVEL-P1-009",
+      "priority": "P1",
+      "domain": "nd260830_adaptation_first_candidate",
+      "title": "nd260830 动漫/短剧/漫剧改编优先候选合同",
+      "status": "completed",
+      "owner": "ai-novel-maintainers",
+      "depends_on": ["NOVEL-P1-004", "NOVEL-P1-005", "NOVEL-P1-008"],
+      "exit_evidence": [
+        "build/scripts/adaptation_first_candidate.py",
+        "build/scripts/test_adaptation_first_candidate.py",
+        "build/dashboard/project-v2-writing.html",
+        "build/dashboard/server.py",
+        "projects/nd260830/workspace/nd260830__adaptation-first-contract.json",
+        "projects/nd260830/planning/nd260830__initial-blueprint-candidates.json"
+      ],
+      "next_action": "Completed on 2026-09-02: candidate-only adaptation contract covers animation, vertical short drama, and comic drama. It requires conflict-first Golden Three, visual action/scene narration, castable character tags, 3/10 rhythm cadence, and human-maintained market scorecards for unit-arc and mainline extension. Existing 200 Readiness records are tagged without rewriting human-approved briefs or changing canon/publication state.",
+      "blind_spots": ["trend_chasing", "market_score_as_canon", "visual_style_overwriting_human_voice", "automatic_adaptation_publication"]
     }
   ]
 }
