@@ -98,6 +98,7 @@
         "build/scripts/test_candidate_volume_readiness.py",
         "build/scripts/golden_three_candidates.py",
         "build/scripts/test_golden_three_candidates.py",
+        "build/scripts/apply_staggered_golden_three_reveal.py",
         "build/scripts/generate_volume_one_candidate_drafts.py",
         "build/scripts/audit_volume_one_candidate_workflow.py",
         "build/scripts/test_volume_one_candidate_workflow.py",
