@@ -221,14 +221,26 @@ def update_volume_one_candidate_draft(
             order.append(key)
     frontmatter_text = "\n".join(f"{key}: {metadata[key]}" for key in order if key in metadata)
     updated_raw = f"---\n{frontmatter_text}\n---\n\n# 第{chapter}章 {metadata.get('title', existing['title'])}\n\n{body}\n"
-    _write_text(path, updated_raw)
-    # previous_body retains the human-facing text before this edit so the
-    # learning pipeline can extract revision-delta signals (what the human
-    # removed/added) without needing the old file content again.
+    # previous_text keeps the human-facing pre-edit body for delta learning and
+    # for the pre-edit version archive that runs before the file is overwritten.
     previous_text = previous_body.strip()
     if previous_text.startswith("# "):
         _, _, previous_text = previous_text.partition("\n")
         previous_text = previous_text.strip()
+    # Archive the pre-edit candidate body before overwriting so any later
+    # version compare or restore has a real target. The archive never leaves
+    # candidate/not_canon and a failure here aborts the save (fail-closed).
+    from candidate_version_archive import archive_candidate_draft
+    archive_candidate_draft(
+        context,
+        chapter,
+        previous_body=previous_text,
+        reviewer_id=reviewer_id,
+        note=note,
+        edit_count=edit_count,
+        kind="pre_edit",
+    )
+    _write_text(path, updated_raw)
     audit_record = {
         "project_id": context.project_id,
         "chapter": chapter,

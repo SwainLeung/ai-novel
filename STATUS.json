@@ -4,8 +4,8 @@
   "stage": "executing",
   "status": "warn",
   "owner": "ai-novel-maintainers",
-  "generated_at": "2026-09-07T10:14:48Z",
-  "last_verified_at": "2026-09-07T10:14:48Z",
+  "generated_at": "2026-09-07T10:38:35Z",
+  "last_verified_at": "2026-09-07T10:38:35Z",
   "freshness_ttl_hours": 24,
   "run_id": "repository-governance-audit-52eeac26cc2f46e2ac9b5964580475ad",
   "execution_scope": "project_root_execution",
@@ -75,10 +75,15 @@
     "generation entry points record per-chapter timing (volume-one, volume-two, author-feedback-lead)",
     "/api/output-metrics endpoint + /writing bottom AI-output statistics panel",
     "python build/scripts/test_candidate_output_metrics.py => candidate_output_metrics=PASS",
-    "nd260830 surface snapshot 2026-09-07: 200 drafts, 168,551 CN chars (volume-one 96 auto, volume-two 100 auto, human-edited 1-4 separate); engine dry-render benchmark recorded"
+    "nd260830 surface snapshot 2026-09-07: 200 drafts, 168,551 CN chars (volume-one 96 auto, volume-two 100 auto, human-edited 1-4 separate); engine dry-render benchmark recorded",
+    "candidate_version_archive.py: pre-edit archive on save, microsecond version naming, list/compare/restore, baseline archive",
+    "save path archives the pre-edit body before overwrite and fails closed on archive errors",
+    "/api/candidate-drafts/{chapter}/versions + compare + restore + overview endpoints and Dashboard version panel",
+    "python build/scripts/test_candidate_version_archive.py => candidate_version_archive=PASS (save->archive->compare->restore->baseline round trip)",
+    "nd260830 surface baseline archived 2026-09-07: 200 drafts, 200 baseline versions under drafts/candidate-versions/nd260830/"
   ],
   "dependencies": [],
-  "next_action": "NOVEL-P1-014 completed 2026-09-07 (Dashboard AI-output statistics). NOVEL-P1-013 completed 2026-09-07 (style-learning v2). NOVEL-P1-003, NOVEL-P1-006, NOVEL-P1-010 remain in_progress; NOVEL-P0-001, NOVEL-P1-004, NOVEL-P1-005, NOVEL-P1-007, NOVEL-P1-008, NOVEL-P1-009, NOVEL-P1-011, and NOVEL-P1-012 are completed. legacy-current is archived and excluded from active governance. nd260830 candidate creation now runs repetition/placeholder quality gates and its rebuilt 1-200 candidate assets are ready for human review. Repository governance remains needs_attention only for named reconfirmation of 200 candidate-policy hash drifts and manual register/archive decisions for alpha-novel and beta-novel. NOVEL-P1-006 remains active: implement the explicit candidate-to-workbench bridge before any nd260830 candidate is copied to content/chapters. All candidate assets remain candidate/not_canon.",
+  "next_action": "NOVEL-P1-015 completed 2026-09-07 (candidate version archive/compare/restore). NOVEL-P1-014 completed 2026-09-07 (Dashboard AI-output statistics). NOVEL-P1-013 completed 2026-09-07 (style-learning v2). NOVEL-P1-003, NOVEL-P1-006, NOVEL-P1-010 remain in_progress; NOVEL-P0-001, NOVEL-P1-004, NOVEL-P1-005, NOVEL-P1-007, NOVEL-P1-008, NOVEL-P1-009, NOVEL-P1-011, and NOVEL-P1-012 are completed. legacy-current is archived and excluded from active governance. nd260830 candidate creation now runs repetition/placeholder quality gates and its rebuilt 1-200 candidate assets are ready for human review. Repository governance remains needs_attention only for named reconfirmation of 200 candidate-policy hash drifts and manual register/archive decisions for alpha-novel and beta-novel. NOVEL-P1-006 remains active: implement the explicit candidate-to-workbench bridge before any nd260830 candidate is copied to content/chapters. All candidate assets remain candidate/not_canon.",
   "decision": null,
   "rollback_ref": null,
   "reconciliation": {
@@ -87,7 +92,7 @@
     "evidence_ref": "build/workspace/repository-governance-audit.json"
   },
   "metrics": {
-    "governance_checklist_items": 14
+    "governance_checklist_items": 15
   },
   "governance": {
     "status": "needs_attention",

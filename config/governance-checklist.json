@@ -382,6 +382,32 @@
     "human_edited_words_mixed_into_ai_stats",
     "automatic_canon_promotion"
    ]
+  },
+  {
+   "id": "NOVEL-P1-015",
+   "priority": "P1",
+   "domain": "nd260830_candidate_version_archive",
+   "title": "`nd260830` 候选草稿版本归档、对比与回滚",
+   "status": "completed",
+   "owner": "ai-novel-maintainers",
+   "depends_on": [
+    "NOVEL-P1-013",
+    "NOVEL-P1-014"
+   ],
+   "exit_evidence": [
+    "build/scripts/candidate_version_archive.py",
+    "build/scripts/test_candidate_version_archive.py",
+    "build/scripts/generate_volume_one_candidate_drafts.py",
+    "build/dashboard/server.py",
+    "build/dashboard/project-v2-writing.html",
+    "projects/nd260830/drafts/candidate-versions/nd260830/"
+   ],
+   "next_action": "Completed 2026-09-07: every attributed save archives the pre-edit body (kind=pre_edit, microsecond naming, fail-closed); Dashboard lists versions per chapter, compares any version with the current draft (paragraph-level add/remove stats and excerpts), and restores through the shared save/sync chain; the 2026-09-07 surface baseline archives all 200 drafts (kind=baseline). Round-trip test passes with the other regressions; assets remain candidate/not_canon.",
+   "blind_spots": [
+    "automatic_canon_promotion",
+    "archive_overwrite_without_human_action",
+    "restore_bypassing_save_sync"
+   ]
   }
  ]
 }

@@ -41,6 +41,12 @@ from generate_volume_one_candidate_drafts import (
 from author_feedback_candidate_pipeline import author_feedback_status, confirm_human_candidate_draft
 from adaptation_first_candidate import dashboard as adaptation_first_dashboard
 from candidate_output_metrics import dashboard as output_metrics_dashboard
+from candidate_version_archive import (
+    compare_candidate_versions,
+    list_candidate_versions,
+    restore_candidate_draft,
+    dashboard as versions_dashboard,
+)
 
 _DASHBOARD_PROJECT_ID, _DASHBOARD_PROJECT_ROOT = _select_dashboard_context()
 CURRENT_CONTEXT = resolve_context(
@@ -167,6 +173,37 @@ def output_metrics():
 @app.get('/api/adaptation-first')
 def adaptation_first_status():
     return adaptation_first_dashboard(CURRENT_CONTEXT.project_id)
+
+@app.get('/api/candidate-drafts/{chapter}/versions')
+def candidate_versions(chapter: int):
+    try:
+        return list_candidate_versions(CURRENT_CONTEXT, chapter)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+@app.get('/api/candidate-drafts/{chapter}/versions/compare')
+def candidate_versions_compare(chapter: int, version: str):
+    try:
+        return compare_candidate_versions(CURRENT_CONTEXT, chapter, version, "current")
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+@app.get('/api/candidate-versions/overview')
+def candidate_versions_overview():
+    return versions_dashboard(CURRENT_CONTEXT)
+
+@app.post('/api/candidate-drafts/{chapter}/restore')
+def candidate_restore(chapter: int, payload: dict):
+    try:
+        return restore_candidate_draft(
+            CURRENT_CONTEXT.project_id,
+            chapter,
+            str(payload.get('version_id', '')),
+            str(payload.get('reviewer_id', '')),
+            str(payload.get('note', '')),
+        )
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(400, str(exc)) from exc
 
 @app.post('/api/candidate-drafts/{chapter}/confirm')
 def confirm_candidate_draft(chapter: int, payload: dict):

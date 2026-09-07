@@ -27,6 +27,7 @@
   <section id="error" hidden></section>
 </main>
 <section id="outputStats" class="notice"><b>AI 产出统计：</b>正在加载字数、耗时与输出速率…</section>
+<section class="panel" id="versionPanel"><div class="eyebrow">Candidate version archive</div><h2>候选版本历史与对比</h2><div id="versionList">正在加载版本概览…</div><div id="versionCompare" class="notice" hidden></div></section>
 <script>
 const $=id=>document.getElementById(id);let state={plan:null,workflow:null,selected:null,dirty:false,authorFeedback:null};
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -40,7 +41,39 @@ function qualityLabel(issues){return issues?.length?`需修复：${issues.map(it
 function filterDrafts(){renderDraftList()}
 function renderDraftList(){const query=$('draftSearch').value.trim().toLowerCase();$('draftList').innerHTML=(state.workflow?.chapters||[]).filter(item=>`${item.chapter} ${item.title}`.toLowerCase().includes(query)).map(item=>{const draft=item.draft||{},changed=draft.last_human_editor?`已由 ${draft.last_human_editor} 修改`:'原始候选',quality=qualityLabel(item.content_quality||[]);return `<button class="draft-item ${Number(item.chapter)===Number(state.selected)?'active':''}" onclick="selectChapter(${item.chapter})"><strong>第 ${item.chapter} 章 · ${esc(item.title)}</strong><span>${esc(changed)} · ${esc(quality)}</span></button>`}).join('')||'<p>未找到匹配草稿。</p>'}
 function renderComparison(){const packet=selectedPacket();if(!packet)return;const number=packet.chapter,readiness=packet.readiness||{},brief=readiness.brief||{},confirmation=readiness.human_confirmation||readiness.confirmation||{},detection=readiness.writing_detection||{},sync=readiness.candidate_draft_sync||{},upstream=readiness.upstream_dependencies||{},downstream=readiness.downstream_impacts||{},refresh=readiness.candidate_draft_refresh||{},outline=packet.outline||{},draft=packet.draft||{},quality=qualityLabel(packet.content_quality||[]);$('workbench').href=`/workbench?chapter=${number}`;$('chapterTitle').textContent=`第 ${number} 章 · ${packet.title}`;$('selectedState').textContent=`${detection.locked?'Readiness 已锁定':'Readiness 未锁定'} · ${sync.status||refresh.status||'未检测'} · ${quality}`;const readinessFields=[['来源',readiness.source],['审核人',confirmation.reviewer_id],['确认时间',confirmation.confirmed_at],['检测状态',detection.state],['上游交接',upstream.contract_id?`来自第${upstream.source_chapter}章：${(upstream.open_obligations||[]).join('；')}`:'无跨卷交接'],['下游影响',(downstream.chapters||[]).length?`修改后需复核：${downstream.chapters.join('、')}`:'无'],['下游复核',refresh.status?`${refresh.status}：${refresh.reason}`:'无待复核标记'],['草稿联动',sync.status||'尚未保存后检测'],['联动原因',(sync.reasons||[]).join('；')||'草稿与当前检测项对齐'],['谁',brief.who],['做什么',brief.what],['何时',brief.when],['何地',brief.where],['为什么',brief.why],['怎么做',brief.how],['视角与叙述',brief.pov_voice],['情绪变化',brief.emotional_shift],['选择代价',brief.decision_stakes],['人工审阅重点',brief.human_review_target],['风险提示',brief.risk_flags]],outlineFields=[['阶段',outline.phase],['章节目标',outline.goal],['人物变化',outline.character_turn],['系统规则',outline.system_rule],['章末钩子',outline.end_hook]],beats=(outline.scene_beats||[]).map(beat=>`<li>${esc(beat)}</li>`).join('')||'<li>—</li>';$('chapterComparison').innerHTML=`<article class="comparison-card"><div class="eyebrow">1 · Readiness</div><h3>写作前提</h3><div class="field-list">${readinessFields.map(([label,value])=>field(label,value)).join('')}</div></article><article class="comparison-card"><div class="eyebrow">2 · Detailed outline</div><h3>${esc(outline.title||packet.title)}</h3><div class="field-list">${outlineFields.map(([label,value])=>field(label,value)).join('')}<div class="field"><b>场景节拍</b><ol class="outline-list">${beats}</ol></div></div></article><article class="comparison-card"><div class="eyebrow">3 · Candidate draft status</div><h3>${esc(draft.title||packet.title)}</h3>${field('候选状态',`${draft.status||'missing'} / ${draft.canon_status||'not_canon'}`)}${field('重复/占位门禁',quality)}${field('最近人工修改',draft.last_human_editor?`${draft.last_human_editor} · ${draft.last_human_edit_at||''}`:'尚未记录人工修改')}${field('修改说明',draft.human_edit_note||'—')}</article>`;$('draftEditor').value=draft.body||'';state.dirty=false;$('saveStatus').className='save-status';$('saveStatus').textContent='每 3 分钟自动保存未保存修改；保存后同步 Readiness 检测。'}
-function selectChapter(chapter){state.selected=Number(chapter);renderDraftList();renderComparison()}
+function selectChapter(chapter){state.selected=Number(chapter);renderDraftList();renderComparison();loadCandidateVersions()}
+function versionKindLabel(kind){return kind==='baseline'?'基线（首版快照）':kind==='pre_edit'?'编辑前归档':'归档'}
+async function loadCandidateVersions(){
+  const box=$('versionList');
+  try{
+    if(!state.selected){const overview=await api('/api/candidate-versions/overview');box.innerHTML=`共归档 ${overview.version_count||0} 个候选版本（覆盖 ${overview.chapter_count||0} 章）。选择左侧章节后可查看该章版本历史、与当前稿对比或回滚。`;return}
+    const versions=await api(`/api/candidate-drafts/${state.selected}/versions`);
+    state.versions=versions;
+    if(!versions.length){box.innerHTML=`第 ${state.selected} 章尚无归档版本。每次具名保存前会自动归档上一版；盘面基线提供初始快照。`;return}
+    box.innerHTML=versions.slice().reverse().map(v=>`<div class="field"><b>${esc(v.archived_at||'').slice(0,16)} · ${esc(versionKindLabel(v.archived_kind))} · 第${v.edit_index}次状态 · ${v.cn_chars} 字</b>${esc(v.archived_by||'')}：${esc(v.archived_note||'—')}<br/><button onclick="compareVersion('${esc(v.version_id)}')">与当前稿对比</button> <button onclick="restoreVersion('${esc(v.version_id)}')">回滚到此版本</button></div>`).join('');
+  }catch(error){box.textContent=`候选版本加载失败：${error.message}`}
+}
+async function compareVersion(versionId){
+  const box=$('versionCompare');box.hidden=false;
+  try{
+    const c=await api(`/api/candidate-drafts/${state.selected}/versions/compare?version=${encodeURIComponent(versionId)}`),s=c.stats||{};
+    if(s.same){box.innerHTML=`<b>对比：</b>所选版本与当前稿一致，无差异。`;return}
+    const removed=(c.removed_paragraphs||[]).map(t=>`<li style="color:#a33">− ${esc(t)}</li>`).join('')||'',
+          added=(c.added_paragraphs||[]).map(t=>`<li style="color:#183">+ ${esc(t)}</li>`).join('')||'';
+    box.innerHTML=`<b>版本 ${esc(versionId)} → 当前：</b>删除 ${s.paragraphs_removed} 段 / ${s.removed_cn_chars} 字；新增 ${s.paragraphs_added} 段 / ${s.added_cn_chars} 字；净变化 ${s.net_chars>0?'+':''}${s.net_chars} 字。<details><summary>查看增删段落摘要</summary><ul>${removed}${added}</ul></details>`;
+  }catch(error){box.innerHTML=`对比失败：${error.message}`}
+}
+async function restoreVersion(versionId){
+  const reviewer_id=$('reviewerId').value.trim(),note=$('editNote').value.trim();
+  if(!reviewer_id){$('saveStatus').className='save-status error';$('saveStatus').textContent='回滚需要具名编辑人（页面顶部编辑人一栏）。';return}
+  if(!note){$('saveStatus').className='save-status error';$('saveStatus').textContent='回滚需要填写恢复说明。';return}
+  if(!window.confirm(`确认把第 ${state.selected} 章回滚到版本 ${versionId}？当前未保存改动会丢失。`))return;
+  try{
+    const result=await api(`/api/candidate-drafts/${state.selected}/restore`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version_id:versionId,reviewer_id,note})});
+    $('saveStatus').className='save-status';$('saveStatus').textContent=`已回滚到 ${versionId}（编辑计数 ${result?.draft?.human_edit_count}）。正在刷新…`;
+    setTimeout(()=>window.location.reload(),1200);
+  }catch(error){$('saveStatus').className='save-status error';$('saveStatus').textContent=`回滚失败：${error.message}`}
+}
 function markDirty(){state.dirty=true;$('saveStatus').className='save-status';$('saveStatus').textContent='检测到未保存修改；将在 3 分钟内自动保存。'}
 function reloadSelectedDraft(){const packet=selectedPacket();$('draftEditor').value=packet?.draft?.body||'';state.dirty=false;$('saveStatus').className='save-status';$('saveStatus').textContent='已恢复到最近一次已保存的候选草稿。'}
 async function saveCandidateDraft(auto){const packet=selectedPacket(),button=$('saveDraft');if(!packet||(!state.dirty&&auto))return;const reviewer_id=$('reviewerId').value.trim(),note=$('editNote').value.trim()||(auto?'自动保存：候选草稿编辑中':'');const body=$('draftEditor').value;if(!reviewer_id){$('saveStatus').className='save-status error';$('saveStatus').textContent='自动保存未执行：请填写具名编辑人。';return}button.disabled=true;$('saveStatus').className='save-status';$('saveStatus').textContent=auto?'正在自动保存并同步 Readiness…':'正在保存并同步 Readiness…';try{const result=await api(`/api/volume-one/drafts/${packet.chapter}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({reviewer_id,note,body})});packet.draft=result.draft;packet.readiness.candidate_draft_sync=result.readiness_sync;state.dirty=false;renderDraftList();renderComparison();$('saveStatus').textContent=`${auto?'自动保存':'已保存'}第 ${packet.chapter} 章；Readiness 联动：${result.readiness_sync.status}。`}catch(error){$('saveStatus').className='save-status error';$('saveStatus').textContent=`未保存：${error.message}`}finally{button.disabled=false}}
@@ -71,6 +104,7 @@ function renderOutputStats(payload){
 async function loadOutputStats(){try{renderOutputStats(await api('/api/output-metrics'))}catch(error){$('outputStats').textContent=`AI 产出统计加载失败：${error.message}`}}
 setInterval(()=>saveCandidateDraft(true),180000);
 loadOutputStats();
+loadCandidateVersions();
 </script>
 </body>
 </html>

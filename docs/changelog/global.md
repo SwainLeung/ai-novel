@@ -2,6 +2,13 @@
 
 > 历史记录（下）属于旧项目《苟在异界长生久视》：2026-08-07 已全部清退素材与中间状态（commit 665ad18），仅保留历史文本备查。
 
+## 2026-09-07 — `nd260830` 候选草稿版本归档、对比与回滚
+
+- 每次具名人工保存前，系统先把编辑前正文自动归档到 `drafts/candidate-versions/nd260830/`（kind=pre_edit，微秒级时间戳命名、带编辑序号/编辑人/说明/正文哈希），归档失败即中止保存（fail-closed），避免不可逆覆盖。
+- Dashboard `/writing` 底部新增"候选版本历史与对比"面板：按章列出归档版本（时间、编辑人、说明、字数、基线/编辑前类型），可"与当前稿对比"（段落级增删统计与增删摘录）或"回滚到此版本"；回滚复用页面编辑人与说明，走既有保存同步链（md 写回 + 编辑审计 + Readiness 观察/历史 + 风格档案 + 下游刷新），全程 `candidate / not_canon`。
+- 对 2026-09-07 现有 200 章候选盘面执行一次性基线归档（kind=baseline），此后任意人工改动都有"初始稿 → 当前稿"的完整可对比、可回滚版本链；基线不改变任何正文或 Readiness 状态。
+- 新增 `/api/candidate-drafts/{chapter}/versions`、`/versions/compare`、`/restore`、`/api/candidate-versions/overview`；`test_candidate_version_archive.py` 覆盖 保存→归档→两次改写→对比→回滚→基线 的端到端往返；与其余回归全部通过。
+
 ## 2026-09-07 — `nd260830` Dashboard AI 产出统计面板
 
 - Dashboard（`/writing` 页面底部）新增 **AI 产出统计** 面板：显示自动生成候选草稿的汉字总数、均值/中位数/P25–P75/标准差，按卷一自动稿、卷二自动稿与人工编辑稿分组；人工编辑稿单列，不污染 AI 统计口径。
