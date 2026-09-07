@@ -73,11 +73,11 @@
       },
       "candidate_draft_sync": {
         "status": "aligned",
-        "checked_at": "2026-09-01T16:33:37Z",
-        "draft_sha256": "3df18918ad974d7a3cf2f9c77c5cb0ad73a89a87ed9322eccf472176034d7b59",
-        "draft_characters": 1626,
+        "checked_at": "2026-09-03T00:51:11Z",
+        "draft_sha256": "9cdf24d288efbc3f534469ccb8df50b462d3da5fabe4a7aade154446508aafa4",
+        "draft_characters": 1833,
         "editor_id": "hao",
-        "edit_note": "系统的设定有误！",
+        "edit_note": "按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
         "checks": {
           "minimum_candidate_length": true,
           "protagonist_anchor": true,
@@ -88,25 +88,87 @@
         "boundary": "candidate/not_canon; Readiness brief remains human-approved and unchanged"
       },
       "adaptation_review_candidate": {
-        "status": "candidate_guidance",
-        "targets": [
+        "status": "candidate_review",
+        "chapter": 1,
+        "formats": [
           "动画",
           "竖屏短剧",
           "漫剧"
         ],
+        "visual_score": 100,
+        "signals": {
+          "action": 19,
+          "scene": 33,
+          "dialogue": 36,
+          "interior": 1
+        },
         "rhythm": {
           "micro_payoff": false,
           "major_turn": false
         },
-        "required_beats": [
-          "可见困境/冲突",
-          "可分镜动作与场景",
-          "角色标签或反差",
-          "章末可拍钩子"
-        ],
-        "market_selection_ref": "human-maintained scorecard",
-        "boundary": "Candidate review aid only; does not alter locked human-approved Readiness."
-      }
+        "warnings": [],
+        "guidance": "直入困境与冲突；镜头化动作和场景优先；情绪由动作呈现；角色标签与钩子必须可见。",
+        "candidate_only": true,
+        "canon_status": "not_canon"
+      },
+      "author_revision_observations": {
+        "observed_at": "2026-09-03T00:51:11Z",
+        "draft_sha256": "9cdf24d288efbc3f534469ccb8df50b462d3da5fabe4a7aade154446508aafa4",
+        "candidate_only": true,
+        "canon_status": "not_canon",
+        "facts_candidate": {
+          "anchors": [
+            "梁飞凡",
+            "魏都",
+            "质子府",
+            "福伯",
+            "廷尉",
+            "梁国",
+            "魏国"
+          ],
+          "opening_evidence": "魏都，质子府。",
+          "ending_evidence": "而他们，要同时恨上两个人。"
+        },
+        "narrative_candidate": {
+          "pov": "第三人称限知",
+          "paragraph_count": 52,
+          "sentence_count": 82,
+          "average_sentence_chars": 20.4,
+          "dialogue_density": 0.02,
+          "preferred_terminal": "。"
+        },
+        "boundary": "Auto-extracted candidate observations only; human-approved Readiness brief and canon state are unchanged."
+      },
+      "readiness_delta_candidate": {
+        "status": "candidate_extracted",
+        "updated_at": "2026-09-03T00:51:11Z",
+        "editor_id": "hao",
+        "note": "按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
+        "suggested_pov_voice": "第三人称限知",
+        "scene_evidence": {
+          "anchors": [
+            "梁飞凡",
+            "魏都",
+            "质子府",
+            "福伯",
+            "廷尉",
+            "梁国",
+            "魏国"
+          ],
+          "opening_evidence": "魏都，质子府。",
+          "ending_evidence": "而他们，要同时恨上两个人。"
+        },
+        "boundary": "Candidate extraction only. It supplements Readiness review and does not overwrite a locked human-approved brief."
+      },
+      "author_revision_history": [
+        {
+          "observed_at": "2026-09-03T00:51:11Z",
+          "draft_sha256": "9cdf24d288efbc3f534469ccb8df50b462d3da5fabe4a7aade154446508aafa4",
+          "editor_id": "hao",
+          "note": "按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
+          "revision_delta_candidate": {}
+        }
+      ]
     },
     "2": {
       "chapter": 2,
@@ -181,32 +243,104 @@
       "candidate_draft_refresh": {
         "status": "needs_human_readiness_review",
         "source_chapter": 1,
-        "source_draft_sha256": "3df18918ad974d7a3cf2f9c77c5cb0ad73a89a87ed9322eccf472176034d7b59",
-        "triggered_at": "2026-09-01T16:33:37Z",
+        "source_draft_sha256": "9cdf24d288efbc3f534469ccb8df50b462d3da5fabe4a7aade154446508aafa4",
+        "triggered_at": "2026-09-03T00:51:11Z",
         "triggered_by": "hao",
-        "reason": "上游候选草稿第1章已修改：系统的设定有误！",
+        "reason": "上游候选草稿第1章已修改：按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
         "boundary": "Marker only; does not rewrite this chapter's human-approved Readiness."
       },
       "adaptation_review_candidate": {
-        "status": "candidate_guidance",
-        "targets": [
+        "status": "candidate_review",
+        "chapter": 2,
+        "formats": [
           "动画",
           "竖屏短剧",
           "漫剧"
         ],
+        "visual_score": 100,
+        "signals": {
+          "action": 13,
+          "scene": 17,
+          "dialogue": 20,
+          "interior": 0
+        },
         "rhythm": {
           "micro_payoff": false,
           "major_turn": false
         },
-        "required_beats": [
-          "可见困境/冲突",
-          "可分镜动作与场景",
-          "角色标签或反差",
-          "章末可拍钩子"
-        ],
-        "market_selection_ref": "human-maintained scorecard",
-        "boundary": "Candidate review aid only; does not alter locked human-approved Readiness."
-      }
+        "warnings": [],
+        "guidance": "直入困境与冲突；镜头化动作和场景优先；情绪由动作呈现；角色标签与钩子必须可见。",
+        "candidate_only": true,
+        "canon_status": "not_canon"
+      },
+      "candidate_draft_sync": {
+        "status": "aligned",
+        "checked_at": "2026-09-03T00:51:11Z",
+        "draft_sha256": "e60c38461c023da305de2477c6fae88c16a9eeb6dbd1b18ba844de63dbf19fc1",
+        "draft_characters": 1192,
+        "editor_id": "hao",
+        "edit_note": "按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
+        "checks": {
+          "minimum_candidate_length": true,
+          "protagonist_anchor": true,
+          "candidate_boundary": true,
+          "readiness_locked": true
+        },
+        "reasons": [],
+        "boundary": "candidate/not_canon; Readiness brief remains human-approved and unchanged"
+      },
+      "author_revision_observations": {
+        "observed_at": "2026-09-03T00:51:11Z",
+        "draft_sha256": "e60c38461c023da305de2477c6fae88c16a9eeb6dbd1b18ba844de63dbf19fc1",
+        "candidate_only": true,
+        "canon_status": "not_canon",
+        "facts_candidate": {
+          "anchors": [
+            "梁飞凡",
+            "魏都",
+            "质子府",
+            "梁国"
+          ],
+          "opening_evidence": "天一亮，魏都最大的茶楼便贴出了一张新悬赏。",
+          "ending_evidence": "两枚断口，严丝合缝。"
+        },
+        "narrative_candidate": {
+          "pov": "第三人称限知",
+          "paragraph_count": 27,
+          "sentence_count": 54,
+          "average_sentence_chars": 20.5,
+          "dialogue_density": 0.017,
+          "preferred_terminal": "。"
+        },
+        "boundary": "Auto-extracted candidate observations only; human-approved Readiness brief and canon state are unchanged."
+      },
+      "readiness_delta_candidate": {
+        "status": "candidate_extracted",
+        "updated_at": "2026-09-03T00:51:11Z",
+        "editor_id": "hao",
+        "note": "按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
+        "suggested_pov_voice": "第三人称限知",
+        "scene_evidence": {
+          "anchors": [
+            "梁飞凡",
+            "魏都",
+            "质子府",
+            "梁国"
+          ],
+          "opening_evidence": "天一亮，魏都最大的茶楼便贴出了一张新悬赏。",
+          "ending_evidence": "两枚断口，严丝合缝。"
+        },
+        "boundary": "Candidate extraction only. It supplements Readiness review and does not overwrite a locked human-approved brief."
+      },
+      "author_revision_history": [
+        {
+          "observed_at": "2026-09-03T00:51:11Z",
+          "draft_sha256": "e60c38461c023da305de2477c6fae88c16a9eeb6dbd1b18ba844de63dbf19fc1",
+          "editor_id": "hao",
+          "note": "按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
+          "revision_delta_candidate": {}
+        }
+      ]
     },
     "3": {
       "chapter": 3,
@@ -280,33 +414,109 @@
       },
       "candidate_draft_refresh": {
         "status": "needs_human_readiness_review",
-        "source_chapter": 1,
-        "source_draft_sha256": "3df18918ad974d7a3cf2f9c77c5cb0ad73a89a87ed9322eccf472176034d7b59",
-        "triggered_at": "2026-09-01T16:33:37Z",
+        "source_chapter": 2,
+        "source_draft_sha256": "e60c38461c023da305de2477c6fae88c16a9eeb6dbd1b18ba844de63dbf19fc1",
+        "triggered_at": "2026-09-03T00:51:11Z",
         "triggered_by": "hao",
-        "reason": "上游候选草稿第1章已修改：系统的设定有误！",
+        "reason": "上游候选草稿第2章已修改：按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
         "boundary": "Marker only; does not rewrite this chapter's human-approved Readiness."
       },
       "adaptation_review_candidate": {
-        "status": "candidate_guidance",
-        "targets": [
+        "status": "candidate_review",
+        "chapter": 3,
+        "formats": [
           "动画",
           "竖屏短剧",
           "漫剧"
         ],
+        "visual_score": 100,
+        "signals": {
+          "action": 12,
+          "scene": 9,
+          "dialogue": 14,
+          "interior": 0
+        },
         "rhythm": {
           "micro_payoff": true,
           "major_turn": false
         },
-        "required_beats": [
-          "可见困境/冲突",
-          "可分镜动作与场景",
-          "角色标签或反差",
-          "章末可拍钩子"
-        ],
-        "market_selection_ref": "human-maintained scorecard",
-        "boundary": "Candidate review aid only; does not alter locked human-approved Readiness."
-      }
+        "warnings": [],
+        "guidance": "直入困境与冲突；镜头化动作和场景优先；情绪由动作呈现；角色标签与钩子必须可见。",
+        "candidate_only": true,
+        "canon_status": "not_canon"
+      },
+      "candidate_draft_sync": {
+        "status": "aligned",
+        "checked_at": "2026-09-03T00:51:11Z",
+        "draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+        "draft_characters": 1342,
+        "editor_id": "hao",
+        "edit_note": "按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
+        "checks": {
+          "minimum_candidate_length": true,
+          "protagonist_anchor": true,
+          "candidate_boundary": true,
+          "readiness_locked": true
+        },
+        "reasons": [],
+        "boundary": "candidate/not_canon; Readiness brief remains human-approved and unchanged"
+      },
+      "author_revision_observations": {
+        "observed_at": "2026-09-03T00:51:11Z",
+        "draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+        "candidate_only": true,
+        "canon_status": "not_canon",
+        "facts_candidate": {
+          "anchors": [
+            "梁飞凡",
+            "魏都",
+            "梁国",
+            "魏国",
+            "恶名值",
+            "善意值"
+          ],
+          "opening_evidence": "魏都校场的风很硬，刮在脸上像钝刀。",
+          "ending_evidence": "【警告：魏都之中，已有第二人怀疑两张脸属于同一人。】"
+        },
+        "narrative_candidate": {
+          "pov": "第三人称限知",
+          "paragraph_count": 30,
+          "sentence_count": 62,
+          "average_sentence_chars": 20.0,
+          "dialogue_density": 0.01,
+          "preferred_terminal": "。"
+        },
+        "boundary": "Auto-extracted candidate observations only; human-approved Readiness brief and canon state are unchanged."
+      },
+      "readiness_delta_candidate": {
+        "status": "candidate_extracted",
+        "updated_at": "2026-09-03T00:51:11Z",
+        "editor_id": "hao",
+        "note": "按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
+        "suggested_pov_voice": "第三人称限知",
+        "scene_evidence": {
+          "anchors": [
+            "梁飞凡",
+            "魏都",
+            "梁国",
+            "魏国",
+            "恶名值",
+            "善意值"
+          ],
+          "opening_evidence": "魏都校场的风很硬，刮在脸上像钝刀。",
+          "ending_evidence": "【警告：魏都之中，已有第二人怀疑两张脸属于同一人。】"
+        },
+        "boundary": "Candidate extraction only. It supplements Readiness review and does not overwrite a locked human-approved brief."
+      },
+      "author_revision_history": [
+        {
+          "observed_at": "2026-09-03T00:51:11Z",
+          "draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+          "editor_id": "hao",
+          "note": "按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
+          "revision_delta_candidate": {}
+        }
+      ]
     },
     "4": {
       "chapter": 4,
@@ -372,11 +582,11 @@
       },
       "candidate_draft_refresh": {
         "status": "needs_human_readiness_review",
-        "source_chapter": 1,
-        "source_draft_sha256": "3df18918ad974d7a3cf2f9c77c5cb0ad73a89a87ed9322eccf472176034d7b59",
-        "triggered_at": "2026-09-01T16:33:37Z",
+        "source_chapter": 3,
+        "source_draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+        "triggered_at": "2026-09-03T00:51:11Z",
         "triggered_by": "hao",
-        "reason": "上游候选草稿第1章已修改：系统的设定有误！",
+        "reason": "上游候选草稿第3章已修改：按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
         "boundary": "Marker only; does not rewrite this chapter's human-approved Readiness."
       },
       "candidate_draft_sync": {
@@ -414,7 +624,135 @@
         ],
         "market_selection_ref": "human-maintained scorecard",
         "boundary": "Candidate review aid only; does not alter locked human-approved Readiness."
-      }
+      },
+      "author_revision_observations": {
+        "observed_at": "2026-09-07T09:54:24Z",
+        "draft_sha256": "96b097a91a5871aac03e5775e6dbbc8a07ab94dded34d56c4a9036054c57403b",
+        "candidate_only": true,
+        "canon_status": "not_canon",
+        "facts_candidate": {
+          "anchors": [
+            "梁飞凡",
+            "魏都",
+            "质子府",
+            "蒙面大侠",
+            "福伯",
+            "廷尉",
+            "梁国"
+          ],
+          "opening_evidence": "魏都的天色压得很低。",
+          "ending_evidence": "然后，再去找那个知道真相的人。"
+        },
+        "narrative_candidate": {
+          "pov": "第三人称限知",
+          "pov_confidence": 1.0,
+          "paragraph_count": 21,
+          "sentence_count": 32,
+          "average_sentence_chars": 24.0,
+          "sentence_chars_percentiles": {
+            "p25": 17.0,
+            "p50": 22.5,
+            "p75": 32.2
+          },
+          "sentence_chars_std": 11.7,
+          "paragraph_chars_percentiles": {
+            "p25": 19.0,
+            "p50": 33.0,
+            "p75": 49.0
+          },
+          "dialogue_density": 0.007,
+          "dialogue_share": 0.095,
+          "mean_utterance_chars": 17.3,
+          "preferred_terminal": "。"
+        },
+        "composition_candidate": {
+          "paragraph_mix": {
+            "dialogue": 2,
+            "action": 0,
+            "description": 4,
+            "narration": 15
+          },
+          "opening_mode": "narration_open",
+          "closing_mode": "narration_close"
+        },
+        "texture_candidate": {
+          "externalization": {
+            "action": 6,
+            "environment": 8,
+            "physiological": 0,
+            "sensory": 0
+          },
+          "inner_voice_marks": 1,
+          "ai_template_word_hits": {
+            "真相": 1
+          }
+        },
+        "revision_delta_candidate": {
+          "status": "unchanged",
+          "removed_chars": 0,
+          "added_chars": 0,
+          "net_chars": 0,
+          "rewrite_ratio": 0.0,
+          "paragraphs_removed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_replaced": 0,
+          "removed_text_samples": []
+        },
+        "boundary": "Auto-extracted candidate observations only; human-approved Readiness brief and canon state are unchanged."
+      },
+      "readiness_delta_candidate": {
+        "status": "candidate_backfilled",
+        "updated_at": "2026-09-07T09:54:24Z",
+        "editor_id": "hao",
+        "note": "系统的设定有误！",
+        "suggested_pov_voice": "第三人称限知",
+        "scene_evidence": {
+          "anchors": [
+            "梁飞凡",
+            "魏都",
+            "质子府",
+            "蒙面大侠",
+            "福伯",
+            "廷尉",
+            "梁国"
+          ],
+          "opening_evidence": "魏都的天色压得很低。",
+          "ending_evidence": "然后，再去找那个知道真相的人。"
+        },
+        "opening_mode": "narration_open",
+        "closing_mode": "narration_close",
+        "revision_delta_candidate": {
+          "status": "unchanged",
+          "removed_chars": 0,
+          "added_chars": 0,
+          "net_chars": 0,
+          "rewrite_ratio": 0.0,
+          "paragraphs_removed": 0,
+          "paragraphs_added": 0,
+          "paragraphs_replaced": 0,
+          "removed_text_samples": []
+        },
+        "boundary": "Backfilled candidate observation only; the locked human-approved brief is unchanged."
+      },
+      "author_revision_history": [
+        {
+          "observed_at": "2026-09-07T09:54:24Z",
+          "draft_sha256": "96b097a91a5871aac03e5775e6dbbc8a07ab94dded34d56c4a9036054c57403b",
+          "editor_id": "hao",
+          "note": "backfill",
+          "revision_delta_candidate": {
+            "status": "unchanged",
+            "removed_chars": 0,
+            "added_chars": 0,
+            "net_chars": 0,
+            "rewrite_ratio": 0.0,
+            "paragraphs_removed": 0,
+            "paragraphs_added": 0,
+            "paragraphs_replaced": 0,
+            "removed_text_samples": []
+          }
+        }
+      ]
     },
     "5": {
       "chapter": 5,
@@ -480,11 +818,11 @@
       },
       "candidate_draft_refresh": {
         "status": "needs_human_readiness_review",
-        "source_chapter": 4,
-        "source_draft_sha256": "96b097a91a5871aac03e5775e6dbbc8a07ab94dded34d56c4a9036054c57403b",
-        "triggered_at": "2026-09-02T00:54:29Z",
+        "source_chapter": 3,
+        "source_draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+        "triggered_at": "2026-09-03T00:51:11Z",
         "triggered_by": "hao",
-        "reason": "上游候选草稿第4章已修改：系统的设定有误！",
+        "reason": "上游候选草稿第3章已修改：按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
         "boundary": "Marker only; does not rewrite this chapter's human-approved Readiness."
       },
       "adaptation_review_candidate": {
@@ -572,11 +910,11 @@
       },
       "candidate_draft_refresh": {
         "status": "needs_human_readiness_review",
-        "source_chapter": 4,
-        "source_draft_sha256": "96b097a91a5871aac03e5775e6dbbc8a07ab94dded34d56c4a9036054c57403b",
-        "triggered_at": "2026-09-02T00:54:29Z",
+        "source_chapter": 3,
+        "source_draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+        "triggered_at": "2026-09-03T00:51:11Z",
         "triggered_by": "hao",
-        "reason": "上游候选草稿第4章已修改：系统的设定有误！",
+        "reason": "上游候选草稿第3章已修改：按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
         "boundary": "Marker only; does not rewrite this chapter's human-approved Readiness."
       },
       "adaptation_review_candidate": {
@@ -664,11 +1002,11 @@
       },
       "candidate_draft_refresh": {
         "status": "needs_human_readiness_review",
-        "source_chapter": 4,
-        "source_draft_sha256": "96b097a91a5871aac03e5775e6dbbc8a07ab94dded34d56c4a9036054c57403b",
-        "triggered_at": "2026-09-02T00:54:29Z",
+        "source_chapter": 3,
+        "source_draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+        "triggered_at": "2026-09-03T00:51:11Z",
         "triggered_by": "hao",
-        "reason": "上游候选草稿第4章已修改：系统的设定有误！",
+        "reason": "上游候选草稿第3章已修改：按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
         "boundary": "Marker only; does not rewrite this chapter's human-approved Readiness."
       },
       "adaptation_review_candidate": {
@@ -756,11 +1094,11 @@
       },
       "candidate_draft_refresh": {
         "status": "needs_human_readiness_review",
-        "source_chapter": 4,
-        "source_draft_sha256": "96b097a91a5871aac03e5775e6dbbc8a07ab94dded34d56c4a9036054c57403b",
-        "triggered_at": "2026-09-02T00:54:29Z",
+        "source_chapter": 3,
+        "source_draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+        "triggered_at": "2026-09-03T00:51:11Z",
         "triggered_by": "hao",
-        "reason": "上游候选草稿第4章已修改：系统的设定有误！",
+        "reason": "上游候选草稿第3章已修改：按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
         "boundary": "Marker only; does not rewrite this chapter's human-approved Readiness."
       },
       "adaptation_review_candidate": {
@@ -848,11 +1186,11 @@
       },
       "candidate_draft_refresh": {
         "status": "needs_human_readiness_review",
-        "source_chapter": 4,
-        "source_draft_sha256": "96b097a91a5871aac03e5775e6dbbc8a07ab94dded34d56c4a9036054c57403b",
-        "triggered_at": "2026-09-02T00:54:29Z",
+        "source_chapter": 3,
+        "source_draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+        "triggered_at": "2026-09-03T00:51:11Z",
         "triggered_by": "hao",
-        "reason": "上游候选草稿第4章已修改：系统的设定有误！",
+        "reason": "上游候选草稿第3章已修改：按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
         "boundary": "Marker only; does not rewrite this chapter's human-approved Readiness."
       },
       "adaptation_review_candidate": {
@@ -940,11 +1278,11 @@
       },
       "candidate_draft_refresh": {
         "status": "needs_human_readiness_review",
-        "source_chapter": 4,
-        "source_draft_sha256": "96b097a91a5871aac03e5775e6dbbc8a07ab94dded34d56c4a9036054c57403b",
-        "triggered_at": "2026-09-02T00:54:29Z",
+        "source_chapter": 3,
+        "source_draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+        "triggered_at": "2026-09-03T00:51:11Z",
         "triggered_by": "hao",
-        "reason": "上游候选草稿第4章已修改：系统的设定有误！",
+        "reason": "上游候选草稿第3章已修改：按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
         "boundary": "Marker only; does not rewrite this chapter's human-approved Readiness."
       },
       "adaptation_review_candidate": {
@@ -1032,11 +1370,11 @@
       },
       "candidate_draft_refresh": {
         "status": "needs_human_readiness_review",
-        "source_chapter": 4,
-        "source_draft_sha256": "96b097a91a5871aac03e5775e6dbbc8a07ab94dded34d56c4a9036054c57403b",
-        "triggered_at": "2026-09-02T00:54:29Z",
+        "source_chapter": 3,
+        "source_draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+        "triggered_at": "2026-09-03T00:51:11Z",
         "triggered_by": "hao",
-        "reason": "上游候选草稿第4章已修改：系统的设定有误！",
+        "reason": "上游候选草稿第3章已修改：按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
         "boundary": "Marker only; does not rewrite this chapter's human-approved Readiness."
       },
       "adaptation_review_candidate": {
@@ -1124,11 +1462,11 @@
       },
       "candidate_draft_refresh": {
         "status": "needs_human_readiness_review",
-        "source_chapter": 4,
-        "source_draft_sha256": "96b097a91a5871aac03e5775e6dbbc8a07ab94dded34d56c4a9036054c57403b",
-        "triggered_at": "2026-09-02T00:54:29Z",
+        "source_chapter": 3,
+        "source_draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+        "triggered_at": "2026-09-03T00:51:11Z",
         "triggered_by": "hao",
-        "reason": "上游候选草稿第4章已修改：系统的设定有误！",
+        "reason": "上游候选草稿第3章已修改：按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
         "boundary": "Marker only; does not rewrite this chapter's human-approved Readiness."
       },
       "adaptation_review_candidate": {
@@ -1216,11 +1554,11 @@
       },
       "candidate_draft_refresh": {
         "status": "needs_human_readiness_review",
-        "source_chapter": 4,
-        "source_draft_sha256": "96b097a91a5871aac03e5775e6dbbc8a07ab94dded34d56c4a9036054c57403b",
-        "triggered_at": "2026-09-02T00:54:29Z",
+        "source_chapter": 3,
+        "source_draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+        "triggered_at": "2026-09-03T00:51:11Z",
         "triggered_by": "hao",
-        "reason": "上游候选草稿第4章已修改：系统的设定有误！",
+        "reason": "上游候选草稿第3章已修改：按用户指令分三章渐进揭露善恶值转化系统；保留第一章既有质子府、福伯、暗道与蒙面救人基础。",
         "boundary": "Marker only; does not rewrite this chapter's human-approved Readiness."
       },
       "adaptation_review_candidate": {

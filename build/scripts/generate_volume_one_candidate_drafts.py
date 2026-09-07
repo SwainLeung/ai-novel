@@ -220,6 +220,13 @@ def update_volume_one_candidate_draft(
     frontmatter_text = "\n".join(f"{key}: {metadata[key]}" for key in order if key in metadata)
     updated_raw = f"---\n{frontmatter_text}\n---\n\n# 第{chapter}章 {metadata.get('title', existing['title'])}\n\n{body}\n"
     _write_text(path, updated_raw)
+    # previous_body retains the human-facing text before this edit so the
+    # learning pipeline can extract revision-delta signals (what the human
+    # removed/added) without needing the old file content again.
+    previous_text = previous_body.strip()
+    if previous_text.startswith("# "):
+        _, _, previous_text = previous_text.partition("\n")
+        previous_text = previous_text.strip()
     audit_record = {
         "project_id": context.project_id,
         "chapter": chapter,
@@ -228,7 +235,9 @@ def update_volume_one_candidate_draft(
         "edited_at": now,
         "candidate_only": True,
         "canon_status": "not_canon",
-        "previous_body_sha256": _sha256(previous_body.strip()),
+        "previous_body_sha256": _sha256(previous_text),
+        "previous_body": previous_text,
+        "previous_body_characters": len(previous_text),
         "updated_body_sha256": _sha256(body),
         "updated_body_characters": len(body),
     }
@@ -237,7 +246,10 @@ def update_volume_one_candidate_draft(
     readiness_sync = _sync_candidate_draft_readiness(context, chapter, body, reviewer_id, note)
     try:
         from author_feedback_candidate_pipeline import record_author_revision
-        author_feedback = record_author_revision(context.project_id, chapter, body, reviewer_id, note)
+        author_feedback = record_author_revision(
+            context.project_id, chapter, body, reviewer_id, note,
+            previous_body=previous_text,
+        )
         readiness_sync["author_revision"] = author_feedback["observation"]
     except (OSError, ValueError, KeyError) as exc:
         author_feedback = {"status": "not_updated", "reason": str(exc)}

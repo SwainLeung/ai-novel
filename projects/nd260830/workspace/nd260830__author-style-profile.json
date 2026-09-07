@@ -1,0 +1,156 @@
+{
+  "schema_version": "author-style-profile-candidate-v2",
+  "project_id": "nd260830",
+  "status": "candidate_learning",
+  "canon_status": "not_canon",
+  "updated_at": "2026-09-07T09:56:58Z",
+  "sample_count": 4,
+  "sample_chapters": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "style": {
+    "pov": "第三人称限知",
+    "pov_confidence": 1.0,
+    "average_sentence_chars": 21.2,
+    "sentence_chars_std": 1.9,
+    "paragraph_p50_chars": 35.4,
+    "dialogue_density": 0.013,
+    "dialogue_share": 0.224,
+    "terminal": "。",
+    "preferred_anchors": [
+      "梁飞凡",
+      "魏都",
+      "梁国",
+      "质子府",
+      "福伯",
+      "廷尉",
+      "魏国",
+      "恶名值"
+    ],
+    "opening_modes": [
+      {
+        "mode": "environment_open",
+        "count": 4
+      }
+    ],
+    "closing_modes": [
+      {
+        "mode": "narration_close",
+        "count": 4
+      }
+    ],
+    "externalization": {
+      "action": 55,
+      "environment": 117,
+      "physiological": 5,
+      "sensory": 7
+    },
+    "inner_voice_marks_per_sample": 1.0,
+    "ai_template_hits_per_sample": 0.5,
+    "directive": "第三人称限知（可信度 100%）；句长中位约 21.2 字（样本波动 ±2）；段长中位约 35 字；对白密度约 1.3%，对白段约占 22%；常用开场模式：environment_open；常用收束模式：narration_close；优先锚点：梁飞凡、魏都、梁国、质子府、福伯。镜头化动作、具体场景和情绪外化优先（动作/环境/生理反应外化密度按 全卷 样本计），避免长段内心独白。"
+  },
+  "segmentations": {
+    "schema": "author-style-profile-segmentation-v1",
+    "per_volume": {
+      "1": {
+        "label": "第1卷",
+        "sample_count": 4,
+        "pov": "第三人称限知",
+        "pov_confidence": 1.0,
+        "average_sentence_chars": 21.2,
+        "sentence_chars_std": 1.9,
+        "paragraph_p50_chars": 35.4,
+        "dialogue_density": 0.013,
+        "dialogue_share": 0.224,
+        "preferred_anchors": [
+          "梁飞凡",
+          "魏都",
+          "梁国",
+          "质子府",
+          "福伯",
+          "廷尉"
+        ],
+        "opening_modes": [
+          {
+            "mode": "environment_open",
+            "count": 4
+          }
+        ],
+        "closing_modes": [
+          {
+            "mode": "narration_close",
+            "count": 4
+          }
+        ],
+        "externalization": {
+          "action": 55,
+          "environment": 117,
+          "physiological": 5,
+          "sensory": 7
+        },
+        "inner_voice_marks_per_sample": 1.0,
+        "ai_template_hits_per_sample": 0.5,
+        "directive": "第三人称限知（可信度 100%）；句长中位约 21.2 字（样本波动 ±2）；段长中位约 35 字；对白密度约 1.3%，对白段约占 22%；常用开场模式：environment_open；常用收束模式：narration_close；优先锚点：梁飞凡、魏都、梁国、质子府、福伯。镜头化动作、具体场景和情绪外化优先（动作/环境/生理反应外化密度按 第1卷 样本计），避免长段内心独白。"
+      }
+    }
+  },
+  "learning_signals": {
+    "edits_with_delta": 0,
+    "edits_total": 4,
+    "avg_rewrite_ratio": 0.0,
+    "avg_removed_chars": 0.0,
+    "avg_added_chars": 0.0,
+    "ai_marker_removal_rate": 0.0,
+    "edit_direction": "暂无足够含前稿的编辑样本；回填与后续具名保存会持续补充修订方向信号。"
+  },
+  "observations_summary": [
+    {
+      "observed_at": "2026-09-07T09:56:58Z",
+      "draft_sha256": "9cdf24d288efbc3f534469ccb8df50b462d3da5fabe4a7aade154446508aafa4",
+      "pov": "第三人称限知",
+      "average_sentence_chars": 20.4,
+      "sentence_p50": 20.0,
+      "dialogue_density": 0.02,
+      "opening_mode": "environment_open",
+      "closing_mode": "narration_close",
+      "rewrite_ratio": 0.0
+    },
+    {
+      "observed_at": "2026-09-07T09:56:58Z",
+      "draft_sha256": "e60c38461c023da305de2477c6fae88c16a9eeb6dbd1b18ba844de63dbf19fc1",
+      "pov": "第三人称限知",
+      "average_sentence_chars": 20.5,
+      "sentence_p50": 18.0,
+      "dialogue_density": 0.017,
+      "opening_mode": "environment_open",
+      "closing_mode": "narration_close",
+      "rewrite_ratio": 0.0
+    },
+    {
+      "observed_at": "2026-09-07T09:56:58Z",
+      "draft_sha256": "2d8cbe14e6e272ea7cbf86051ffc15b46ba11bbd616bf631ac0be06d2adbe4f9",
+      "pov": "第三人称限知",
+      "average_sentence_chars": 20.0,
+      "sentence_p50": 18.0,
+      "dialogue_density": 0.01,
+      "opening_mode": "environment_open",
+      "closing_mode": "narration_close",
+      "rewrite_ratio": 0.0
+    },
+    {
+      "observed_at": "2026-09-07T09:56:58Z",
+      "draft_sha256": "96b097a91a5871aac03e5775e6dbbc8a07ab94dded34d56c4a9036054c57403b",
+      "pov": "第三人称限知",
+      "average_sentence_chars": 24.0,
+      "sentence_p50": 22.5,
+      "dialogue_density": 0.007,
+      "opening_mode": "environment_open",
+      "closing_mode": "narration_close",
+      "rewrite_ratio": 0.0
+    }
+  ],
+  "boundary": "Derived only from human-edited candidate drafts. It guides future candidate drafts and never authorizes canon, publication, or overwriting human text."
+}

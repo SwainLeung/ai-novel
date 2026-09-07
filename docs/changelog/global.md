@@ -1,6 +1,15 @@
-﻿# 全局变更记录 — 《这具身份又死了，完成任务的我依旧在基地重生》
+# 全局变更记录 — 《这具身份又死了，完成任务的我依旧在基地重生》
 
 > 历史记录（下）属于旧项目《苟在异界长生久视》：2026-08-07 已全部清退素材与中间状态（commit 665ad18），仅保留历史文本备查。
+
+## 2026-09-07 — `nd260830` 人工写法学习升级：档案 v2、修订增量与回填
+
+- **保存/确认统一观察路径**：Dashboard 保存人工编辑与具名确认共用同一条提取链路；保存时留存编辑前正文，审计 JSONL 增加 `previous_body` 与前文长度，支持重放式修订学习。
+- **修订增量信号（diff 级学习）**：每次具名保存提取删除/新增字数、段落增删、改写比、被删片段中的 AI 模板词与内心独白命中；Readiness 记录新增 `author_revision_history`（上限 40 条）与 `revision_delta_candidate`。
+- **风格档案 v2**（`author-style-profile-candidate-v2`）：维度从 4 个统计量扩为句长分布（含标准差）、段长中位、对白段占比、均句对白长度、开场/收束模式计数、外化通道（动作/环境/生理/感官）与内心独白/AI 模板信号；粒度支持分卷分段（`segmentations.per_volume`），并新增 `learning_signals` 编辑方向聚合与 `observations_summary` 样本摘要。
+- **自动补稿由档案驱动**：候选领先补稿按档案选择开场/收束模式、段落配比与句长目标生成骨架，outline 记录 `style_execution` 说明本次用到的档案决策；仍为确定性模板、`candidate / not_canon`。
+- **回填工具**：`author_feedback_candidate_pipeline.py --backfill-observations` 从具名人工编辑稿补齐缺失观察（幂等）。已对 `nd260830` 执行：第 4 章观察补齐（09-02 人工编辑时学习链路尚未接线），档案重建为 v2，样本 1–4 章；不回写锁定 Readiness 简报、不覆盖人工稿。
+- 回归：`test_author_feedback_candidate_pipeline.py`（含 v2 断言与回填测试）、`test_golden_three_candidates.py`、`test_candidate_volume_readiness.py`、`test_volume_one_candidate_workflow.py`、`test_candidate_content_quality.py`、`test_adaptation_first_candidate.py` 全部通过；所有资产仍为 `candidate / not_canon`。
 
 ## 2026-09-03 — `nd260830` 黄金三章分层系统揭露
 
