@@ -8,11 +8,13 @@ import hashlib
 import json
 import os
 import tempfile
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from candidate_content_quality import audit_candidate_assets
+from candidate_output_metrics import record_generation
 from candidate_draft_variation import episode, outline_fields, render_candidate_draft
 from human_writing_readiness import REQUIRED_FIELDS, _load, _save, brief_hash, readiness_for_ai, readiness_path
 from initial_book_blueprint import get_writing_plan
@@ -380,7 +382,10 @@ def generate_volume_one_candidates(project_id: str) -> dict[str, Any]:
         if existing_draft and existing_draft.get("last_human_editor"):
             preserved_drafts += 1
             continue
-        _write_text(path, _draft(context.project_id, chapter, item))
+        started = time.perf_counter()
+        body = _draft(context.project_id, chapter, item)
+        _write_text(path, body)
+        record_generation(context, batch="volume-one-candidates", chapter=chapter, source="volume-one-candidate-generator + repetition-guard-v1", body=body, elapsed_ms=(time.perf_counter() - started) * 1000.0)
         generated += 1
     quality = audit_candidate_assets(
         context.project_id,

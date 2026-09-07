@@ -828,7 +828,14 @@ def _maintain_lead(context: Any, reviewer_id: str, reason: str) -> dict[str, Any
         brief = _auto_brief(chapter, rough_by_chapter[chapter], style.get("directive", "第三人称限知。"))
         if str(chapter) not in records:
             records[str(chapter)] = {"chapter": chapter, "generation": {"status": "candidate_generated", "generated_at": _now(), "source": "author-feedback-lead-v1", "candidate_only": True, "canon_status": "not_canon"}, "proposal": {"source": "author-feedback-lead-v1", "requested_by": reviewer_id, "intent": brief["what"], "model": "deterministic-author-feedback-template-v2", "proposed_at": _now(), "brief": brief, "brief_sha256": brief_hash(brief), "candidate_only": True, "canon_status": "not_canon"}, "human_confirmation": None, "writing_detection": None}
-        _, outline = _render_auto_draft(context, chapter, rough_by_chapter[chapter], style)
+        import time as _time
+        from candidate_output_metrics import record_generation
+        _started = _time.perf_counter()
+        auto_path, outline = _render_auto_draft(context, chapter, rough_by_chapter[chapter], style)
+        _elapsed = (_time.perf_counter() - _started) * 1000.0
+        if Path(auto_path).exists():
+            _parsed = _parse_draft(Path(auto_path))
+            record_generation(context, batch="author-feedback-lead", chapter=chapter, source="author-feedback-lead-v1", body=_parsed[2], elapsed_ms=_elapsed)
         outlines.append(outline)
         created.append(chapter)
     _save(readiness_path(context), data)

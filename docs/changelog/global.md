@@ -2,6 +2,13 @@
 
 > 历史记录（下）属于旧项目《苟在异界长生久视》：2026-08-07 已全部清退素材与中间状态（commit 665ad18），仅保留历史文本备查。
 
+## 2026-09-07 — `nd260830` Dashboard AI 产出统计面板
+
+- Dashboard（`/writing` 页面底部）新增 **AI 产出统计** 面板：显示自动生成候选草稿的汉字总数、均值/中位数/P25–P75/标准差，按卷一自动稿、卷二自动稿与人工编辑稿分组；人工编辑稿单列，不污染 AI 统计口径。
+- 生成入口（卷一/卷二批量与 100 章领先补稿）自本版起逐章记录真实耗时与字数到 `{project_id}__ai-generation-metrics.jsonl`（kind=generation），面板按批次展示新增字数、耗时与每分钟输出；历史批次落盘于同秒、无计时痕迹，明确不估算。
+- 提供合成基准（kind=benchmark，dry-render 196 章实测 1ms 级，说明确定性模板不构成速率瓶颈；启用 LLM 生成后该处即为真实创作速率）与盘面基线（kind=snapshot，2026-09-07 基线 168,551 汉字），面板显示自基线的字数增量。
+- 新增 `/api/output-metrics` 只读端点与 `candidate_output_metrics.py`；`test_candidate_output_metrics.py` 与既有回归全部通过；所有资产仍为 `candidate / not_canon`。
+
 ## 2026-09-07 — `nd260830` 人工写法学习升级：档案 v2、修订增量与回填
 
 - **保存/确认统一观察路径**：Dashboard 保存人工编辑与具名确认共用同一条提取链路；保存时留存编辑前正文，审计 JSONL 增加 `previous_body` 与前文长度，支持重放式修订学习。

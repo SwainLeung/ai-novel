@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Candidate-only Readiness, outline, and draft batch for chapters 101-200."""
 from __future__ import annotations
-import argparse, json, os, tempfile
+import argparse, json, os, tempfile, time
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from candidate_content_quality import audit_candidate_assets
+from candidate_output_metrics import record_generation
 from candidate_draft_variation import episode, outline_fields, render_candidate_draft
 from human_writing_readiness import REQUIRED_FIELDS, _load, _save, brief_hash, confirm_ai_proposal, readiness_for_ai, readiness_path
 from project_context import resolve_context
@@ -70,7 +71,8 @@ def generate(project_id:str, reviewer_id:str) -> dict[str,Any]:
     for item in outlines:
         path=context.drafts_dir/"candidates"/f"chapter-{item['chapter']:04d}__volume-two-candidate.md"; old=meta(path)
         if old and old.get("last_human_editor"): kept+=1; continue
-        write_text(path,draft(context.project_id,item["chapter"],item)); made+=1
+        started=time.perf_counter(); body=draft(context.project_id,item["chapter"],item); write_text(path,body)
+        record_generation(context,batch="volume-two-candidates",chapter=item["chapter"],source="volume-two-candidate-generator + repetition-guard-v1",body=body,elapsed_ms=(time.perf_counter()-started)*1000.0); made+=1
     quality=audit_candidate_assets(context.project_id,ps["outline"],{chapter:context.drafts_dir/"candidates"/f"chapter-{chapter:04d}__volume-two-candidate.md" for chapter in CHAPTERS})
     if quality["status"]!="ready": raise ValueError(f"candidate content quality gate failed: {len(quality['issues'])} issue(s)")
     result={"project_id":context.project_id,"volume":2,"chapter_range":[101,200],"reviewer_id":reviewer_id,"status":"candidate","canon_status":"not_canon","readiness_count":100,"locked_count":100,"detailed_outline_count":100,"drafts_generated":made,"drafts_preserved":kept,"content_quality":quality}; write(ps["summary"],result); return result

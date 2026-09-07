@@ -1,0 +1,2 @@
+{"kind": "benchmark", "recorded_at": "2026-09-07T10:13:02Z", "label": "deterministic-template-dry-render", "chapters": 196, "cn_chars": 167117, "elapsed_ms": 1.0, "note": "dry render of deterministic candidate templates on this machine", "schema_version": "ai-generation-metrics-v1"}
+{"kind": "snapshot", "recorded_at": "2026-09-07T10:13:18Z", "label": "candidate-surface-baseline", "cn_chars": 168551, "ai_chapters": 196, "note": "盘面基线：统计当前 drafts/candidates 全部候选草稿的汉字数。", "schema_version": "ai-generation-metrics-v1"}

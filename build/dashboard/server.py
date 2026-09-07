@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 server.py 鈥?FastAPI 鍚庣锛堟浛浠ｆ棫鐨?dashboard_server.py锛?鍚姩: python server.py
 API鏂囨。: http://127.0.0.1:8765/docs
@@ -40,6 +40,7 @@ from generate_volume_one_candidate_drafts import (
 )
 from author_feedback_candidate_pipeline import author_feedback_status, confirm_human_candidate_draft
 from adaptation_first_candidate import dashboard as adaptation_first_dashboard
+from candidate_output_metrics import dashboard as output_metrics_dashboard
 
 _DASHBOARD_PROJECT_ID, _DASHBOARD_PROJECT_ROOT = _select_dashboard_context()
 CURRENT_CONTEXT = resolve_context(
@@ -156,6 +157,12 @@ def update_volume_one_draft(chapter: int, payload: dict):
 @app.get('/api/author-feedback/status')
 def author_feedback_pipeline_status():
     return author_feedback_status(CURRENT_CONTEXT.project_id)
+
+@app.get('/api/output-metrics')
+def output_metrics():
+    """Candidate AI output statistics: word counts, generation timing records,
+    engine benchmark, and snapshot delta for the active project dashboard."""
+    return output_metrics_dashboard(CURRENT_CONTEXT.project_id)
 
 @app.get('/api/adaptation-first')
 def adaptation_first_status():

@@ -26,6 +26,7 @@
   </section>
   <section id="error" hidden></section>
 </main>
+<section id="outputStats" class="notice"><b>AI 产出统计：</b>正在加载字数、耗时与输出速率…</section>
 <script>
 const $=id=>document.getElementById(id);let state={plan:null,workflow:null,selected:null,dirty:false,authorFeedback:null};
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -52,7 +53,24 @@ async function loadAuthorFeedback(){try{state.authorFeedback=await api('/api/aut
 loadAuthorFeedback();
 async function loadAdaptationFirst(){try{const data=await api('/api/adaptation-first'),contract=data.contract||{},rhythm=contract.rhythm||{},market=contract.market_selection||{};$('adaptationFirst').innerHTML=`<b>改编可落地性：</b>目标：${esc((contract.targets||[]).join(' / '))}。黄金三章直入困境、冲突与钩子；镜头化叙事优先，内心独白为预警项；三章一小爽点、${rhythm.major_turn_every||10}章一大转折。市场遴选采用人工维护评分卡：${esc((market.axes||[]).join('、'))}。当前已覆盖 ${data.reviewed_chapters||0} 条候选 Readiness。`}catch(error){$('adaptationFirst').textContent=`改编可落地性加载失败：${error.message}`}}
 loadAdaptationFirst();
+function renderOutputStats(payload){
+  const stats=payload?.draft_stats||{},total=stats.total||{},byGroup=stats.by_group||{},benchmarks=payload?.benchmarks||[],batches=payload?.generation_batches||[],delta=payload?.snapshot_delta||null;
+  const block=(label,item,extra='')=>item&&item.count?`<div class="field"><b>${esc(label)}</b>${item.count} 章 · 共 ${item.cn_chars_total.toLocaleString()} 字 · 均值 ${item.cn_chars_mean} · 中位 ${item.cn_chars_median} · P25 ${item.cn_chars_p25}–P75 ${item.cn_chars_p75}（σ ${item.cn_chars_std}）${extra}</div>`:'';
+  let html=`<b>AI 产出统计：</b>`;
+  html+=block('自动生成草稿（全部卷）',total);
+  html+=block('卷一 · 自动生成（第 5–100 章盘面）',byGroup.volume_one||null);
+  html+=block('卷二 · 自动生成（第 101–200 章盘面）',byGroup.volume_two||null);
+  html+=block('人工编辑 / 定向稿（第 1–4 章，已由 hao 改写）',byGroup.human_edited||null);
+  if(delta){html+=`<div class="field"><b>自基线新增</b>${esc(delta.snapshot_label||'盘面基线')}（${esc(String(delta.snapshot_at).slice(0,16))}）共 ${delta.snapshot_cn_chars.toLocaleString()} 字 → 当前 ${delta.current_cn_chars.toLocaleString()} 字，新增 ${delta.added_cn_chars.toLocaleString()} 字</div>`}
+  if(batches.length){html+=`<div class="field"><b>生成批次耗时（真实计时）</b>${batches.map(b=>`${esc(b.batch)}：${b.chapters} 章 · 新增 ${b.cn_chars.toLocaleString()} 字 · ${(b.elapsed_ms/1000).toFixed(1)}s · 每分钟约 ${b.chars_per_minute} 字`).join('；')}</div>`}
+  else if(payload?.generation_records_count===0){html+=`<div class="field"><b>生成耗时记录</b>自 2026-09-07 起自动记录每次生成耗时与每分钟输出；历史批次落盘于同秒、无计时痕迹，不做估算。</div>`}
+  if(benchmarks.length){const b=benchmarks[benchmarks.length-1];const speed=b.chars_per_minute>200000?`确定性模板实测近零耗时（${b.chapters} 章 · ${b.cn_chars.toLocaleString()} 字 · ${(b.elapsed_ms/1000).toFixed(2)}s），输出速率不受渲染瓶颈限制；启用 LLM 生成后此处即真实创作速率`:`每分钟约 ${b.chars_per_minute} 字`;html+=`<div class="field"><b>当前引擎吞吐实测（合成基准）</b>${esc(b.label||'')}：${speed}（本机 dry-render，非历史计时）</div>`}
+  html+=`<div class="field"><b>口径</b>字数=正文汉字数；AI 统计只含未人工编辑的自动生成稿，人工编辑稿单列；全程 candidate / not_canon 只读统计。</div>`;
+  $('outputStats').innerHTML=html;
+}
+async function loadOutputStats(){try{renderOutputStats(await api('/api/output-metrics'))}catch(error){$('outputStats').textContent=`AI 产出统计加载失败：${error.message}`}}
 setInterval(()=>saveCandidateDraft(true),180000);
+loadOutputStats();
 </script>
 </body>
 </html>

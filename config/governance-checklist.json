@@ -355,6 +355,33 @@
     "learning_from_other_projects",
     "statistics_mistaken_for_human_review"
    ]
+  },
+  {
+   "id": "NOVEL-P1-014",
+   "priority": "P1",
+   "domain": "nd260830_dashboard_output_metrics",
+   "title": "`nd260830` Dashboard AI 产出统计面板",
+   "status": "completed",
+   "owner": "ai-novel-maintainers",
+   "depends_on": [
+    "NOVEL-P1-013"
+   ],
+   "exit_evidence": [
+    "build/scripts/candidate_output_metrics.py",
+    "build/scripts/test_candidate_output_metrics.py",
+    "build/dashboard/server.py",
+    "build/dashboard/project-v2-writing.html",
+    "build/scripts/generate_volume_one_candidate_drafts.py",
+    "build/scripts/generate_volume_two_candidate_assets.py",
+    "build/scripts/author_feedback_candidate_pipeline.py",
+    "projects/nd260830/workspace/nd260830__ai-generation-metrics.jsonl"
+   ],
+   "next_action": "Completed 2026-09-07: /api/output-metrics aggregates candidate word-count statistics (total/mean/median/percentiles by volume-one, volume-two, human-edited groups), real per-chapter generation timing records from the three generation entry points, a dry-render engine benchmark, and a 2026-09-07 surface snapshot (168,551 CN chars) with delta tracking; the /writing dashboard bottom panel renders all of it. Focused and adjacent regressions pass; assets remain candidate/not_canon.",
+   "blind_spots": [
+    "estimated_history_presented_as_real",
+    "human_edited_words_mixed_into_ai_stats",
+    "automatic_canon_promotion"
+   ]
   }
  ]
 }

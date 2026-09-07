@@ -4,8 +4,8 @@
   "stage": "executing",
   "status": "warn",
   "owner": "ai-novel-maintainers",
-  "generated_at": "2026-09-07T09:55:51Z",
-  "last_verified_at": "2026-09-07T09:55:51Z",
+  "generated_at": "2026-09-07T10:14:48Z",
+  "last_verified_at": "2026-09-07T10:14:48Z",
   "freshness_ttl_hours": 24,
   "run_id": "repository-governance-audit-52eeac26cc2f46e2ac9b5964580475ad",
   "execution_scope": "project_root_execution",
@@ -70,10 +70,15 @@
     "auto-lead drafts skeleton-driven by profile v2 with recorded style_execution notes (still candidate/not_canon)",
     "python build/scripts/test_author_feedback_candidate_pipeline.py => author_feedback_candidate_pipeline=PASS (v2 assertions, backfill idempotency)",
     "python build/scripts/test_volume_one_candidate_workflow.py / test_golden_three_candidates.py / test_candidate_volume_readiness.py / test_candidate_content_quality.py / test_adaptation_first_candidate.py => PASS",
-    "nd260830 backfill => chapter 4 Readiness observation created; author-style-profile rebuilt as v2 (sample_count=4, chapters 1-4, per_volume=1); locked briefs untouched"
+    "nd260830 backfill => chapter 4 Readiness observation created; author-style-profile rebuilt as v2 (sample_count=4, chapters 1-4, per_volume=1); locked briefs untouched",
+    "candidate_output_metrics.py: draft word-count stats by group, generation timing records, dry-render benchmark, surface snapshot + delta",
+    "generation entry points record per-chapter timing (volume-one, volume-two, author-feedback-lead)",
+    "/api/output-metrics endpoint + /writing bottom AI-output statistics panel",
+    "python build/scripts/test_candidate_output_metrics.py => candidate_output_metrics=PASS",
+    "nd260830 surface snapshot 2026-09-07: 200 drafts, 168,551 CN chars (volume-one 96 auto, volume-two 100 auto, human-edited 1-4 separate); engine dry-render benchmark recorded"
   ],
   "dependencies": [],
-  "next_action": "NOVEL-P1-013 completed 2026-09-07 (style-learning v2). NOVEL-P1-003, NOVEL-P1-006, NOVEL-P1-010 remain in_progress; NOVEL-P0-001, NOVEL-P1-004, NOVEL-P1-005, NOVEL-P1-007, NOVEL-P1-008, NOVEL-P1-009, NOVEL-P1-011, and NOVEL-P1-012 are completed. legacy-current is archived and excluded from active governance. nd260830 candidate creation now runs repetition/placeholder quality gates and its rebuilt 1-200 candidate assets are ready for human review. Repository governance remains needs_attention only for named reconfirmation of 200 candidate-policy hash drifts and manual register/archive decisions for alpha-novel and beta-novel. NOVEL-P1-006 remains active: implement the explicit candidate-to-workbench bridge before any nd260830 candidate is copied to content/chapters. All candidate assets remain candidate/not_canon.",
+  "next_action": "NOVEL-P1-014 completed 2026-09-07 (Dashboard AI-output statistics). NOVEL-P1-013 completed 2026-09-07 (style-learning v2). NOVEL-P1-003, NOVEL-P1-006, NOVEL-P1-010 remain in_progress; NOVEL-P0-001, NOVEL-P1-004, NOVEL-P1-005, NOVEL-P1-007, NOVEL-P1-008, NOVEL-P1-009, NOVEL-P1-011, and NOVEL-P1-012 are completed. legacy-current is archived and excluded from active governance. nd260830 candidate creation now runs repetition/placeholder quality gates and its rebuilt 1-200 candidate assets are ready for human review. Repository governance remains needs_attention only for named reconfirmation of 200 candidate-policy hash drifts and manual register/archive decisions for alpha-novel and beta-novel. NOVEL-P1-006 remains active: implement the explicit candidate-to-workbench bridge before any nd260830 candidate is copied to content/chapters. All candidate assets remain candidate/not_canon.",
   "decision": null,
   "rollback_ref": null,
   "reconciliation": {
@@ -82,7 +87,7 @@
     "evidence_ref": "build/workspace/repository-governance-audit.json"
   },
   "metrics": {
-    "governance_checklist_items": 13
+    "governance_checklist_items": 14
   },
   "governance": {
     "status": "needs_attention",
