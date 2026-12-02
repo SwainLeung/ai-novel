@@ -1,0 +1,37 @@
+{
+  "schema_version": "vibe-delivery-truth@1.0.0",
+  "rule_set_id": "BR-CANDIDATE-ARCHIVE-RETROFIT-2026-12",
+  "owner": "ai-novel-maintainer",
+  "immutable_for_agents": true,
+  "source": "PILOT-AINOVEL-001 采纳补丁（retrofit）",
+  "decisions": [
+    {
+      "id": "BR-001",
+      "condition": "每次人工保存前",
+      "conclusion": "旧稿必须归档为 pre_edit，version_id 唯一，按 archived_at 升序",
+      "note": "归档不得覆盖历史版本"
+    },
+    {
+      "id": "BR-002",
+      "condition": "kind = baseline",
+      "conclusion": "只用于对比，不可恢复（当前未实现，GAP-001）"
+    },
+    {
+      "id": "BR-003",
+      "condition": "恢复候选稿",
+      "conclusion": "必须有具名 reviewer（>=2 字符）与非空 note；正文相同则拒绝"
+    },
+    {
+      "id": "BR-004",
+      "condition": "任何归档/恢复/对比",
+      "conclusion": "candidate_only=true、canon_status=not_canon，不写 canon/正式章节/发布状态"
+    }
+  ],
+  "forbidden_changes": [
+    "允许恢复 baseline",
+    "恢复时跳过 reviewer/note 校验",
+    "允许恢复与当前稿相同的版本",
+    "归档时覆盖同 version_id 的旧文件",
+    "触碰 canon 或发布状态"
+  ]
+}

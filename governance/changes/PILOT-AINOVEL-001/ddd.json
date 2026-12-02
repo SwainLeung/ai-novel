@@ -1,0 +1,19 @@
+{
+  "schema_version": "vibe-delivery-ddd@1.0.0",
+  "bounded_context": "novel.candidate-archive",
+  "contexts": [
+    {"name": "novel.candidate-archive", "responsibility": "候选稿版本归档、列举、对比与恢复"},
+    {"name": "novel.draft-store", "responsibility": "提供候选稿正文与 readiness 状态，只读"}
+  ],
+  "language": {
+    "版本": "drafts/candidate-versions/<project_id>/chapter-XXXX__<kind>__<ts>.md",
+    "归档类型": "pre_edit（保存前旧稿）或 baseline（盘面基线）",
+    "恢复": "把某个归档版本正文重新走保存链写回当前稿"
+  },
+  "invariants": [
+    "所有版本 candidate_only=true、canon_status=not_canon",
+    "归档与恢复不得写 canon、正式章节或发布状态",
+    "baseline 只用于对比，不应成为恢复目标"
+  ],
+  "anti_corruption": "novel.draft-store 只通过 project_context 暴露 drafts_dir 与只读路径"
+}

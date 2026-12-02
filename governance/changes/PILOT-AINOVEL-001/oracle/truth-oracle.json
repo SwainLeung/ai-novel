@@ -1,0 +1,31 @@
+{
+  "schema_version": "vibe-delivery-truth-oracle@1.0.0",
+  "change_id": "PILOT-AINOVEL-001",
+  "agent_writable": false,
+  "owner": "ai-novel-maintainer",
+  "files": [
+    {
+      "id": "ORC-01",
+      "path": "oracle/business-rules.json",
+      "sha256": "086d64b0781fd44d654b46dec197eabf6f21dc7bf249101c8b0a244c287abbb8"
+    },
+    {
+      "id": "ORC-02",
+      "path": "oracle/api-contract.json",
+      "sha256": "ce69045f14eae5c24bb8d6cc5b8571064e215217e4d78c2485865cd39e37e4bf"
+    },
+    {
+      "id": "ORC-03",
+      "path": "oracle/golden-samples.jsonl",
+      "sha256": "f01912d5a295b1710ef125916e3dac17fffc8444bf145c9f69934c1de7e7c6f1"
+    },
+    {
+      "id": "ORC-04",
+      "path": "oracle/protected-rules.md",
+      "sha256": "46b1ae8dbd051f3494f975d6eb0f0a332849b520f7ffa3abbb3cc034c745488c"
+    }
+  ],
+  "forbidden_writes": [
+    "oracle/"
+  ]
+}

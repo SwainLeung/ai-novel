@@ -1,0 +1,6 @@
+{"id":"GS-001","call":"list_candidate_versions","setup":"archive BODY_A then BODY_A+段","expected":"2 条，archived_at 升序"}
+{"id":"GS-002","call":"compare_candidate_versions","setup":"archive BODY_A，当前 BODY_B","expected":"same=false, added_cn_chars>0, candidate_only=true"}
+{"id":"GS-003","call":"archive_baseline","setup":"1 个候选稿，reviewer=editor-1","expected":"archived_chapters=1，最后一条 kind=baseline"}
+{"id":"GS-004","call":"restore_candidate_draft","setup":"version 与当前正文相同","expected":"ValueError（nothing to restore）"}
+{"id":"GS-005","call":"restore_candidate_draft","setup":"reviewer=x（长度 1）","expected":"ValueError（named reviewer）"}
+{"id":"GS-006","call":"restore_candidate_draft","setup":"version=baseline","expected":"PermissionError（GAP-001，当前未实现）"}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "vibe-delivery-decision@1.0.0",
+  "project_id": "ai-novel",
+  "decision_id": "DECISION-2026-12-02-RETROFIT-001",
+  "change_id": "PILOT-AINOVEL-001",
+  "title": "Accept retrofit adoption package with GAP-001 open",
+  "status": "accepted",
+  "reviewer": "ai-novel-maintainer",
+  "decided_at": "2026-12-02T09:35:00Z",
+  "scope": [
+    "novel.candidate-archive",
+    "oracle/",
+    "features/",
+    "tasks",
+    "trace"
+  ],
+  "artifact_sha256": {
+    "manifest": "4916039c8a2c7c5bab4b11fef296e6065d52467b6c58fe8c539b54044135ec59",
+    "truth_registry": "d1939c077f92669a75491b6c5c7c70a7058b1611a133e2ea359fd7a9cd9031ff"
+  },
+  "rationale": [
+    "先固化规则与验收，避免继续无契约演进。",
+    "GAP-001 未修复前，baseline 恢复仍被允许；测试以 expectedFailure 记录。",
+    "retrofit 不伪造 RED；tdd.json 显式标记 mode=retrofit。"
+  ],
+  "evidence": [
+    "oracle/truth-oracle.json",
+    "evidence/tdd.json",
+    "mutants.json"
+  ]
+}
