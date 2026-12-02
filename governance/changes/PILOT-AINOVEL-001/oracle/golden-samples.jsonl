@@ -4,3 +4,4 @@
 {"id":"GS-004","call":"restore_candidate_draft","setup":"version 与当前正文相同","expected":"ValueError（nothing to restore）"}
 {"id":"GS-005","call":"restore_candidate_draft","setup":"reviewer=x（长度 1）","expected":"ValueError（named reviewer）"}
 {"id":"GS-006","call":"restore_candidate_draft","setup":"version=baseline","expected":"PermissionError（GAP-001，当前未实现）"}
+{"id":"GS-007","call":"list_candidate_versions","setup":"chapter-0007 文件 frontmatter chapter=8","expected":"返回 []"}

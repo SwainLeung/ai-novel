@@ -142,6 +142,8 @@ def list_candidate_versions(context: Any, chapter: int) -> list[dict[str, Any]]:
             metadata, body, _ = _parse_markdown(path)
         except (ValueError, OSError):
             continue
+        if str(metadata.get("chapter", "")) != str(chapter):
+            continue
         results.append({
             "version_id": path.stem,
             "chapter": chapter,

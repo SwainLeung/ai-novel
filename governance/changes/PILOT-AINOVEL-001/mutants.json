@@ -46,6 +46,13 @@
       "old": "if version.get(\"archived_kind\") == \"baseline\":",
       "new": "if False:",
       "waiver": null
+    },
+    {
+      "id": "MUT-07",
+      "description": "忽略 frontmatter 章节不一致（混入错误章节版本）",
+      "old": "if str(metadata.get(\"chapter\", \"\")) != str(chapter):",
+      "new": "if False:",
+      "waiver": null
     }
   ]
 }

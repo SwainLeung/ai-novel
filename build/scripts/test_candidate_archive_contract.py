@@ -92,6 +92,20 @@ class ArchiveContractTests(unittest.TestCase):
         versions = list_candidate_versions(self.context, 7)
         self.assertEqual(versions[-1]["archived_kind"], "baseline")
 
+    def test_list_skips_chapter_mismatch(self) -> None:
+        """REQ-004: frontmatter 章节与文件名不一致的版本不得混入列表。"""
+        from candidate_version_archive import versions_dir
+
+        directory = versions_dir(self.context)
+        directory.mkdir(parents=True, exist_ok=True)
+        (directory / "chapter-0007__manual__20261202T090000Z.md").write_text(
+            "---\nproject_id: contract-book\nchapter: 8\nstatus: candidate\n"
+            "canon_status: not_canon\narchived_kind: manual\narchived_at: 2026-12-02T09:00:00Z\n"
+            "archived_by: editor-1\narchived_note: mismatch\nbody_sha256: deadbeef\n---\n\n# 第八章\n\n正文\n",
+            encoding="utf-8",
+        )
+        self.assertEqual(list_candidate_versions(self.context, 7), [])
+
     def test_restore_requires_named_reviewer(self) -> None:
         """恢复必须有具名复核人；空 reviewer 必须拒绝。"""
         self._archive(BODY_A)

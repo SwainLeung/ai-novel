@@ -36,6 +36,17 @@
         "test_compare_reports_added_paragraphs_and_boundary"
       ],
       "status": "covered"
+    },
+    {
+      "req": "REQ-004",
+      "task": "TASK-04",
+      "files": [
+        "build/scripts/candidate_version_archive.py"
+      ],
+      "tests": [
+        "test_list_skips_chapter_mismatch"
+      ],
+      "status": "covered"
     }
   ]
 }

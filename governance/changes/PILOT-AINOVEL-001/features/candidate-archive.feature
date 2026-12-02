@@ -25,3 +25,9 @@
     假如 第 7 章候选稿存在
     当 执行 baseline 归档
     那么 最后一个版本类型为 baseline
+
+  @req:REQ-004 @test:test_list_skips_chapter_mismatch
+  场景: 跨章节版本不得混入列表
+    假如 第 7 章存在一个 frontmatter 标记为第 8 章的版本文件
+    当 列出第 7 章版本
+    那么 该版本不出现在结果中

@@ -1,0 +1,27 @@
+{
+  "schema_version": "vibe-delivery-decision@1.0.0",
+  "project_id": "ai-novel",
+  "decision_id": "DECISION-2026-12-02-CHAPTER-MISMATCH",
+  "change_id": "PILOT-AINOVEL-001",
+  "title": "Reject cross-chapter versions in list",
+  "status": "accepted",
+  "reviewer": "ai-novel-maintainer",
+  "decided_at": "2026-12-02T11:56:00Z",
+  "scope": [
+    "build/scripts/candidate_version_archive.py",
+    "build/scripts/test_candidate_archive_contract.py",
+    "oracle/"
+  ],
+  "artifact_sha256": {
+    "manifest": "5d3e991e830cdf8eab2e53d104956945b86db313aea29af2e1c914039320af09",
+    "truth_registry": "35af9100465da933566db5e3a2e3eac1711e872d9349e859ab3ca33a8699fa3a"
+  },
+  "rationale": [
+    "文件名可被重命名，frontmatter chapter 才是事实源。",
+    "跨章节版本混入会误导对比与恢复。"
+  ],
+  "evidence": [
+    "evidence/tdd.json",
+    "oracle/golden-samples.jsonl"
+  ]
+}

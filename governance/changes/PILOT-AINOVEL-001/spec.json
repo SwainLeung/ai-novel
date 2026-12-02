@@ -57,6 +57,17 @@
         "完全相同 -> same=true",
         "对比 baseline -> 仍不触碰 canon"
       ]
+    },
+    {
+      "id": "REQ-004",
+      "story": "作为维护者，我希望版本列表只包含本章节版本，避免跨章节污染",
+      "acceptance": [
+        "frontmatter chapter 与请求章节不一致 -> 不出现在列表"
+      ],
+      "edge_cases": [
+        "损坏文件仍应跳过",
+        "正常版本不受影响"
+      ]
     }
   ],
   "known_gaps": [
