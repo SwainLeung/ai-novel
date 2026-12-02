@@ -7,7 +7,7 @@
     当 连续归档两个旧稿版本
     那么 列出 2 个版本且 archived_at 升序
 
-  @req:REQ-002 @test:test_baseline_version_is_not_restorable @xfail
+  @req:REQ-002 @test:test_baseline_version_is_not_restorable
   场景: baseline 版本不可恢复
     假如 已生成 baseline 版本
     当 尝试恢复该 baseline

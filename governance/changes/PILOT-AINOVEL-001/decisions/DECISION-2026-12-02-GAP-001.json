@@ -1,0 +1,29 @@
+{
+  "schema_version": "vibe-delivery-decision@1.0.0",
+  "project_id": "ai-novel",
+  "decision_id": "DECISION-2026-12-02-GAP-001",
+  "change_id": "PILOT-AINOVEL-001",
+  "title": "Close GAP-001: reject baseline restore",
+  "status": "accepted",
+  "reviewer": "ai-novel-maintainer",
+  "decided_at": "2026-12-02T09:46:00Z",
+  "scope": [
+    "build/scripts/candidate_version_archive.py",
+    "build/scripts/test_candidate_archive_contract.py",
+    "oracle/"
+  ],
+  "artifact_sha256": {
+    "manifest": "fd2cc73fda93df488e6210b5fd3e766df823ef73ca720d0cdeb3a6da5e4bb8ad",
+    "truth_registry": "a2aaa959c0d0e50fd18a7f5775ce512ea6a3482951d4b4d4fe17fb36e250807f"
+  },
+  "rationale": [
+    "baseline 恢复会覆盖作者后续修改，必须拒绝。",
+    "按 RED→GREEN 执行：先移除 expectedFailure 得到失败，再实现拒绝逻辑。",
+    "测试与实现同轮之外分离，RED 记录保留在 evidence/tdd.json。"
+  ],
+  "evidence": [
+    "evidence/tdd.json",
+    "evidence/retrofit.json",
+    "oracle/golden-samples.jsonl"
+  ]
+}

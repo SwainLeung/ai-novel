@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    name: candidate-archive / governance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Candidate archive contract
+        run: python build/scripts/test_candidate_archive_contract.py
+      - name: Candidate archive regression
+        run: python build/scripts/test_candidate_version_archive.py
+      - name: Agent governance
+        run: python build/scripts/test_agent_governance.py
+      - name: Repository governance audit
+        run: python build/scripts/test_repository_governance_audit.py

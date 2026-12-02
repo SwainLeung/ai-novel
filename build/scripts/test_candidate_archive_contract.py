@@ -113,9 +113,8 @@ class ArchiveContractTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             restore_candidate_draft("contract-book", 7, version_id, "editor-1", "no-op restore")
 
-    @unittest.expectedFailure
     def test_baseline_version_is_not_restorable(self) -> None:
-        """REQ-002: baseline 必须是不可恢复的；当前实现允许，等待实现修正。"""
+        """REQ-002: baseline 是不可恢复的。"""
         archive_baseline("contract-book", "editor-1", "contract baseline")
         baseline_id = list_candidate_versions(self.context, 7)[-1]["version_id"]
         with self.assertRaises(PermissionError):

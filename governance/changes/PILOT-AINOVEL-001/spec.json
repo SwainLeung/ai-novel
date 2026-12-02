@@ -43,8 +43,7 @@
         "pre_edit 版本仍可恢复",
         "缺失版本仍抛 ValueError"
       ],
-      "status": "gap",
-      "gap_ref": "GAP-001"
+      "status": "covered"
     },
     {
       "id": "REQ-003",
@@ -60,5 +59,7 @@
       ]
     }
   ],
-  "known_gaps": ["GAP-001", "GAP-002", "GAP-003"]
+  "known_gaps": [
+    "GAP-002"
+  ]
 }
