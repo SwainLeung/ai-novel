@@ -1,0 +1,64 @@
+{
+  "schema_version": "vibe-delivery-spec@1.0.0",
+  "spec_version": "1.0.0",
+  "level": "L2",
+  "change_id": "PILOT-AINOVEL-001",
+  "intent": "把候选稿版本归档的“归档、列举、对比、恢复”行为写成可验证契约，先固化规则，不修改实现。",
+  "scope": [
+    "每次人工保存前归档旧稿，版本 ID 唯一且按 archived_at 升序",
+    "baseline 版本只用于对比，不可作为恢复目标",
+    "对比返回 candidate_only / not_canon 边界与段落差异"
+  ],
+  "non_goals": [
+    "不修改 candidate_version_archive.py 业务实现",
+    "不改 Dashboard 交互",
+    "不改 canon、正式章节与发布状态"
+  ],
+  "acceptance": [
+    "归档两次后能列出 2 个版本，ID 不重复且按时间升序",
+    "对比当前稿时 same=false 且 added_cn_chars>0，边界仍为 candidate_only",
+    "恢复 baseline 版本被拒绝"
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "story": "作为作者，我希望每次人工保存前的旧稿都被归档，且能按时间顺序找到",
+      "acceptance": [
+        "连续归档两次 -> list_candidate_versions 返回 2 条",
+        "version_id 唯一，archived_at 升序",
+        "load_version 取回的正文与归档时一致"
+      ],
+      "edge_cases": [
+        "同一章节多次归档不覆盖旧版本",
+        "不同章节互不影响"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "story": "作为作者，我不能误把 baseline 快照恢复成当前稿",
+      "acceptance": [
+        "对 kind=baseline 的版本调用 restore_candidate_draft -> PermissionError"
+      ],
+      "edge_cases": [
+        "pre_edit 版本仍可恢复",
+        "缺失版本仍抛 ValueError"
+      ],
+      "status": "gap",
+      "gap_ref": "GAP-001"
+    },
+    {
+      "id": "REQ-003",
+      "story": "作为作者，我希望对比结果只反映候选稿差异，不越过 canon 边界",
+      "acceptance": [
+        "对比当前稿 -> stats.same=false",
+        "存在新增段落 -> added_cn_chars>0",
+        "返回 candidate_only=true 且 canon_status=not_canon"
+      ],
+      "edge_cases": [
+        "完全相同 -> same=true",
+        "对比 baseline -> 仍不触碰 canon"
+      ]
+    }
+  ],
+  "known_gaps": ["GAP-001", "GAP-002", "GAP-003"]
+}
