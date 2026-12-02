@@ -1,89 +1,28 @@
 {
   "schema_version": "vibe-delivery-tdd-evidence@1.0.0",
   "change_id": "PILOT-AINOVEL-001",
-  "mode": "retrofit",
-  "retrofit": true,
-  "justification": "补丁在实现之后补齐测试；仅 GAP-001 有真实 RED，其余只记录 GREEN，不伪造历史。",
+  "mode": "tdd-real",
+  "retrofit": false,
+  "justification": "GAP-001 baseline 拒绝规则按 RED→GREEN 执行；其余测试为 retrofit，另见 retrofit.json。",
   "entries": [
     {
-      "task": "TASK-01",
-      "test": "test_archive_and_list_roundtrip",
-      "red": null,
-      "green": {
-        "at": "2026-12-02T09:21:10Z",
-        "exit_code": 0,
-        "test_sha256": "7687fdbd901d6899e7c8cf5c2a8490fc369c3c41b4fa0aef730b5b159d4ea44e",
-        "output_sha256": "d93927025da4945b45d8ee33d29c8d61e339afd06d0c268add72cc97e02d582a"
-      }
-    },
-    {
-      "task": "TASK-01",
-      "test": "test_compare_reports_added_paragraphs_and_boundary",
-      "red": null,
-      "green": {
-        "at": "2026-12-02T09:21:10Z",
-        "exit_code": 0,
-        "test_sha256": "7687fdbd901d6899e7c8cf5c2a8490fc369c3c41b4fa0aef730b5b159d4ea44e",
-        "output_sha256": "23a1717dd86123f1731b2ce27b3e3cb51b57af2414343bb87fa75a9de70fe671"
-      }
-    },
-    {
-      "task": "TASK-01",
-      "test": "test_baseline_archive_is_listed_as_baseline",
-      "red": null,
-      "green": {
-        "at": "2026-12-02T09:21:10Z",
-        "exit_code": 0,
-        "test_sha256": "7687fdbd901d6899e7c8cf5c2a8490fc369c3c41b4fa0aef730b5b159d4ea44e",
-        "output_sha256": "9147a8a842fc78988dc0c025f464795712eb4e11af8a226b223cef957225e3d6"
-      }
-    },
-    {
-      "task": "TASK-01",
-      "test": "test_restore_requires_named_reviewer",
-      "red": null,
-      "green": {
-        "at": "2026-12-02T09:21:10Z",
-        "exit_code": 0,
-        "test_sha256": "7687fdbd901d6899e7c8cf5c2a8490fc369c3c41b4fa0aef730b5b159d4ea44e",
-        "output_sha256": "6967ce3e91102a27490f1239b9a34d0323ee7a98edc4c910cd3d2bd1e41624b4"
-      }
-    },
-    {
-      "task": "TASK-01",
-      "test": "test_baseline_requires_named_reviewer",
-      "red": null,
-      "green": {
-        "at": "2026-12-02T09:21:10Z",
-        "exit_code": 0,
-        "test_sha256": "7687fdbd901d6899e7c8cf5c2a8490fc369c3c41b4fa0aef730b5b159d4ea44e",
-        "output_sha256": "f4e563d304011347342302e2c704f145a32ed89c5f8336c82db99ec9953429fa"
-      }
-    },
-    {
-      "task": "TASK-01",
-      "test": "test_restore_identical_version_is_rejected",
-      "red": null,
-      "green": {
-        "at": "2026-12-02T09:21:10Z",
-        "exit_code": 0,
-        "test_sha256": "7687fdbd901d6899e7c8cf5c2a8490fc369c3c41b4fa0aef730b5b159d4ea44e",
-        "output_sha256": "8af90e080534a20a7f064ae1261585865ecef74f2550bcc4ac00d042f3b3a172"
-      }
-    },
-    {
-      "task": "TASK-01",
+      "task": "TASK-02",
       "test": "test_baseline_version_is_not_restorable",
       "red": {
-        "at": "2026-12-02T09:20:00Z",
+        "at": "2026-12-02T09:44:02Z",
         "exit_code": 1,
-        "test_sha256": "7687fdbd901d6899e7c8cf5c2a8490fc369c3c41b4fa0aef730b5b159d4ea44e",
-        "output_sha256": "0540a48fb11510ad6e4c515c563245fc35481171f6ba622dcc682455afb6fc3c"
+        "test_sha256": "ea170b851da11b2bf129e8f774db4f7dbee35e724661c002f6bbdb00f6498409",
+        "output_sha256": "ebf9b60f7ce65336f278b126cbf7fbe20f75685fdac770140c15796a506ed831"
       },
-      "green": null
+      "green": {
+        "at": "2026-12-02T09:44:03Z",
+        "exit_code": 0,
+        "test_sha256": "ea170b851da11b2bf129e8f774db4f7dbee35e724661c002f6bbdb00f6498409",
+        "output_sha256": "19c484b30463e65fd22233633125026f3a736348602d20cd6b35b4daaa739690"
+      }
     }
   ],
   "known_gaps": [
-    "GAP-001"
+    "GAP-002"
   ]
 }

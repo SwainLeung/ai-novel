@@ -39,6 +39,13 @@
       "old": "\"archived_kind\": kind,",
       "new": "\"archived_kind\": \"pre_edit\",",
       "waiver": null
+    },
+    {
+      "id": "MUT-06",
+      "description": "放行 baseline 恢复（移除 kind 校验）",
+      "old": "if version.get(\"archived_kind\") == \"baseline\":",
+      "new": "if False:",
+      "waiver": null
     }
   ]
 }

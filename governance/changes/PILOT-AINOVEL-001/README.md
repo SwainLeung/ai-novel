@@ -1,28 +1,38 @@
 # PILOT-AINOVEL-001 · 候选稿版本归档（采纳补丁）
 
-本目录是 **AI novel 的规则与验收补丁**，用于把 `candidate_version_archive` 纳入分层门禁。原则：
+本目录是 **AI novel 的规则与验收补丁**，用于把 `candidate_version_archive` 纳入分层门禁。
 
-- **不改业务实现**：`build/scripts/candidate_version_archive.py` 未被修改。
-- **先补规范与验收**：`spec.json` / `ddd.json` / `features/` 描述“应该怎样”。
-- **黑盒契约测试**：`build/scripts/test_candidate_archive_contract.py` 直接调用现有函数，不改内部。
-- **诚实记录缺口**：`REQ-002`（baseline 不可恢复）目前未实现，测试标记为 `expectedFailure`，由后续实现变更关闭。
+## 状态
+
+- 采纳补丁已合入 `main`（PR #1 / `47b139f`）。
+- **GAP-001 已关闭**：`restore_candidate_draft` 现在拒绝 `baseline`，并抛 `PermissionError`；对应测试从 `expectedFailure` 转为硬断言。
+- 该修复是唯一一次业务实现变更（`candidate_version_archive.py`），按 RED→GREEN 执行并留有证据。
+- 其余测试仍为 retrofit（实现早于测试），见 `evidence/retrofit.json`。
 
 ## 运行
 
 ```powershell
 cd D:\AI novel\build\scripts
 python test_candidate_archive_contract.py
+python test_candidate_version_archive.py
+python test_agent_governance.py
 ```
 
-期望输出：3 pass + 1 expected failure。
+期望：7 tests 全绿；既有归档与治理测试仍 PASS。
+
+## TDD 证据
+
+- `evidence/tdd.json`：GAP-001 的真实 RED→GREEN（同一测试哈希，RED 先失败、GREEN 后通过）。
+- `evidence/retrofit.json`：其余 6 项测试为 retrofit，只记录 GREEN，不伪造历史。
 
 ## 缺口
 
 | ID | 规则 | 现状 | 关闭方式 |
 |---|---|---|---|
-| GAP-001 | baseline 版本不可恢复 | `restore_candidate_draft` 未校验 `archived_kind` | 在恢复前拒绝 `kind=baseline`，抛 `PermissionError`，并去掉测试的 `expectedFailure` |
-| GAP-002 | 无 TDD 红绿证据 | 本补丁为 retrofit，实现早于测试 | 下一次真实变更按 RED→GREEN 记录证据 |
-| GAP-003 | 无真值/变异门禁 | 目标仓库无 `oracle/`、`mutants.json` | 采纳后按 `examples/PILOT-AINOVEL-001-candidate-archive` 迁移 |
+| GAP-001 | baseline 版本不可恢复 | **已关闭**：`restore_candidate_draft` 校验 `archived_kind` 并抛 `PermissionError` | - |
+| GAP-002 | 完整 RED→GREEN 历史 | GAP-001 已有真实红绿；其余 6 项仍为 retrofit | 下一次真实变更逐项补 RED→GREEN |
+
+（GAP-003 真值/变异门禁已由 `oracle/` 与 `mutants.json` 关闭，6/6 变异体被杀死。）
 
 ## 边界
 

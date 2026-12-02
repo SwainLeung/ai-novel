@@ -1,0 +1,56 @@
+{
+  "schema_version": "vibe-delivery-retrofit-evidence@1.0.0",
+  "change_id": "PILOT-AINOVEL-001",
+  "mode": "retrofit",
+  "entries": [
+    {
+      "test": "test_archive_and_list_roundtrip",
+      "green": {
+        "at": "2026-12-02T09:44:03Z",
+        "exit_code": 0,
+        "test_sha256": "ea170b851da11b2bf129e8f774db4f7dbee35e724661c002f6bbdb00f6498409"
+      }
+    },
+    {
+      "test": "test_compare_reports_added_paragraphs_and_boundary",
+      "green": {
+        "at": "2026-12-02T09:44:03Z",
+        "exit_code": 0,
+        "test_sha256": "ea170b851da11b2bf129e8f774db4f7dbee35e724661c002f6bbdb00f6498409"
+      }
+    },
+    {
+      "test": "test_baseline_archive_is_listed_as_baseline",
+      "green": {
+        "at": "2026-12-02T09:44:03Z",
+        "exit_code": 0,
+        "test_sha256": "ea170b851da11b2bf129e8f774db4f7dbee35e724661c002f6bbdb00f6498409"
+      }
+    },
+    {
+      "test": "test_restore_requires_named_reviewer",
+      "green": {
+        "at": "2026-12-02T09:44:03Z",
+        "exit_code": 0,
+        "test_sha256": "ea170b851da11b2bf129e8f774db4f7dbee35e724661c002f6bbdb00f6498409"
+      }
+    },
+    {
+      "test": "test_baseline_requires_named_reviewer",
+      "green": {
+        "at": "2026-12-02T09:44:03Z",
+        "exit_code": 0,
+        "test_sha256": "ea170b851da11b2bf129e8f774db4f7dbee35e724661c002f6bbdb00f6498409"
+      }
+    },
+    {
+      "test": "test_restore_identical_version_is_rejected",
+      "green": {
+        "at": "2026-12-02T09:44:03Z",
+        "exit_code": 0,
+        "test_sha256": "ea170b851da11b2bf129e8f774db4f7dbee35e724661c002f6bbdb00f6498409"
+      }
+    }
+  ],
+  "note": "实现早于测试，只记录 GREEN，不伪造 RED。"
+}

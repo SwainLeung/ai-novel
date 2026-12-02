@@ -178,6 +178,7 @@ def load_version(context: Any, chapter: int, version_id: str) -> dict[str, Any]:
         "version_id": path.stem,
         "archived_at": metadata.get("archived_at", ""),
         "archived_by": metadata.get("archived_by", ""),
+        "archived_kind": metadata.get("archived_kind", ""),
         "body": body,
         "body_sha256": _sha(body),
         "candidate_only": True,
@@ -269,6 +270,8 @@ def restore_candidate_draft(project_id: str, chapter: int, version_id: str, revi
     if len(reviewer_id) < 2 or not note:
         raise ValueError("candidate version restore requires a named reviewer and a restore note")
     version = load_version(context, chapter, version_id)
+    if version.get("archived_kind") == "baseline":
+        raise PermissionError("baseline versions are read-only; choose a manual pre-edit version")
     current = _current_draft(context, chapter)
     if current is None:
         raise ValueError(f"current candidate draft does not exist for chapter {chapter}")
