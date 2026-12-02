@@ -23,6 +23,7 @@ python test_agent_governance.py
 ## TDD 证据
 
 - 已覆盖：GAP-001（baseline 拒绝）、REQ-004（章节一致性）；两条均保留真实 RED→GREEN。
+- GAP-002 经 `DECISION-2026-12-02-RETROFIT-EXCEPTION` 接受为历史例外：不伪造 RED，新变更必须真实红绿。
 
 - `evidence/tdd.json`：GAP-001 的真实 RED→GREEN（同一测试哈希，RED 先失败、GREEN 后通过）。
 - `evidence/retrofit.json`：其余 6 项测试为 retrofit，只记录 GREEN，不伪造历史。
@@ -32,7 +33,7 @@ python test_agent_governance.py
 | ID | 规则 | 现状 | 关闭方式 |
 |---|---|---|---|
 | GAP-001 | baseline 版本不可恢复 | **已关闭**：`restore_candidate_draft` 校验 `archived_kind` 并抛 `PermissionError` | - |
-| GAP-002 | 历史测试的完整红绿 | GAP-001 与 REQ-004（章节一致性）已有真实红绿；其余 6 项仍为 retrofit | 下一次真实变更继续补 RED→GREEN |
+| GAP-002 | 历史测试的完整红绿 | **已接受为例外**：6 项 retrofit 无法诚实补 RED；新变更必须 TDD（2027-01-31 复核） | `decisions/DECISION-2026-12-02-RETROFIT-EXCEPTION.json` |
 
 （GAP-003 真值/变异门禁已由 `oracle/` 与 `mutants.json` 关闭，7/7 变异体被杀死。）
 
