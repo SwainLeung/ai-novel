@@ -1,0 +1,29 @@
+{
+  "schema_version": "vibe-delivery-decision@1.0.0",
+  "project_id": "ai-novel",
+  "decision_id": "DECISION-2026-12-02-RETROFIT-EXCEPTION",
+  "change_id": "PILOT-AINOVEL-001",
+  "title": "Accept GAP-002 as a legacy retrofit exception",
+  "status": "accepted",
+  "reviewer": "ai-novel-maintainer",
+  "decided_at": "2026-12-02T12:10:00Z",
+  "scope": [
+    "governance/changes/PILOT-AINOVEL-001/"
+  ],
+  "artifact_sha256": {
+    "manifest": "5d3e991e830cdf8eab2e53d104956945b86db313aea29af2e1c914039320af09",
+    "truth_registry": "058fb62ac2d3cfc8527ca19f166992041c3f76be14dda89f8598079e84aaaa5e"
+  },
+  "rationale": [
+    "6 项历史测试的实现早于 TDD 政策，无法诚实补出 RED，拒绝伪造历史。",
+    "GAP-001 与 REQ-004 已有真实 RED→GREEN，证明新流程有效。",
+    "政策：自本决策起，所有新变更必须提供真实 RED→GREEN；本例外不覆盖新变更。"
+  ],
+  "review_at": "2027-01-31",
+  "evidence": [
+    "evidence/retrofit.json",
+    "evidence/tdd.json",
+    "DECISION-2026-12-02-GAP-001.json",
+    "DECISION-2026-12-02-CHAPTER-MISMATCH.json"
+  ]
+}

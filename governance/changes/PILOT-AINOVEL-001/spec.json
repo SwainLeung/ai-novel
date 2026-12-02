@@ -70,7 +70,8 @@
       ]
     }
   ],
-  "known_gaps": [
+  "known_gaps": [],
+  "accepted_exceptions": [
     "GAP-002"
   ]
 }
