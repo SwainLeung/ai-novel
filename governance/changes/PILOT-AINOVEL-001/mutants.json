@@ -1,0 +1,44 @@
+{
+  "schema_version": "vibe-delivery-mutation@1.0.0",
+  "target_module": "../../../build/scripts/candidate_version_archive.py",
+  "module_name": "candidate_version_archive",
+  "test_module": "../../../build/scripts/test_candidate_archive_contract.py",
+  "threshold": 0.9,
+  "mutants": [
+    {
+      "id": "MUT-01",
+      "description": "版本列表倒序（归档时间不再升序）",
+      "old": "return sorted(results, key=lambda item: str(item[\"archived_at\"]))",
+      "new": "return sorted(results, key=lambda item: str(item[\"archived_at\"]), reverse=True)",
+      "waiver": null
+    },
+    {
+      "id": "MUT-02",
+      "description": "恢复“相同正文”判定取反（允许无意义恢复）",
+      "old": "if current[\"body_sha256\"] == version[\"body_sha256\"]:",
+      "new": "if current[\"body_sha256\"] != version[\"body_sha256\"]:",
+      "waiver": null
+    },
+    {
+      "id": "MUT-03",
+      "description": "恢复的复核人长度校验放宽（空 reviewer 也接受）",
+      "old": "if len(reviewer_id) < 2 or not note:",
+      "new": "if len(reviewer_id) < 1 or not note:",
+      "waiver": null
+    },
+    {
+      "id": "MUT-04",
+      "description": "baseline 的复核人长度校验放宽（空 reviewer 也接受）",
+      "old": "if len(reviewer_id) < 2:",
+      "new": "if len(reviewer_id) < 1:",
+      "waiver": null
+    },
+    {
+      "id": "MUT-05",
+      "description": "归档类型被写死为 pre_edit（baseline 丢失类型）",
+      "old": "\"archived_kind\": kind,",
+      "new": "\"archived_kind\": \"pre_edit\",",
+      "waiver": null
+    }
+  ]
+}

@@ -92,6 +92,27 @@ class ArchiveContractTests(unittest.TestCase):
         versions = list_candidate_versions(self.context, 7)
         self.assertEqual(versions[-1]["archived_kind"], "baseline")
 
+    def test_restore_requires_named_reviewer(self) -> None:
+        """恢复必须有具名复核人；空 reviewer 必须拒绝。"""
+        self._archive(BODY_A)
+        version_id = list_candidate_versions(self.context, 7)[0]["version_id"]
+        with self.assertRaises(ValueError) as error:
+            restore_candidate_draft("contract-book", 7, version_id, "x", "missing reviewer")
+        self.assertIn("named reviewer", str(error.exception))
+
+    def test_baseline_requires_named_reviewer(self) -> None:
+        self._archive(BODY_A)
+        with self.assertRaises(ValueError) as error:
+            archive_baseline("contract-book", "x", "missing reviewer")
+        self.assertIn("named reviewer", str(error.exception))
+
+    def test_restore_identical_version_is_rejected(self) -> None:
+        """当前稿与目标版本相同则拒绝恢复，避免无意义覆盖。"""
+        self._archive(BODY_B)
+        version_id = list_candidate_versions(self.context, 7)[0]["version_id"]
+        with self.assertRaises(ValueError):
+            restore_candidate_draft("contract-book", 7, version_id, "editor-1", "no-op restore")
+
     @unittest.expectedFailure
     def test_baseline_version_is_not_restorable(self) -> None:
         """REQ-002: baseline 必须是不可恢复的；当前实现允许，等待实现修正。"""

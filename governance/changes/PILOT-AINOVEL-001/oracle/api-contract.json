@@ -1,0 +1,35 @@
+{
+  "schema_version": "vibe-delivery-api-contract@1.0.0",
+  "contract_id": "API-CANDIDATE-ARCHIVE-AINOVEL-v1",
+  "owner": "ai-novel-maintainer",
+  "immutable_for_agents": true,
+  "module": "build/scripts/candidate_version_archive.py",
+  "functions": {
+    "archive_candidate_draft": {
+      "request": {"context": "project context", "chapter": "int", "previous_body": "str", "reviewer_id": "str", "note": "str", "edit_count": "int", "kind": "pre_edit|baseline"},
+      "response": "dict（含 version_id/body_sha256）；candidate_only=true"
+    },
+    "list_candidate_versions": {
+      "request": {"context": "project context", "chapter": "int"},
+      "response": "list[dict]，按 archived_at 升序，version_id 唯一"
+    },
+    "compare_candidate_versions": {
+      "request": {"context": "project context", "chapter": "int", "version_id": "str", "to_version_id": "current|str"},
+      "response": "dict{stats, added_paragraphs, removed_paragraphs, candidate_only, canon_status}",
+      "errors": [{"code": "ValueError", "when": "当前稿不存在或 version_id 非法"}]
+    },
+    "restore_candidate_draft": {
+      "request": {"project_id": "str", "chapter": "int", "version_id": "str", "reviewer_id": "str (>=2)", "note": "str"},
+      "response": "dict（走正常保存链）",
+      "errors": [
+        {"code": "ValueError", "when": "reviewer 过短/note 为空/正文相同/版本不存在"},
+        {"code": "PermissionError", "when": "kind=baseline（待实现 GAP-001）"}
+      ]
+    },
+    "archive_baseline": {
+      "request": {"project_id": "str", "reviewer_id": "str (>=2)", "note": "str"},
+      "response": "dict{archived_chapters, archived_range, boundary}",
+      "errors": [{"code": "ValueError", "when": "reviewer 过短"}]
+    }
+  }
+}
