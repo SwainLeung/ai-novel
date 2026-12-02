@@ -3,7 +3,7 @@
   "change_id": "PILOT-AINOVEL-001",
   "mode": "tdd-real",
   "retrofit": false,
-  "justification": "GAP-001 baseline 拒绝规则按 RED→GREEN 执行；其余测试为 retrofit，另见 retrofit.json。",
+  "justification": "GAP-001 与章节一致性两条规则按 RED→GREEN 执行；其余历史测试为 retrofit。",
   "entries": [
     {
       "task": "TASK-02",
@@ -11,14 +11,30 @@
       "red": {
         "at": "2026-12-02T09:44:02Z",
         "exit_code": 1,
-        "test_sha256": "ea170b851da11b2bf129e8f774db4f7dbee35e724661c002f6bbdb00f6498409",
+        "test_sha256": "43243ab0bbff48e5269925b38a0fc2c2cc0dab6321f1153e0b7416c1c40594df",
         "output_sha256": "ebf9b60f7ce65336f278b126cbf7fbe20f75685fdac770140c15796a506ed831"
       },
       "green": {
         "at": "2026-12-02T09:44:03Z",
         "exit_code": 0,
-        "test_sha256": "ea170b851da11b2bf129e8f774db4f7dbee35e724661c002f6bbdb00f6498409",
+        "test_sha256": "43243ab0bbff48e5269925b38a0fc2c2cc0dab6321f1153e0b7416c1c40594df",
         "output_sha256": "19c484b30463e65fd22233633125026f3a736348602d20cd6b35b4daaa739690"
+      }
+    },
+    {
+      "task": "TASK-04",
+      "test": "test_list_skips_chapter_mismatch",
+      "red": {
+        "at": "2026-12-02T11:54:56.503533Z",
+        "exit_code": 1,
+        "test_sha256": "43243ab0bbff48e5269925b38a0fc2c2cc0dab6321f1153e0b7416c1c40594df",
+        "output_sha256": "7c53fdbb1fde02567f05d385f75143a6a9df9d2d8d79cbcad4d77870c21e4105"
+      },
+      "green": {
+        "at": "2026-12-02T11:54:58.026351Z",
+        "exit_code": 0,
+        "test_sha256": "43243ab0bbff48e5269925b38a0fc2c2cc0dab6321f1153e0b7416c1c40594df",
+        "output_sha256": "eaec6b565b6efff14a222e7e41eddafc07b1cbc76a62dda7e35f82b1f8d1940f"
       }
     }
   ],

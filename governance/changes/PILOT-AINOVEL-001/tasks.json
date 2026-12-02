@@ -6,7 +6,10 @@
       "id": "TASK-01",
       "req": "REQ-001",
       "title": "归档与列举契约测试",
-      "files": ["build/scripts/candidate_version_archive.py", "build/scripts/test_candidate_archive_contract.py"],
+      "files": [
+        "build/scripts/candidate_version_archive.py",
+        "build/scripts/test_candidate_archive_contract.py"
+      ],
       "test": "test_archive_and_list_roundtrip",
       "depends_on": []
     },
@@ -14,9 +17,13 @@
       "id": "TASK-02",
       "req": "REQ-002",
       "title": "禁止恢复 baseline（待实现）",
-      "files": ["build/scripts/candidate_version_archive.py"],
+      "files": [
+        "build/scripts/candidate_version_archive.py"
+      ],
       "test": "test_baseline_version_is_not_restorable",
-      "depends_on": ["TASK-01"],
+      "depends_on": [
+        "TASK-01"
+      ],
       "status": "gap",
       "gap_ref": "GAP-001"
     },
@@ -24,9 +31,27 @@
       "id": "TASK-03",
       "req": "REQ-003",
       "title": "对比边界契约测试",
-      "files": ["build/scripts/candidate_version_archive.py", "build/scripts/test_candidate_archive_contract.py"],
+      "files": [
+        "build/scripts/candidate_version_archive.py",
+        "build/scripts/test_candidate_archive_contract.py"
+      ],
       "test": "test_compare_reports_added_paragraphs_and_boundary",
-      "depends_on": ["TASK-01"]
+      "depends_on": [
+        "TASK-01"
+      ]
+    },
+    {
+      "id": "TASK-04",
+      "req": "REQ-004",
+      "title": "列表忽略章节不一致的版本",
+      "files": [
+        "build/scripts/candidate_version_archive.py",
+        "build/scripts/test_candidate_archive_contract.py"
+      ],
+      "test": "test_list_skips_chapter_mismatch",
+      "depends_on": [
+        "TASK-01"
+      ]
     }
   ]
 }

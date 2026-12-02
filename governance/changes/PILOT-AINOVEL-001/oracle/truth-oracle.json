@@ -7,7 +7,7 @@
     {
       "id": "ORC-01",
       "path": "oracle/business-rules.json",
-      "sha256": "086d64b0781fd44d654b46dec197eabf6f21dc7bf249101c8b0a244c287abbb8"
+      "sha256": "19672e9a73994a26f1344ac6a9dc44c0fff5d62e62d56e27e97009ae2383c2a6"
     },
     {
       "id": "ORC-02",
@@ -17,7 +17,7 @@
     {
       "id": "ORC-03",
       "path": "oracle/golden-samples.jsonl",
-      "sha256": "f01912d5a295b1710ef125916e3dac17fffc8444bf145c9f69934c1de7e7c6f1"
+      "sha256": "e84a141a2b4d01ccc516ee991d286950f9a6c15ffa648a16ce64942a6a36610d"
     },
     {
       "id": "ORC-04",

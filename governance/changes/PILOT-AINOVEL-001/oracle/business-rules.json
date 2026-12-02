@@ -25,6 +25,11 @@
       "id": "BR-004",
       "condition": "任何归档/恢复/对比",
       "conclusion": "candidate_only=true、canon_status=not_canon，不写 canon/正式章节/发布状态"
+    },
+    {
+      "id": "BR-005",
+      "condition": "frontmatter chapter != 请求 chapter",
+      "conclusion": "该版本不得出现在列表中"
     }
   ],
   "forbidden_changes": [
